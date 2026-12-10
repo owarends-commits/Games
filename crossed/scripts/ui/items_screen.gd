@@ -203,7 +203,7 @@ func _ready() -> void:
 	fx.material = m
 	add_child(fx)
 
-	_tab_x = 30.0 + tab * 100.0
+	_tab_x = 30.0 + tab * 88.0
 	_refresh()
 	# open: the panel settles into place
 	panel.modulate.a = 0.0
@@ -282,6 +282,15 @@ func _per_page() -> int:
 ## What E offers for an item.
 func _actions(id: String) -> Array:
 	var a := []
+	if Backpack.is_weapon(id) and d.has_method("weapon"):
+		if d.weapon() != id: a.append(["Equip", "equip"])
+		else: a.append(["Put away", "unequip"])
+		if Backpack.is_gun(id) and id != "revolver":
+			var w := Backpack.weapon(id)
+			if d.inv.get(w["ammo"], 0) > 0 and d.rounds(id) < int(w["capacity"]): a.append(["Reload", "reload"])
+	if Backpack.is_ammo(id) and id != "ammo":
+		var g := Backpack.gun_for(id)
+		if d.inv.has(g): a.append(["Load into %s" % d.ITEM_DB[g][0], "reload_" + g])
 	match id:
 		"medicine": a.append(["Use", "use"])
 		"ammo":
@@ -295,6 +304,8 @@ func _actions(id: String) -> Array:
 	if not d._model_for("ITEMS", id).is_empty():
 		a.append(["Inspect", "inspect"])
 	a.append(["Combine", "combine"])
+	if d.has_method("_drop") and not (id in Backpack.KEEP) and TABS[tab] == "ITEMS":
+		a.append(["Drop", "drop"])
 	return a
 
 # ------------------------------------------------------------------ input (polled: the tree is paused)
@@ -446,7 +457,18 @@ func _edge(b: int) -> bool:
 	return now and not was
 
 func _do(act: String, id: String) -> void:
+	if act.begins_with("reload_"):
+		_reload_gun(act.substr(7))
+		act = "_done"
 	match act:
+		"equip":
+			d._equip(id)
+		"unequip":
+			d._unequip()
+		"reload":
+			_reload_gun(id)
+		"drop":
+			d._drop(id)
 		"use":
 			d._use_medicine()
 		"load":
@@ -480,6 +502,23 @@ func _do(act: String, id: String) -> void:
 	# items can disappear (used up, combined)
 	cursor = clampi(cursor, 0, max(0, rows().size() - 1))
 	_refresh()
+
+## Load a gun from the backpack's ammo for it (the revolver goes through the old combine).
+func _reload_gun(g: String) -> void:
+	if g == "revolver":
+		d._combine("ammo", "revolver")
+		return
+	var w := Backpack.weapon(g)
+	var cap := int(w["capacity"])
+	var have: int = d.inv.get(w["ammo"], 0)
+	var k: int = mini(cap - d.rounds(g), have)
+	if k <= 0:
+		say("It's already full." if have > 0 else "No ammo for it.", Color(0.8, 0.8, 0.75), 2.0)
+		return
+	d.set_rounds(g, d.rounds(g) + k)
+	d._take(w["ammo"], k)
+	if d.audio: d.audio.sfx("gun_cock", -6.0)
+	say("Loaded %d. %d / %d in the %s." % [k, d.rounds(g), cap, String(d.ITEM_DB[g][0]).to_lower()], Color(0.95, 0.85, 0.55), 2.4)
 
 # ------------------------------------------------------------------ drawing
 func _refresh() -> void:
@@ -526,13 +565,20 @@ func _refresh() -> void:
 func _facts(row: Array, spec: Array) -> Array:
 	var f := []
 	var id: String = row[0]
+	if Backpack.is_gun(id) and d.has_method("rounds"):
+		var w := Backpack.weapon(id)
+		f.append(["Loaded", "%d / %d" % [d.rounds(id), w["capacity"]], "pips", d.rounds(id), int(w["capacity"])])
+		f.append(["Spare", str(int(d.inv.get(w["ammo"], 0))), "text", 0])
+	for b in Backpack.bars(id):
+		f.append([b[0], "", "bar", b[1]])
+	if Backpack.is_weapon(id) and d.has_method("weapon") and d.weapon() == id:
+		f.append(["In her hands", "", "badge_eq", 0])
 	match id:
 		"revolver":
-			f.append(["Cylinder", "%d / 5" % d.loaded, "pips", d.loaded])
-			f.append(["Spare rounds", str(int(d.inv.get("ammo", 0))), "text", 0])
+			pass
 		"ammo":
 			f.append(["Rounds", str(row[3]), "text", 0])
-			if d.inv.has("revolver"): f.append(["In the cylinder", "%d / 5" % d.loaded, "pips", d.loaded])
+			if d.inv.has("revolver"): f.append(["In the cylinder", "%d / 5" % d.loaded, "pips", d.loaded, 5])
 		"flashlight":
 			f.append(["Charge", "%d%%" % int(d.light_charge), "bar", d.light_charge / 100.0])
 		"flashlight_dead":
@@ -558,12 +604,15 @@ func _category(id: String) -> String:
 		"KEYS": return "KEY" if ItemModels.has(id) else "CODE"
 	return CAT.get(String(ItemModels.item(id).get("cat", "item")), "SUPPLY")
 
-## The equipped slot: the revolver in her hand (the only weapon she can wield so far).
+## The equipped slot: the weapon in her hands, live in 3D.
+func _equipped() -> String:
+	return d.weapon() if d.has_method("weapon") else ("revolver" if d.inv.has("revolver") else "")
+
 func _update_equip() -> void:
-	var has: bool = d.inv.has("revolver")
-	equip.visible = has
-	if has and equip.key != "revolver":
-		equip.show_item("revolver")
+	var w := _equipped()
+	equip.visible = w != "" and ItemModels.has(w)
+	if equip.visible and equip.key != w:
+		equip.show_item(w)
 
 # ------------------------------------------------------------------ icons from the models
 func _icon_key(id: String) -> String:
@@ -611,15 +660,15 @@ func _tab_count(i: int) -> int:
 	return n
 
 func _tab_rect(i: int) -> Rect2:
-	return Rect2(Vector2(30 + i * 100, 4), Vector2(96, 16))
+	return Rect2(Vector2(30 + i * 88, 4), Vector2(84, 16))
 
 func _draw_tabs() -> void:
 	var c := tabs_c
 	var f: Font = HUD.MONO
 	c.draw_string(f, Vector2(6, 16), "[Q]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
-	var tx := 30.0 + tab * 100.0
-	c.draw_rect(Rect2(_tab_x - 2, 4, 96, 16), Color(0.22, 0.13, 0.08))
-	c.draw_rect(Rect2(_tab_x - 2, 19, 96, 1), GOLD)
+	var tx := 30.0 + tab * 88.0
+	c.draw_rect(Rect2(_tab_x - 2, 4, 86, 16), Color(0.22, 0.13, 0.08))
+	c.draw_rect(Rect2(_tab_x - 2, 19, 86, 1), GOLD)
 	for i in TABS.size():
 		var r := _tab_rect(i)
 		var on := i == tab
@@ -630,7 +679,11 @@ func _draw_tabs() -> void:
 			var b := Rect2(r.position + Vector2(10 + w, 3), Vector2(6 + 5 * str(n).length(), 10))
 			c.draw_rect(b, Color(GOLD.r, GOLD.g, GOLD.b, 0.85 if on else 0.3))
 			c.draw_string(f, b.position + Vector2(3, 8), str(n), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.08, 0.06, 0.04))
-	c.draw_string(f, Vector2(30 + TABS.size() * 100.0 - 2, 16), "[R]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
+	c.draw_string(f, Vector2(30 + TABS.size() * 88.0 - 2, 16), "[R]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
+	var used := Backpack.used(d.inv, d.TREASURE_DB)
+	var full := used >= Backpack.SLOTS
+	var bag := "BAG %d/%d" % [used, Backpack.SLOTS]
+	c.draw_string(f, Vector2(PANEL.size.x - 12 - f.get_string_size(bag, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x, 16), bag, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.9, 0.45, 0.3) if full else DIM)
 	c.draw_rect(Rect2(10, 23, PANEL.size.x - 20, 1), LINE)
 	if absf(_tab_x - tx) > 0.5: c.queue_redraw()
 
@@ -680,15 +733,22 @@ func _draw_status() -> void:
 	c.draw_string(f, Vector2(8, 74), cond, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
 	# equipped
 	_card(c, Rect2(0, 90, 134, 90), "EQUIPPED")
-	if d.inv.has("revolver"):
+	var w := _equipped()
+	if w != "":
 		c.draw_rect(Rect2(4, 106, 126, 54), Color(0.05, 0.045, 0.04))
-		c.draw_string(f, Vector2(8, 170), "Old Revolver", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, INK)
-		for i in 5:
-			var p := Vector2(80 + i * 10, 167)
-			c.draw_circle(p, 3.6, Color(0.12, 0.11, 0.1))
-			if i < d.loaded: c.draw_circle(p, 2.7, Color(0.85, 0.68, 0.3))
+		c.draw_string(f, Vector2(8, 170), String(d.ITEM_DB.get(w, [w])[0]).left(14), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, INK)
+		if Backpack.is_gun(w):
+			var cap := int(Backpack.weapon(w)["capacity"])
+			var n: int = d.rounds(w) if d.has_method("rounds") else d.loaded
+			var step := 10.0 if cap <= 5 else 5.0
+			for i in cap:
+				var p := Vector2(128 - (cap - i) * step + step * 0.5, 167)
+				c.draw_circle(p, 3.6 if cap <= 5 else 2.2, Color(0.12, 0.11, 0.1))
+				if i < n: c.draw_circle(p, 2.7 if cap <= 5 else 1.5, Color(0.85, 0.68, 0.3))
+		else:
+			c.draw_string(f, Vector2(92, 170), "MELEE", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.85, 0.32, 0.22))
 	else:
-		c.draw_string(f, Vector2(10, 140), "Nothing in her hand.", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
+		c.draw_string(f, Vector2(10, 140), "Empty hands.", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, DIM)
 
 ## The stage behind the 3D item: a dark backdrop with a warm pool of light where the item stands.
 func _draw_stage() -> void:
@@ -739,10 +799,15 @@ func _draw_info() -> void:
 		c.draw_string(f, Vector2(7, y), row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 7, DIM)
 		match row[2]:
 			"pips":
-				for i in 5:
-					var p := Vector2(r.size.x - 50 + i * 9, y - 3)
-					c.draw_circle(p, 3.2, Color(0.12, 0.11, 0.1))
-					if i < int(row[3]): c.draw_circle(p, 2.4, Color(0.85, 0.68, 0.3))
+				var cap: int = row[4] if row.size() > 4 else 5
+				var step := 9.0 if cap <= 5 else 5.0
+				var rad := 3.2 if cap <= 5 else 2.0
+				for i in cap:
+					var p := Vector2(r.size.x - 8 - (cap - 1 - i) * step, y - 3)
+					c.draw_circle(p, rad, Color(0.12, 0.11, 0.1))
+					if i < int(row[3]): c.draw_circle(p, rad - 0.8, Color(0.85, 0.68, 0.3))
+			"badge_eq":
+				c.draw_string(f, Vector2(r.size.x - 6 - f.get_string_size("EQUIPPED", HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x, y), "EQUIPPED", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, GOLD)
 			"bar":
 				var amt := clampf(float(row[3]), 0.0, 1.0)
 				var br := Rect2(r.size.x - 62, y - 7, 56, 6)
@@ -806,9 +871,10 @@ func _draw_grid() -> void:
 			var s := str(r[i][3])
 			c.draw_rect(Rect2(rr.end - Vector2(6 + s.length() * 6, 11), Vector2(4 + s.length() * 6, 10)), Color(0, 0, 0, 0.75))
 			c.draw_string(f, rr.end - Vector2(4 + s.length() * 6, 3), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.95, 0.95, 0.85))
-		if r[i][0] == "revolver":
-			c.draw_string(f, rr.position + Vector2(4, 37), "%d/5" % d.loaded, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.85, 0.68, 0.3))
-		if d.inv.has("revolver") and r[i][0] == "revolver" and TABS[tab] == "ITEMS":
+		if Backpack.is_gun(r[i][0]) and TABS[tab] == "ITEMS":
+			var rn: int = d.rounds(r[i][0]) if d.has_method("rounds") else d.loaded
+			c.draw_string(f, rr.position + Vector2(4, 37), "%d/%d" % [rn, Backpack.weapon(r[i][0])["capacity"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.85, 0.68, 0.3))
+		if r[i][0] == _equipped() and TABS[tab] == "ITEMS":
 			c.draw_string(f, rr.position + Vector2(rr.size.x - 12, 9), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, GOLD)
 		if r[i][0] == pick:
 			var pulse := 0.5 + 0.5 * sin(_t * 8.0)
@@ -830,7 +896,7 @@ func _draw_grid() -> void:
 
 func _process(delta: float) -> void:
 	# pulses, the heart trace, the tab underline and the info fade keep moving while the game is paused
-	_tab_x = lerpf(_tab_x, 30.0 + tab * 100.0, 1.0 - exp(-delta * 16.0))
+	_tab_x = lerpf(_tab_x, 30.0 + tab * 88.0, 1.0 - exp(-delta * 16.0))
 	_sel_t += delta
 	var a := clampf(_sel_t / 0.18, 0.0, 1.0)
 	name_l.modulate.a = a
