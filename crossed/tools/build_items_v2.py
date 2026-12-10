@@ -462,15 +462,250 @@ def essential_textures(T):
     T["fob"] = _text_tex("fob", (64, 32), (150, 30, 26), [(10, " FERMIN", (210, 190, 180))])
     return T
 
+# ------------------------------------------------------------------ story items
+# Writing on paper is a neutral, illegible placeholder: pages and notes use UV 0..1 over the sheet so a texture override
+# (ItemModels.build(key, {"Page": {"tex": t}})) can put the real words on without touching the model.
+def _scribble(name, size, bg, ink, lines=True, margin=True, rows=None, seed=1, stains=0, yellow=0.0):
+    W, H = size
+    a = np.zeros((H, W, 3)); a[:] = bg
+    yy, xx = np.mgrid[0:H, 0:W]
+    a *= (1 - yellow * (yy / H) ** 2)[..., None]
+    if lines:
+        for y in range(10, H, 6): a[y] = a[y] * .6 + np.array((150, 170, 200)) * .4
+    if margin: a[:, 10] = a[:, 10] * .5 + np.array((200, 110, 110)) * .5
+    r = _rng(seed)
+    for y in (rows if rows is not None else range(15, H - 4, 6)):
+        x = 13 + r.integers(0, 3); end = W - 4 - r.integers(0, W // 3)
+        while x < end:
+            w = r.integers(3, 10)
+            for k in range(w):
+                yo = int(round(math.sin((x + k) * 1.3 + seed) * 1.2))
+                if 0 <= y - 1 + yo < H and x + k < W: a[y - 1 + yo, x + k] = ink
+            x += w + r.integers(2, 4)
+    for _ in range(stains):
+        cy, cx, rad = r.integers(0, H), r.integers(0, W), r.integers(4, 10)
+        ring = np.abs(np.hypot(yy - cy, xx - cx) - rad) < 1.2
+        a[ring] *= np.array((.86, .8, .7))
+    return _save(name, _noise(a, 6, seed))
+
+def _sheet(name, w, h, mat, nx=8, ny=10, bend=None, torn=None, thick=0.0003):
+    """A paper sheet (XZ plane, lying flat, facing +Y), UV 0..1. torn: {"top"/"bottom"/"left"/"right": depth} gives
+    ragged edges; bend(x, z) lifts it (curl, creases, crumples)."""
+    p = card(name, w, h, mat, nx, ny, thick=thick)
+    r = _rng(abs(hash(name)) % 1000)
+    torn = torn or {}
+    jag = {k: r.random(max(nx, ny) + 1) * v for k, v in torn.items()}
+    V = p.V
+    for i in range(len(V)):
+        x, y = V[i, 0], V[i, 1]
+        ix = int(round((x + w / 2) / w * nx)); iy = int(round((y + h / 2) / h * ny))
+        if "top" in torn: V[i, 1] -= jag["top"][ix] * ((y + h / 2) / h) ** 3
+        if "bottom" in torn: V[i, 1] += jag["bottom"][ix] * ((h / 2 - y) / h) ** 3
+        if "right" in torn: V[i, 0] -= jag["right"][iy] * ((x + w / 2) / w) ** 3
+        if "left" in torn: V[i, 0] += jag["left"][iy] * ((w / 2 - x) / w) ** 3
+    if bend:
+        for i in range(len(V)): V[i, 2] += bend(V[i, 0], V[i, 1])
+    return p.at(r=(-90, 0, 0))        # XY sheet -> lying in XZ, front facing +Y
+
+def picture_frame(T, broken=False):
+    wood = Mat("Frame wood", "#ffffff", T["walnut"], "glossy")
+    matb = Mat("Mat board", "#e8e2d4", B % "paper", "matte")
+    glass = Mat("Frame glass", "#cfdde6", None, "glass")
+    back = Mat("Backing", "#ffffff", B % "cardboard", "matte")
+    photo = Mat("Print", "#ffffff", B % "photo", "matte")
+    P = []
+    W, H, bw, d = 0.150, 0.200, 0.018, 0.016          # a 5 x 7 frame standing up, facing -X... we face it +Z
+    prof = [(0, 0), (bw, 0), (bw, d * 0.55), (bw * 0.55, d), (0.002, d), (0, d * 0.8)]   # moulding cross-section
+    def bar(name, L, pos, rz):
+        q = extrude(name, [(-L / 2 + 0, 0)] + [(L / 2, 0)] + [(L / 2 - bw, bw)] + [(-L / 2 + bw, bw)], d, wood, 0.0025)
+        return q.at(pos, (0, 0, rz))
+    P.append(bar("Frame bottom", W, (0, -H / 2, 0), 0))
+    P.append(bar("Frame top", W, (0, H / 2, 0), 180))
+    P.append(bar("Frame left", H, (-W / 2, 0, 0), -90))
+    P.append(bar("Frame right", H, (W / 2, 0, 0), 90))
+    iw, ih = W - 2 * bw + 0.004, H - 2 * bw + 0.004
+    mat_out = card("Mat board", iw, ih, matb, 1, 1).at((0, 0, 0.0015))
+    P.append(mat_out)
+    P.append(card("Print", 0.089, 0.108, photo, 1, 1).at((0, 0.004, 0.0020)))
+    P.append(box("Backing", iw, ih, 0.003, back).at((0, 0, -0.004)))
+    P.append(extrude("Easel stand", [(-0.02, 0), (0.02, 0), (0.008, 0.13), (-0.008, 0.13)], 0.003, back, 0.0).at((0, -H / 2 + 0.005, -0.006), (-75, 0, 0)).at((0, 0, 0)))
+    P[-1].at((0, 0.0, -0.002))
+    if not broken:
+        P.append(card("Glass", iw, ih, glass, 1, 1).at((0, 0, 0.0045)))
+        info = {"name": "Picture Frame", "desc": "A wooden 5 x 7 frame with a photo behind the glass.", "pins": [
+            ("Print", (0.0, 0.03, 0.005), (0, 0, 1), "examine", "A photo behind the glass. (Swap the print per story beat.)")]}
+    else:
+        r = _rng(42)
+        cx, cy = 0.018, 0.03                          # the impact point; shards fan out from it
+        corners = [(-iw / 2, -ih / 2), (iw / 2, -ih / 2), (iw / 2, ih / 2), (-iw / 2, ih / 2)]
+        ring = []
+        for k in range(4):
+            a, b = corners[k], corners[(k + 1) % 4]
+            for t in (0, .35, .7):
+                ring.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        n = 0
+        for k in range(len(ring)):
+            if k in (3, 8): continue                 # two shards fell out
+            a, b = ring[k], ring[(k + 1) % len(ring)]
+            jx, jy = cx + r.normal(0, 0.004), cy + r.normal(0, 0.004)
+            n += 1
+            sh = extrude("Glass shard %d" % n, [(jx, jy), a, b], 0.0012, glass, 0.0)
+            tilt = r.normal(0, 3)
+            P.append(sh.at((0, 0, 0.0045 + r.random() * 0.001)).at((0, 0, 0), (tilt * 0.2, tilt * 0.2, 0)))
+        for k in range(3):                            # loose shards lying in front
+            a = r.random() * 6.28
+            q = extrude("Loose shard %d" % (k + 1), [(0, 0), (0.012 + r.random() * 0.01, 0.003), (0.004, 0.014 + r.random() * 0.008)], 0.0012, glass, 0.0)
+            P.append(q.at((0, 0, 0), (90, 0, math.degrees(a))).at((-0.04 + k * 0.035, -H / 2 - 0.006, 0.03 + k * 0.006)))
+        P[0].at((0, 0, 0), (0, 0, 0))
+        info = {"name": "Picture Frame (broken)", "desc": "The glass is smashed out of the frame. The photo is still inside.", "pins": [
+            ("Glass shard 1", (cx, cy, 0.006), (0, 0, 1), "examine", "Cracked out from one point, like something struck it."),
+            ("Print", (0.0, -0.03, 0.003), (0, 0, 1), "examine", "A photo behind the broken glass. (Swap the print per story beat.)")]}
+    info.update({"cat": "story", "pose": {"yaw": -18, "pitch": 8, "zoom": 1},
+                 "note": "Story prop. The print is a placeholder: override 'Print' with ItemModels.photo_print(...) per beat."})
+    return P, info
+
+def journal(T):
+    leather = Mat("Cover", "#ffffff", B % "leather", "matte")
+    strapm = Mat("Strap", "#ffffff", B % "leather", "matte")
+    pages = Mat("Page edges", "#ffffff", T["page_edges"], "matte")
+    ribbon = Mat("Ribbon", "#8a1e1e", None, "matte")
+    P = []
+    W, L, t = 0.130, 0.190, 0.0022                  # X across, Z long, Y thickness
+    cover = [box("Cover front", W, t, L, leather, 0.0008).at((0, 0.0079, 0)),
+             box("Cover back", W, t, L, leather, 0.0008).at((0, -0.0079, 0)),
+             lathe("Cover spine", [(0.009, 0), (0.009, L)], 8, leather, 'z', cap=False).at((-W / 2 + 0.001, 0, -L / 2), s=(0.45, 1, 1))]
+    P.append(merge("Cover", cover))
+    P.append(box("Pages", W - 0.006, 0.0136, L - 0.006, pages, 0.0006).at((0.0015, 0, 0)))
+    P.append(box("Strap", 0.012, 0.0185, L + 0.0015, strapm, 0.0010).at((W * 0.36, 0, 0)))
+    rib = card("Ribbon", 0.006, 0.042, ribbon, 1, 4, bend=lambda x, y: 0.003 * math.sin(y * 60)).at((0, 0, 0), (-90, 0, 8))
+    P.append(rib.at((0.02, -0.0012, L / 2 + 0.018)))
+    return P, {"name": "Norah's journal", "replaces": "journal", "cat": "story", "desc": "Addie's week, Pickle, work, Louis and the porch step.",
+               "pose": {"yaw": -30, "pitch": 32, "zoom": 1},
+               "pins": [("Strap", (W * 0.36, 0.0095, 0.03), (0, 1, 0), "examine", "An elastic strap holds it shut. The leather is soft at the corners.")]}
+
+def notebook(T):
+    card_m = Mat("Notebook cover", "#ffffff", B % "cardboard", "matte")
+    coil = Mat("Spiral wire", "#b0b4ba", None, "metal")
+    lp = Mat("Page", "#ffffff", T["notebook_page"], "matte")
+    rp = Mat("Page right", "#ffffff", T["notebook_page2"], "matte")
+    P = []
+    W, L = 0.105, 0.150                               # a pocket spiral notebook lying open, the spiral along Z at x=0
+    curl = lambda x, y: 0.003 * (1 - (abs(x) / (W)) ** 0.5)
+    P.append(_sheet("Page", W, L, lp, 6, 8, bend=lambda x, y: 0.0025 * ((x + W / 2) / W) ** 0.5).at((-W / 2 - 0.003, 0.0045, 0)))
+    P.append(_sheet("Page right", W, L, rp, 6, 8, bend=lambda x, y: 0.0025 * ((W / 2 - x) / W) ** 0.5).at((W / 2 + 0.003, 0.0045, 0)))
+    P.append(box("Page block left", W, 0.003, L, Mat("Page edges", "#ffffff", T["page_edges"], "matte")).at((-W / 2 - 0.003, 0.0026, 0)))
+    P.append(box("Page block right", W, 0.002, L, Mat("Page edges", "#ffffff", T["page_edges"], "matte")).at((W / 2 + 0.003, 0.0021, 0)))
+    P.append(box("Cover", 2 * W + 0.010, 0.0012, L + 0.003, card_m).at((0, 0.0006, 0)))
+    for k in range(17):
+        z = -L / 2 + 0.008 + k * (L - 0.016) / 16
+        pts = [(0.0055 * math.cos(math.radians(a)), 0.0055 + 0.0055 * math.sin(math.radians(a)), z + 0.001 * a / 360) for a in range(-200, 21, 44)]
+        P.append(sweep("Spiral %d" % (k + 1), pts, 0.0006, coil, 3, cap=False))
+    return P, {"name": "Notebook", "cat": "story", "desc": "A small spiral notebook, lying open.",
+               "pose": {"yaw": -20, "pitch": 55, "zoom": 1},
+               "pins": [("Page", (-0.05, 0.007, 0.0), (0, 1, 0), "examine", "Handwriting fills the page. (Placeholder: override 'Page' / 'Page right'.)")],
+               "note": "Story prop. Pages show placeholder scribble: override 'Page' and 'Page right' with the real writing."}
+
+def note_torn(T):
+    m = Mat("Note", "#ffffff", T["note_torn"], "matte")
+    sh = _sheet("Note", 0.105, 0.085, m, 8, 7, torn={"top": 0.006, "right": 0.004},
+                bend=lambda x, y: 0.004 * (x / 0.1) ** 2 + 0.002 * math.sin(y * 40))
+    return [sh], {"name": "Torn Note", "cat": "story", "desc": "A scrap torn from a lined pad.", "pose": {"yaw": -10, "pitch": 60, "zoom": 1},
+                  "pins": [("Note", (0.0, 0.004, 0.0), (0, 1, 0), "examine", "Hurried handwriting. (Placeholder: override 'Note'.)")],
+                  "note": "Story prop. Writing is placeholder scribble: override 'Note'."}
+
+def note_crumpled(T):
+    m = Mat("Note", "#ffffff", T["note_crumpled"], "matte")
+    r = _rng(5); bumps = [(r.uniform(-.06, .06), r.uniform(-.07, .07), r.uniform(-.004, .005), r.uniform(.01, .03)) for _ in range(14)]
+    def crumple(x, y):
+        return sum(h * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)) for bx, by, h, s in bumps) + 0.0015 * abs(math.sin(x * 70 + y * 30))
+    sh = _sheet("Note", 0.135, 0.17, m, 12, 14, torn={"left": 0.003}, bend=crumple)
+    return [sh], {"name": "Crumpled Note", "cat": "story", "desc": "A page that was balled up and smoothed out again.", "pose": {"yaw": -10, "pitch": 55, "zoom": 1},
+                  "pins": [("Note", (0.0, 0.006, 0.0), (0, 1, 0), "examine", "Creases run through the words. (Placeholder: override 'Note'.)")],
+                  "note": "Story prop. Writing is placeholder scribble: override 'Note'."}
+
+def note_folded(T):
+    m = Mat("Note", "#ffffff", T["note_folded"], "matte")
+    def fold(x, y):
+        return 0.012 * max(0, -x / 0.06) ** 1.0 * 0 + (0.010 * abs(x) / 0.06 if x < 0 else 0) + 0.003 * (1 - abs(y) / 0.07)
+    sh = _sheet("Note", 0.110, 0.140, m, 10, 10, torn={"bottom": 0.004}, bend=lambda x, y: (0.016 * (-x / 0.055) if x < 0 else 0.0) + 0.0025 * (abs(y) / 0.07) ** 2)
+    return [sh], {"name": "Folded Note", "cat": "story", "desc": "A note folded in half, half open.", "pose": {"yaw": -15, "pitch": 45, "zoom": 1},
+                  "pins": [("Note", (0.02, 0.004, 0.0), (0, 1, 0), "examine", "Written in pencil. (Placeholder: override 'Note'.)")],
+                  "note": "Story prop. Writing is placeholder scribble: override 'Note'."}
+
+def photo(T):
+    printm = Mat("Print", "#ffffff", B % "photo", "matte")
+    backm = Mat("Print back", "#2a2a2c", None, "matte")
+    curl = lambda x, y: 0.0035 * (y / 0.053) ** 2
+    front = card("Print", 0.088, 0.107, printm, 4, 5, bend=curl).at((0, 0, 0), (-90, 0, 0))
+    backc = card("Print back", 0.088, 0.107, backm, 4, 5, bend=lambda x, y: curl(x, y) - 0.0006).at((0, 0, 0), (-90, 0, 0))
+    backc.F = backc.F[:, ::-1]
+    return [front.at((0, 0.0006, 0)), backc], {"name": "Photo", "replaces": "photo", "cat": "story", "desc": "An instant photo, a little curled.",
+               "pose": {"yaw": -10, "pitch": 60, "zoom": 1}, "pins": []}
+
+def rosary(T):
+    bead = Mat("Bead", "#6a4630", None, "glossy")
+    big = Mat("Our Father bead", "#3a2418", None, "glossy")
+    chain = Mat("Chain", "#9a9ea4", None, "metal")
+    tagm = Mat("Paper tag", "#ffffff", T["rosary_tag"], "matte")
+    P = []
+    def sphere(name, r, mat, pos):
+        return lathe(name, [(0, -r), (r * .85, -r * .45), (r * .85, r * .45), (0, r)], 5, mat, 'y').at(pos)
+    # the loop: 5 decades of 10 with a larger bead between, laid out as a slack teardrop
+    loop = []
+    N = 55
+    for k in range(N):
+        t = 2 * math.pi * k / N
+        loop.append((0.048 * math.sin(t), 0.0, -0.035 - 0.055 * math.cos(t) + 0.012 * math.cos(2 * t)))
+    loop = np.array(loop)
+    P.append(sweep("Chain", np.vstack([loop, loop[:1]]), 0.0005, chain, 3, cap=False))
+    for k in range(N):
+        if k == 0: continue                                  # the centrepiece sits here
+        nm, rr, m = ("Bead %d" % k, 0.0042, bead) if k % 11 else ("Bead %d" % k, 0.0055, big)
+        P.append(sphere(nm, rr, m, loop[k]))
+    top = loop[0]
+    P.append(extrude("Centrepiece", [(-0.006, 0), (0.006, 0), (0.007, 0.006), (0, 0.010), (-0.007, 0.006)], 0.003, chain, 0.0006).at((0, 0, 0), (90, 0, 0)).at((top[0], 0.0, top[2] + 0.004)))
+    tail = [top + np.array([0, 0, 0.012 + 0.011 * j]) for j in range(6)]
+    P.append(sweep("Pendant chain", tail, 0.0005, chain, 3, cap=False))
+    for j, q in enumerate(tail[1:5]):
+        P.append(sphere("Pendant bead %d" % (j + 1), 0.0055 if j in (0, 3) else 0.0042, big if j in (0, 3) else bead, q))
+    cz = tail[-1][2] + 0.024
+    cross = merge("Cross", [box("c1", 0.007, 0.003, 0.040, chain, 0.0008).at((0, 0, cz)), box("c2", 0.024, 0.003, 0.007, chain, 0.0008).at((0, 0, cz - 0.008))])
+    P.append(cross)
+    tg = card("Paper tag", 0.030, 0.018, tagm, 2, 1, bend=lambda x, y: 0.0012 * (x / 0.015) ** 2).at((0, 0, 0), (-90, 0, 22)).at((0.024, 0.0012, cz + 0.004))
+    P.append(tg)
+    P.append(sweep("Tag string", [(0.0035, 0.001, cz - 0.004), (0.012, 0.0015, cz - 0.002), (0.014, 0.0012, cz + 0.002)], 0.0004, Mat("String", "#d8cfb4", None, "matte"), 3))
+    return P, {"name": "Louis's Rosary", "replaces": "rosary", "cat": "story", "desc": "Worn smooth. A paper tag: \"Rose's. For keeping.\"",
+               "pose": {"yaw": -10, "pitch": 58, "zoom": 1},
+               "pins": [("Paper tag", (0.024, 0.003, cz + 0.004), (0, 1, 0), "examine", "A paper tag on the cross, in Louis's hand: \"Rose's. For keeping.\"")]}
+
+def story_textures(T):
+    T["page_edges"] = _scribble("page_edges", (32, 32), (226, 220, 204), (226, 220, 204), lines=False, margin=False, rows=[], seed=3)
+    a = np.asarray(Image.open(T["page_edges"].replace("res://", ROOT + "/")), float).copy()
+    for y in range(0, 32, 2): a[y] *= .9
+    T["page_edges"] = _save("page_edges", a)
+    T["notebook_page"] = _scribble("notebook_page", (64, 96), (236, 230, 214), (40, 50, 110), seed=11, yellow=.05)
+    T["notebook_page2"] = _scribble("notebook_page2", (64, 96), (236, 230, 214), (40, 50, 110), rows=range(15, 60, 6), seed=12, yellow=.05)
+    T["note_torn"] = _scribble("note_torn", (64, 64), (232, 226, 206), (30, 30, 40), rows=range(16, 52, 6), seed=21, yellow=.12)
+    T["note_crumpled"] = _scribble("note_crumpled", (64, 80), (226, 220, 200), (60, 40, 30), seed=22, stains=2, yellow=.2)
+    T["note_folded"] = _scribble("note_folded", (64, 80), (228, 224, 210), (80, 80, 84), lines=False, margin=False, rows=range(14, 66, 7), seed=23, yellow=.1)
+    from PIL import ImageDraw
+    im = Image.new("RGB", (64, 40), (222, 210, 178)); d = ImageDraw.Draw(im)
+    d.text((3, 8), "Rose's.", fill=(60, 40, 30)); d.text((3, 21), "For keeping.", fill=(60, 40, 30))
+    T["rosary_tag"] = _save("rosary_tag", _noise(np.asarray(im, float), 8, 31))
+    return T
+
 GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), ("claw_hammer", claw_hammer),
                       ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun)],
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
-                         ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys)]}
+                         ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys)],
+          "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
+                    ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
+                    ("photo", photo), ("rosary", rosary)]}
 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = essential_textures(make_textures())
+    T = story_textures(essential_textures(make_textures()))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

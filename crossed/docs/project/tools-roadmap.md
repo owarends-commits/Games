@@ -147,3 +147,10 @@ A 3D tool for the items Norah finds.
 **Still to do:** the new in-game inventory UI. The user will send a picture of the layout they want. (Built since: the items screen, `scripts/ui/items_screen.gd`.)
 
 Copies of both tools' HTML are kept in `tools/map_designer.html` and `tools/item_modeler.html`.
+
+## v2 item models (Dec 10)
+Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 tools/build_items_v2.py [weapons|essentials|story]`, then Godot `--import`.
+- Output: `assets/meshes/items_v2/*.glb`, `assets/textures/items_v2/`, `data/items/items_v2.json`; previews and contact sheets in `docs/project/items_v2/`.
+- `ItemModels.USE_V2` (scripts/items/item_models.gd) switches them on; off brings back the v1 models. v1 `items.json` is untouched.
+- Story props take their words or pictures from overrides: `Print` (photo, picture frames), `Page` / `Page right` (notebook), `Note` (torn / crumpled / folded notes), `Cover` / `Strap` (journal). The built-in writing is placeholder scribble.
+- New items with no place in the game yet: kitchen knife, claw hammer, tire iron, baseball bat, pump shotgun, picture frame (whole and broken), notebook, three notes.

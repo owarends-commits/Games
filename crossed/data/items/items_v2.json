@@ -834,6 +834,431 @@
     "res://assets/textures/items/b_brushed_metal.png",
     "res://assets/textures/items_v2/v2_fob.png"
    ]
+  },
+  "picture_frame": {
+   "name": "Picture Frame",
+   "desc": "A wooden 5 x 7 frame with a photo behind the glass.",
+   "cat": "story",
+   "pose": {
+    "yaw": -18,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "note": "Story prop. The print is a placeholder: override 'Print' with ItemModels.photo_print(...) per beat.",
+   "key": "picture_frame",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/picture_frame.glb",
+   "pins": [
+    {
+     "part": "Print",
+     "pos": [
+      0.0,
+      0.03,
+      0.068
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A photo behind the glass. (Swap the print per story beat.)"
+    }
+   ],
+   "size_cm": [
+    15.0,
+    20.0,
+    14.2
+   ],
+   "tris": 142,
+   "parts": 9,
+   "materials": [
+    "Backing",
+    "Frame glass",
+    "Frame wood",
+    "Mat board",
+    "Print"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items/b_paper.png",
+    "res://assets/textures/items/b_photo.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  },
+  "picture_frame_broken": {
+   "name": "Picture Frame (broken)",
+   "desc": "The glass is smashed out of the frame. The photo is still inside.",
+   "cat": "story",
+   "pose": {
+    "yaw": -18,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "note": "Story prop. The print is a placeholder: override 'Print' with ItemModels.photo_print(...) per beat.",
+   "key": "picture_frame_broken",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/picture_frame_broken.glb",
+   "pins": [
+    {
+     "part": "Glass shard 1",
+     "pos": [
+      0.018,
+      0.0333,
+      0.0462
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Cracked out from one point, like something struck it."
+    },
+    {
+     "part": "Print",
+     "pos": [
+      0.0,
+      -0.0267,
+      0.0432
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A photo behind the broken glass. (Swap the print per story beat.)"
+    }
+   ],
+   "size_cm": [
+    15.0,
+    20.7,
+    18.8
+   ],
+   "tris": 244,
+   "parts": 21,
+   "materials": [
+    "Backing",
+    "Frame glass",
+    "Frame wood",
+    "Mat board",
+    "Print"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items/b_paper.png",
+    "res://assets/textures/items/b_photo.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  },
+  "journal": {
+   "name": "Norah's journal",
+   "replaces": "journal",
+   "cat": "story",
+   "desc": "Addie's week, Pickle, work, Louis and the porch step.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 32,
+    "zoom": 1
+   },
+   "key": "journal",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/journal.glb",
+   "pins": [
+    {
+     "part": "Strap",
+     "pos": [
+      0.0483,
+      0.0095,
+      0.0108
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "An elastic strap holds it shut. The leather is soft at the corners."
+    }
+   ],
+   "size_cm": [
+    13.3,
+    1.8,
+    23.0
+   ],
+   "tris": 136,
+   "parts": 4,
+   "materials": [
+    "Cover",
+    "Page edges",
+    "Ribbon",
+    "Strap"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_leather.png",
+    "res://assets/textures/items_v2/v2_page_edges.png"
+   ]
+  },
+  "notebook": {
+   "name": "Notebook",
+   "cat": "story",
+   "desc": "A small spiral notebook, lying open.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "note": "Story prop. Pages show placeholder scribble: override 'Page' and 'Page right' with the real writing.",
+   "key": "notebook",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/notebook.glb",
+   "pins": [
+    {
+     "part": "Page",
+     "pos": [
+      -0.05,
+      0.0033,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Handwriting fills the page. (Placeholder: override 'Page' / 'Page right'.)"
+    }
+   ],
+   "size_cm": [
+    22.0,
+    0.8,
+    15.3
+   ],
+   "tris": 1042,
+   "parts": 22,
+   "materials": [
+    "Notebook cover",
+    "Page",
+    "Page edges",
+    "Page right",
+    "Spiral wire"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items_v2/v2_notebook_page.png",
+    "res://assets/textures/items_v2/v2_notebook_page2.png",
+    "res://assets/textures/items_v2/v2_page_edges.png"
+   ]
+  },
+  "note_torn": {
+   "name": "Torn Note",
+   "cat": "story",
+   "desc": "A scrap torn from a lined pad.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 60,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_torn",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_torn.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      0.0005,
+      0.0034,
+      -0.0003
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Hurried handwriting. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    10.4,
+    0.5,
+    8.4
+   ],
+   "tris": 284,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_torn.png"
+   ]
+  },
+  "note_crumpled": {
+   "name": "Crumpled Note",
+   "cat": "story",
+   "desc": "A page that was balled up and smoothed out again.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_crumpled",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_crumpled.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      -0.0002,
+      0.0053,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Creases run through the words. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    13.5,
+    0.6,
+    17.0
+   ],
+   "tris": 776,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_crumpled.png"
+   ]
+  },
+  "note_folded": {
+   "name": "Folded Note",
+   "cat": "story",
+   "desc": "A note folded in half, half open.",
+   "pose": {
+    "yaw": -15,
+    "pitch": 45,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_folded",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_folded.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      0.02,
+      -0.0053,
+      0.0002
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Written in pencil. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    11.0,
+    1.9,
+    14.0
+   ],
+   "tris": 480,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_folded.png"
+   ]
+  },
+  "photo": {
+   "name": "Photo",
+   "replaces": "photo",
+   "cat": "story",
+   "desc": "An instant photo, a little curled.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 60,
+    "zoom": 1
+   },
+   "key": "photo",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/photo.glb",
+   "pins": [],
+   "size_cm": [
+    8.8,
+    0.5,
+    10.7
+   ],
+   "tris": 80,
+   "parts": 2,
+   "materials": [
+    "Print",
+    "Print back"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_photo.png"
+   ]
+  },
+  "rosary": {
+   "name": "Louis's Rosary",
+   "replaces": "rosary",
+   "cat": "story",
+   "desc": "Worn smooth. A paper tag: \"Rose's. For keeping.\"",
+   "pose": {
+    "yaw": -10,
+    "pitch": 58,
+    "zoom": 1
+   },
+   "key": "rosary",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/rosary.glb",
+   "pins": [
+    {
+     "part": "Paper tag",
+     "pos": [
+      0.0237,
+      0.003,
+      0.0401
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A paper tag on the cross, in Louis's hand: \"Rose's. For keeping.\""
+    }
+   ],
+   "size_cm": [
+    10.2,
+    1.1,
+    11.7
+   ],
+   "tris": 2214,
+   "parts": 64,
+   "materials": [
+    "Bead",
+    "Chain",
+    "Our Father bead",
+    "Paper tag",
+    "String"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_rosary_tag.png"
+   ]
   }
  }
 }
