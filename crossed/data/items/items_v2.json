@@ -397,6 +397,443 @@
     "res://assets/textures/items_v2/v2_pad.png",
     "res://assets/textures/items_v2/v2_walnut.png"
    ]
+  },
+  "flashlight": {
+   "name": "Flashlight",
+   "replaces": "flashlight",
+   "desc": "A heavy metal flashlight. The beam is yellow and doesn't reach far.",
+   "cat": "item",
+   "pose": {
+    "yaw": -30,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "key": "flashlight",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flashlight.glb",
+   "pins": [
+    {
+     "part": "Switch boot",
+     "pos": [
+      -0.0338,
+      0.0205,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The switch clicks. Nothing, until there are batteries in it."
+    },
+    {
+     "part": "Lens",
+     "pos": [
+      -0.1228,
+      0.0,
+      0.0
+     ],
+     "nrm": [
+      -1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "A plain glass lens over a dented reflector."
+    }
+   ],
+   "size_cm": [
+    26.6,
+    4.7,
+    4.7
+   ],
+   "tris": 590,
+   "parts": 10,
+   "materials": [
+    "Bezel",
+    "Head",
+    "Knurled body",
+    "Lens glass",
+    "Reflector",
+    "Rubber"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items/b_knurled.png",
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "flashlight_dead": {
+   "name": "Flashlight (no batteries)",
+   "replaces": "flashlight_dead",
+   "desc": "A heavy metal flashlight. Clicks. Nothing.",
+   "cat": "item",
+   "pose": {
+    "yaw": -30,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "key": "flashlight_dead",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flashlight_dead.glb",
+   "pins": [
+    {
+     "part": "Switch boot",
+     "pos": [
+      -0.0338,
+      0.0205,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The switch clicks. Nothing, until there are batteries in it."
+    },
+    {
+     "part": "Lens",
+     "pos": [
+      -0.1228,
+      0.0,
+      0.0
+     ],
+     "nrm": [
+      -1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "A plain glass lens over a dented reflector."
+    }
+   ],
+   "size_cm": [
+    26.6,
+    4.7,
+    4.7
+   ],
+   "tris": 590,
+   "parts": 10,
+   "materials": [
+    "Bezel",
+    "Head",
+    "Knurled body",
+    "Lens dead glass",
+    "Reflector",
+    "Rubber"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items/b_knurled.png",
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "batteries": {
+   "name": "D Batteries",
+   "replaces": "batteries",
+   "cat": "item",
+   "desc": "Two D batteries. A full charge for the flashlight.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "key": "batteries",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/batteries.glb",
+   "pins": [
+    {
+     "part": "Cell 1",
+     "pos": [
+      0.0014,
+      0.0138,
+      0.0016
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Size D, 1.5 volts. Still sealed in their wrap."
+    }
+   ],
+   "size_cm": [
+    6.7,
+    9.2,
+    6.2
+   ],
+   "tris": 372,
+   "parts": 6,
+   "materials": [
+    "Cell wrap",
+    "Terminal"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_dcell.png"
+   ]
+  },
+  "battery_half": {
+   "name": "Battery (half charge)",
+   "replaces": "battery_half",
+   "cat": "item",
+   "desc": "From Louis's coat pocket. Half a charge, maybe.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "battery_half",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/battery_half.glb",
+   "pins": [
+    {
+     "part": "Cell",
+     "pos": [
+      0.0034,
+      0.0003,
+      0.0074
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The wrapper is scuffed and peeling at the seam."
+    }
+   ],
+   "size_cm": [
+    2.1,
+    5.2,
+    1.4
+   ],
+   "tris": 134,
+   "parts": 3,
+   "materials": [
+    "AA wrap",
+    "Terminal"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_aacell.png"
+   ]
+  },
+  "ammo": {
+   "name": ".38 Rounds",
+   "replaces": "ammo",
+   "cat": "item",
+   "desc": "Loose .38 cartridges.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 34,
+    "zoom": 1
+   },
+   "key": "ammo",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/ammo.glb",
+   "pins": [
+    {
+     "part": "Box label",
+     "pos": [
+      0.011,
+      -0.014,
+      0.0134
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": ".38 Special. A cardboard box, half empty."
+    },
+    {
+     "part": "Round 1",
+     "pos": [
+      -0.0115,
+      0.016,
+      -0.0201
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Round-nose lead bullets in brass cases."
+    }
+   ],
+   "size_cm": [
+    8.2,
+    7.9,
+    8.2
+   ],
+   "tris": 1934,
+   "parts": 50,
+   "materials": [
+    "Box label",
+    "Brass case",
+    "Cardboard",
+    "Lead",
+    "Primer",
+    "Tray"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items_v2/v2_ammo_label.png"
+   ]
+  },
+  "medicine": {
+   "name": "Pills",
+   "replaces": "medicine",
+   "cat": "item",
+   "desc": "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)",
+   "pose": {
+    "yaw": -20,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "medicine",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/medicine.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.0085,
+      0.0176
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "TAKE ONE AS NEEDED FOR PAIN. REFILLS: 0."
+    }
+   ],
+   "size_cm": [
+    3.8,
+    7.7,
+    3.8
+   ],
+   "tris": 648,
+   "parts": 6,
+   "materials": [
+    "Amber glass",
+    "Cap",
+    "Label",
+    "Pill"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_pill_label.png"
+   ]
+  },
+  "house_keys": {
+   "name": "House keys",
+   "replaces": "house_keys",
+   "cat": "key",
+   "desc": "Front door and back door. The brass one sticks.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 52,
+    "zoom": 1
+   },
+   "key": "house_keys",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/house_keys.glb",
+   "pins": [
+    {
+     "part": "Brass key blade",
+     "pos": [
+      0.0338,
+      0.0003,
+      0.0005
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The brass one is bent a little at the tip."
+    }
+   ],
+   "size_cm": [
+    8.7,
+    6.5,
+    0.6
+   ],
+   "tris": 768,
+   "parts": 9,
+   "materials": [
+    "Brass key",
+    "Hole",
+    "Key groove",
+    "Nickel key",
+    "Split ring"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items/b_brushed_metal.png"
+   ]
+  },
+  "truck_keys": {
+   "name": "Truck keys",
+   "replaces": "truck_keys",
+   "cat": "key",
+   "desc": "A ring of keys on a red fob, from Louis's safe.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 52,
+    "zoom": 1
+   },
+   "key": "truck_keys",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/truck_keys.glb",
+   "pins": [
+    {
+     "part": "Fob",
+     "pos": [
+      0.0026,
+      0.0058,
+      0.0005
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A red rubber fob, cracked with age. FERMIN in faded marker."
+    }
+   ],
+   "size_cm": [
+    7.2,
+    7.3,
+    0.9
+   ],
+   "tris": 914,
+   "parts": 11,
+   "materials": [
+    "Fob strap",
+    "Hole",
+    "Key groove",
+    "Nickel key",
+    "Red fob",
+    "Rubber head",
+    "Split ring"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items_v2/v2_fob.png"
+   ]
   }
  }
 }

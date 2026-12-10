@@ -248,13 +248,218 @@ def pump_shotgun(T):
                         ("Stock", (0.28, -0.03, 0.021), (0, 0, 1), "examine", "Oiled walnut, scratched along the comb.")],
                "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
 
+
+# ------------------------------------------------------------------ essentials (v2 of the Chapter One items; names and lines kept)
+def _text_tex(name, size, bg, lines, fg=(30, 30, 30), bands=()):
+    """A small label texture: bg colour, optional (y0, y1, colour) bands, then text lines (y, text, colour)."""
+    from PIL import ImageDraw
+    im = Image.new("RGB", size, bg); d = ImageDraw.Draw(im)
+    for y0, y1, c in bands: d.rectangle([0, y0, size[0], y1], fill=c)
+    for y, t, c in lines: d.text((2, y), t, fill=c or fg)
+    a = np.asarray(im, float)
+    return _save(name, _noise(a, 8, len(name)))
+
+def wrap01(part, r, h):
+    """Wrap a lathe part's texture exactly once around and once along it, reading the right way round."""
+    part.UV = np.stack([1 - part.UV[:, 0] / (2 * math.pi * r), 1 - part.UV[:, 1] / h], 1)
+    return part
+
+def flashlight(T, lit=True):
+    body = Mat("Knurled body", "#ffffff", B % "knurled", "metal")
+    alu = Mat("Head", "#ffffff", B % "brushed_metal", "metal")
+    bezel = Mat("Bezel", "#ffffff", T["polished"], "metal")
+    rubber = Mat("Rubber", "#ffffff", B % "rubber_grip", "matte")
+    lens = Mat("Lens glass" if lit else "Lens dead glass", "#fff0b8" if lit else "#3a3a36", None, "glossy")
+    refl = Mat("Reflector", "#e8ecf0" if lit else "#6a6e74", None, "metal")
+    P = []
+    P.append(lathe("Tail cap", [(0.0, 0), (0.0150, 0.0), (0.0172, 0.003), (0.0172, 0.020), (0.0166, 0.022)], 10, rubber, 'x').at((0.111, 0, 0)))
+    P.append(lathe("Body", [(0.0162, 0), (0.0162, 0.13)], 10, body, 'x', cap=False).at((0.090, 0, 0)))
+    P.append(lathe("Neck", [(0.0162, 0), (0.0180, 0.008), (0.0215, 0.026), (0.0228, 0.030)], 10, alu, 'x', cap=False).at((-0.040, 0, 0)))
+    P.append(lathe("Head", [(0.0228, 0), (0.0230, 0.034), (0.0215, 0.036)], 10, alu, 'x', cap=False).at((-0.070, 0, 0)))
+    P.append(lathe("Bezel ring", [(0.0215, 0), (0.0236, 0.002), (0.0236, 0.006), (0.0200, 0.0075), (0.0190, 0.007)], 12, bezel, 'x', cap=False).at((-0.104, 0, 0)))
+    P.append(lathe("Reflector", [(0.0190, 0), (0.0060, 0.010), (0.0035, 0.011), (0.0, 0.011)], 10, refl, 'x', cap=False).at((-0.110, 0, 0)))
+    P.append(lathe("Lens", [(0.0192, 0), (0.0192, 0.001)], 12, lens, 'x').at((-0.1095, 0, 0)))
+    P.append(extrude("Switch boot", [(-0.010, 0.0), (0.010, 0.0), (0.008, 0.0045), (-0.008, 0.0045)], 0.012, rubber, 0.0015).at((-0.022, 0.0158, 0)))
+    P.append(box("Switch collar", 0.030, 0.003, 0.016, alu, 0.001).at((-0.022, 0.0158, 0)))
+    P.append(sweep("Lanyard loop", [(0.1375 + 0.006 * math.sin(math.radians(t)), 0.006 * math.cos(math.radians(t)) * 0, 0.006 * math.cos(math.radians(t))) for t in range(0, 361, 30)], 0.0011, bezel, 5, cap=False))
+    if lit:
+        info = {"name": "Flashlight", "replaces": "flashlight", "desc": "A heavy metal flashlight. The beam is yellow and doesn't reach far."}
+    else:
+        info = {"name": "Flashlight (no batteries)", "replaces": "flashlight_dead", "desc": "A heavy metal flashlight. Clicks. Nothing."}
+    info.update({"cat": "item", "pose": {"yaw": -30, "pitch": 22, "zoom": 1},
+                 "pins": [("Switch boot", (-0.022, 0.0205, 0.0), (0, 1, 0), "examine", "The switch clicks. Nothing, until there are batteries in it."),
+                          ("Lens", (-0.111, 0.0, 0.0), (-1, 0, 0), "examine", "A plain glass lens over a dented reflector.")]})
+    return P, info
+
+def _d_cell(name, T, pos=(0, 0, 0), r=(0, 0, 0)):
+    wrap = Mat("Cell wrap", "#ffffff", T["dcell"], "glossy")
+    steel = Mat("Terminal", "#c8ccd2", None, "metal")
+    c = wrap01(lathe(name, [(0.0158, 0), (0.0166, 0.0012), (0.0166, 0.0588), (0.0158, 0.060)], 10, wrap, 'y', cap=True, uvs=1.0), 0.0166, 0.060)
+    t = lathe(name + " terminal", [(0.0045, 0), (0.0045, 0.0015), (0.0035, 0.0022), (0.0, 0.0022)], 8, steel, 'y').at((0, 0.060, 0))
+    b = lathe(name + " base", [(0.0, 0), (0.0145, 0), (0.0145, 0.0006)], 10, steel, 'y').at((0, -0.0006, 0))
+    return [p.at(pos, r) for p in (c, t, b)]
+
+def batteries(T):
+    P = _d_cell("Cell 1", T, (-0.017, 0, 0)) + _d_cell("Cell 2", T, (0.010, -0.014, 0.012), (90, 0, 72))
+    return P, {"name": "D Batteries", "replaces": "batteries", "cat": "item", "desc": "Two D batteries. A full charge for the flashlight.",
+               "pose": {"yaw": -25, "pitch": 24, "zoom": 1},
+               "pins": [("Cell 1", (-0.017, 0.03, 0.0167), (0, 0, 1), "examine", "Size D, 1.5 volts. Still sealed in their wrap.")]}
+
+def battery_half(T):
+    wrap = Mat("AA wrap", "#ffffff", T["aacell"], "glossy")
+    steel = Mat("Terminal", "#c8ccd2", None, "metal")
+    P = [wrap01(lathe("Cell", [(0.0068, 0), (0.0072, 0.0008), (0.0072, 0.0485), (0.0068, 0.0495)], 8, wrap, 'y', uvs=1.0), 0.0072, 0.0495),
+         lathe("Terminal", [(0.0026, 0), (0.0026, 0.0012), (0.0, 0.0014)], 6, steel, 'y').at((0, 0.0495, 0)),
+         lathe("Base", [(0.0, 0), (0.0062, 0), (0.0062, 0.0004)], 8, steel, 'y').at((0, -0.0004, 0))]
+    for p in P: p.at(r=(0, 0, 8))
+    return P, {"name": "Battery (half charge)", "replaces": "battery_half", "cat": "item", "desc": "From Louis's coat pocket. Half a charge, maybe.",
+               "pose": {"yaw": -20, "pitch": 18, "zoom": 1},
+               "pins": [("Cell", (0.0, 0.025, 0.0074), (0, 0, 1), "examine", "The wrapper is scuffed and peeling at the seam.")]}
+
+def _round(name, T, pos=(0, 0, 0), r=(0, 0, 0)):
+    brass = Mat("Brass case", "#ffffff", B % "brass", "metal")
+    lead = Mat("Lead", "#8a8a90", None, "metal")
+    primer = Mat("Primer", "#c0c4ca", None, "metal")
+    case = lathe(name, [(0.0, 0), (0.0055, 0), (0.0055, 0.0012), (0.0047, 0.0016), (0.0048, 0.0295)], 6, brass, 'y', cap=False)
+    bul = lathe(name + " bullet", [(0.0045, 0), (0.0045, 0.004), (0.0038, 0.0075), (0.0022, 0.0098), (0.0, 0.0104)], 6, lead, 'y').at((0, 0.0295, 0))
+    pr = lathe(name + " primer", [(0.0, 0), (0.0021, 0), (0.0021, 0.0003)], 6, primer, 'y').at((0, -0.0003, 0))
+    return [p.at(pos, r) for p in (case, bul, pr)]
+
+def ammo(T):
+    card_m = Mat("Cardboard", "#ffffff", B % "cardboard", "matte")
+    label = Mat("Box label", "#ffffff", T["ammo_label"], "matte")
+    tray = Mat("Tray", "#d8d0bc", None, "matte")
+    P = []
+    w, d, h, t = 0.058, 0.040, 0.030, 0.0016
+    P.append(box("Box bottom", w, t, d, card_m).at((0, -h / 2, 0)))
+    P.append(box("Box back", w, h, t, card_m).at((0, 0, -d / 2)))
+    P.append(box("Box front", w, h, t, card_m).at((0, 0, d / 2)))
+    P.append(box("Box left", t, h, d, card_m).at((-w / 2, 0, 0)))
+    P.append(box("Box right", t, h, d, card_m).at((w / 2, 0, 0)))
+    P.append(card("Box label", w * 0.96, h * 0.8, label).at((0, 0, d / 2 + t / 2 + 0.0003)))
+    P.append(box("Tray", w - 2 * t, 0.002, d - 2 * t, tray).at((0, -0.004, 0)))
+    P.append(box("Lid flap", w, t, d, card_m).at((0, h / 2 + d / 2 * 0.95, -d / 2 - 0.0005 - d / 2 * 0.25), r=(-72, 0, 0)))
+    n = 0
+    for i in range(5):
+        for j in range(3):
+            if (i, j) in ((4, 2), (3, 2), (4, 1)): continue     # a few already gone
+            n += 1
+            P += _round("Round %d" % n, T, (-0.0225 + i * 0.0112, -0.0115, -0.0115 + j * 0.0115))
+    P += _round("Loose round", T, (0.010, -0.015 - 0.0055 + 0.0, 0.034), (90, 0, 104))
+    P += _round("Loose round 2", T, (-0.016, -0.0155, 0.029), (90, 0, 62))
+    return P, {"name": ".38 Rounds", "replaces": "ammo", "cat": "item", "desc": "Loose .38 cartridges.",
+               "pose": {"yaw": -28, "pitch": 34, "zoom": 1},
+               "pins": [("Box label", (0.0, 0.0, 0.022), (0, 0, 1), "examine", ".38 Special. A cardboard box, half empty."),
+                        ("Round 1", (-0.0225, 0.03, -0.0115), (0, 1, 0), "examine", "Round-nose lead bullets in brass cases.")]}
+
+def medicine(T):
+    amber = Mat("Amber glass", "#d8701c", None, "glass")
+    cap = Mat("Cap", "#f2f0ea", None, "matte")
+    label = Mat("Label", "#ffffff", T["pill_label"], "matte")
+    pill = Mat("Pill", "#f4f4f0", None, "matte")
+    P = []
+    P.append(lathe("Bottle", [(0.0, 0), (0.0160, 0.0), (0.0172, 0.002), (0.0172, 0.056), (0.0160, 0.058), (0.0150, 0.062)], 12, amber, 'y'))
+    ribs = [(0.0, 0.0), (0.0185, 0.0)] + [(0.0190 if k % 2 else 0.0182, 0.002 + k * 0.0016) for k in range(10)] + [(0.0175, 0.0185), (0.0, 0.0190)]
+    P.append(lathe("Cap", ribs, 12, cap, 'y').at((0, 0.058, 0)))
+    lab = lathe("Label", [(0.01755, 0), (0.01755, 0.038)], 12, label, 'y', cap=False, uvs=1.0)
+    wrap01(lab, 0.01755, 0.038)
+    P.append(lab.at((0, 0.010, 0), (0, 200, 0)))
+    for k, (x, y, z, rr) in enumerate([(-0.004, 0.006, 0.003, 20), (0.005, 0.006, -0.004, 70), (0.0, 0.0115, 0.0, 40)]):
+        q = lathe("Pill %d" % (k + 1), [(0.0, 0), (0.0035, 0.0012), (0.0042, 0.0042), (0.0042, 0.0118), (0.0035, 0.0148), (0.0, 0.016)], 6, pill, 'x', phase=0.3)
+        P.append(q.at((0.008, 0, 0)).at((x, y, z), (0, rr, 0)))
+    return P, {"name": "Pills", "replaces": "medicine", "cat": "item", "desc": "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)",
+               "pose": {"yaw": -20, "pitch": 18, "zoom": 1},
+               "pins": [("Label", (0.0, 0.030, 0.0176), (0, 0, 1), "examine", "TAKE ONE AS NEEDED FOR PAIN. REFILLS: 0.")]}
+
+def _key(name, mat, head="round", length=0.042, head_mat=None, bits=(2, 1, 3, 1, 2)):
+    """A flat key along -X from a head at the origin. head: round / square / rubber."""
+    hw = 0.012
+    prof = [(0.0, 0.0028)]
+    step = (length - 0.006) / len(bits)
+    x = 0.0
+    for b in bits:
+        prof += [(-x - step * 0.2, -0.0040), (-x - step * 0.5, -0.0040 + 0.0011 * b), (-x - step * 0.8, -0.0040)]
+        x += step
+    prof += [(-length + 0.004, -0.0040), (-length, -0.0015), (-length, 0.0010), (-length + 0.003, 0.0028)]
+    prof = prof[::-1]
+    blade = extrude(name + " blade", [(px, py) for px, py in prof] + [(0.002, 0.0028), (0.002, -0.0040)][::-1][::-1], 0.0022, mat, 0.0005)
+    P = [blade]
+    groove = box(name + " groove", length * 0.75, 0.0012, 0.0005, Mat("Key groove", "#2a2a2c", None, "matte")).at((-length * 0.45, -0.0004, 0.0011))
+    P.append(groove)
+    hm = head_mat or mat
+    if head == "square":
+        P.append(extrude(name, [(0.0, -0.007), (0.016, -0.009), (0.022, -0.006), (0.022, 0.006), (0.016, 0.009), (0.0, 0.007)], 0.0024, hm, 0.0006))
+    elif head == "rubber":
+        P.append(extrude(name, arc(0.012, 0, 0.012, 90, 270, 6) + [(0.008, -0.010), (0.026, -0.008), (0.028, 0.0), (0.026, 0.008), (0.008, 0.010)][::-1][::-1], 0.0068, hm, 0.0018))
+    else:
+        P.append(extrude(name, arc(0.011, 0, 0.0105, 0, 360, 10)[:-1], 0.0024, hm, 0.0006))
+    hole = Mat("Hole", "#0c0c0e", None, "matte")
+    hx = 0.017 if head == "round" else 0.019 if head == "square" else 0.021
+    th = 0.0069 if head == "rubber" else 0.0025
+    P.append(lathe(name + " hole", [(0.0026, 0), (0.0026, th)], 6, hole, 'z').at((hx, 0, -th / 2)))
+    return P, hx
+
+def _ring(name, r, T, pos):
+    steel = Mat("Split ring", "#a8acb2", None, "metal")
+    pts = [(r * math.cos(math.radians(t)), 0.0002 * t / 360 * 3, r * math.sin(math.radians(t))) for t in range(0, 711, 30)]
+    return sweep(name, pts, 0.0009, steel, 5, cap=True).at(pos, (90, 0, 0))
+
+def house_keys(T):
+    brass = Mat("Brass key", "#c09a48", B % "brass", "metal")
+    nickel = Mat("Nickel key", "#e4e6ea", B % "brushed_metal", "metal")
+    P = []
+    k1, hx1 = _key("Brass key", brass, "round", 0.040, bits=(3, 1, 2, 3, 1))
+    for p in k1: p.at((-hx1, 0, 0)).at((0, 0, 0), (0, 0, -150))
+    k2, hx2 = _key("Steel key", nickel, "square", 0.044, bits=(1, 3, 2, 1, 3))
+    for p in k2: p.at((-hx2, 0, 0)).at((0, 0, 0.003), (0, 0, -55))
+    P += k1 + k2
+    P.append(_ring("Ring", 0.012, T, (0.0, 0.0, 0.0015)).at((0.0, 0, 0)))
+    for p in P: p.at((0.0, 0.0, 0.0), (0, 0, 0))
+    # the ring threads both holes: shift it so it passes through them
+    P[-1].at((-0.012 * 0, 0, 0))
+    return P, {"name": "House keys", "replaces": "house_keys", "cat": "key", "desc": "Front door and back door. The brass one sticks.",
+               "pose": {"yaw": -10, "pitch": 52, "zoom": 1},
+               "pins": [("Brass key blade", (0.04, 0.02, 0.002), (0, 0, 1), "examine", "The brass one is bent a little at the tip.")]}
+
+def truck_keys(T):
+    nickel = Mat("Nickel key", "#e4e6ea", B % "brushed_metal", "metal")
+    head = Mat("Rubber head", "#1c1c1e", None, "matte")
+    fob = Mat("Red fob", "#ffffff", T["fob"], "glossy")
+    P = []
+    k1, h1 = _key("Ignition key", nickel, "rubber", 0.046, head_mat=head, bits=(2, 3, 1, 2, 3))
+    for p in k1: p.at((-h1, 0, 0)).at((0, 0, 0), (0, 0, -120))
+    k2, h2 = _key("Door key", nickel, "square", 0.040, bits=(3, 2, 1, 3, 2))
+    for p in k2: p.at((-h2, 0, 0)).at((0, 0, 0.004), (0, 0, -165))
+    P += k1 + k2
+    P.append(_ring("Ring", 0.0135, T, (0, 0, 0.002)))
+    fp = [(0.0, -0.004), (0.010, -0.0125), (0.052, -0.0125), (0.058, -0.008), (0.058, 0.008), (0.052, 0.0125), (0.010, 0.0125), (0.0, 0.004)]
+    f = extrude("Fob", fp, 0.0045, fob, 0.0012, uvs=1.0)
+    f.UV = np.stack([(f.V[:, 0]) / 0.058, 0.5 - f.V[:, 1] / 0.025], 1)
+    P.append(f.at((0.004, 0, -0.001), (0, 0, 35)))
+    strap = Mat("Fob strap", "#7a1614", None, "matte")
+    P.append(sweep("Fob strap", [(0.0045 + 0.007 * math.cos(math.radians(t)) * 0.6, 0.0 + 0.007 * math.sin(math.radians(t)), -0.001) for t in range(90, 271, 30)], 0.0016, strap, 5).at((0, 0, 0), (0, 0, 35)))
+    return P, {"name": "Truck keys", "replaces": "truck_keys", "cat": "key", "desc": "A ring of keys on a red fob, from Louis's safe.",
+               "pose": {"yaw": -10, "pitch": 52, "zoom": 1},
+               "pins": [("Fob", (0.024, 0.028, 0.0015), (0, 0, 1), "examine", "A red rubber fob, cracked with age. FERMIN in faded marker.")]}
+
+def essential_textures(T):
+    T["dcell"] = _text_tex("dcell", (64, 64), (24, 24, 26), [(30, "D  1.5V", (220, 200, 140)), (42, "ALKALINE", (150, 150, 150))], bands=((0, 14, (186, 140, 46)),))
+    T["aacell"] = _text_tex("aacell", (32, 64), (36, 70, 120), [(26, "AA", (230, 230, 230))], bands=((0, 10, (200, 200, 206)), (52, 54, (20, 20, 20))))
+    T["ammo_label"] = _text_tex("ammo_label", (64, 32), (226, 216, 190), [(4, ".38 SPECIAL", (120, 24, 20)), (16, "50 CTGS", (40, 40, 40))], bands=((0, 2, (120, 24, 20)), (29, 31, (120, 24, 20))))
+    T["pill_label"] = _text_tex("pill_label", (128, 64), (242, 239, 230),
+                                [(14, "TAKE ONE AS NEEDED", None), (26, "FOR PAIN.", None), (40, "REFILLS: 0", None)], bands=((0, 9, (200, 58, 42)),))
+    T["fob"] = _text_tex("fob", (64, 32), (150, 30, 26), [(10, " FERMIN", (210, 190, 180))])
+    return T
+
 GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), ("claw_hammer", claw_hammer),
-                      ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun)]}
+                      ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun)],
+          "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
+                         ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys)]}
 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = make_textures()
+    T = essential_textures(make_textures())
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

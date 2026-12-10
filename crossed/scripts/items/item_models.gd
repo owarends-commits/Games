@@ -388,7 +388,8 @@ static func build_v2(k2: String, overrides: Dictionary = {}) -> Node3D:
 				var sm := src as BaseMaterial3D
 				p["c"] = "#" + sm.albedo_color.to_html(false)
 				tex = sm.albedo_texture
-				if sm.metallic > 0.5: p["mat"] = "metal"
+				if sm.resource_name.to_lower().contains("glass"): p["mat"] = "glass"
+				elif sm.metallic > 0.5: p["mat"] = "metal"
 				elif sm.roughness < 0.5: p["mat"] = "glossy"
 			var ov: Dictionary = overrides.get(String(m3.name), {}).duplicate()
 			if tex != null and not ov.has("tex") and not ov.has("t"): ov["tex"] = tex
