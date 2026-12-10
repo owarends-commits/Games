@@ -1,0 +1,402 @@
+{
+ "about": "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred.",
+ "items": {
+  "revolver": {
+   "name": "Old Revolver",
+   "cat": "weapon",
+   "replaces": "revolver",
+   "desc": "Five shots. It has never been fired outside the store.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "revolver",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/revolver.glb",
+   "pins": [
+    {
+     "part": "Muzzle wear",
+     "pos": [
+      -0.0954,
+      0.0427,
+      -0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A five-shot .38. The bluing is worn pale at the muzzle."
+    },
+    {
+     "part": "Cylinder",
+     "pos": [
+      0.0096,
+      0.0434,
+      -0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Five chambers. The cylinder turns with a dry little click."
+    },
+    {
+     "part": "Grip",
+     "pos": [
+      0.0806,
+      -0.0228,
+      0.0165
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Wood grips, old and dark. Worn smooth where a thumb sits."
+    }
+   ],
+   "size_cm": [
+    20.8,
+    12.0,
+    3.7
+   ],
+   "tris": 1168,
+   "parts": 28,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Walnut grip",
+    "Worn steel"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_blued_worn.png",
+    "res://assets/textures/items_v2/v2_polished.png",
+    "res://assets/textures/items_v2/v2_walnut_check.png"
+   ]
+  },
+  "kitchen_knife": {
+   "name": "Kitchen Knife",
+   "cat": "weapon",
+   "desc": "An eight-inch kitchen knife. Better than nothing.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "kitchen_knife",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/kitchen_knife.glb",
+   "pins": [
+    {
+     "part": "Edge",
+     "pos": [
+      -0.0815,
+      -0.0137,
+      0.0013
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The edge is nicked in two places but still sharp."
+    },
+    {
+     "part": "Handle",
+     "pos": [
+      0.1085,
+      0.0023,
+      0.009
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Three rivets through a black handle."
+    }
+   ],
+   "size_cm": [
+    33.3,
+    4.8,
+    1.9
+   ],
+   "tris": 512,
+   "parts": 11,
+   "materials": [
+    "Blade",
+    "Edge",
+    "Handle",
+    "Rivet"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_black_plastic.png",
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "claw_hammer": {
+   "name": "Claw Hammer",
+   "cat": "weapon",
+   "desc": "A framing hammer from a garage. Heavy at the head.",
+   "pose": {
+    "yaw": -35,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "claw_hammer",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/claw_hammer.glb",
+   "pins": [
+    {
+     "part": "Face",
+     "pos": [
+      -0.146,
+      0.0649,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The striking face is polished bright from use."
+    },
+    {
+     "part": "Grip",
+     "pos": [
+      0.122,
+      0.0189,
+      0.0125
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A cracked rubber grip, taped where it splits."
+    }
+   ],
+   "size_cm": [
+    32.6,
+    12.8,
+    2.8
+   ],
+   "tris": 880,
+   "parts": 8,
+   "materials": [
+    "Forged steel",
+    "Hickory",
+    "Polished face",
+    "Rubber grip"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items/b_wood.png",
+    "res://assets/textures/items_v2/v2_forged.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "tire_iron": {
+   "name": "Tire Iron",
+   "cat": "weapon",
+   "desc": "An L-shaped lug wrench. Flaked black paint over rust.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 26,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "tire_iron",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/tire_iron.glb",
+   "pins": [
+    {
+     "part": "Socket",
+     "pos": [
+      -0.1947,
+      0.055,
+      0.0135
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A lug socket on the short end."
+    },
+    {
+     "part": "Pry end",
+     "pos": [
+      0.1953,
+      -0.0619,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The other end is flattened for prying off hubcaps."
+    }
+   ],
+   "size_cm": [
+    41.3,
+    14.7,
+    2.7
+   ],
+   "tris": 308,
+   "parts": 4,
+   "materials": [
+    "Rusted steel",
+    "Socket bore"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_rust_paint.png"
+   ]
+  },
+  "baseball_bat": {
+   "name": "Baseball Bat",
+   "cat": "weapon",
+   "desc": "A 33-inch wooden bat with friction tape on the handle.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 20,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "baseball_bat",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/baseball_bat.glb",
+   "pins": [
+    {
+     "part": "Bat",
+     "pos": [
+      -0.33,
+      0.033,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Dents and scuffs along the barrel."
+    },
+    {
+     "part": "Tape",
+     "pos": [
+      0.3,
+      -0.0,
+      0.0145
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Black friction tape, wound tight."
+    }
+   ],
+   "size_cm": [
+    83.8,
+    6.6,
+    6.3
+   ],
+   "tris": 300,
+   "parts": 2,
+   "materials": [
+    "Ash",
+    "Grip tape"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_ash.png",
+    "res://assets/textures/items_v2/v2_tape.png"
+   ]
+  },
+  "pump_shotgun": {
+   "name": "Pump Shotgun",
+   "cat": "weapon",
+   "desc": "A 12-gauge pump. Worn walnut and blued steel.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 16,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "pump_shotgun",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/pump_shotgun.glb",
+   "pins": [
+    {
+     "part": "Forend",
+     "pos": [
+      -0.1138,
+      0.0408,
+      0.019
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Rack it to chamber a shell."
+    },
+    {
+     "part": "Stock",
+     "pos": [
+      0.3863,
+      0.0068,
+      0.021
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Oiled walnut, scratched along the comb."
+    }
+   ],
+   "size_cm": [
+    102.9,
+    14.4,
+    4.3
+   ],
+   "tris": 1014,
+   "parts": 15,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Brass bead",
+    "Forend",
+    "Recoil pad",
+    "Walnut stock"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_blued_worn.png",
+    "res://assets/textures/items_v2/v2_grooved.png",
+    "res://assets/textures/items_v2/v2_pad.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  }
+ }
+}
