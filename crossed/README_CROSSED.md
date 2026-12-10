@@ -26,9 +26,11 @@ All Godot code and scenes, the prologue and Chapter One levels, the audio and fo
 Engine: Godot 4.4.1, GL Compatibility. The project was rebuilt from scratch in `crossed/`; the old systems are only in git history (`6a6163d`).
 
 - **A1 Project setup: done.** `project.godot`, modular `scenes/` and `scripts/` folders, `scripts/systems/look_presets.gd` (restored), and `scenes/test/ps1_test.tscn`, which renders the 320x240 PS1 pipeline. Verified by running it in Godot 4.4.1 with software GL: no errors, screenshot checked. Run it with `godot --path . res://scenes/test/ps1_test.tscn`.
-- **A2 Asset intake: in progress.**
-  - Done: model contract and checker (`docs/project/model-contract.md`, `tests/model_check.gd`; 28 of 29 models pass). Map importer v1 (`scripts/systems/map_importer.gd`) builds the Chapter One map (floors, walls with openings, props, lights, cameras, markers); view it with `scenes/test/map_view.tscn`.
-  - Not yet: roofs, ceilings, stairs, stages, asset lights and searchables in the importer, camera yaw sign check, and an item loader for `data/items/items.json`.
+- **A2 Asset intake: done (v1).**
+  - Model contract and checker: `docs/project/model-contract.md`, `tests/model_check.gd` (28 of 29 models pass).
+  - Map importer: `scripts/systems/map_importer.gd` builds floors, walls with openings, props (with collision, asset lights and searchables), lights, cameras, markers, stairs, stages, ceilings and roofs. Verified by rendering both the Chapter One map and the chapel map in Godot 4.4.1 (software GL), top-down only. View with `scenes/test/map_view.tscn -- map=res://data/maps/<file>.json`.
+  - Item loader: `scripts/items/item_models.gd` builds all 12 items; `tests/item_check.gd` runs it (no failures).
+  - Unverified guesses: camera yaw sign, stair and roof orientation, texture tile sizes, item sizes under rotation. Not built: floor holes under stairs, true hip roofs, item examine pins and poses.
 - **A3 Character art:** current models are kept as placeholders (decided 2026-12-10).
 - **A4-A7:** core systems, combat foundations, test and video tooling, vertical slice room.
 - **Gate B (story):** prologue, Chapter One, Chapter Two, after Gate A.

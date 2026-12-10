@@ -3,8 +3,10 @@ extends RefCounted
 ## Builds a Node3D from a Map Designer export (data/maps/*.json) at runtime. A2 / v1.
 ## Handles: floors, walls (with door/window openings), props (from designer_assets.json parts),
 ## lights, cameras (kept as Camera3D nodes with their zone and mode), markers and figures.
-## Not yet: roofs, ceilings, stairs, stages, multi-level elevation beyond `elev`, asset glow tags, searchables.
-## Camera yaw/pitch sign convention is a guess (unverified against the Designer).
+## Also: stairs, platforms (stages), ceilings, roofs (gable, shed, flat; hip is built as gable), prop collision for
+## solid assets, asset lights (the "light" tag) and searchables (the "search" tag).
+## Unverified guesses: camera yaw/pitch sign, stair and roof orientation, texture tile sizes.
+## Not yet: floor holes where stairs pass through, true hip roofs.
 
 const SURFACE := preload("res://shaders/ps1_surface.gdshader")
 const TEX_DIRS := ["md", "v11", "v12"]
@@ -21,8 +23,13 @@ static func build(path: String) -> Node3D:
 	var elev := {}
 	for lv in data["levels"]:
 		elev[lv["id"]] = float(lv.get("elev", 0.0))
+	var dark: Array = []
+	for lv in data["levels"]:
+		if lv.get("dark", false):
+			dark.append(lv["id"])
+	root.set_meta("dark_levels", dark)
 	var groups := {}
-	for t in ["Floors", "Walls", "Props", "Lights", "Cameras", "Markers"]:
+	for t in ["Floors", "Walls", "Props", "Lights", "Cameras", "Markers", "Structures"]:
 		var g := Node3D.new()
 		g.name = t
 		root.add_child(g)
@@ -36,6 +43,10 @@ static func build(path: String) -> Node3D:
 			"light": groups["Lights"].add_child(_light(o, y))
 			"camera": groups["Cameras"].add_child(_camera(o, y))
 			"marker", "figure": groups["Markers"].add_child(_marker(o, y))
+			"stairs": groups["Structures"].add_child(_stairs(o, y, elev))
+			"platform": groups["Structures"].add_child(_platform(o, y))
+			"ceiling": groups["Structures"].add_child(_ceiling(o, y))
+			"roof": groups["Structures"].add_child(_roof(o, y))
 	return root
 
 ## "b:brick" -> assets/textures/{md,v11,v12}/brick.png (the Designer's built-in names); "" -> flat colour.
@@ -138,6 +149,8 @@ static func _prop(o: Dictionary, y: float) -> Node3D:
 	if o.get("note", "") != "":
 		root.set_meta("note", o["note"])
 	var asset: Dictionary = _assets.get(o.get("asset", ""), {})
+	var bounds := AABB()
+	var have_bounds := false
 	for part in asset.get("parts", []):
 		var d: Array = part["d"]
 		var mat := _material(part.get("t", ""), Color(part.get("c", "#888888")))
@@ -149,6 +162,10 @@ static func _prop(o: Dictionary, y: float) -> Node3D:
 				node = _mesh_node(_sphere(d), mat)
 			"cone":
 				node = _mesh_node(_cone(d), mat)
+			"wedge":
+				var pm := PrismMesh.new()
+				pm.size = Vector3(d[0], d[1], d[2])
+				node = _mesh_node(pm, mat)
 			_:
 				node = _box(Vector3(d[0], d[1], d[2]), mat, false)
 		var p: Array = part.get("p", [0, 0, 0])
@@ -156,6 +173,30 @@ static func _prop(o: Dictionary, y: float) -> Node3D:
 		node.position = Vector3(p[0], p[1], p[2])
 		node.rotation_degrees = Vector3(r[0], r[1], r[2])
 		root.add_child(node)
+		var pb := AABB(Vector3(p[0] - d[0] * 0.5, p[1] - d[1] * 0.5, p[2] - d[2] * 0.5), Vector3(d[0], d[1], d[2]))
+		bounds = pb if not have_bounds else bounds.merge(pb)
+		have_bounds = true
+	if have_bounds and o.get("solid", asset.get("solid", false)):
+		var body := StaticBody3D.new()
+		body.name = "Collision"
+		var cs := CollisionShape3D.new()
+		var sh := BoxShape3D.new()
+		sh.size = bounds.size
+		cs.shape = sh
+		cs.position = bounds.get_center()
+		body.add_child(cs)
+		root.add_child(body)
+	if have_bounds and asset.get("light", false):
+		var l := OmniLight3D.new()
+		l.name = "AssetLight"
+		l.position = Vector3(bounds.get_center().x, bounds.end.y, bounds.get_center().z)
+		l.light_color = Color("#ffc888")
+		l.light_energy = 0.8
+		l.omni_range = 4.0
+		root.add_child(l)
+	if asset.get("search", false):
+		root.set_meta("searchable", true)
+		root.add_to_group("searchables")
 	return root
 
 static func _mesh_node(mesh: Mesh, mat: Material) -> MeshInstance3D:
@@ -217,3 +258,121 @@ static func _marker(o: Dictionary, y: float) -> Node3D:
 			continue
 		m.set_meta(k, o[k])
 	return m
+
+# ---- structures -------------------------------------------------------------------------------------------
+
+static func _stairs(o: Dictionary, y: float, elev: Dictionary) -> Node3D:
+	var rise: float = elev.get(o.get("to", ""), y) - y
+	var run: float = o.get("run", 3.0)
+	var width: float = o.get("width", 1.0)
+	var root := Node3D.new()
+	root.name = "Stairs_" + str(o["id"])
+	root.position = Vector3(o["x"], y, o["z"])
+	root.rotation_degrees.y = -float(o.get("rot", 0))     # local +X is the direction of travel (unverified)
+	var mat := _material(o.get("tex", ""), Color(0.6, 0.6, 0.6))
+	var n := maxi(1, ceili(absf(rise) / 0.19))
+	var tread := run / n
+	for i in n:
+		var top := rise * float(i + 1) / n
+		var lo := minf(0.0, top)
+		var hi := maxf(0.0, top)
+		var bx := _box(Vector3(tread, maxf(hi - lo, 0.05), width), mat, false)
+		bx.position = Vector3(tread * (i + 0.5), (lo + hi) * 0.5, 0)
+		root.add_child(bx)
+	# one tilted collider so the player walks the slope instead of catching on each tread
+	var len := Vector2(run, rise).length()
+	var ramp := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(len, 0.1, width)
+	cs.shape = sh
+	ramp.add_child(cs)
+	ramp.position = Vector3(run * 0.5, rise * 0.5, 0)
+	ramp.rotation.z = atan2(rise, run)
+	root.add_child(ramp)
+	root.set_meta("to_level", o.get("to", ""))
+	return root
+
+static func _platform(o: Dictionary, y: float) -> Node3D:
+	var h: float = o.get("h", 0.5)
+	var root := Node3D.new()
+	root.name = "Platform_" + str(o["id"])
+	var body := _box(Vector3(o["w"], h, o["d"]), _material(o.get("tex", ""), Color.WHITE))
+	body.position = Vector3(o["x"] + o["w"] * 0.5, y + h * 0.5, o["z"] + o["d"] * 0.5)
+	root.add_child(body)
+	var smat := _material(o.get("texSide", o.get("tex", "")), Color.WHITE)
+	var n := maxi(1, ceili(h / 0.19))
+	for st in o.get("steps", []):
+		var edge: String = st.get("edge", "s")
+		var along: float = st.get("at", 0.5)
+		var wd: float = st.get("width", 1.0)
+		for i in n:
+			var top := h * float(n - i) / n
+			var depth := 0.3
+			var off := 0.3 * i + depth * 0.5
+			var c := Vector3(o["x"], y + top * 0.5, o["z"])
+			var size := Vector3(wd, top, depth)
+			match edge:
+				"s": c += Vector3(o["w"] * along, 0, o["d"] + off)
+				"n": c += Vector3(o["w"] * along, 0, -off)
+				"e":
+					c += Vector3(o["w"] + off, 0, o["d"] * along)
+					size = Vector3(depth, top, wd)
+				_:
+					c += Vector3(-off, 0, o["d"] * along)
+					size = Vector3(depth, top, wd)
+			var sb := _box(size, smat)
+			sb.position = c
+			root.add_child(sb)
+	return root
+
+static func _ceiling(o: Dictionary, y: float) -> Node3D:
+	var thick := 0.1
+	var n := _box(Vector3(o["w"], thick, o["d"]), _material(o.get("tex", ""), Color.WHITE, float(o.get("scale", 1))), false)
+	n.position = Vector3(o["x"] + o["w"] * 0.5, y + o.get("h", 2.4) + thick * 0.5, o["z"] + o["d"] * 0.5)
+	n.name = "Ceiling_" + str(o["id"])
+	return n
+
+static func _roof(o: Dictionary, y: float) -> Node3D:
+	var ov: float = o.get("overhang", 0.3)
+	var w: float = o["w"] + ov * 2.0
+	var d: float = o["d"] + ov * 2.0
+	var pitch := deg_to_rad(float(o.get("pitch", 30)))
+	var base: float = y + o.get("base", 2.4)
+	var mat := _material(o.get("tex", ""), Color.WHITE)
+	var root := Node3D.new()
+	root.name = "Roof_" + str(o["id"])
+	root.position = Vector3(o["x"] + o["w"] * 0.5, base, o["z"] + o["d"] * 0.5)
+	var style: String = o.get("style", "gable")
+	if style == "flat":
+		var f := _box(Vector3(w, o.get("thick", 0.12), d), mat, false)
+		root.add_child(f)
+	elif style == "shed":
+		var high: String = o.get("high", "n")
+		var along_x := high == "e" or high == "w"
+		var run := w if along_x else d
+		var rise := run * tan(pitch)
+		var slab := _box(Vector3(run / cos(pitch), o.get("thick", 0.12), d if along_x else w), mat, false)
+		slab.position.y = rise * 0.5
+		var sign := 1.0 if high in ["e", "s"] else -1.0
+		slab.rotation.z = sign * pitch
+		if not along_x:
+			var pivot := Node3D.new()
+			pivot.rotation.y = PI * 0.5
+			pivot.add_child(slab)
+			root.add_child(pivot)
+		else:
+			root.add_child(slab)
+	else:    # gable (hip is built as a gable for now)
+		var ridge_z: bool = o.get("ridge", "z") == "z"
+		var span := w if ridge_z else d
+		var length := d if ridge_z else w
+		var rise := span * 0.5 * tan(pitch)
+		var pm := PrismMesh.new()
+		pm.size = Vector3(span, rise, length)
+		var mi := _mesh_node(pm, mat)
+		mi.position.y = rise * 0.5
+		if not ridge_z:
+			mi.rotation.y = PI * 0.5
+		root.add_child(mi)
+	return root
