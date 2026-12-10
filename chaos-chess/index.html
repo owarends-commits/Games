@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaos Chess: Feelings Edition</title>
+<meta name="claude:search" content="A comedic chess variant played in the browser against a computer opponent or a friend. Every piece has a mood meter and status effects, a hidden traitor lurks on each side, captures need a passive-aggressive phrase, and a random rule mutation hits every five turns. Colourful cartoon board; also known as silly chess or chess with feelings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b2e;--paper:#fff4e0;--pink:#ff4d8d;--teal:#19c3b1;--yellow:#ffd23f;--violet:#7a5cff;--light:#fde9c9;--dark:#e0a47a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;
+ background-image:radial-gradient(circle at 12% 18%,#ffd23f33 0 120px,transparent 121px),radial-gradient(circle at 90% 80%,#19c3b133 0 160px,transparent 161px)}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0}
+header{padding:14px 18px 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(26px,5vw,44px);color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
+header span{font-weight:800;opacity:.75}
+main{display:flex;gap:18px;padding:10px 18px 30px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+.boardwrap{flex:1 1 360px;max-width:640px;min-width:300px}
+.board{container-type:inline-size;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:4px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:7px 7px 0 var(--ink);background:var(--ink)}
+.cell{position:relative;border:0;padding:0;margin:0;cursor:pointer;font:inherit;display:block;width:100%;height:100%}
+.cell.l{background:var(--light)}.cell.d{background:var(--dark)}
+.cell.last{box-shadow:inset 0 0 0 100px #ffd23f66}
+.cell.sel{box-shadow:inset 0 0 0 100px #19c3b188}
+.cell.mv::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:#19c3b1;border:2px solid var(--ink)}
+.cell.cap::after{content:"";position:absolute;inset:6%;border-radius:50%;border:4px dashed var(--pink)}
+.cell.swp::after{content:"⇄";position:absolute;inset:0;display:grid;place-items:center;font-size:4cqw;color:var(--violet)}
+.cell.danger{animation:pulse .9s infinite}
+.cell.acc{box-shadow:inset 0 0 0 100px #7a5cff55;animation:wob .5s infinite alternate}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 100px #ff2d2d88}}
+@keyframes wob{to{transform:rotate(3deg)}}
+.pc{position:absolute;inset:0;display:grid;place-items:center;font-size:9.2cqw;line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;pointer-events:none}
+.pc.w{color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink),0 2px 0 var(--ink)}
+.pc.b{color:var(--ink);text-shadow:0 0 0 #fff,0 1px 0 #ffffff66}
+.face{position:absolute;right:1px;top:0;font-size:3.4cqw;line-height:1;pointer-events:none}
+.fxs{position:absolute;left:2px;bottom:0;font-size:3cqw;line-height:1;pointer-events:none;letter-spacing:-1px}
+.snake{position:absolute;left:2px;top:0;font-size:3.4cqw;pointer-events:none}
+.coord{position:absolute;font-size:1.8cqw;opacity:.45;left:2px;bottom:1px;pointer-events:none}
+.side{flex:1 1 320px;max-width:430px;display:flex;flex-direction:column;gap:12px;min-width:290px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;box-shadow:4px 4px 0 var(--ink)}
+.card h3{font-size:15px;margin-bottom:6px}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.turn b{font-family:Bungee;font-size:16px}
+.chip{display:inline-block;padding:2px 8px;border:2px solid var(--ink);border-radius:20px;font-size:12px;font-weight:800;background:var(--yellow)}
+.mut{background:linear-gradient(135deg,#ffe36e,#ff9ecb)}
+.mut p{margin:2px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-weight:800;padding:7px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--teal);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.b.pk{background:var(--pink);color:#fff}button.b.vi{background:var(--violet);color:#fff}button.b.ye{background:var(--yellow)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.moodbar{display:flex;gap:3px;margin:4px 0}
+.moodbar i{flex:1;height:10px;border:2px solid var(--ink);border-radius:4px;background:#eee}
+.fxrow{margin-top:6px;padding-top:6px;border-top:2px dashed #0002;font-size:13.5px}
+.fxrow small{display:block;opacity:.75}
+.log{max-height:230px;overflow:auto;font-size:13.5px;line-height:1.35}
+.log div{padding:3px 0;border-bottom:1px dotted #0003}
+.log .m{color:var(--violet);font-weight:800}.log .b{color:var(--pink);font-weight:800}.log .g{color:#0a8f80;font-weight:800}
+.meters{display:flex;gap:10px;font-size:13px;flex-wrap:wrap}
+.warn{background:#ff4d4d;color:#fff;border-color:var(--ink);animation:pulse2 1s infinite}
+@keyframes pulse2{50%{filter:brightness(1.2)}}
+.modal{position:fixed;inset:0;background:#1d1b2eaa;display:grid;place-items:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.modal .card{max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.modal h2{font-size:22px;color:var(--pink);margin-bottom:8px}
+.phr{display:grid;gap:8px;margin-top:10px}
+.phr button{text-align:left}
+.phr small{display:block;font-weight:600;opacity:.8}
+.codex{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;font-size:13px}
+.codex div{border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff}
+.codex div.live{background:#d6fff7}.codex div:not(.live){opacity:.6;border-style:dashed}
+ul.rules{padding-left:18px;margin:6px 0}ul.rules li{margin:5px 0}
+@media (max-width:760px){.side{max-width:none}}
+</style>
+</head>
+<body>
+<header><h1>Chaos Chess</h1><span>Feelings Edition: capture the King. Mind the moods.</span></header>
+<main>
+ <div class="boardwrap"><div class="board" id="board"></div>
+  <div class="card" style="margin-top:12px" id="alert"></div></div>
+ <div class="side" id="side"></div>
+</main>
+<div class="modal" id="modal" hidden></div>
+
+<script>
+'use strict';
+// ---------- constants ----------
+const TN={P:'Pawn',N:'Knight',B:'Bishop',R:'Rook',Q:'Queen',K:'King'};
+const GL={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'};
+const VAL={P:1,N:3,B:3,R:5,Q:9,K:100};
+const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+const OR=[[1,0],[-1,0],[0,1],[0,-1]],DG=[[1,1],[1,-1],[-1,1],[-1,-1]],KG=OR.concat(DG);
+const FACE={3:'🤩',2:'😄',1:'🙂',0:'😐','-1':'😕','-2':'😟','-3':'😭'};
+const MUT_EVERY=5, MAX_PLY=260;
+let AI_DELAY=650;
+
+// ---------- status effects (21 live). m = per-piece-type movement presets ----------
+const FX={
+anxious:{n:'Anxious',i:'😰',d:'Under attack and undefended. Nerves have taken over.',dur:2,m:{P:['freeze'],N:['noFwd'],B:['range2'],R:['freeze'],Q:['range1'],K:['noFwd']}},
+grieving:{n:'Grieving',i:'😭',d:'A friend just fell nearby. Bishops pray (and bless neighbours); queens get vengeful.',dur:2,m:{P:['freeze'],N:['noCap'],B:['freeze'],R:['freeze'],Q:['mustCap'],K:['noFwd']},rage:['Q'],aura:['B']},
+euphoric:{n:'Euphoric',i:'🤩',d:'Mood maxed out. Rules are now suggestions.',dur:2,m:{P:['addDouble'],N:['addKing'],B:['addOrth1'],R:['addDiag1'],Q:['addKnight'],K:['swapAlly']}},
+hangry:{n:'Hangry',i:'😤',d:'Hasn’t captured in ages. Lunges at neighbours in odd directions.',dur:3,m:{P:['addSideCap'],N:['addKingCap'],B:['addOrthCap'],R:['addDiagCap'],Q:['addKnightCap'],K:[]}},
+sleepy:{n:'Sleepy',i:'😴',d:'Alone and idle. Only a friend standing next to it can wake it.',dur:3,m:{all:['sleepy']}},
+tipsy:{n:'Tipsy',i:'🥴',d:'About one move in three goes somewhere else.',dur:3,drift:.33,m:{}},
+hungover:{n:'Hungover',i:'🤕',d:'Paying for last night.',dur:2,m:{P:['noCap'],N:['noFwd'],B:['range1'],R:['range1'],Q:['noCap'],K:[]}},
+inlove:{n:'In Love',i:'😍',d:'Cannot bring itself to capture. If the feeling lasts, the beloved may switch sides.',dur:2,m:{all:['noCap']}},
+cancelled:{n:'Cancelled',i:'🚫',d:'Rude behaviour. Lies low and cannot feel better.',dur:3,m:{all:['range1']}},
+seething:{n:'Seething',i:'😡',d:'Must capture if able. Queens and rooks get a free follow-up move.',dur:2,m:{all:['mustCap']},rage:['Q','R']},
+overpolite:{n:'Over-Polite',i:'🧐',d:'“After you.” Refuses to capture; offers to swap places instead.',dur:2,m:{P:['noCap'],N:['noCap'],B:['noCap'],R:['noCap','swapAlly'],Q:['noCap'],K:['swapAlly']}},
+smug:{n:'Smug',i:'😏',d:'Never retreats, and mood cannot drop.',dur:2,m:{all:['noBack']}},
+gaslit:{n:'Gaslit',i:'😵‍💫',d:'Half of its moves go astray. Are you sure that’s where you meant?',dur:2,drift:.5,m:{}},
+sabbatical:{n:'Day Off',i:'🏖️',d:'On holiday. Not moving.',dur:2,m:{all:['freeze']}},
+rebelling:{n:'Rebelling',i:'✊',d:'Moves like a king, and talks back one time in five.',dur:3,drift:.2,m:{P:['addKing']}},
+burnout:{n:'Burnt Out',i:'🪫',d:'Moved too many times in a row. Needs a break.',dur:2,m:{all:['freeze']}},
+zen:{n:'Zen',i:'🧘',d:'Unbothered. Bad moods bounce right off.',dur:3,m:{}},
+imposter:{n:'Imposter Syndrome',i:'🥸',d:'Freshly promoted, secretly sure it is still a pawn. One square at a time.',dur:2,m:{all:['range1']}},
+remorseful:{n:'Remorseful',i:'🙇',d:'Caught plotting, now apologising. Tiptoes.',dur:3,m:{all:['range1']}},
+admired:{n:'Admired',i:'🌟',d:'Has a fan club: adjacent allies gain mood each turn.',dur:3,aura:['all'],m:{P:['addDouble']}},
+mutinous:{n:'Mutinous',i:'🏴',d:'Your conscience is so bad that your pieces are going rogue.',dur:3,drift:.4,m:{}}
+};
+const PRE_TXT={freeze:'Frozen in place',range1:'Moves 1 square at most',range2:'Moves 2 squares at most',noCap:'Cannot capture',mustCap:'Must capture if it can',noFwd:'No forward moves',noBack:'No backward moves',addDouble:'Can leap 2 squares forward',addKing:'Gains king-style steps',addOrth1:'Gains 1-step orthogonals',addDiag1:'Gains 1-step diagonals',addKnight:'Gains knight jumps',swapAlly:'May swap with an adjacent friend',addSideCap:'Captures sideways',addKingCap:'Lunges: captures 1 step in any direction',addOrthCap:'Lunges: captures 1 step orthogonally',addDiagCap:'Lunges: captures 1 step diagonally',addKnightCap:'Lunges: captures with knight jumps',sleepy:'Frozen unless a friend is adjacent'};
+
+const PHRASES=[
+ {id:'last',t:'“Per my last move…”',d:'The victim’s neighbours go Seething.'},
+ {id:'worry',t:'“No worries if not!”',d:'Victim’s neighbours go Over-Polite. You feel better (+1 mood, +1 conscience).'},
+ {id:'offline',t:'“Happy to take this offline.”',d:'Your capturing piece turns Smug.'},
+ {id:'prev',t:'“As previously discussed.”',d:'The victim’s neighbours get Gaslit.'},
+ {id:'thanks',t:'“Thanks in advance!”',d:'Victim’s neighbours lose 1 mood; your piece gains 1.'}
+];
+
+const MUTS=[
+ {id:'drunk',n:'Drunk Knights',i:'🥴',d:'Every knight is tipsy. Hangovers follow.'},
+ {id:'dayoff',n:'Bishop’s Day Off',i:'🏖️',d:'Bishops are on holiday; their neighbours panic.'},
+ {id:'uprising',n:'Pawn Uprising',i:'✊',d:'Pawns move like kings and sometimes ignore orders.'},
+ {id:'gravity',n:'Gravity Reversal',i:'🙃',d:'Pawns now walk and capture backwards. No double steps.'},
+ {id:'dating',n:'Dating Show',i:'💘',d:'Neighbouring enemies may fall for each other. Awkward.'},
+ {id:'therapy',n:'Group Therapy',i:'🛋️',d:'Moods drift to neutral. Some pieces achieve Zen.'}
+];
+
+const CODEX=[
+['Anxious','Attacked & undefended','anxious'],['Grieving','Adjacent ally captured','grieving'],['Euphoric','Mood hits +3','euphoric'],['Smug','“Happy to take this offline.”','smug'],['Jealous','Ally gets a buff'],['Hangry','5 turns, no capture','hangry'],['Sleepy','Isolated & idle','sleepy'],['Hyper','Rapid turn timer'],['Brooding','Lost 2 pieces in a row'],['Hopeful','Bounce-back after a bad streak'],
+['In Love','Next to an enemy','inlove'],['Friendzoned','Love unreturned'],['Gossiping','Two allies adjacent'],['Cancelled','Wrong accusation','cancelled'],['Admired','Reaches Euphoria after a capture','admired'],['Co-dependent','Linked to an ally'],['Ghosted','Ignored 3 turns'],['Rivalry','Same-type enemy nearby'],['Mentoring','Senior next to junior'],['Peer-Pressured','3 allies moved the same way'],
+['Tipsy','Drunk Knights','tipsy'],['Caffeinated','Euphoria + Hyper'],['Hungover','After Tipsy','hungover'],['Vertigo','Gravity Reversal'],['Overconfident','Won 3 trades'],['Imposter Syndrome','Promoted piece','imposter'],['Allergic','Near an enemy pawn'],['Stage Fright','Surrounded by 3+'],['Lucky Socks','Random start bonus'],['Haunted','Square of a past capture'],
+['Mutinous','Conscience ≤ −4','mutinous'],['Paranoid','Accusation nearby'],['Remorseful','Traitor exposed','remorseful'],['Over-Polite','“No worries if not!”','overpolite'],['Seething','“Per my last move…”','seething'],['Gaslit','“As previously discussed.”','gaslit'],['Unionized','3 pawns share a row'],['Rebelling','Pawn Uprising','rebelling'],['Day Off','Bishop’s Day Off','sabbatical'],['Inflamed','Mutation trigger'],
+['Existential Dread','Few pieces left'],['Midlife Crisis','King sad for 5 turns'],['Nostalgic','Returns home'],['Chosen One','Reaches row 7'],['Sacrificial','Chosen as sacrifice'],['Lost','In the fog'],['Delusional','Mood +3 and losing'],['Burnt Out','Moves 3 times in a row','burnout'],['Zen','Mood 0 for 3 turns','zen'],['Reborn','Conscience ≥ +4 (team-wide morale boost instead)']
+];
+
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const rnd=()=>Math.random();
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const inb=(x,y)=>x>=0&&x<8&&y>=0&&y<8;
+const sq=(x,y)=>'abcdefgh'[x]+(8-y);
+const other=c=>c==='w'?'b':'w';
+const cname=c=>c==='w'?'White':'Black';
+const fwd=p=>p.c==='w'?-1:1;
+const nm=p=>cname(p.c)+' '+TN[p.t];
+const hasFx=(p,id)=>p.fx.some(f=>f.id===id);
+const isAI=c=>G.mode==='demo'||(G.mode==='ai'&&c==='b');
+
+let G=null;
+function L(msg,cls){G.log.unshift({m:msg,c:cls||''});if(G.log.length>120)G.log.pop();}
+function all(c){const r=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const p=G.B[y][x];if(p&&(!c||p.c===c))r.push(p);}return r;}
+function mk(t,c,x,y){const p={id:G.nextId++,t,c,x,y,mood:0,fx:[],idle:0,undef:0,hungry:0,zenN:0,traitor:false,revealed:false};G.B[y][x]=p;return p;}
+function byId(id){return all().find(p=>p.id===id);}
+function adjacent(a,b){return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))===1;}
+function neighbours(p,color){return all(color).filter(q=>q!==p&&adjacent(p,q));}
+
+// ---------- effects on pieces ----------
+function addFx(p,id,dur,o){
+  o=o||{};
+  if(p.t==='K'&&id==='burnout')return;
+  if(hasFx(p,'zen')&&['anxious','grieving','seething','gaslit','tipsy','overpolite'].includes(id))return;
+  const ex=p.fx.find(f=>f.id===id);
+  const fresh=o.fresh!==undefined?o.fresh:(p.c===G.turn);
+  if(ex){ex.dur=Math.max(ex.dur,dur||FX[id].dur);if(o.tgt)ex.tgt=o.tgt;return;}
+  if(p.fx.length>=2)p.fx.shift();
+  p.fx.push({id,dur:dur||FX[id].dur,fresh,tgt:o.tgt});
+  if(id==='zen'){p.fx=p.fx.filter(f=>!['anxious','grieving','seething','gaslit','tipsy','overpolite'].includes(f.id));}
+}
+function dropFx(p,id){p.fx=p.fx.filter(f=>f.id!==id);}
+function changeMood(p,d){
+  if(!d)return;
+  if(hasFx(p,'zen')&&d<0)return;
+  if(hasFx(p,'smug')&&d<0)return;
+  if(hasFx(p,'cancelled')&&d>0)return;
+  if(p.traitor)d+=Math.sign(d);
+  const old=p.mood;p.mood=clamp(p.mood+d,-3,3);
+  if(p.mood===3&&old<3){p.mood=2;addFx(p,'euphoric');L(`${nm(p)} hits peak happiness and goes <b>Euphoric</b> 🤩`,'g');}
+  else if(p.mood===-3){
+    if(p.traitor)defect(p,'a long, brooding sulk');
+    else{p.mood=-2;addFx(p,'anxious');L(`${nm(p)} has a meltdown and gets <b>Anxious</b> 😰`,'b');}
+  }
+}
+function defect(p,why){
+  const from=p.c;p.c=other(from);p.traitor=false;p.revealed=true;p.mood=0;p.fx=[];
+  L(`🐍 TURNCOAT! The ${TN[p.t]} on ${sq(p.x,p.y)} was a traitor and switches to ${cname(p.c)} after ${why}.`,'b');
+}
+
+// ---------- move generation ----------
+function base(p){
+  const x=p.x,y=p.y,B=G.B,out=[],t=p.t;
+  const push=(nx,ny)=>{if(!inb(nx,ny))return false;const q=B[ny][nx];if(!q){out.push({x:nx,y:ny,cap:false});return true;}if(q.c!==p.c)out.push({x:nx,y:ny,cap:true});return false;};
+  if(t==='P'){
+    const df=G.gravity?-fwd(p):fwd(p),ny=y+df;
+    if(inb(x,ny)&&!B[ny][x]){out.push({x,y:ny,cap:false});
+      if(!G.gravity&&y===(p.c==='w'?6:1)){const n2=y+2*df;if(inb(x,n2)&&!B[n2][x])out.push({x,y:n2,cap:false});}}
+    for(const dx of[-1,1]){const nx=x+dx;if(inb(nx,ny)){const q=B[ny][nx];if(q&&q.c!==p.c)out.push({x:nx,y:ny,cap:true});}}
+  }else if(t==='N'||t==='K'){for(const[dx,dy]of(t==='N'?KN:KG))push(x+dx,y+dy);}
+  else{for(const[dx,dy]of(t==='B'?DG:t==='R'?OR:KG)){let nx=x+dx,ny=y+dy;while(inb(nx,ny)){if(!push(nx,ny))break;nx+=dx;ny+=dy;}}}
+  return out;
+}
+function adds(ms,p,deltas,o){
+  o=o||{};
+  for(const[dx,dy]of deltas){const nx=p.x+dx,ny=p.y+dy;if(!inb(nx,ny))continue;const q=G.B[ny][nx];
+    if(o.swap){if(q&&q.c===p.c)ms.push({x:nx,y:ny,cap:false,swap:true});continue;}
+    if(!q){if(!o.capOnly)ms.push({x:nx,y:ny,cap:false});}else if(q.c!==p.c)ms.push({x:nx,y:ny,cap:true});}
+}
+const PRE={
+ addDouble:(ms,p)=>{const f=fwd(p),y2=p.y+2*f,y1=p.y+f;if(inb(p.x,y2)&&!G.B[y1][p.x]&&!G.B[y2][p.x])ms.push({x:p.x,y:y2,cap:false});},
+ addKing:(ms,p)=>adds(ms,p,KG),addOrth1:(ms,p)=>adds(ms,p,OR),addDiag1:(ms,p)=>adds(ms,p,DG),addKnight:(ms,p)=>adds(ms,p,KN),
+ addSideCap:(ms,p)=>adds(ms,p,[[1,0],[-1,0]],{capOnly:1}),addKingCap:(ms,p)=>adds(ms,p,KG,{capOnly:1}),addOrthCap:(ms,p)=>adds(ms,p,OR,{capOnly:1}),
+ addDiagCap:(ms,p)=>adds(ms,p,DG,{capOnly:1}),addKnightCap:(ms,p)=>adds(ms,p,KN,{capOnly:1}),swapAlly:(ms,p)=>adds(ms,p,KG,{swap:1})
+};
+const RES={
+ freeze:()=>[],
+ range1:(ms,p)=>ms.filter(m=>Math.max(Math.abs(m.x-p.x),Math.abs(m.y-p.y))<=1),
+ range2:(ms,p)=>ms.filter(m=>Math.max(Math.abs(m.x-p.x),Math.abs(m.y-p.y))<=2),
+ noCap:ms=>ms.filter(m=>!m.cap),
+ mustCap:ms=>{const c=ms.filter(m=>m.cap);return c.length?c:ms;},
+ noFwd:(ms,p)=>ms.filter(m=>(m.y-p.y)*fwd(p)<=0),
+ noBack:(ms,p)=>ms.filter(m=>(m.y-p.y)*fwd(p)>=0),
+ sleepy:(ms,p)=>neighbours(p,p.c).length?ms:[]
+};
+function modsFor(id,t){const m=FX[id].m;return m[t]||m.all||[];}
+function legalMoves(p){
+  let ms=base(p);
+  for(const f of p.fx)for(const n of modsFor(f.id,p.t))if(PRE[n])PRE[n](ms,p);
+  const seen=new Set();ms=ms.filter(m=>{const k=m.x+','+m.y;if(seen.has(k))return false;seen.add(k);return true;});
+  for(const f of p.fx)for(const n of modsFor(f.id,p.t))if(RES[n])ms=RES[n](ms,p);
+  return ms;
+}
+function driftProb(p){let d=p.traitor?.2:0;for(const f of p.fx){const fx=FX[f.id];if(fx.drift&&(f.id!=='rebelling'||p.t==='P'))d=Math.max(d,fx.drift);}return d;}
+function attacks(p){
+  const r=[],x=p.x,y=p.y,B=G.B;
+  if(p.t==='P'){for(const dx of[-1,1])if(inb(x+dx,y+fwd(p)))r.push([x+dx,y+fwd(p)]);}
+  else if(p.t==='N'||p.t==='K'){for(const[dx,dy]of(p.t==='N'?KN:KG))if(inb(x+dx,y+dy))r.push([x+dx,y+dy]);}
+  else for(const[dx,dy]of(p.t==='B'?DG:p.t==='R'?OR:KG)){let nx=x+dx,ny=y+dy;while(inb(nx,ny)){r.push([nx,ny]);if(B[ny][nx])break;nx+=dx;ny+=dy;}}
+  return r;
+}
+const defended=p=>all(p.c).some(q=>q!==p&&attacks(q).some(a=>a[0]===p.x&&a[1]===p.y));
+function attackedBy(p){return all(other(p.c)).some(e=>legalMoves(e).some(m=>m.cap&&m.x===p.x&&m.y===p.y));}
+function anyMoves(c){return all(c).some(p=>legalMoves(p).length);}
+const kingOf=c=>all(c).find(p=>p.t==='K');
+
+// ---------- game setup ----------
+function newGame(mode){
+  G={mode,B:Array.from({length:8},()=>Array(8).fill(null)),turn:'w',ply:0,over:false,winner:null,sel:null,insp:null,phase:'select',log:[],nextId:1,
+     gravity:false,mut:null,lastMut:null,last:null,streak:{w:{id:0,n:0},b:{id:0,n:0}},con:{w:0,b:0},acc:{w:2,b:2},lastPhrase:{w:null,b:null},
+     extraUsed:false,accuse:false,pending:null,skips:0,timer:null,banner:''};
+  const back=['R','N','B','Q','K','B','N','R'];
+  for(let x=0;x<8;x++){mk(back[x],'b',x,0);mk('P','b',x,1);mk('P','w',x,6);mk(back[x],'w',x,7);}
+  for(const c of['w','b'])pick(all(c).filter(p=>p.t!=='K')).traitor=true;
+  L('Welcome! Each side has a secret traitor. Watch the moods, they give it away.','m');
+  closeModal();render();startTurn('w');
+}
+
+// ---------- turn flow ----------
+function startTurn(c){
+  if(G.over)return;
+  G.turn=c;G.sel=null;G.insp=null;G.phase='select';G.accuse=false;
+  if(G.ply>=MAX_PLY){return endGame(null,'The pieces got bored and went home. Draw.');}
+  if(G.ply>0&&G.ply%MUT_EVERY===0)runMutation();
+  const mine=all(c);
+  // anxiety: attacked and undefended
+  for(const p of mine){
+    if(p.t==='K')continue;
+    if(attackedBy(p)&&!defended(p)){p.undef++;if(p.undef>=2){p.undef=0;changeMood(p,-1);if(!hasFx(p,'anxious')){addFx(p,'anxious',2,{fresh:false});L(`${nm(p)} on ${sq(p.x,p.y)} is alone and under attack: <b>Anxious</b> 😰`,'b');}}}
+    else p.undef=0;
+  }
+  for(const p of mine){
+    if(p.idle>=6&&!neighbours(p,c).length&&!hasFx(p,'sleepy')){addFx(p,'sleepy',3,{fresh:false});L(`${nm(p)} on ${sq(p.x,p.y)} nodded off. 😴`);}
+    if(p.hungry>=5&&!hasFx(p,'hangry')){p.hungry=0;addFx(p,'hangry',3,{fresh:false});L(`${nm(p)} on ${sq(p.x,p.y)} is <b>Hangry</b> 😤`,'b');}
+    if(p.mood===0&&p.fx.length===0){p.zenN++;if(p.zenN>=3){p.zenN=0;addFx(p,'zen',3,{fresh:false});L(`${nm(p)} reaches <b>Zen</b> 🧘`,'g');}}else p.zenN=0;
+    if(p.traitor){const r=rnd();if(r<.3)changeMood(p,-1);else if(r<.45)changeMood(p,1);}
+    for(const f of p.fx){const fx=FX[f.id];
+      if(fx.aura&&(fx.aura.includes('all')||fx.aura.includes(p.t)))for(const q of neighbours(p,c))changeMood(q,1);}
+  }
+  // love at first sight
+  for(const p of shuffle(mine.filter(q=>q.t!=='K'))){
+    const e=all(other(c)).filter(q=>q.t!=='K'&&adjacent(p,q)&&!hasFx(q,'inlove'));
+    if(e.length&&!hasFx(p,'inlove')&&rnd()<.12){const q=pick(e);addFx(p,'inlove',2,{fresh:false,tgt:q.id});if(rnd()<.5)addFx(q,'inlove',2,{fresh:false,tgt:p.id});
+      L(`😍 ${nm(p)} on ${sq(p.x,p.y)} has fallen for the enemy ${TN[q.t]} on ${sq(q.x,q.y)}.`,'m');break;}
+  }
+  // conscience
+  if(G.con[c]<=-4){const v=pick(mine.filter(p=>p.t!=='K'));addFx(v,'mutinous',3,{fresh:false});G.con[c]=-3;L(`🏴 ${cname(c)}'s conscience is awful. ${nm(v)} on ${sq(v.x,v.y)} goes rogue.`,'b');}
+  if(G.con[c]>=4){for(const p of mine)changeMood(p,1);G.con[c]=2;L(`✨ ${cname(c)}'s clean conscience lifts the whole team (+1 mood each).`,'g');}
+  // stalemate-by-strike
+  if(!anyMoves(c)){
+    G.skips++;L(`🪧 Every ${cname(c)} piece is on strike. Turn skipped.`,'b');
+    if(G.skips>=2)return endGame(null,'Both teams are on strike. Draw!');
+    return endTurn();
+  }
+  G.skips=0;
+  render();
+  if(isAI(c))schedule(aiMove);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function schedule(f){clearTimeout(G.timer);G.timer=setTimeout(f,AI_DELAY);}
+function endTurn(){
+  const c=G.turn;
+  for(const p of all(c)){
+    p.idle++;
+    const keep=[],gone=[];
+    for(const f of p.fx){if(f.fresh){f.fresh=false;keep.push(f);continue;}f.dur--;if(f.dur>0)keep.push(f);else gone.push(f);}
+    p.fx=keep;
+    gone.forEach(f=>onExpire(p,f));
+  }
+  G.extraUsed=false;G.ply++;
+  startTurn(other(c));
+}
+function onExpire(p,f){
+  if(f.id==='tipsy'&&p.t==='N'){addFx(p,'hungover',2,{fresh:true});L(`${nm(p)} on ${sq(p.x,p.y)} sobers up. <b>Hungover</b> 🤕`);}
+  if(f.id==='euphoric')p.mood=Math.min(p.mood,1);
+  if(f.id==='inlove'){
+    const q=f.tgt&&byId(f.tgt);
+    if(q&&q.c!==p.c&&adjacent(p,q)&&q.t!=='K'&&q.mood>=0&&p.mood>=0){q.c=p.c;q.fx=[];q.traitor=false;q.mood=1;L(`💘 Rom-com ending! The ${TN[q.t]} on ${sq(q.x,q.y)} switches to ${cname(p.c)} for love.`,'m');}
+  }
+}
+function runMutation(){
+  const opts=MUTS.filter(m=>m.id!==G.lastMut);const m=pick(opts);G.lastMut=m.id;G.mut={...m,ply:G.ply};G.gravity=false;
+  L(`${m.i} MUTATION: <b>${m.n}</b>. ${m.d}`,'m');
+  const nf={fresh:false};
+  if(m.id==='drunk')all().filter(p=>p.t==='N').forEach(p=>addFx(p,'tipsy',3,nf));
+  if(m.id==='dayoff')all().filter(p=>p.t==='B').forEach(p=>{addFx(p,'sabbatical',2,nf);neighbours(p,p.c).forEach(q=>changeMood(q,-1));});
+  if(m.id==='uprising')all().filter(p=>p.t==='P').forEach(p=>addFx(p,'rebelling',3,nf));
+  if(m.id==='gravity')G.gravity=true;
+  if(m.id==='dating'){for(const p of all())for(const q of all(other(p.c)))if(p.id<q.id&&adjacent(p,q)&&p.t!=='K'&&q.t!=='K'&&rnd()<.5){addFx(p,'inlove',2,{fresh:false,tgt:q.id});addFx(q,'inlove',2,{fresh:false,tgt:p.id});}}
+  if(m.id==='therapy')for(const p of all()){p.mood-=Math.sign(p.mood);p.fx=p.fx.filter(f=>!['anxious','grieving','seething'].includes(f.id));if(rnd()<.2)addFx(p,'zen',3,nf);}
+}
+
+// ---------- moving ----------
+function commit(p,m){
+  let mm=m;
+  const dp=driftProb(p);
+  if(rnd()<dp){const o=legalMoves(p).filter(z=>!(z.x===m.x&&z.y===m.y));if(o.length){mm=pick(o);L(`${nm(p)} on ${sq(p.x,p.y)} goes… somewhere else entirely (${sq(mm.x,mm.y)}).`,'m');}}
+  if(mm.cap&&!isAI(p.c)){G.pending={p,m:mm};G.phase='phrase';render();showPhrases();}
+  else execMove(p,mm,mm.cap?pick(PHRASES).id:null);
+}
+function execMove(p,m,phrase){
+  closeModal();G.phase='select';G.pending=null;
+  const c=p.c,fx0=p.x,fy0=p.y,B=G.B;let victim=null;
+  if(m.swap){const q=B[m.y][m.x];B[fy0][fx0]=q;q.x=fx0;q.y=fy0;B[m.y][m.x]=p;p.x=m.x;p.y=m.y;L(`${nm(p)} politely swaps with the ${TN[q.t]}. “After you!”`);}
+  else{victim=B[m.y][m.x];B[fy0][fx0]=null;B[m.y][m.x]=p;p.x=m.x;p.y=m.y;}
+  G.last={from:[fx0,fy0],to:[m.x,m.y]};G.sel=null;G.insp=null;
+  p.idle=-1;
+  if(!victim&&!m.swap)L(`${nm(p)}: ${sq(fx0,fy0)} → ${sq(m.x,m.y)}`);
+  // burnout
+  const s=G.streak[c];if(s.id===p.id)s.n++;else{s.id=p.id;s.n=1;}
+  if(s.n>=3&&p.t!=='K'){s.n=0;addFx(p,'burnout',2,{fresh:true});L(`${nm(p)} moved three times in a row and is <b>Burnt Out</b> 🪫`,'b');}
+  if(victim){
+    L(`${nm(p)} takes the ${TN[victim.t]} on ${sq(m.x,m.y)}. <i>${PHRASES.find(z=>z.id===phrase).t}</i>`,'b');
+    if(victim.t==='K')return endGame(c,`The ${cname(victim.c)} King was captured${victim.mood<=-1?' (he was already having a rough day)':''}.`);
+    // conscience
+    let con=0;
+    if(hasFx(victim,'sleepy')){con--;L('Capturing a sleeping piece. Rude. (−1 conscience)');}
+    if(hasFx(victim,'inlove')){con--;L('That piece was in love. You monster. (−1 conscience)');}
+    if(hasFx(victim,'grieving')){con--;L('Kicking someone who is already grieving. (−1 conscience)');}
+    // faux pas
+    if(G.lastPhrase[c]===phrase){addFx(p,'cancelled',3,{fresh:true});con--;L(`Using the same phrase twice in a row is a faux pas. ${nm(p)} is <b>Cancelled</b> 🚫`,'b');}
+    G.lastPhrase[c]=phrase;
+    // grief on victim's friends
+    const vn=all(victim.c).filter(q=>adjacent(q,{x:m.x,y:m.y}));
+    for(const q of vn){changeMood(q,-1);if(rnd()<.6){addFx(q,'grieving',2,{fresh:false});L(`${nm(q)} on ${sq(q.x,q.y)} is <b>Grieving</b> 😭`);}}
+    // phrase
+    if(phrase==='last')vn.forEach(q=>addFx(q,'seething',2,{fresh:false}));
+    if(phrase==='worry'){vn.forEach(q=>addFx(q,'overpolite',2,{fresh:false}));changeMood(p,1);con++;}
+    if(phrase==='offline')addFx(p,'smug',2,{fresh:true});
+    if(phrase==='prev')vn.forEach(q=>addFx(q,'gaslit',2,{fresh:false}));
+    if(phrase==='thanks'){vn.forEach(q=>changeMood(q,-1));changeMood(p,1);}
+    G.con[c]+=con;
+    changeMood(p,1);p.hungry=0;dropFx(p,'hangry');
+    if(p.mood>=2&&hasFx(p,'euphoric')&&rnd()<.5)addFx(p,'admired',3,{fresh:true});
+  }
+  // other pieces get hungrier
+  all(c).forEach(q=>{if(q!==p||!victim)q.hungry++;});
+  // promotion
+  if(p.t==='P'&&p.y===(c==='w'?0:7)){p.t='Q';addFx(p,'imposter',2,{fresh:true});L(`🎺 ${nm(p)} is promoted! …and immediately feels like a fraud.`,'g');}
+  // rage
+  if(victim&&!G.extraUsed&&p.fx.some(f=>(FX[f.id].rage||[]).includes(p.t))){G.extraUsed=true;L(`${nm(p)} is furious and demands a <b>second move</b>.`,'b');render();if(isAI(c))schedule(aiMove);return;}
+  endTurn();
+}
+function endGame(winner,msg){
+  G.over=true;G.winner=winner;clearTimeout(G.timer);
+  all().forEach(p=>{if(p.traitor)p.revealed=true;});
+  L(winner?`🏆 ${cname(winner)} wins! ${msg}`:`🤝 ${msg}`,'g');
+  render();showEnd(winner,msg);
+}
+
+// ---------- accusation ----------
+function doAccuse(q){
+  const c=G.turn;G.acc[c]--;G.accuse=false;
+  if(q.traitor){
+    q.traitor=false;q.mood=0;q.revealed=false;dropFx(q,'mutinous');addFx(q,'remorseful',3,{fresh:true});G.con[c]++;
+    L(`🕵️ ${cname(c)} accuses the ${TN[q.t]} on ${sq(q.x,q.y)}… and it was the traitor! It apologises profusely.`,'g');
+    render();if(isAI(c)&&!G.over)schedule(aiMove);return false;
+  }
+  addFx(q,'cancelled',3,{fresh:true});G.con[c]-=2;
+  L(`🕵️ ${cname(c)} wrongly accuses the innocent ${TN[q.t]} on ${sq(q.x,q.y)}. It is <b>Cancelled</b> and you lose your turn.`,'b');
+  endTurn();return true;
+}
+
+// ---------- AI ----------
+function aiMove(){
+  if(G.over||!isAI(G.turn))return;
+  const c=G.turn;
+  if(G.acc[c]>0&&rnd()<.35){
+    const sus=all(c).filter(p=>p.t!=='K'&&p.mood<=-2).sort((a,b)=>a.mood-b.mood)[0];
+    if(sus){if(doAccuse(sus))return;}
+  }
+  let best=null,bs=-1e9;
+  for(const p of all(c)){
+    for(const m of legalMoves(p)){
+      let s=0;const v=G.B[m.y][m.x];
+      if(m.swap)s=-1;
+      else{
+        if(v)s+=v.t==='K'?10000:VAL[v.t]*10;
+        const fx=p.x,fy=p.y;G.B[fy][fx]=null;G.B[m.y][m.x]=p;const ox=p.x,oy=p.y;p.x=m.x;p.y=m.y;
+        let worst=0;
+        for(const e of all(other(c))){for(const em of legalMoves(e)){if(em.cap){const t=G.B[em.y][em.x];if(t)worst=Math.max(worst,t.t==='K'?1000:VAL[t.t]);}}}
+        p.x=ox;p.y=oy;G.B[m.y][m.x]=v;G.B[fy][fx]=p;
+        s-=worst*9;
+        s-=(Math.abs(m.x-3.5)+Math.abs(m.y-3.5))*.25;
+        if(p.t==='P')s+=(c==='w'?(6-m.y):(m.y-1))*.3;
+      }
+      s+=rnd()*2.2;
+      if(s>bs){bs=s;best={p,m};}
+    }
+  }
+  if(!best)return endTurn();
+  commit(best.p,best.m);
+}
+
+// ---------- input ----------
+function onCell(x,y){
+  if(G.over||G.phase!=='select'||isAI(G.turn))return;
+  const q=G.B[y][x],c=G.turn;
+  if(G.accuse){if(q&&q.c===c&&q.t!=='K')doAccuse(q);else{G.accuse=false;render();}return;}
+  if(G.sel){
+    const m=legalMoves(G.sel).find(z=>z.x===x&&z.y===y);
+    if(m)return commit(G.sel,m);
+  }
+  if(q&&q.c===c){G.sel=q;G.insp=q;}
+  else if(q){G.sel=null;G.insp=q;}
+  else{G.sel=null;}
+  render();
+}
+
+// ---------- rendering ----------
+function render(){
+  if(!G)return;
+  const sel=G.sel,mv=sel?legalMoves(sel):[],mvMap={};mv.forEach(m=>mvMap[m.x+','+m.y]=m);
+  const danger={};for(const c of['w','b']){const k=kingOf(c);if(k&&attackedBy(k))danger[k.x+','+k.y]=1;}
+  let h='';
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    const p=G.B[y][x],m=mvMap[x+','+y];
+    const cl=['cell',(x+y)%2?'d':'l'];
+    if(sel&&sel.x===x&&sel.y===y)cl.push('sel');
+    if(m)cl.push(m.swap?'swp':m.cap?'cap':'mv');
+    if(G.last&&((G.last.from[0]===x&&G.last.from[1]===y)||(G.last.to[0]===x&&G.last.to[1]===y)))cl.push('last');
+    if(danger[x+','+y])cl.push('danger');
+    if(G.accuse&&p&&p.c===G.turn&&p.t!=='K')cl.push('acc');
+    h+=`<button class="${cl.join(' ')}" data-x="${x}" data-y="${y}" aria-label="${p?nm(p)+' ':''}${sq(x,y)}">`+
+      (p?`<span class="pc ${p.c}">${GL[p.t]}︎</span><span class="face">${FACE[p.mood]}</span>${p.fx.length?`<span class="fxs">${p.fx.map(f=>FX[f.id].i).join('')}</span>`:''}${p.revealed?'<span class="snake">🐍</span>':''}`:'')+
+      (x===0?`<span class="coord">${8-y}</span>`:y===7?`<span class="coord">${'abcdefgh'[x]}</span>`:'')+`</button>`;
+  }
+  $('board').innerHTML=h;
+  // alert
+  const al=$('alert'),k=kingOf(G.turn);
+  if(G.over){al.className='card';al.innerHTML='Game over. Hit <b>New game</b> to run it back.';}
+  else if(k&&attackedBy(k)){al.className='card warn';al.innerHTML=`🚨 ${cname(G.turn)}'s King is under attack and, frankly, panicking.`;}
+  else{al.className='card';al.innerHTML=G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Capture the King!';}
+  // side
+  const nextMut=MUT_EVERY-(G.ply%MUT_EVERY);
+  const ip=G.insp||G.sel;
+  const col=c=>`<span class="chip" style="background:${c==='w'?'#fff':'#bbb'}">${cname(c)}</span>`;
+  let s=`<div class="card turn"><div><b>${G.over?'Game over':cname(G.turn)+' to move'}</b> <span class="chip">turn ${Math.floor(G.ply/2)+1}</span></div>
+   <div class="btns"><button class="b ye" data-act="new">New game</button><button class="b" data-act="help">?</button></div></div>
+   <div class="card mut"><h3>${G.mut?G.mut.i+' '+G.mut.n:'🎲 No mutation yet'}</h3><p>${G.mut?G.mut.d:'The first rule-twist arrives soon.'}</p><p style="margin-top:6px"><span class="chip">next mutation in ${nextMut} ply</span></p></div>
+   <div class="card"><h3>Team spirit</h3><div class="meters"><span>${col('w')} conscience ${G.con.w>0?'+':''}${G.con.w}</span><span>${col('b')} conscience ${G.con.b>0?'+':''}${G.con.b}</span></div>
+   <div class="btns" style="margin-top:8px">
+    <button class="b vi" data-act="accuse" ${G.over||isAI(G.turn)||G.acc[G.turn]<1||G.phase!=='select'?'disabled':''}>🕵️ Accuse a traitor (${G.acc[G.turn]} left)</button>
+    <button class="b" data-act="mode">${G.mode==='ai'?'vs Computer':G.mode==='2p'?'2 Players':'Demo (AI vs AI)'}</button>
+    <button class="b" data-act="codex">Codex</button></div></div>`;
+  s+=`<div class="card"><h3>${ip?cname(ip.c)+' '+TN[ip.t]+' · '+sq(ip.x,ip.y):'Pieces have feelings'}</h3>`;
+  if(ip){
+    s+=`<div>${FACE[ip.mood]} Mood ${ip.mood>0?'+':''}${ip.mood}</div><div class="moodbar">${[-3,-2,-1,0,1,2,3].map(v=>`<i style="background:${v===ip.mood?(v<0?'#ff4d8d':v>0?'#19c3b1':'#ffd23f'):'#eee'}"></i>`).join('')}</div>`;
+    if(!ip.fx.length)s+='<small>No status effects. Suspiciously stable.</small>';
+    for(const f of ip.fx){const fx=FX[f.id];const mods=modsFor(f.id,ip.t).map(n=>PRE_TXT[n]).filter(Boolean);
+      s+=`<div class="fxrow"><b>${fx.i} ${fx.n}</b> <span class="chip">${f.dur} turn${f.dur>1?'s':''}</span><small>${fx.d}</small>${mods.length?`<small>As a ${TN[ip.t]}: ${mods.join(', ')}.</small>`:''}${fx.drift?`<small>${Math.round(fx.drift*100)}% chance a move goes astray.</small>`:''}</div>`;}
+  }else s+='<small>Tap any piece to see its mood and status effects. The little face is its mood; icons at the bottom are its effects. One piece on each side is a secret traitor, and traitors have wild mood swings.</small>';
+  s+='</div>';
+  s+=`<div class="card"><h3>What’s happening</h3><div class="log">${G.log.map(l=>`<div class="${l.c}">${l.m}</div>`).join('')}</div></div>`;
+  $('side').innerHTML=s;
+}
+
+// ---------- modals ----------
+function openModal(html){const m=$('modal');m.innerHTML=`<div class="card">${html}</div>`;m.hidden=false;}
+function closeModal(){const m=$('modal');m.hidden=true;m.innerHTML='';}
+function showPhrases(){
+  openModal(`<h2>Capture etiquette</h2><div>You’re about to take that piece. How do you phrase it? (Repeating your last phrase is a faux pas.)</div>
+  <div class="phr">${PHRASES.map(p=>`<button class="b ${p.id===G.lastPhrase[G.turn]?'':'pk'}" data-phr="${p.id}"><b>${p.t}</b><small>${p.d}${p.id===G.lastPhrase[G.turn]?' <u>(you used this last time!)</u>':''}</small></button>`).join('')}</div>`);
+}
+function showHelp(){
+  openModal(`<h2>How to play</h2><ul class="rules">
+  <li><b>Goal:</b> capture the enemy King. Normal chess moves; no checks, no castling, no en passant. A King under attack just flashes red and panics.</li>
+  <li><b>Feelings:</b> every piece has a mood from −3 to +3 (the little face). Captures, losses, loneliness and love shift moods. Extreme moods trigger status effects that change how that piece type moves. Tap any piece to read its effects.</li>
+  <li><b>Etiquette:</b> every capture needs a passive-aggressive phrase. Each one hands a status effect to someone nearby. Repeat yourself and your piece gets Cancelled.</li>
+  <li><b>Chaos:</b> every ${MUT_EVERY} plies the rules mutate: drunk knights, bishop holidays, pawn uprisings, reversed gravity…</li>
+  <li><b>Betrayal:</b> each side has a hidden traitor. Traitors have wilder mood swings and sometimes fumble their moves; at −3 mood they defect. Use <b>Accuse</b> (2 per game) on a suspect. Right: no turn lost, the traitor repents. Wrong: the innocent piece is Cancelled and you lose your turn.</li>
+  <li><b>Conscience:</b> being rude lowers it, being nice raises it. Very low and your pieces mutiny.</li></ul>
+  <div class="btns"><button class="b" data-act="close">Got it</button></div>`);
+}
+function showCodex(){
+  const live=CODEX.filter(c=>c[2]).length;
+  openModal(`<h2>Status codex</h2><div>${live} of 50 effects are live. The rest are on the design board (see STATUS_EFFECTS.md).</div><div class="codex" style="margin:10px 0">${CODEX.map((c,i)=>`<div class="${c[2]?'live':''}"><b>${i+1}. ${c[0]}</b>${c[2]?' ✔':''}<br><small>${c[1]}</small></div>`).join('')}</div><div class="btns"><button class="b" data-act="close">Close</button></div>`);
+}
+function showEnd(w,msg){
+  const tr=all().filter(p=>p.revealed).map(p=>`${cname(p.c)} ${TN[p.t]} on ${sq(p.x,p.y)}`);
+  openModal(`<h2>${w?cname(w)+' wins!':'Draw'}</h2><div>${msg}</div><div style="margin-top:8px">${tr.length?'Traitors exposed: '+tr.join(', ')+'. 🐍':'No traitors were exposed this game. How polite.'}</div>
+  <div class="btns" style="margin-top:12px"><button class="b pk" data-act="new">Play again</button><button class="b" data-act="close">Look at the board</button></div>`);
+}
+
+document.addEventListener('click',e=>{
+  const cell=e.target.closest('.cell');if(cell&&G){onCell(+cell.dataset.x,+cell.dataset.y);return;}
+  const ph=e.target.closest('[data-phr]');if(ph&&G.pending){const{p,m}=G.pending;execMove(p,m,ph.dataset.phr);return;}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  switch(a.dataset.act){
+    case'new':newGame(G.mode);break;
+    case'help':showHelp();break;
+    case'codex':showCodex();break;
+    case'close':closeModal();break;
+    case'accuse':if(G.phase==='select'&&!isAI(G.turn)){G.accuse=!G.accuse;G.sel=null;render();}break;
+    case'mode':{const m=G.mode==='ai'?'2p':G.mode==='2p'?'demo':'ai';clearTimeout(G.timer);newGame(m);break;}
+  }
+});
+newGame('ai');showHelp();
+window.__chaos={get G(){return G;},newGame,setDelay:d=>{AI_DELAY=d;}};
+</script>
+</body>
+</html>
