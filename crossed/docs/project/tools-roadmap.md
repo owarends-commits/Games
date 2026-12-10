@@ -155,3 +155,12 @@ Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 to
 - Story props take their words or pictures from overrides: `Print` (photo, picture frames), `Page` / `Page right` (notebook), `Note` (torn / crumpled / folded notes), `Cover` / `Strap` (journal). The built-in writing is placeholder scribble.
 - New items with no place in the game yet: kitchen knife, claw hammer, tire iron, baseball bat, pump shotgun, .22 rifle, crowbar, hatchet, flare gun, lead pipe, picture frame (whole and broken), notebook, three notes.
 - Full catalogue (every model, file, budget, examine lines): `docs/project/items_v2/README.md`.
+
+## Items screen upgrade (Dec 10)
+`scripts/ui/items_screen.gd`, using the v2 models. Screenshots in `docs/project/items_v2/ui/`.
+- **Layout:** Norah's status and an EQUIPPED card on the left. In the middle is a lit 3D turntable (spotlight, backdrop glow, pool of light, examine markers and a detail count). On the right is an info card: a category tag (WEAPON / SUPPLY / KEY / CODE / KEEPSAKE / FILE / VALUABLE), the name, the description and facts. Facts include cylinder pips, spare rounds, flashlight charge, size, worth and the number of examine points.
+- **Grid icons** are stills rendered from the 3D models, made once and kept for the session. The 2D pictures are the fallback.
+- **Motion:** the panel settles in when opened, the tab underline slides, the selected slot lifts and glows, and the info fades in.
+- **Tabs** show item counts. A scanline, vignette and grain pass sits over the whole screen (`shaders/ui_screen_fx.gdshader`).
+- **Unchanged:** all controls and actions (use, load, combine, inspect, read) and the mouse.
+- **Screenshots without a level:** `xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/ui/items_screen_shots.tscn -- out=<dir>`.
