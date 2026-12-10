@@ -139,9 +139,9 @@ const STYLES=[
  {id:'ocean',n:'Ocean Tokens',set:'letters',sw:['#bfe6fb','#3f8fc4']},
  {id:'zoo',n:'Royal Zoo',set:'zoo',sw:['#d9eea0','#7fb35a']}
 ];
-const MODE_INFO={feelings:['💗 Feelings','Moods & status effects'],etiquette:['🌸 Etiquette','Passive-aggressive capture phrases'],chaos:['🎲 Chaos','Rule mutation every 5 plies'],betrayal:['🐍 Betrayal','Hidden traitor on each side']};
-const SET={modes:{feelings:true,etiquette:true,chaos:true,betrayal:true},elo:1200,style:'classic',fx:true};
-try{Object.assign(SET,JSON.parse(localStorage.getItem('chaosChessSet')||'{}'));}catch(e){}
+const MODE_INFO={feelings:['💗 Feelings','Moods & status effects'],etiquette:['🌸 Etiquette','Passive-aggressive capture phrases'],chaos:['🎲 Chaos','Rule mutation every 5 plies'],betrayal:['🐍 Betrayal','Hidden traitor on each side'],powers:['⚡ Superpowers','Charge energy, cast powers'],shop:['🪙 Shop','Earn coins, buy reinforcements']};
+const SET={modes:{feelings:true,etiquette:true,chaos:true,betrayal:true,powers:true,shop:true},elo:1200,style:'classic',fx:true};
+try{const sv=JSON.parse(localStorage.getItem('chaosChessSet')||'{}');const dm={...SET.modes};Object.assign(SET,sv);SET.modes={...dm,...(sv.modes||{})};}catch(e){}
 function saveSet(){try{localStorage.setItem('chaosChessSet',JSON.stringify(SET));}catch(e){}}
 function pieceHTML(p){
   const st=STYLES.find(s=>s.id===SET.style)||STYLES[0];
@@ -190,6 +190,8 @@ zen:{n:'Zen',i:'🧘',d:'Unbothered. Bad moods bounce right off.',dur:3,m:{}},
 imposter:{n:'Imposter Syndrome',i:'🥸',d:'Freshly promoted, secretly sure it is still a pawn. One square at a time.',dur:2,m:{all:['range1']}},
 remorseful:{n:'Remorseful',i:'🙇',d:'Caught plotting, now apologising. Tiptoes.',dur:3,m:{all:['range1']}},
 admired:{n:'Admired',i:'🌟',d:'Has a fan club: adjacent allies gain mood each turn.',dur:3,aura:['all'],m:{P:['addDouble']}},
+shielded:{n:'Shielded',i:'🛡️',d:'Cannot be captured.',dur:2,m:{}},
+frozen:{n:'Frozen',i:'🧊',d:'Hit by a freeze ray. Cannot move.',dur:2,m:{all:['freeze']}},
 mutinous:{n:'Mutinous',i:'🏴',d:'Your conscience is so bad that your pieces are going rogue.',dur:3,drift:.4,m:{}}
 };
 const PRE_TXT={freeze:'Frozen in place',range1:'Moves 1 square at most',range2:'Moves 2 squares at most',noCap:'Cannot capture',mustCap:'Must capture if it can',noFwd:'No forward moves',noBack:'No backward moves',addDouble:'Can leap 2 squares forward',addKing:'Gains king-style steps',addOrth1:'Gains 1-step orthogonals',addDiag1:'Gains 1-step diagonals',addKnight:'Gains knight jumps',swapAlly:'May swap with an adjacent friend',addSideCap:'Captures sideways',addKingCap:'Lunges: captures 1 step in any direction',addOrthCap:'Lunges: captures 1 step orthogonally',addDiagCap:'Lunges: captures 1 step diagonally',addKnightCap:'Lunges: captures with knight jumps',sleepy:'Frozen unless a friend is adjacent'};
@@ -281,7 +283,8 @@ function base(p){
     const df=G.gravity?-fwd(p):fwd(p),ny=y+df;
     if(inb(x,ny)&&!B[ny][x]){out.push({x,y:ny,cap:false});
       if(!G.gravity&&y===(p.c==='w'?6:1)){const n2=y+2*df;if(inb(x,n2)&&!B[n2][x])out.push({x,y:n2,cap:false});}}
-    for(const dx of[-1,1]){const nx=x+dx;if(inb(nx,ny)){const q=B[ny][nx];if(q&&q.c!==p.c)out.push({x:nx,y:ny,cap:true});}}
+    for(const dx of[-1,1]){const nx=x+dx;if(inb(nx,ny)){const q=B[ny][nx];if(q&&q.c!==p.c)out.push({x:nx,y:ny,cap:true});
+      else if(!q&&G.ep&&!G.gravity&&G.ep.x===nx&&G.ep.y===ny&&G.ep.c!==p.c&&y===G.ep.py)out.push({x:nx,y:ny,cap:true,ep:true});}}
   }else if(t==='N'||t==='K'){for(const[dx,dy]of(t==='N'?KN:KG))push(x+dx,y+dy);}
   else{for(const[dx,dy]of(t==='B'?DG:t==='R'?OR:KG)){let nx=x+dx,ny=y+dy;while(inb(nx,ny)){if(!push(nx,ny))break;nx+=dx;ny+=dy;}}}
   return out;
@@ -328,14 +331,32 @@ const defended=p=>all(p.c).some(q=>q!==p&&attacks(q).some(a=>a[0]===p.x&&a[1]===
 // Real check rule: no move may leave your own King capturable.
 function kingSafeAfter(p,m){
   const B=G.B,fx=p.x,fy=p.y,v=B[m.y][m.x];
+  let epV=null;if(m.ep){epV=B[fy][m.x];B[fy][m.x]=null;}
   if(m.swap){B[fy][fx]=v;v.x=fx;v.y=fy;}else B[fy][fx]=null;
   B[m.y][m.x]=p;p.x=m.x;p.y=m.y;
   const k=kingOf(p.c),ok=!k||!attackedBy(k);
   if(m.swap){v.x=m.x;v.y=m.y;}
-  B[m.y][m.x]=v;B[fy][fx]=p;p.x=fx;p.y=fy;return ok;
+  B[m.y][m.x]=v;B[fy][fx]=p;p.x=fx;p.y=fy;if(epV)B[fy][m.x]=epV;return ok;
 }
 // Kings are never captured, only checkmated.
-function legalMoves(p){return pseudoMoves(p).filter(m=>!(m.cap&&G.B[m.y][m.x].t==='K')&&kingSafeAfter(p,m));}
+const victimOf=(p,m)=>m.ep?G.B[p.y][m.x]:G.B[m.y][m.x];
+function legalMoves(p){
+  const ms=pseudoMoves(p).filter(m=>{if(m.cap){const v=victimOf(p,m);if(!v||v.t==='K'||hasFx(v,'shielded'))return false;}return kingSafeAfter(p,m);});
+  return ms.concat(castles(p));
+}
+// Castling: King and Rook unmoved and unaffected, path clear, King not in, through or into check.
+function castles(p){
+  const out=[];if(p.t!=='K'||p.moved||p.fx.length||attackedBy(p))return out;
+  const y=p.y;
+  for(const[rx,dir]of[[7,1],[0,-1]]){
+    const r=G.B[y][rx];if(!r||r.t!=='R'||r.c!==p.c||r.moved||r.fx.some(f=>f.id==='frozen'||f.id==='sabbatical'||f.id==='burnout'))continue;
+    let clear=true;for(let x=p.x+dir;x!==rx;x+=dir)if(G.B[y][x])clear=false;
+    if(!clear)continue;
+    if(!kingSafeAfter(p,{x:p.x+dir,y})||!kingSafeAfter(p,{x:p.x+2*dir,y}))continue;
+    out.push({x:p.x+2*dir,y,cap:false,castle:{rx,nx:p.x+dir}});
+  }
+  return out;
+}
 // Counts threats from temporarily frozen/restricted pieces too, so a King is never left in reach when an effect wears off.
 function attackedBy(p){return all(other(p.c)).some(e=>base(e).concat(pseudoMoves(e)).some(m=>m.cap&&m.x===p.x&&m.y===p.y));}
 function anyMoves(c){return all(c).some(p=>legalMoves(p).length);}
@@ -345,7 +366,7 @@ const kingOf=c=>all(c).find(p=>p.t==='K');
 function newGame(mode){
   G={mode,modes:{...SET.modes},B:Array.from({length:8},()=>Array(8).fill(null)),turn:'w',ply:0,over:false,winner:null,sel:null,insp:null,phase:'select',log:[],nextId:1,
      gravity:false,mut:null,lastMut:null,last:null,streak:{w:{id:0,n:0},b:{id:0,n:0}},con:{w:0,b:0},acc:{w:2,b:2},lastPhrase:{w:null,b:null},
-     extraUsed:false,accuse:false,pending:null,skips:0,timer:null,banner:''};
+     extraUsed:false,accuse:false,pending:null,skips:0,timer:null,banner:'',ep:null,energy:{w:0,b:0},coins:{w:0,b:0},act:null,usedPower:false};
   const back=['R','N','B','Q','K','B','N','R'];
   for(let x=0;x<8;x++){mk(back[x],'b',x,0);mk('P','b',x,1);mk('P','w',x,6);mk(back[x],'w',x,7);}
   if(G.modes.betrayal){for(const c of['w','b'])pick(all(c).filter(p=>p.t!=='K')).traitor=true;
@@ -389,6 +410,9 @@ function startTurn(c){
   // conscience
   if(G.con[c]<=-4){const v=pick(mine.filter(p=>p.t!=='K'));addFx(v,'mutinous',3,{fresh:false});G.con[c]=-3;L(`🏴 ${cname(c)}'s conscience is awful. ${nm(v)} on ${sq(v.x,v.y)} goes rogue.`,'b');}
   if(G.con[c]>=4){for(const p of mine)changeMood(p,1);G.con[c]=2;L(`✨ ${cname(c)}'s clean conscience lifts the whole team (+1 mood each).`,'g');}
+  G.usedPower=false;G.act=null;
+  if(G.modes.powers)G.energy[c]=Math.min(6,G.energy[c]+1);
+  if(G.modes.shop)G.coins[c]+=1;
   // stalemate-by-strike
   if(!anyMoves(c)){
     const k=kingOf(c);
@@ -447,10 +471,14 @@ function execMove(p,m,phrase){
   closeModal();G.phase='select';G.pending=null;
   const c=p.c,fx0=p.x,fy0=p.y,B=G.B;let victim=null;
   if(m.swap){const q=B[m.y][m.x];B[fy0][fx0]=q;q.x=fx0;q.y=fy0;B[m.y][m.x]=p;p.x=m.x;p.y=m.y;L(`${nm(p)} politely swaps with the ${TN[q.t]}. “After you!”`);}
-  else{victim=B[m.y][m.x];B[fy0][fx0]=null;B[m.y][m.x]=p;p.x=m.x;p.y=m.y;}
+  else{victim=m.ep?B[fy0][m.x]:B[m.y][m.x];if(m.ep){B[fy0][m.x]=null;L('🥖 <i>En passant!</i> (Look it up.)','m');}B[fy0][fx0]=null;B[m.y][m.x]=p;p.x=m.x;p.y=m.y;}
+  if(m.castle){const r=B[m.y][m.castle.rx];B[m.y][m.castle.rx]=null;B[m.y][m.castle.nx]=r;r.x=m.castle.nx;r.moved=true;L(`🏰 ${cname(c)} castles ${m.castle.rx===7?'kingside':'queenside'}. The Rook grumbles about the commute.`,'m');}
+  p.moved=true;if(m.swap)B[fy0][fx0].moved=true;
+  G.ep=(p.t==='P'&&Math.abs(m.y-fy0)===2&&m.x===fx0&&!m.swap)?{x:m.x,y:(m.y+fy0)/2,py:m.y,c}:null;
+  if(victim&&G.modes.shop){const gain=VAL[victim.t]*2;G.coins[c]+=gain;L(`🪙 ${cname(c)} pockets ${gain} coins.`);}
   G.last={from:[fx0,fy0],to:[m.x,m.y]};G.sel=null;G.insp=null;
   p.idle=-1;
-  if(!victim&&!m.swap)L(`${nm(p)}: ${sq(fx0,fy0)} → ${sq(m.x,m.y)}`);
+  if(!victim&&!m.swap&&!m.castle)L(`${nm(p)}: ${sq(fx0,fy0)} → ${sq(m.x,m.y)}`);
   // burnout
   const s=G.streak[c];if(s.id===p.id)s.n++;else{s.id=p.id;s.n=1;}
   if(s.n>=3&&p.t!=='K'&&G.modes.feelings){s.n=0;addFx(p,'burnout',2,{fresh:true});L(`${nm(p)} moved three times in a row and is <b>Burnt Out</b> 🪫`,'b');}
@@ -521,11 +549,12 @@ function aiMove(){
     const need=G.modes.feelings?2+(1-skill)*2:3;
     if(sus&&sus.score>=need&&rnd()<.25+skill*.5){if(doAccuse(sus.p))return;}
   }
+  if(aiSpecials(c,skill))return;
   const cands=[];
   for(const p of all(c))for(const m of legalMoves(p))cands.push({p,m,s:evalMove(p,m,c,skill)});
   if(!cands.length)return endTurn();
   let best;
-  const kingTake=cands.find(z=>z.m.cap&&G.B[z.m.y][z.m.x].t==='K');
+  const kingTake=null;
   const blunder=Math.pow(1-skill,1.6)*.85;
   if(kingTake&&SET.elo>=150)best=kingTake;
   else if(rnd()<blunder)best=pick(cands);
@@ -535,6 +564,8 @@ function aiMove(){
 // Chaos-aware evaluation: uses the live effect-modified move generator, so frozen, tipsy,
 // rebelling, reversed-gravity and in-love pieces are all evaluated by the rules actually in force.
 function evalMove(p,m,c,skill){
+  if(m.castle)return 3+skill*4;
+  if(m.ep){const s0=10;return s0+rnd();}
   const v=G.B[m.y][m.x];
   if(m.swap)return -1+(hasFx(p,'overpolite')?.5:0);
   let s=0;
@@ -569,11 +600,104 @@ function aiPhrase(c){
   return G.con[c]<=-2?'worry':pref[0];
 }
 
+// ---------- superpowers & shop ----------
+const POWERS=[
+ {id:'teleport',n:'Teleport',i:'⚡',cost:4,d:'Move one of your pieces (not the King) to any empty square.'},
+ {id:'shield',n:'Shield',i:'🛡️',cost:2,d:'One of your pieces cannot be captured for 2 turns.'},
+ {id:'freeze',n:'Freeze Ray',i:'🧊',cost:3,d:'Freeze an enemy piece (not the King) for 2 turns.'},
+ {id:'swap',n:'Body Swap',i:'🔄',cost:2,d:'Two of your pieces trade places.'}
+];
+const SHOP=[
+ {id:'pawn',n:'Recruit Pawn',i:'🐣',cost:3,d:'Place a pawn on an empty square of your two home ranks.'},
+ {id:'knight',n:'Hire a Knight',i:'🐴',cost:8,d:'Place a knight on an empty square of your two home ranks.'},
+ {id:'promo',n:'Field Promotion',i:'🎖️',cost:6,d:'Upgrade one of your pawns to a Bishop.'},
+ {id:'guard',n:'Bodyguard',i:'💂',cost:4,d:'Shield one of your pieces for 2 turns.'},
+ {id:'potion',n:'Mood Potion',i:'🧪',cost:2,d:'+2 mood to one of your pieces (Feelings mode).',feel:1}
+];
+const homeRow=(c,y)=>c==='w'?y>=6:y<=1;
+function startAct(kind,id){
+  if(G.over||G.phase!=='select'||isAI(G.turn))return;
+  const c=G.turn,it=(kind==='power'?POWERS:SHOP).find(z=>z.id===id);
+  if(kind==='power'&&(G.usedPower||G.energy[c]<it.cost))return;
+  if(kind==='buy'&&G.coins[c]<it.cost)return;
+  G.sel=null;G.accuse=false;G.act={kind,id,it,step:0,hint:`${it.i} ${it.n}: ${it.d}`};
+  if(!actTargets().length){L(`No valid target for ${it.n}.`);G.act=null;}
+  render();
+}
+function actTargets(a){
+  a=a||G.act;if(!a)return[];const c=G.turn,r=[];
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){const q=G.B[y][x];let ok=false;
+    switch(a.id){
+      case'teleport':ok=a.step===0?(q&&q.c===c&&q.t!=='K'):(!q);break;
+      case'shield':case'guard':case'potion':ok=q&&q.c===c&&!(a.id!=='potion'&&q.t==='K');break;
+      case'freeze':ok=q&&q.c!==c&&q.t!=='K';break;
+      case'swap':ok=q&&q.c===c&&q.t!=='K'&&(a.step===0||q!==a.first);break;
+      case'pawn':case'knight':ok=!q&&homeRow(c,y);break;
+      case'promo':ok=q&&q.c===c&&q.t==='P';break;
+    }
+    if(ok)r.push([x,y]);}
+  return r;
+}
+function actClick(x,y){
+  const a=G.act;if(!actTargets().some(t=>t[0]===x&&t[1]===y)){G.act=null;render();return;}
+  if((a.id==='teleport'||a.id==='swap')&&a.step===0){a.first=G.B[y][x];a.step=1;a.hint=a.id==='teleport'?'Now pick an empty destination square.':'Now pick the piece to swap with.';render();return;}
+  applyAct(a,x,y);
+}
+function applyAct(a,x,y){
+  const c=G.turn,B=G.B,q=B[y][x],it=a.it;
+  const snapshot=B.map(r=>r.slice()),pos=all().map(p=>[p,p.x,p.y,p.t]);
+  let msg='';
+  switch(a.id){
+    case'teleport':{const p=a.first;B[p.y][p.x]=null;B[y][x]=p;p.x=x;p.y=y;p.moved=true;msg=`⚡ ${nm(p)} teleports to ${sq(x,y)}!`;break;}
+    case'swap':{const p=a.first;B[p.y][p.x]=q;B[y][x]=p;const px=p.x,py=p.y;p.x=x;p.y=y;q.x=px;q.y=py;p.moved=q.moved=true;msg=`🔄 Freaky Friday! ${TN[p.t]} and ${TN[q.t]} swap bodies.`;break;}
+    case'shield':case'guard':addFx(q,'shielded',2,{fresh:true});msg=`${it.i} ${nm(q)} on ${sq(x,y)} is shielded.`;break;
+    case'freeze':addFx(q,'frozen',2,{fresh:false});msg=`🧊 ${nm(q)} on ${sq(x,y)} is frozen solid.`;break;
+    case'pawn':case'knight':{const p=mk(a.id==='pawn'?'P':'N',c,x,y);p.moved=true;msg=`${it.i} ${cname(c)} ${a.id==='pawn'?'recruits a pawn':'hires a knight'} on ${sq(x,y)}.`;break;}
+    case'promo':q.t='B';msg=`🎖️ Field promotion! The pawn on ${sq(x,y)} is now a Bishop.`;break;
+    case'potion':changeMood(q,2);msg=`🧪 ${nm(q)} drinks a mood potion.`;break;
+  }
+  const k=kingOf(c);
+  if(k&&attackedBy(k)&&!['shield','guard','freeze','potion'].includes(a.id)){
+    for(let yy=0;yy<8;yy++)G.B[yy]=snapshot[yy];pos.forEach(([p,px,py,t])=>{p.x=px;p.y=py;p.t=t;});
+    L(`That would leave your King exposed. ${it.n} cancelled.`,'b');G.act=null;render();return false;
+  }
+  if(a.kind==='power'){G.energy[c]-=it.cost;G.usedPower=true;}else G.coins[c]-=it.cost;
+  L(msg,'m');shake(5,.25);flash('rgba(122,92,255,.45)',.35);G.act=null;
+  if(!anyMoves(c)){render();endTurn();return true;}
+  render();return true;
+}
+function specialsPanel(){
+  const c=G.turn,me=!isAI(c)&&!G.over&&G.phase==='select';let h='';
+  if(G.modes.powers)h+=`<div class="card"><h3>⚡ Superpowers <span class="chip">${cname(c)} energy ${G.energy[c]}/6</span></h3><div class="btns">${POWERS.map(p=>`<button class="b vi" data-act="power" data-id="${p.id}" title="${p.d}" ${!me||G.usedPower||G.energy[c]<p.cost?'disabled':''}>${p.i} ${p.n} (${p.cost})</button>`).join('')}</div><small>One power per turn. Doesn't end your turn. +1 energy each turn.</small></div>`;
+  if(G.modes.shop)h+=`<div class="card"><h3>🪙 Shop <span class="chip">${cname(c)} coins ${G.coins[c]}</span></h3><div class="btns">${SHOP.filter(i=>!i.feel||G.modes.feelings).map(i=>`<button class="b ye" data-act="buy" data-id="${i.id}" title="${i.d}" ${!me||G.coins[c]<i.cost?'disabled':''}>${i.i} ${i.n} (${i.cost})</button>`).join('')}</div><small>+1 coin per turn, +2× piece value per capture. Buying doesn't end your turn.</small></div>`;
+  return h;
+}
+// The bot uses powers and the shop too, more cleverly at higher Elo.
+function aiSpecials(c,skill){
+  if(rnd()>.3+skill*.6)return false;
+  const mine=all(c),enemy=all(other(c));
+  const hanging=mine.filter(p=>p.t!=='K'&&!hasFx(p,'shielded')&&enemy.some(e=>legalMoves(e).some(m=>m.cap&&victimOf(e,m)===p))).sort((a,b)=>VAL[b.t]-VAL[a.t])[0];
+  const doIt=(kind,id,x,y,first)=>{const it=(kind==='power'?POWERS:SHOP).find(z=>z.id===id);const a={kind,id,it,first,step:1};const r=applyAct(a,x,y);if(r)L(`🤖 ${cname(c)} used ${it.i} ${it.n}.`);return G.turn!==c||G.over;};
+  if(G.modes.powers&&!G.usedPower){
+    if(hanging&&VAL[hanging.t]>=3&&G.energy[c]>=2){if(doIt('power','shield',hanging.x,hanging.y))return true;}
+    else if(G.energy[c]>=3){const t=enemy.filter(e=>e.t!=='K'&&!hasFx(e,'frozen')).sort((a,b)=>VAL[b.t]-VAL[a.t])[0];if(t&&VAL[t.t]>=5&&rnd()<skill+.2){if(doIt('power','freeze',t.x,t.y))return true;}}
+  }
+  if(G.modes.shop){
+    const empt=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(!G.B[y][x]&&homeRow(c,y))empt.push([x,y]);
+    if(hanging&&VAL[hanging.t]>=5&&G.coins[c]>=4&&!hasFx(hanging,'shielded')){if(doIt('buy','guard',hanging.x,hanging.y))return true;}
+    if(G.coins[c]>=8&&empt.length){const e=pick(empt);if(doIt('buy','knight',e[0],e[1]))return true;}
+    else if(G.coins[c]>=6&&rnd()<.5){const p=mine.find(q=>q.t==='P');if(p&&doIt('buy','promo',p.x,p.y))return true;}
+    else if(G.coins[c]>=3&&empt.length&&rnd()<.3){const e=pick(empt);if(doIt('buy','pawn',e[0],e[1]))return true;}
+  }
+  return false;
+}
+
 // ---------- input ----------
 function onCell(x,y){
   if(G.over||G.phase!=='select'||isAI(G.turn))return;
   const q=G.B[y][x],c=G.turn;
   if(G.accuse){if(q&&q.c===c&&q.t!=='K')doAccuse(q);else{G.accuse=false;render();}return;}
+  if(G.act){actClick(x,y);return;}
   if(G.sel){
     const m=legalMoves(G.sel).find(z=>z.x===x&&z.y===y);
     if(m)return commit(G.sel,m);
@@ -598,8 +722,9 @@ function render(){
     if(G.last&&((G.last.from[0]===x&&G.last.from[1]===y)||(G.last.to[0]===x&&G.last.to[1]===y)))cl.push('last');
     if(danger[x+','+y])cl.push('danger');
     if(G.accuse&&p&&p.c===G.turn&&p.t!=='K')cl.push('acc');
+    if(G.act&&actTargets().some(t=>t[0]===x&&t[1]===y))cl.push('acc');
     h+=`<button class="${cl.join(' ')}" data-x="${x}" data-y="${y}" aria-label="${p?nm(p)+' ':''}${sq(x,y)}">`+
-      (p?`${pieceHTML(p)}<span class="face">${FACE[p.mood]}</span>${p.fx.length?`<span class="fxs">${p.fx.map(f=>FX[f.id].i).join('')}</span>`:''}${p.revealed?'<span class="snake">🐍</span>':''}`:'')+
+      (p?`${pieceHTML(p)}${G.modes.feelings?`<span class="face">${FACE[p.mood]}</span>`:''}${p.fx.length?`<span class="fxs">${p.fx.map(f=>FX[f.id].i).join('')}</span>`:''}${p.revealed?'<span class="snake">🐍</span>':''}`:'')+
       (x===0?`<span class="coord">${8-y}</span>`:y===7?`<span class="coord">${'abcdefgh'[x]}</span>`:'')+`</button>`;
   }
   $('board').innerHTML=h;
@@ -607,7 +732,7 @@ function render(){
   const al=$('alert'),k=kingOf(G.turn);
   if(G.over){al.className='card';al.innerHTML='Game over. Hit <b>New game</b> to run it back.';}
   else if(k&&attackedBy(k)){al.className='card warn';al.innerHTML=`🚨 CHECK! ${cname(G.turn)}'s King is under attack: move it, block, or capture the attacker.`;}
-  else{al.className='card';al.innerHTML=G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Checkmate the King!';}
+  else{al.className='card';al.innerHTML=G.act?`🎯 ${G.act.hint} <button class="b" data-act="cancelact">Cancel</button>`:G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Checkmate the King!';}
   // side
   const nextMut=MUT_EVERY-(G.ply%MUT_EVERY);
   const ip=G.insp||G.sel;
@@ -621,14 +746,16 @@ function render(){
     ${G.modes.betrayal?`<button class="b vi" data-act="accuse" ${G.over||isAI(G.turn)||G.acc[G.turn]<1||G.phase!=='select'?'disabled':''}>🕵️ Accuse a traitor (${G.acc[G.turn]} left)</button>`:''}
     <button class="b" data-act="mode">${G.mode==='ai'?'vs Computer':G.mode==='2p'?'2 Players':'Demo (AI vs AI)'}</button>
     <button class="b" data-act="codex">Codex</button></div></div>`;
-  s+=`<div class="card"><h3>${ip?cname(ip.c)+' '+TN[ip.t]+' · '+sq(ip.x,ip.y):'Pieces have feelings'}</h3>`;
+  s+=`<div class="card"><h3>${ip?cname(ip.c)+' '+TN[ip.t]+' · '+sq(ip.x,ip.y):(G.modes.feelings?'Pieces have feelings':'Inspect a piece')}</h3>`;
   if(ip){
-    s+=`<div>${FACE[ip.mood]} Mood ${ip.mood>0?'+':''}${ip.mood}</div><div class="moodbar">${[-3,-2,-1,0,1,2,3].map(v=>`<i style="background:${v===ip.mood?(v<0?'#ff4d8d':v>0?'#19c3b1':'#ffd23f'):'#eee'}"></i>`).join('')}</div>`;
+    if(G.modes.feelings)s+=`<div>${FACE[ip.mood]} Mood ${ip.mood>0?'+':''}${ip.mood}</div><div class="moodbar">${[-3,-2,-1,0,1,2,3].map(v=>`<i style="background:${v===ip.mood?(v<0?'#ff4d8d':v>0?'#19c3b1':'#ffd23f'):'#eee'}"></i>`).join('')}</div>`;
     if(!ip.fx.length)s+='<small>No status effects. Suspiciously stable.</small>';
     for(const f of ip.fx){const fx=FX[f.id];const mods=modsFor(f.id,ip.t).map(n=>PRE_TXT[n]).filter(Boolean);
       s+=`<div class="fxrow"><b>${fx.i} ${fx.n}</b> <span class="chip">${f.dur} turn${f.dur>1?'s':''}</span><small>${fx.d}</small>${mods.length?`<small>As a ${TN[ip.t]}: ${mods.join(', ')}.</small>`:''}${fx.drift?`<small>${Math.round(fx.drift*100)}% chance a move goes astray.</small>`:''}</div>`;}
-  }else s+='<small>Tap any piece to see its mood and status effects. The little face is its mood; icons at the bottom are its effects. One piece on each side is a secret traitor, and traitors have wild mood swings.</small>';
+  }else if(!G.modes.feelings)s+='<small>Tap any piece to see its status effects.</small>';
+  else s+='<small>Tap any piece to see its mood and status effects. The little face is its mood; icons at the bottom are its effects. One piece on each side is a secret traitor, and traitors have wild mood swings.</small>';
   s+='</div>';
+  s+=specialsPanel();
   s+=`<div class="card"><h3>What’s happening</h3><div class="log">${G.log.map(l=>`<div class="${l.c}">${l.m}</div>`).join('')}</div></div>`;
   $('side').innerHTML=s;
 }
@@ -647,7 +774,7 @@ function showHelp(){
   <li><b>Etiquette:</b> every capture needs a passive-aggressive phrase. Each one hands a status effect to someone nearby. Repeat yourself and your piece gets Cancelled.</li>
   <li><b>Chaos:</b> every ${MUT_EVERY} plies the rules mutate: drunk knights, bishop holidays, pawn uprisings, reversed gravity…</li>
   <li><b>Betrayal:</b> each side has a hidden traitor. Traitors have wilder mood swings and sometimes fumble their moves; at −3 mood they defect. Use <b>Accuse</b> (2 per game) on a suspect. Right: no turn lost, the traitor repents. Wrong: the innocent piece is Cancelled and you lose your turn.</li>
-  <li><b>Conscience:</b> being rude lowers it, being nice raises it. Very low and your pieces mutiny.</li></ul>
+  <li><b>Superpowers:</b> earn 1 energy per turn; spend it on Teleport, Shield, Freeze Ray or Body Swap (one per turn, free action).</li><li><b>Shop:</b> earn coins per turn and per capture; buy pawns, knights, promotions, bodyguards and mood potions.</li><li><b>Castling &amp; en passant</b> work as in real chess (an affected King or Rook can't castle).</li><li><b>Conscience:</b> being rude lowers it, being nice raises it. Very low and your pieces mutiny.</li></ul>
   <div class="btns"><button class="b" data-act="close">Got it</button></div>`);
 }
 function showCodex(){
@@ -690,6 +817,8 @@ document.addEventListener('click',e=>{
     case'help':showHelp();break;
     case'codex':showCodex();break;
     case'close':closeModal();break;
+    case'cancelact':G.act=null;render();break;
+    case'power':case'buy':startAct(a.dataset.act,a.dataset.id);break;
     case'settings':showSettings();break;
     case'applynew':clearTimeout(G.timer);newGame(G.mode);break;
     case'accuse':if(G.phase==='select'&&!isAI(G.turn)){G.accuse=!G.accuse;G.sel=null;render();}break;
