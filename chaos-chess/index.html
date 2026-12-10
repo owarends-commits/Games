@@ -109,7 +109,7 @@ body[data-style="zoo"]{--paper:#f3f7e1;--light:#d9eea0;--dark:#7fb35a}
 </style>
 </head>
 <body>
-<header><h1>Chaos Chess</h1><span>Feelings Edition: capture the King. Mind the moods.</span></header>
+<header><h1>Chaos Chess</h1><span>Feelings Edition: checkmate the King. Mind the moods.</span></header>
 <main>
  <div class="boardwrap"><div class="board" id="board"></div>
   <div class="card" style="margin-top:12px" id="alert"></div></div>
@@ -309,7 +309,7 @@ const RES={
  sleepy:(ms,p)=>neighbours(p,p.c).length?ms:[]
 };
 function modsFor(id,t){const m=FX[id].m;return m[t]||m.all||[];}
-function legalMoves(p){
+function pseudoMoves(p){
   let ms=base(p);
   for(const f of p.fx)for(const n of modsFor(f.id,p.t))if(PRE[n])PRE[n](ms,p);
   const seen=new Set();ms=ms.filter(m=>{const k=m.x+','+m.y;if(seen.has(k))return false;seen.add(k);return true;});
@@ -325,7 +325,19 @@ function attacks(p){
   return r;
 }
 const defended=p=>all(p.c).some(q=>q!==p&&attacks(q).some(a=>a[0]===p.x&&a[1]===p.y));
-function attackedBy(p){return all(other(p.c)).some(e=>legalMoves(e).some(m=>m.cap&&m.x===p.x&&m.y===p.y));}
+// Real check rule: no move may leave your own King capturable.
+function kingSafeAfter(p,m){
+  const B=G.B,fx=p.x,fy=p.y,v=B[m.y][m.x];
+  if(m.swap){B[fy][fx]=v;v.x=fx;v.y=fy;}else B[fy][fx]=null;
+  B[m.y][m.x]=p;p.x=m.x;p.y=m.y;
+  const k=kingOf(p.c),ok=!k||!attackedBy(k);
+  if(m.swap){v.x=m.x;v.y=m.y;}
+  B[m.y][m.x]=v;B[fy][fx]=p;p.x=fx;p.y=fy;return ok;
+}
+// Kings are never captured, only checkmated.
+function legalMoves(p){return pseudoMoves(p).filter(m=>!(m.cap&&G.B[m.y][m.x].t==='K')&&kingSafeAfter(p,m));}
+// Counts threats from temporarily frozen/restricted pieces too, so a King is never left in reach when an effect wears off.
+function attackedBy(p){return all(other(p.c)).some(e=>base(e).concat(pseudoMoves(e)).some(m=>m.cap&&m.x===p.x&&m.y===p.y));}
 function anyMoves(c){return all(c).some(p=>legalMoves(p).length);}
 const kingOf=c=>all(c).find(p=>p.t==='K');
 
@@ -379,6 +391,8 @@ function startTurn(c){
   if(G.con[c]>=4){for(const p of mine)changeMood(p,1);G.con[c]=2;L(`✨ ${cname(c)}'s clean conscience lifts the whole team (+1 mood each).`,'g');}
   // stalemate-by-strike
   if(!anyMoves(c)){
+    const k=kingOf(c);
+    if(k&&attackedBy(k)){G.boomAt=[k.x,k.y];return endGame(other(c),`CHECKMATE! The ${cname(c)} King has nowhere to run and nothing to hide behind.`);}
     G.skips++;L(`🪧 Every ${cname(c)} piece is on strike. Turn skipped.`,'b');
     if(G.skips>=2)return endGame(null,'Both teams are on strike. Draw!');
     return endTurn();
@@ -529,9 +543,9 @@ function evalMove(p,m,c,skill){
   // simulate
   const fx=p.x,fy=p.y;G.B[fy][fx]=null;G.B[m.y][m.x]=p;p.x=m.x;p.y=m.y;
   let worst=0;
-  for(const e of all(other(c)))for(const em of legalMoves(e))if(em.cap){const t=G.B[em.y][em.x];if(t)worst=Math.max(worst,t.t==='K'?1000:VAL[t.t]*(1-driftProb(e)*.8));}
+  for(const e of all(other(c)))for(const em of pseudoMoves(e))if(em.cap){const t=G.B[em.y][em.x];if(t)worst=Math.max(worst,t.t==='K'?1000:VAL[t.t]*(1-driftProb(e)*.8));}
   let threat=0;
-  if(skill>.45)for(const a of all(c))for(const am of legalMoves(a))if(am.cap){const t=G.B[am.y][am.x];if(t)threat=Math.max(threat,t.t==='K'?40:VAL[t.t]);}
+  if(skill>.45)for(const a of all(c))for(const am of pseudoMoves(a))if(am.cap){const t=G.B[am.y][am.x];if(t)threat=Math.max(threat,t.t==='K'?40:VAL[t.t]);}
   let griefFreeze=0;
   if(v&&G.modes.feelings)griefFreeze=all(other(c)).filter(q=>adjacent(q,{x:m.x,y:m.y})).length;
   p.x=fx;p.y=fy;G.B[m.y][m.x]=v;G.B[fy][fx]=p;
@@ -592,8 +606,8 @@ function render(){
   // alert
   const al=$('alert'),k=kingOf(G.turn);
   if(G.over){al.className='card';al.innerHTML='Game over. Hit <b>New game</b> to run it back.';}
-  else if(k&&attackedBy(k)){al.className='card warn';al.innerHTML=`🚨 ${cname(G.turn)}'s King is under attack and, frankly, panicking.`;}
-  else{al.className='card';al.innerHTML=G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Capture the King!';}
+  else if(k&&attackedBy(k)){al.className='card warn';al.innerHTML=`🚨 CHECK! ${cname(G.turn)}'s King is under attack: move it, block, or capture the attacker.`;}
+  else{al.className='card';al.innerHTML=G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Checkmate the King!';}
   // side
   const nextMut=MUT_EVERY-(G.ply%MUT_EVERY);
   const ip=G.insp||G.sel;
@@ -628,7 +642,7 @@ function showPhrases(){
 }
 function showHelp(){
   openModal(`<h2>How to play</h2><ul class="rules">
-  <li><b>Goal:</b> capture the enemy King. Normal chess moves; no checks, no castling, no en passant. A King under attack just flashes red and panics.</li>
+  <li><b>Goal:</b> checkmate the enemy King. Normal chess moves (no castling or en passant). You can never make a move that leaves your King capturable. In check with no escape, block or capture: <b>checkmate</b>.</li>
   <li><b>Feelings:</b> every piece has a mood from −3 to +3 (the little face). Captures, losses, loneliness and love shift moods. Extreme moods trigger status effects that change how that piece type moves. Tap any piece to read its effects.</li>
   <li><b>Etiquette:</b> every capture needs a passive-aggressive phrase. Each one hands a status effect to someone nearby. Repeat yourself and your piece gets Cancelled.</li>
   <li><b>Chaos:</b> every ${MUT_EVERY} plies the rules mutate: drunk knights, bishop holidays, pawn uprisings, reversed gravity…</li>
