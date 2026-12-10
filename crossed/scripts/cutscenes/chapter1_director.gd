@@ -143,6 +143,7 @@ func _ready() -> void:
 		if a.begins_with("stop="): stop_at = a.substr(5)
 		if a.begins_with("louis_life="): _test_life = float(a.substr(11))     # tests: how much he has left
 		if a == "pickups=demo": _pickups_demo = true      # tests: every extra weapon and its ammo, lying around her in free roam
+		if a == "backpack_demo": _backpack_demo = true    # video: a scripted backpack run in free roam, then quit
 		if a == "backpack_test": _backpack_test = true    # tests: run the backpack self-test in free roam, then quit
 	if resume_at != "":
 		start_at = resume_at
@@ -1271,7 +1272,11 @@ func _louis_part() -> void:
 	_bounds_on = true
 	_bounds_walk_only = false
 	stalker.enabled = true
-	if _pickups_demo or _backpack_test: _spawn_demo_pickups()
+	if _pickups_demo or _backpack_test or _backpack_demo: _spawn_demo_pickups()
+	if _backpack_demo:
+		await BackpackDemo.run(self)
+		get_tree().quit()
+		return
 	if _backpack_test:
 		await BackpackTest.run(self)
 		get_tree().quit()
@@ -2388,6 +2393,7 @@ var equipped := ""                 ## the weapon she has ready; "" = the revolve
 var gun_loaded := {}               ## rounds in the guns other than the revolver (the revolver's cylinder is `loaded`)
 var _pickups_demo := false
 var _backpack_test := false
+var _backpack_demo := false
 
 ## The weapon in her hands (what Aim / Fire use and what the Shove key swings), or "".
 func weapon() -> String:
@@ -2649,7 +2655,8 @@ func _refresh_props() -> void:
 		if flashlight and flashlight.visible and not _aiming_prop:
 			_props.append(player.model.attach(_flashlight_mesh(), "hand.L"))
 		return
-	if inv.has("revolver") and w == "revolver":
+	if inv.has("revolver"):
+		if _aiming_prop and w == "revolver":
 			_props.append(player.model.attach(_revolver_mesh(), "hand.R"))
 		else:
 			var g := _revolver_mesh()

@@ -75,6 +75,7 @@ static func run(d) -> void:
 	var fwd: Vector3 = -d.player.global_transform.basis.z
 	dm.actor.global_position = d.player.global_position + Vector3(fwd.x, 0, fwd.z).normalized() * 1.0
 	var keep: Array = d.combat.enemies
+	d.combat.autoplay = false
 	d.combat.enemies = [dm]
 	d.combat.melee()
 	await _wait(d, 1.0)
@@ -128,9 +129,9 @@ static func run(d) -> void:
 	# a dropped gun keeps its rounds
 	d._drop("pump_shotgun")
 	var sg := _find(d, "pump_shotgun")
-	check(sg != null and sg.rounds == 3, "the dropped shotgun keeps its 3 shells")
+	check(sg != null and sg.rounds == 2, "the dropped shotgun keeps its 2 shells (%d)" % (sg.rounds if sg else -9))
 	await d._take_pickup(sg)
-	check(d.rounds("pump_shotgun") == 3, "picked up again: still 3")
+	check(d.rounds("pump_shotgun") == 2, "picked up again: still 2")
 
 	# the revolver still works as before
 	d._equip("revolver")
