@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .lidwrap{position:absolute;left:8px;top:68px;width:304px;height:172px;perspective:900px;perspective-origin:50% 70%;z-index:8}
 .lid{position:absolute;inset:0;transform-origin:50% 2px;transform-style:preserve-3d;transform:rotateX(calc(var(--p,0) * -128deg))}
 .lid .face{position:absolute;inset:0;border-radius:48px 48px 20px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.lid .lf{background:var(--noise),var(--weave),linear-gradient(180deg,#5d644e,#434a37 65%,#363b2c);box-shadow:inset 0 -8px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.1),0 8px 12px rgba(0,0,0,.5)}
+.lid .lf{cursor:grab;touch-action:none;background:var(--noise),var(--weave),linear-gradient(180deg,#5d644e,#434a37 65%,#363b2c);box-shadow:inset 0 -8px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.1),0 8px 12px rgba(0,0,0,.5)}
 .lid .lf::before{content:"";position:absolute;inset:8px;border-radius:40px 40px 14px 14px;border:2px dashed rgba(226,214,170,.2)}
 .lid .lb{cursor:grab;touch-action:none;transform:rotateX(180deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),linear-gradient(#22251c,#121410);box-shadow:inset 0 0 0 2px #0b0c09,inset 0 0 34px rgba(0,0,0,.85)}
 .lid .lb::after{content:"";position:absolute;left:40px;right:40px;top:30px;height:70px;border-radius:6px;border:2px solid rgba(0,0,0,.5);background:rgba(0,0,0,.25)}
@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 .paper.pc{left:176px;top:16px;width:76px;height:66px;background:linear-gradient(90deg,#5b3d27 0 10px,#7a5638 10px);transform:rotate(-2deg)}
 .p3cover{position:absolute;inset:-3px;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(calc(var(--p,0) * -110deg))}
 .p3cover .face{position:absolute;inset:0;border-radius:12px 12px 16px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.p3cover .cf{background:var(--noise),var(--weave),linear-gradient(180deg,#535a45,#3d4333);box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.08),0 5px 8px rgba(0,0,0,.5)}
+.p3cover .cf{cursor:grab;touch-action:none;background:var(--noise),var(--weave),linear-gradient(180deg,#535a45,#3d4333);box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.08),0 5px 8px rgba(0,0,0,.5)}
 .p3cover .cf::before{content:"";position:absolute;inset:6px;border-radius:8px;border:2px dashed rgba(226,214,170,.2)}
 .p3cover .cb{cursor:grab;touch-action:none;transform:rotateY(180deg);background:linear-gradient(#20231a,#121410);box-shadow:inset 0 0 0 2px #0b0c09,inset 0 0 24px rgba(0,0,0,.8)}
 .p3cover .shade{position:absolute;inset:0;border-radius:12px;background:#000;opacity:calc(var(--p,0) * .5);backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .has-new .newdot{display:block;animation:pulse 1.6s ease-in-out infinite}
 
 /* pocket 2: zipper */
-.p2{position:absolute;left:20px;top:378px;width:280px;height:104px;border-radius:14px 14px 28px 28px;background:var(--noise),var(--weave),linear-gradient(180deg,#4f5642,#383d2e 70%,#2f3326);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -10px 16px rgba(0,0,0,.4),0 4px 8px rgba(0,0,0,.45);z-index:4}
+.p2{cursor:grab;touch-action:none;position:absolute;left:20px;top:378px;width:280px;height:104px;border-radius:14px 14px 28px 28px;background:var(--noise),var(--weave),linear-gradient(180deg,#4f5642,#383d2e 70%,#2f3326);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -10px 16px rgba(0,0,0,.4),0 4px 8px rgba(0,0,0,.45);z-index:4}
 .p2::before{content:"";position:absolute;inset:6px;border-radius:10px 10px 22px 22px;border:2px dashed rgba(226,214,170,.15)}
 .p2 .patch{left:96px;top:56px}
 .track{position:absolute;left:14px;right:14px;top:18px;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,#9b978a 0 3px,#2b2a24 3px 5px);box-shadow:0 0 0 2px #1d1f17,inset 0 1px 1px rgba(0,0,0,.6)}
@@ -128,6 +128,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- the panel (pages) ---------- */
 .panelcol{position:relative;min-width:0}
+.pagetop{height:0;border-bottom:2px solid var(--line)}
 .tabs{display:flex;align-items:flex-end;gap:2px;border-bottom:2px solid var(--line);padding:0 6px;position:relative}
 .tab{position:relative;background:transparent;border:1px solid transparent;border-bottom:none;padding:7px 14px 6px;color:var(--dim);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;font-weight:700}
 .tab .k{color:#6a614a;margin-right:6px;font-size:11px}
@@ -201,6 +202,8 @@ button{font:inherit;color:inherit}
 .item{position:absolute;pointer-events:none;z-index:10}
 .item .cell{position:absolute;width:var(--cell);height:var(--cell);pointer-events:auto;cursor:grab;background:color-mix(in srgb,var(--c) 22%,#11130f);border:0 solid color-mix(in srgb,var(--c) 70%,#000)}
 .item .cell.bt{border-top-width:2px}.item .cell.br{border-right-width:2px}.item .cell.bb{border-bottom-width:2px}.item .cell.bl{border-left-width:2px}
+.item.has3d .art,.dview.has3d .dart,.stagebox.has3d .ra,.istage.has3d .iart{opacity:0}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:150}
 .item .art{position:absolute;left:50%;top:50%;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
 .item.dim .art{filter:grayscale(.6) brightness(.6) drop-shadow(0 2px 2px rgba(0,0,0,.7))}
 .item .qty,.item .eq,.item .ld{position:absolute;font-weight:700;pointer-events:none;text-shadow:0 1px 0 #000,0 0 3px #000,0 0 6px #000;font-size:max(11px,calc(var(--cell) * .3))}
@@ -370,7 +373,7 @@ button{font:inherit;color:inherit}
           <div class="shstrap l"></div><div class="shstrap r"></div>
           <div class="handle"></div>
           <div class="body"></div>
-          <div class="cavity"><div class="peek" id="peek"></div></div>
+          <div class="cavity"></div>
           <div class="recv"></div>
           <div class="lidwrap"><div class="lid" id="lid">
             <div class="face lf">
@@ -381,7 +384,7 @@ button{font:inherit;color:inherit}
             <div class="shade"></div>
           </div></div>
           <div class="p3" id="p3">
-            <div class="p3slot"><div class="paper pa"></div><div class="paper pb"></div><div class="paper pc"></div></div>
+            <div class="p3slot"></div>
             <div class="p3cover" id="flap">
               <div class="face cf"><span class="patch">3 · KEEPSAKES</span>
                 <div class="p3tab grab" id="snapTab" tabindex="0" role="button" aria-label="Snap flap: drag left to open Keepsakes, or press Enter"><div class="snap"></div><span class="newdot" id="flapNew">NEW</span></div>
@@ -392,7 +395,7 @@ button{font:inherit;color:inherit}
           </div>
           <div class="p2" id="zip">
             <div class="track"></div>
-            <div class="mouth"><div class="tools"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="mouth"></div>
             <div class="zpull grab" id="zpull" tabindex="0" role="button" aria-label="Zipper: drag right to open the Crafting Kit, or press Enter"></div>
             <span class="patch">2 · KIT</span>
           </div>
@@ -406,12 +409,7 @@ button{font:inherit;color:inherit}
     </section>
 
     <section class="panelcol" id="panel" aria-label="Open pocket">
-      <div class="tabs" role="tablist" aria-label="Pockets">
-        <button class="tab" role="tab" id="tab0" aria-selected="false" aria-controls="pg0" data-p="0"><span class="k">1</span>Supplies</button>
-        <button class="tab" role="tab" id="tab1" aria-selected="false" aria-controls="pg1" data-p="1"><span class="k">2</span>Kit</button>
-        <button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="pg2" data-p="2"><span class="k">3</span>Keepsakes<span class="newdot" id="tabNew"></span></button>
-        <button class="tbtn close" id="closeBtn" title="Close the backpack (Esc)">Close pack</button>
-      </div>
+      <div class="pagetop"></div>
       <div class="bookwrap" id="bookwrap">
         <div class="book closed" id="book">
           <!-- ===== pocket 1 ===== -->
@@ -459,8 +457,7 @@ button{font:inherit;color:inherit}
           <div>
             <h2>THE BACKPACK IS CLOSED</h2>
             <p>Unbuckle the top flap for <b>Supplies</b>, pull the zipper for the <b>Crafting Kit</b>, or swing the snap flap aside for <b>Keepsakes</b>.</p>
-            <p>Once a pocket is open, turn the page by dragging the bar below or the page corner.</p>
-            <div class="hk"><button data-open="0">1 · Supplies</button><button data-open="1">2 · Kit</button><button data-open="2">3 · Keepsakes</button></div>
+            <p>Once a pocket is open, turn the pages to find the other pockets: drag the bar below or a page corner, or use ← →.</p>
           </div>
         </div>
         <div class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Examine item">
@@ -473,12 +470,13 @@ button{font:inherit;color:inherit}
       </div>
       <div class="flipbar off" id="flipbar" aria-hidden="true"><span id="fbL"></span><span class="mid">drag to turn the page</span><span id="fbR"></span></div>
       <div class="msgbar" id="msgbar" role="status" aria-live="polite"><div class="t" id="msgT">Time does not stop here.</div><div class="s" id="msgS">Open a pocket to begin.</div></div>
-      <div class="keys"><span><b>Drag</b> move</span><span><b>R</b> / right-click / wheel: rotate</span><span><b>Double-click</b> rotate in place</span><span><b>1 2 3</b> pockets</span><span><b>← →</b> turn page</span><span><b>Enter</b> pick up / put down</span><span><b>Esc</b> close</span></div>
+      <div class="keys"><span><b>Drag</b> move</span><span><b>R</b> / right-click / wheel: rotate</span><span><b>Double-click</b> rotate in place</span><span><b>Flaps</b> open pockets</span><span><b>← →</b> / drag bar: turn page</span><span><b>Q E</b> turn held/examined item</span><span><b>Enter</b> pick up / put down</span><span><b>Esc</b> close</span></div>
     </section>
   </main>
 </div>
 <button class="rotfab" id="rotFab" aria-label="Rotate the item you're holding">⟳ ROTATE</button>
 
+<script src="vendor/three-gltf.js"></script>
 <script>
 (() => {
 'use strict';
@@ -501,28 +499,34 @@ const CONFIG = {
   revolver: { max: 5 },
   // shape: cells [x,y] of the item at rotation 0. cap: how many stack in one space.
   items: {
-    revolver:        { name: 'Old Revolver', cat: 'weapon', shape: [[0,0],[1,0],[1,1]], img: 'icon_revolver', equip: 'weapon', noDrop: true,
+    revolver:        { name: 'Old Revolver', cat: 'weapon', shape: [[0,0],[1,0]], model: 'revolver', img: 'icon_revolver', equip: 'weapon', noDrop: true,
                        desc: 'Five shots. It has never been fired outside the store.' },
-    ammo:            { name: '.38 Rounds', cat: 'ammo', cap: 18, img: 'icon_ammo', desc: 'Loose .38 cartridges.' },
-    flashlight_dead: { name: 'Flashlight (no batteries)', cat: 'tool', shape: [[0,0],[1,0]], img: 'icon_flashlight', dim: true,
+    ammo:            { name: '.38 Rounds', cat: 'ammo', cap: 18, model: 'ammo', img: 'icon_ammo', desc: 'Loose .38 cartridges.' },
+    flashlight_dead: { name: 'Flashlight (no batteries)', cat: 'tool', shape: [[0,0],[1,0]], model: 'flashlight_dead', img: 'icon_flashlight', dim: true,
                        desc: 'A heavy metal flashlight. Clicks. Nothing.' },
-    flashlight:      { name: 'Flashlight', cat: 'tool', shape: [[0,0],[1,0]], img: 'icon_flashlight', equip: 'light',
+    flashlight:      { name: 'Flashlight', cat: 'tool', shape: [[0,0],[1,0]], model: 'flashlight', img: 'icon_flashlight', equip: 'light',
                        desc: "A heavy metal flashlight. The beam is yellow and doesn't reach far." },
-    batteries:       { name: 'D Batteries', cat: 'component', img: 'icon_batteries', desc: 'Two D batteries. A full charge for the flashlight.' },
-    battery_half:    { name: 'Battery (half charge)', cat: 'component', img: 'icon_battery', desc: "From Louis's coat pocket. Half a charge, maybe." },
-    medicine:        { name: 'Pills', cat: 'health', cap: 3, img: 'icon_medicine', use: { heal: 1, msg: 'She dry-swallows two of the pills.' },
+    batteries:       { name: 'D Batteries', cat: 'component', model: 'batteries', img: 'icon_batteries', desc: 'Two D batteries. A full charge for the flashlight.' },
+    battery_half:    { name: 'Battery (half charge)', cat: 'component', model: 'battery_half', img: 'icon_battery', desc: "From Louis's coat pocket. Half a charge, maybe." },
+    medicine:        { name: 'Pills', cat: 'health', cap: 3, model: 'medicine', img: 'icon_medicine', use: { heal: 1, msg: 'She dry-swallows two of the pills.' },
                        desc: 'An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)' },
     dish_rag:        { name: 'Dish Rag', cat: 'component', cap: 3, drawn: 'rag', desc: 'A dish rag from the kitchen.' },
     alcohol:         { name: 'Rubbing Alcohol', cat: 'component', shape: [[0,0],[0,1]], drawn: 'alcohol',
                        desc: 'Half a bottle. Stings like hell. Combine with a rag to make a bandage.' },
     bandage:         { name: 'Bandage', cat: 'health', cap: 3, drawn: 'bandage', use: { heal: 2, msg: 'She ties the bandage off tight.' },
                        desc: 'A rag soaked in rubbing alcohol. Moves Caution back to Fine.' },
-    house_keys:      { name: 'House keys', cat: 'key', img: 'icon_house_keys', noDrop: true, desc: 'Front door and back door. The brass one sticks.' },
-    truck_keys:      { name: 'Truck keys', cat: 'key', img: 'icon_truck_keys', noDrop: true, desc: "A ring of keys on a red fob, from Louis's safe." },
-    lockbox_code:    { name: 'Lockbox code: 6-1-2', cat: 'puzzle', img: 'icon_lockbox_code', noDrop: true,
+    house_keys:      { name: 'House keys', cat: 'key', model: 'house_keys', img: 'icon_house_keys', noDrop: true, desc: 'Front door and back door. The brass one sticks.' },
+    truck_keys:      { name: 'Truck keys', cat: 'key', model: 'truck_keys', img: 'icon_truck_keys', noDrop: true, desc: "A ring of keys on a red fob, from Louis's safe." },
+    lockbox_code:    { name: 'Lockbox code: 6-1-2', cat: 'puzzle', model: 'note_folded', img: 'icon_lockbox_code', noDrop: true,
                        desc: "Addie's birthday, June 12: circled on the kitchen calendar in her crayon." },
-    safe_code:       { name: "Louis's safe: 3-1-6", cat: 'puzzle', img: 'icon_safe_code', noDrop: true,
+    safe_code:       { name: "Louis's safe: 3-1-6", cat: 'puzzle', model: 'note_torn', img: 'icon_safe_code', noDrop: true,
                        desc: 'John 3:16. "Rose\'s verse keeps them." (Louis\'s journal, third page.)' },
+    // v2 weapons: in the model catalogue but not placed in the game yet, so names and lines are placeholders
+    kitchen_knife:   { name: 'Kitchen Knife', cat: 'weapon', shape: [[0,0],[1,0],[2,0]], model: 'kitchen_knife', img: 'prev_kitchen_knife', equip: 'weapon', desc: 'An eight-inch kitchen knife. Better than nothing.' },
+    hatchet:         { name: 'Hatchet', cat: 'weapon', shape: [[0,0],[1,0],[2,0]], model: 'hatchet', img: 'prev_hatchet', equip: 'weapon', desc: 'A camp hatchet from the woodpile.' },
+    crowbar:         { name: 'Crowbar', cat: 'weapon', shape: [[0,0],[1,0],[2,0],[3,0]], model: 'crowbar', img: 'prev_crowbar', equip: 'weapon', desc: 'A two-foot wrecking bar. The red paint is mostly gone.' },
+    pump_shotgun:    { name: 'Pump Shotgun', cat: 'weapon', shape: [[0,0],[1,0],[2,0],[3,0],[4,0]], model: 'pump_shotgun', img: 'prev_pump_shotgun', equip: 'weapon', desc: 'A 12-gauge pump. Worn walnut and blued steel.' },
+    flare_gun:       { name: 'Flare Gun', cat: 'weapon', shape: [[0,0],[1,0]], model: 'flare_gun', img: 'prev_flare_gun', equip: 'weapon', desc: 'An orange signal pistol and one red flare.' },
   },
   start: [ ['revolver', 1, { loaded: 3 }], ['ammo', 9], ['flashlight_dead', 1], ['battery_half', 1], ['medicine', 2], ['dish_rag', 2], ['alcohol', 1], ['house_keys', 1] ],
   recipes: [
@@ -568,7 +572,7 @@ const CONFIG = {
       back: 'Me and Louis fixing up his porch after that storm, all those years back. A branch took out the post and half the rail.\n\nHe wouldn\'t let me pay for the lumber, so I paid him in coffee. He still says I owe him.' },
     { id: 'step_photo', kind: 'photo', title: 'Photo: "Step fixed!"', img: 'photo_louis_addie',
       back: 'Louis and Addie, the day they fixed my porch step. She wouldn\'t put that hammer down for a week.\n\nOn the border, in his handwriting: "Step fixed! Head carpenter: Addie."' },
-    { id: 'rosary', kind: 'artifact', title: "Louis's Rosary", img: 'icon_rosary',
+    { id: 'rosary', kind: 'artifact', title: "Louis's Rosary", img: 'icon_rosary', model: 'rosary',
       text: 'Worn smooth. A paper tag: "Rose\'s. For keeping."\n\nTucked behind the toilet tank like it was hidden in a hurry.' },
     { id: 'roses_ring', kind: 'treasure', title: "Rose's Wedding Band", img: 'icon_roses_ring', value: 1800,
       text: 'Gold, worn thin, a small garnet. Inside: "L. & R. Forever." On the chain Louis wore it on, snapped.' },
@@ -576,7 +580,7 @@ const CONFIG = {
   archiveStart: ['journal', 'calendar', 'broadcast', 'photo_birthday', 'photo_school', 'photo_lake', 'fridge'],
   bench: [
     ['ammo', 6, '.38 Rounds ×6'], ['medicine', 1, 'Pills'], ['dish_rag', 1, 'Dish Rag'], ['alcohol', 1, 'Rubbing Alcohol'],
-    ['batteries', 1, 'D Batteries'], ['truck_keys', 1, 'Truck keys'], ['lockbox_code', 1, 'Lockbox code'], ['safe_code', 1, 'Safe code'],
+    ['batteries', 1, 'D Batteries'], ['kitchen_knife', 1, 'Kitchen Knife'], ['hatchet', 1, 'Hatchet'], ['crowbar', 1, 'Crowbar'], ['pump_shotgun', 1, 'Pump Shotgun'], ['flare_gun', 1, 'Flare Gun'], ['truck_keys', 1, 'Truck keys'], ['lockbox_code', 1, 'Lockbox code'], ['safe_code', 1, 'Safe code'],
   ],
 };
 
@@ -591,6 +595,113 @@ const COLS = CONFIG.grid.cols, ROWS = CONFIG.grid.rows;
 const art = id => D[id].drawn ? DRAWN[D[id].drawn] : IMG[D[id].img];
 const cap = id => D[id].cap || 1;
 const CAT = { weapon: 'Weapon', ammo: 'Ammo', tool: 'Tool', component: 'Crafting part', health: 'Recovery', key: 'Key', puzzle: 'Puzzle item' };
+
+/* ===================================================================== 3D item models
+   One WebGL canvas over the page draws every model into the box of the element that
+   asks for it (data-m3 = model key, data-m3id = its turning state, data-rot = quarter turns,
+   data-pose = grid | spin | free). No element gets its own WebGL context. */
+const M3 = (() => {
+  if (!window.THREE || !window.GLTFLoader) return null;
+  const T = window.THREE;
+  const canvas = document.createElement('canvas'); canvas.id = 'gl'; canvas.setAttribute('aria-hidden', 'true');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return null; }
+  document.body.appendChild(canvas);
+  renderer.outputColorSpace = T.SRGBColorSpace; renderer.setClearColor(0x000000, 0); renderer.autoClear = false;
+  const scene = new T.Scene();
+  scene.add(new T.HemisphereLight(0xf0e6cc, 0x202018, 1.9));
+  const key = new T.DirectionalLight(0xfff0d2, 2.4); key.position.set(-2, 3, 4); scene.add(key);
+  const rim = new T.DirectionalLight(0x8fb0d0, .9); rim.position.set(3, -1, -2); scene.add(rim);
+  const roll = new T.Group(), tilt = new T.Group(); roll.add(tilt); scene.add(roll);
+  const cam = new T.OrthographicCamera(-1, 1, 1, -1, -20, 20); cam.position.set(0, 0, 10);
+  const loader = new window.GLTFLoader(), models = {}, st = new Map();
+  function load(k) {
+    if (models[k]) return models[k];
+    const m = models[k] = { ready: false, failed: false };
+    loader.load('models/' + k + '.gltf.json', g => {
+      const o = g.scene;
+      o.traverse(n => { if (n.isMesh) (Array.isArray(n.material) ? n.material : [n.material]).forEach(mt => { if (mt && mt.map) { mt.map.magFilter = T.NearestFilter; mt.map.needsUpdate = true; } }); });
+      const b = new T.Box3().setFromObject(o), c = b.getCenter(new T.Vector3()), sz = b.getSize(new T.Vector3());
+      o.position.sub(c);
+      const base = new T.Group(); base.add(o);
+      if (sz.y < sz.z * .6) base.rotation.x = Math.PI / 2;           // flat paper and books: look at the face
+      if (sz.x < Math.max(sz.y, sz.z) * .75 && sz.y > sz.x) base.rotation.z = Math.PI / 2; // upright things lie along the grid
+      base.updateMatrixWorld(true);
+      m.size = new T.Box3().setFromObject(base).getSize(new T.Vector3());
+      m.obj = base; m.ready = true;
+    }, undefined, () => { m.failed = true; console.warn('model missing, using its icon:', k); });
+    return m;
+  }
+  const POSE = { grid: [.32, -.42], spin: [.28, 0], free: [.2, -.5] };
+  function S(id, pose) {
+    let s = st.get(id);
+    if (!s) { const p = POSE[pose] || POSE.grid; s = { roll: null, rollT: 0, pitch: p[0], yaw: p[1], pitchT: p[0], yawT: p[1], basePitch: p[0], baseYaw: p[1], swayX: 0, swayY: 0, free: pose !== 'grid' }; st.set(id, s); }
+    return s;
+  }
+  const isHidden = el => !el.isConnected || el.closest('[inert]') || el.closest('.book.closed') || (el.offsetParent === null && getComputedStyle(el).position !== 'fixed');
+  let last = performance.now();
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const W = innerWidth, H = innerHeight, pr = Math.min(2, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(W * pr) || canvas.height !== Math.round(H * pr)) { renderer.setPixelRatio(pr); renderer.setSize(W, H, false); }
+    renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
+    const inspecting = !!document.querySelector('.inspect.show');
+    const pagesBusy = Book.busy();
+    const els = [...document.querySelectorAll('[data-m3]')].sort((a, b) => (a.classList.contains('carrying') ? 1 : 0) - (b.classList.contains('carrying') ? 1 : 0));
+    for (const el of els) {
+      const m = load(el.dataset.m3);
+      if (!m.ready) continue;
+      if (!el.classList.contains('has3d')) el.classList.add('has3d');
+      const onPage = el.closest('.page');
+      if (onPage && (pagesBusy || inspecting)) continue;
+      if (isHidden(el)) continue;
+      const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > H) continue;
+      let cx0 = Math.max(0, r.left), cy0 = Math.max(0, r.top), cx1 = Math.min(W, r.right), cy1 = Math.min(H, r.bottom);
+      if (onPage) { const b = $('#bookwrap').getBoundingClientRect(); cx0 = Math.max(cx0, b.left); cy0 = Math.max(cy0, b.top); cx1 = Math.min(cx1, b.right); cy1 = Math.min(cy1, b.bottom); }
+      if (cx1 - cx0 < 1 || cy1 - cy0 < 1) continue;
+      const pose = el.dataset.pose || 'grid', s = S(el.dataset.m3id || el.dataset.m3, pose);
+      // quarter turns: follow the grid's rotation by the short way round
+      const want = +(el.dataset.rot || 0);
+      if (s.roll === null) { s.roll = s.rollT = want; }
+      else { let d = (((want - s.rollT) % 4) + 4) % 4; if (d > 2) d -= 4; s.rollT += d; }
+      const k = reduced() ? 1 : 1 - Math.exp(-dt * 14);
+      s.roll += (s.rollT - s.roll) * k;
+      if (pose === 'spin' && !reduced()) s.yawT += dt * .6;
+      if (!s.free) { s.yawT = s.baseYaw; s.pitchT = s.basePitch; }
+      s.yaw += (s.yawT - s.yaw) * k; s.pitch += (s.pitchT - s.pitch) * k;
+      s.swayX *= Math.exp(-dt * 7); s.swayY *= Math.exp(-dt * 7);
+      roll.rotation.set(0, 0, -s.roll * Math.PI / 2 + s.swayX * .25);
+      tilt.rotation.set(s.pitch + s.swayY * .3, s.yaw + s.swayX, 0);
+      tilt.add(m.obj);
+      // fit: size of the model seen at this roll angle, inside the element's box
+      const a = s.roll * Math.PI / 2, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
+      const sx = m.size.x, sy = Math.max(m.size.y, m.size.z * .55);
+      const w = ca * sx + sa * sy, h = sa * sx + ca * sy, asp = r.width / r.height;
+      const pad = pose === 'grid' ? .86 : .72;
+      const halfH = Math.max(h / 2, w / 2 / asp) / pad, halfW = halfH * asp;
+      cam.left = -halfW; cam.right = halfW; cam.top = halfH; cam.bottom = -halfH; cam.updateProjectionMatrix();
+      renderer.setViewport(r.left, H - r.bottom, r.width, r.height);
+      renderer.setScissor(cx0, H - cy1, cx1 - cx0, cy1 - cy0);
+      renderer.clearDepth(); renderer.render(scene, cam);
+      tilt.remove(m.obj);
+    }
+  }
+  requestAnimationFrame(frame);
+  return {
+    has: k => !!(models[k] && models[k].ready),
+    reset(id) { st.delete(id); },
+    turn(id, dyaw, dpitch, snap) { const s = st.get(id); if (!s) return; s.free = true; s.yawT += dyaw; s.pitchT = clamp(s.pitchT + dpitch, -1.4, 1.4); if (snap && reduced()) { s.yaw = s.yawT; s.pitch = s.pitchT; } },
+    sway(id, dx, dy) { const s = st.get(id); if (!s || reduced()) return; s.swayX = clamp(s.swayX + dx * .012, -.6, .6); s.swayY = clamp(s.swayY + dy * .012, -.5, .5); },
+    freeDrag(zone, id) {
+      let on = false;
+      zone.style.cursor = 'grab'; zone.style.touchAction = 'none';
+      zone.addEventListener('pointerdown', e => { on = true; try { zone.setPointerCapture(e.pointerId); } catch (_) {} });
+      zone.addEventListener('pointermove', e => { if (on) this.turn(id, e.movementX * .012, e.movementY * .012); });
+      const end = () => { on = false; }; zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+    },
+  };
+})();
 
 /* ===================================================================== sound (made on the fly, no files) */
 const Sfx = (() => {
@@ -727,7 +838,7 @@ function step(t) {
 let packScale = 1;
 function stopIdle() { $('#pack').classList.remove('idle'); }
 /** Makes a handle draggable along one axis. dir: +1 if moving right/down opens it, -1 if left/up. range: design px for a full open. */
-function bindHandle(i, handle, axis, dir, range) {
+function bindHandle(i, handle, axis, dir, range, keyEl) {
   handle.addEventListener('pointerdown', e => {
     if (e.button > 0) return;
     e.preventDefault(); e.stopPropagation(); Sfx.ensure(); stopIdle();
@@ -753,6 +864,7 @@ function bindHandle(i, handle, axis, dir, range) {
       let open;
       if (!moved) open = state.pocket !== i;
       else if (c.vel > 1.4) open = true; else if (c.vel < -1.4) open = false; else open = c.v > .42;
+      try { if (moved && navigator.vibrate) navigator.vibrate(open ? 12 : 8); } catch (_) {}
       if (open) { if (!moved && i !== 1) Sfx.flap(); setPocket(i, { fromPack: true }); }
       else if (state.pocket === i) setPocket(null);
       else { c.target = 0; }
@@ -760,13 +872,13 @@ function bindHandle(i, handle, axis, dir, range) {
     };
     handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
   });
-  handle.addEventListener('keydown', e => {
+  (keyEl || handle).addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); Sfx.ensure(); stopIdle(); if (state.pocket === i) setPocket(null); else { if (i !== 1) Sfx.flap(); setPocket(i); } }
   });
 }
-bindHandle(0, $('#strap'), 'y', -1, 120);
-bindHandle(1, $('#zpull'), 'x', 1, 238);
-bindHandle(2, $('#snapTab'), 'x', -1, 150);
+bindHandle(0, $('.lid .lf'), 'y', -1, 120, $('#strap'));
+bindHandle(1, $('#zip'), 'x', 1, 238, $('#zpull'));
+bindHandle(2, $('.p3cover .cf'), 'x', -1, 150, $('#snapTab'));
 // once open, the inside of each flap is what you can reach: drag it back to close
 bindHandle(0, $('#lidBack'), 'y', -1, 120);
 bindHandle(2, $('#flapBack'), 'x', -1, 150);
@@ -775,7 +887,8 @@ bindHandle(2, $('#flapBack'), 'x', -1, 150);
 const pages = [$('#pg0'), $('#pg1'), $('#pg2')], N = 3;
 const NAMES = ['Supplies', 'Crafting Kit', 'Keepsakes'];
 const Book = {
-  idx: null, ang: [0, 0, 0], tw: [null, null, null],
+  idx: null, ang: [0, 0, 0], tw: [null, null, null], dragging: false,
+  busy() { return this.dragging || this.tw.some(Boolean); },
   set(p, a) { this.ang[p] = a; const el = pages[p]; el.style.setProperty('--a', a.toFixed(2) + 'deg'); el.style.setProperty('--shade', (Math.min(1, Math.abs(a) / 100) * .75).toFixed(3)); },
   cancel(p) { if (this.tw[p]) { cancelAnimationFrame(this.tw[p].raf); this.tw[p] = null; } },
   layout() {
@@ -833,7 +946,7 @@ function bindFlip(el) {
     const i = Book.idx, start = e.clientX, W = Math.max(180, Math.min(380, $('#book').clientWidth * .55));
     let dir = 0, prog = 0, tPrev = performance.now(), vel = 0, lastProg = 0;
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
-    Book.cancel(i); if (i > 0) Book.cancel(i - 1);
+    Book.dragging = true; Book.cancel(i); if (i > 0) Book.cancel(i - 1);
     const mv = ev => {
       const dx = ev.clientX - start;
       if (dx < 0) {
@@ -848,6 +961,7 @@ function bindFlip(el) {
     };
     const up = () => {
       el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+      Book.dragging = false;
       const go = prog > .33 || (prog > .08 && vel > 2.5);
       if (dir === 1 && i < N - 1 && go) { Book.idx = i + 1; Book.tween(i, -180, 140 + 360 * (1 - prog)); Book.layout(); setPocket(i + 1); }
       else if (dir === -1 && i > 0 && go) { Book.idx = i - 1; Book.tween(i - 1, 0, 140 + 360 * (1 - prog)); Book.layout(); setPocket(i - 1); }
@@ -869,8 +983,7 @@ function setPocket(i, opts = {}) {
   closeInspect();
   state.pocket = i;
   Book.show(i);
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(+t.dataset.p === i)));
-  if (i === null) { msg('Time does not stop here.', 'The backpack is closed.'); $('#packHint').innerHTML = '<b>Drag</b> the buckle up, the zipper across, or the snap flap aside.'; return; }
+    if (i === null) { msg('Time does not stop here.', 'The backpack is closed.'); $('#packHint').innerHTML = '<b>Drag</b> the buckle up, the zipper across, or the snap flap aside.'; return; }
   const hints = ['Supplies: drag items to move them. Drop one on a matching stack to merge.', 'Crafting Kit: lay parts on the mat, then Combine.', 'Keepsakes: everything you find is kept here. There is no limit.'];
   msg(NAMES[i], hints[i]);
   $('#packHint').innerHTML = ['<b>Top flap</b> open.', '<b>Front pocket</b> unzipped.', '<b>Snap flap</b> open.'][i] + ' Close it the same way, or press Esc.';
@@ -879,10 +992,7 @@ function setPocket(i, opts = {}) {
   if (i === 0) renderGrid();
   if (opts.fromPack && mobile.matches) setTimeout(() => $('#panel').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }), 380);
 }
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { Sfx.ensure(); stopIdle(); const p = +t.dataset.p; if (p !== 1 && state.pocket !== p) Sfx.flap(); setPocket(p); }));
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { Sfx.ensure(); stopIdle(); const p = +b.dataset.open; if (p !== 1) Sfx.flap(); setPocket(p); }));
-$('#closeBtn').addEventListener('click', () => { Sfx.ensure(); setPocket(null); });
-function setNew(on) { $('#p3').classList.toggle('has-new', on); $('#tab2').classList.toggle('has-new', on); }
+function setNew(on) { $('#p3').classList.toggle('has-new', on);  }
 
 /* ===================================================================== pocket 1: grid rendering */
 const gridEl = $('#grid');
@@ -890,6 +1000,7 @@ function itemEl(it, rot, carrying) {
   const d = D[it.id], { cells, w, h } = shape(it.id, rot), base = shape(it.id, 0), set = new Set(cells.map(c => c.join(',')));
   const e = document.createElement('div');
   e.className = `item cat-${d.cat}` + (it.uid === state.sel ? ' sel' : '') + (carrying ? ' carrying' : '') + (d.dim ? ' dim' : '');
+  if (d.model) { e.dataset.m3 = d.model; e.dataset.m3id = 'g' + it.uid; e.dataset.rot = rot & 3; e.dataset.pose = 'grid'; }
   e.dataset.uid = it.uid; e.tabIndex = carrying ? -1 : 0; e.setAttribute('role', 'button');
   e.setAttribute('aria-label', d.name + (cap(it.id) > 1 ? `, ${it.qty} of ${cap(it.id)}` : ''));
   e.style.cssText = `left:calc(var(--cell) * ${it.x});top:calc(var(--cell) * ${it.y});width:calc(var(--cell) * ${w});height:calc(var(--cell) * ${h})`;
@@ -926,15 +1037,7 @@ function updateCapacity() {
   $('#capBar').classList.toggle('warn', pct >= .75 && pct < 1); $('#capBar').classList.toggle('full', pct >= 1);
   $('#lidCap').textContent = `${used}/${tot}`;
 }
-function renderPeek() {
-  const pk = $('#peek'); pk.style.gridTemplateColumns = `repeat(${COLS}, 16px)`;
-  const g = occ(state.items); let h = '';
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    const it = g[y][x]; if (y >= usableRows()) h += '<i class="lk"></i>';
-    else h += it ? `<i class="f cat-${D[it.id].cat}" style="background:var(--c)"></i>` : '<i></i>';
-  }
-  pk.innerHTML = h;
-}
+function renderPeek() {}
 function renderCond() {
   const c = CONFIG.condition; $('#condTxt').textContent = c.names[state.cond]; $('#cond').style.setProperty('--cc', c.colors[state.cond]);
 }
@@ -968,12 +1071,12 @@ function renderDetail() {
     ['drop', state.dropArm === it.uid ? 'Drop? press again' : 'Drop', !d.noDrop],
   ];
   box.innerHTML = `<div class="dh">INSPECT</div>
-    <div class="dview" id="dview"><span class="dart" style="background-image:url('${art(it.id)}')${d.dim ? ';filter:grayscale(.6) brightness(.65)' : ''}"></span><span class="ring"></span></div>
+    <div class="dview" id="dview"${d.model ? ` data-m3="${d.model}" data-m3id="d" data-pose="spin"` : ''}><span class="dart" style="background-image:url('${art(it.id)}')${d.dim ? ';filter:grayscale(.6) brightness(.65)' : ''}"></span><span class="ring"></span></div>
     <h3 class="dname">${esc(d.name)}</h3><div class="dmeta">${esc(meta.join(' · '))}</div>
     <p class="ddesc">${esc(d.desc)}${d.noDrop ? ' <span style="color:var(--dim)">(Key items can\'t be dropped.)</span>' : ''}</p>
     <ul class="acts">${acts.map(([k, label, on]) => `<li><button data-act="${k}" ${on ? '' : 'disabled'} class="${k === 'drop' && state.dropArm === it.uid ? 'arm' : ''}">${label}</button></li>`).join('')}</ul>`;
   box.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { Sfx.ensure(); doAction(b.dataset.act, it); }));
-  tiltable($('#dview'), $('#dview .dart'), 28);
+  if (!(d.model && M3)) tiltable($('#dview'), $('#dview .dart'), 28);
 }
 function tiltable(zone, target, amt) {
   if (!zone || reduced()) return;
@@ -1035,7 +1138,7 @@ function rotateInPlace(it) {
   for (const [ox, oy] of offs) if (fits(g, it.id, nr, it.x + ox, it.y + oy)) {
     const before = itemNode(it.uid)?.getBoundingClientRect();
     it.rot = nr; it.x += ox; it.y += oy; Sfx.turn(); renderGrid();
-    const el = itemNode(it.uid); if (el && before && !reduced()) el.animate([{ transform: 'rotate(-90deg) scale(.9)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    const el = itemNode(it.uid); if (el && before && !reduced() && !(M3 && D[it.id].model)) el.animate([{ transform: 'rotate(-90deg) scale(.9)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
     setGridMsg('Turned.', 'place'); return;
   }
   Sfx.reject(); shakeItem(it.uid); msg('No room to turn it here.', 'Move something out of the way first.', true);
@@ -1075,6 +1178,7 @@ function startCarry(it, mode) {
 function cellPx() { return gridEl.getBoundingClientRect().width / COLS; }
 function pointerToCarry(e) {
   const r = gridEl.getBoundingClientRect(), cp = r.width / COLS, c = state.carry, { w, h } = shape(c.inst.id, c.rot);
+  if (M3 && c.px != null) M3.sway('g' + c.inst.uid, (e.clientX - r.left) - c.px, (e.clientY - r.top) - c.py);
   c.px = e.clientX - r.left; c.py = e.clientY - r.top;
   c.tx = Math.round((c.px - w * cp / 2) / cp); c.ty = Math.round((c.py - h * cp / 2) / cp);
   c.outside = c.px < -cp * .7 || c.py < -cp * .7 || c.px > r.width + cp * .7 || c.py > r.height + cp * .7;
@@ -1136,7 +1240,7 @@ function rotateCarry() {
   if (c.mode === 'key') { const { w, h } = shape(c.inst.id, c.rot); c.tx = clamp(c.tx, 0, COLS - w); c.ty = clamp(c.ty, 0, ROWS - h); }
   else if (c.px != null) { const cp = cellPx(), { w, h } = shape(c.inst.id, c.rot); c.tx = Math.round((c.px - w * cp / 2) / cp); c.ty = Math.round((c.py - h * cp / 2) / cp); }
   positionCarry();
-  if (!reduced()) ne.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
+  if (!reduced() && !(M3 && D[c.inst.id].model)) ne.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
 }
 function finishCarry(movedUid, oldRect, settle) {
   $('#rotFab').classList.remove('show');
@@ -1192,6 +1296,7 @@ function openInspect(it) {
   $('#iart').style.backgroundImage = `url('${art(it.id)}')`; $('#iart').style.filter = d.dim ? 'grayscale(.6) brightness(.65) drop-shadow(0 12px 12px #000)' : '';
   $('#iname').textContent = d.name; $('#idesc').textContent = d.desc;
   $('#iart').style.setProperty('--ry', '0deg'); $('#iart').style.setProperty('--rx', '0deg');
+  const stg = $('#istage'); if (d.model) { stg.dataset.m3 = d.model; stg.dataset.m3id = 'x'; stg.dataset.pose = 'free'; M3 && M3.reset('x'); } else { delete stg.dataset.m3; stg.classList.remove('has3d'); }
   $('#inspect').classList.add('show'); $('#iclose').focus(); Sfx.pick();
 }
 function closeInspect() { if (!inspectOpen) return; inspectOpen = false; $('#inspect').classList.remove('show'); itemNode(state.sel)?.focus({ preventScroll: true }); }
@@ -1200,7 +1305,7 @@ $('#inspect').addEventListener('click', e => { if (e.target.id === 'inspect') cl
 (() => {
   const st = $('#istage'), a = $('#iart'); let drag = null, ry = 0, rx = 0;
   st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry, rx }; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
-  st.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .8; rx = clamp(drag.rx - (e.clientY - drag.y) * .5, -50, 50); a.style.setProperty('--ry', ry + 'deg'); a.style.setProperty('--rx', rx + 'deg'); });
+  st.addEventListener('pointermove', e => { if (!drag) return; if (M3 && st.dataset.m3) { M3.turn('x', e.movementX * .012, e.movementY * .012); return; } ry = drag.ry + (e.clientX - drag.x) * .8; rx = clamp(drag.rx - (e.clientY - drag.y) * .5, -50, 50); a.style.setProperty('--ry', ry + 'deg'); a.style.setProperty('--rx', rx + 'deg'); });
   const end = () => { drag = null; }; st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
 })();
 
@@ -1306,8 +1411,8 @@ function renderViewer() {
     const ph = $('#photo'); const flip = () => { ph.classList.toggle('flipped'); Sfx.page(); };
     ph.addEventListener('click', flip); ph.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   } else {
-    v.innerHTML = `<div class="relic"><div class="stagebox" id="relicStage"><div class="ra" style="background-image:url('${IMG[a.img]}')"></div></div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.value ? `<div class="val">TREASURE · worth about $${a.value.toLocaleString('en-US')} to the right buyer</div>` : '<div class="val" style="color:var(--dim)">ARTIFACT · kept, not sold</div>'}</div>`;
-    tiltable($('#relicStage'), $('#relicStage .ra'), 34);
+    v.innerHTML = `<div class="relic"><div class="stagebox" id="relicStage"${a.model ? ` data-m3="${a.model}" data-m3id="r" data-pose="free"` : ''}><div class="ra" style="background-image:url('${IMG[a.img]}')"></div></div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.value ? `<div class="val">TREASURE · worth about $${a.value.toLocaleString('en-US')} to the right buyer</div>` : '<div class="val" style="color:var(--dim)">ARTIFACT · kept, not sold</div>'}</div>`;
+    if (a.model && M3) M3.freeDrag($('#relicStage'), 'r'); else tiltable($('#relicStage'), $('#relicStage .ra'), 34);
   }
 }
 function turnNote(d) {
@@ -1364,6 +1469,10 @@ function spatial(dx, dy) {
 }
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea, select')) return;
+  if (M3 && (e.key === 'q' || e.key === 'e' || e.key === 'Q' || e.key === 'E')) {
+    const id = inspectOpen ? 'x' : (state.carry ? 'g' + state.carry.inst.uid : 'd');
+    M3.turn(id, (e.key.toLowerCase() === 'q' ? -1 : 1) * Math.PI / 8, 0, true); e.preventDefault(); return;
+  }
   if (inspectOpen) { if (e.key === 'Escape') { e.preventDefault(); closeInspect(); } return; }
   const c = state.carry;
   if (c) {
@@ -1384,7 +1493,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rotateInPlace(byUid(+onItem.dataset.uid)); return; }
   }
   if (e.target.closest && e.target.closest('button, [role="button"]') && (e.key === 'Enter' || e.key === ' ')) return;
-  if (['1', '2', '3'].includes(e.key)) { Sfx.ensure(); stopIdle(); const p = +e.key - 1; if (p !== 1 && state.pocket !== p) Sfx.flap(); setPocket(p); return; }
   if (e.key === 'Escape' && state.pocket !== null) { setPocket(null); return; }
   if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && state.pocket !== null) {
     const np = state.pocket + (e.key === 'ArrowRight' ? 1 : -1);

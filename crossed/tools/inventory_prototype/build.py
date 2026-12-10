@@ -1,8 +1,10 @@
 """Builds the backpack inventory prototype page.
 
-Reads template.html, embeds the game's own item icons, photos and document
-images (from assets/textures) as data URIs, and writes index.html: one file
-that opens in any browser with no other files.
+Reads template.html, embeds the game's item icons, photos and document images
+(from assets/textures) as data URIs, and writes index.html. The page also loads
+vendor/three-gltf.js (three.js 0.160 + GLTFLoader, bundled) and models/*.glb
+(copies of the v2 item models, assets/meshes/items_v2 on the items-v2 branch),
+so serve or publish the whole folder.
 
     python3 tools/inventory_prototype/build.py
 """
@@ -56,10 +58,28 @@ def keyed_icon(path: Path) -> Image.Image:
     return im.crop(im.getbbox() or (0, 0, im.width, im.height))
 
 
+def glb_to_json(src: Path, dst: Path) -> None:
+    """GLB -> glTF JSON with the binary buffer embedded (the artifact host serves .json, not .glb)."""
+    import struct
+    b = src.read_bytes()
+    jlen = struct.unpack("<I", b[12:16])[0]
+    gltf = json.loads(b[20:20 + jlen])
+    off = 20 + jlen
+    blen = struct.unpack("<I", b[off:off + 4])[0]
+    binary = b[off + 8:off + 8 + blen]
+    gltf["buffers"][0]["uri"] = "data:application/octet-stream;base64," + base64.b64encode(binary).decode()
+    dst.write_text(json.dumps(gltf, separators=(",", ":")), encoding="utf-8")
+
+
 def main() -> None:
+    for glb in sorted((HERE / "models").glob("*.glb")):
+        glb_to_json(glb, glb.with_suffix(".gltf.json"))
     assets = {}
     for name in ICONS:
         assets["icon_" + name] = data_uri(keyed_icon(DOCS / f"item_{name}.png"))
+    # icons for the v2 weapons (used only if a model fails to load): their catalogue renders
+    for path in sorted((HERE / "previews").glob("*.png")):
+        assets["prev_" + path.stem] = data_uri(keyed_icon(path))
     for name, path in PICTURES.items():
         assets[name] = data_uri(Image.open(path).convert("RGB"))
     html = (HERE / "template.html").read_text(encoding="utf-8")
