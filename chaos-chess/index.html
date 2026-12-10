@@ -29,6 +29,20 @@ main{display:flex;gap:18px;padding:10px 18px 30px;flex-wrap:wrap;align-items:fle
 .cell.orb{animation:glow 1s infinite alternate;z-index:1}
 .cell.orb::before{content:'✨';position:absolute;inset:0;display:grid;place-items:center;font-size:5cqw}
 @keyframes glow{from{background:#ffe066;box-shadow:inset 0 0 12px #fff,0 0 10px #ffd23f}to{background:#fff27a;box-shadow:inset 0 0 26px #fff,0 0 28px #ffd23f}}
+.cell.target{box-shadow:inset 0 0 0 100px #ff2d2d66}
+.cell.pend{background-image:repeating-linear-gradient(45deg,#ff2d2d55 0 6px,transparent 6px 12px)}
+.cell.lifted .pc{opacity:.2}
+.board{touch-action:none}
+#fxl{position:absolute;inset:0;pointer-events:none;z-index:5;container-type:inline-size}
+.spr{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font-size:8cqw;line-height:1}
+.spr .pc{position:static}
+.spr.big{width:25%;height:25%;font-size:14cqw}.spr.big .pc{font-size:18cqw}
+.spr.huge{width:25%;height:25%;font-size:20cqw}
+.spr.giant{width:37.5%;height:37.5%}.spr.giant .pc{font-size:34cqw}
+.spr .rifle{position:absolute;right:-20%;top:40%;font-size:10cqw;transform:scaleX(-1) rotate(-20deg)}
+.spr.beam{height:6px;width:0;background:linear-gradient(90deg,#fff,#ffe066,#ff4d8d);box-shadow:0 0 18px #ffd23f,0 0 4px #fff;transform-origin:0 50%;border-radius:4px;margin-top:-3px}
+.ghost{position:fixed;pointer-events:none;z-index:40;container-type:inline-size;opacity:0;filter:drop-shadow(0 8px 6px #0006)}
+.ghost.on{opacity:1}.ghost .pc{transform:scale(1.15)}
 .cell.danger{animation:pulse .9s infinite}
 .cell.acc{box-shadow:inset 0 0 0 100px #7a5cff55;animation:wob .5s infinite alternate}
 @keyframes pulse{50%{box-shadow:inset 0 0 0 100px #ff2d2d88}}
@@ -114,7 +128,7 @@ body[data-style="zoo"]{--paper:#f3f7e1;--light:#d9eea0;--dark:#7fb35a}
 <body>
 <header><h1>Chaos Chess</h1><span>Feelings Edition: checkmate the King. Mind the moods.</span></header>
 <main>
- <div class="boardwrap"><div class="board" id="board"></div>
+ <div class="boardwrap"><div style="position:relative"><div class="board" id="board"></div><div id="fxl"></div></div>
   <div class="card" style="margin-top:12px" id="alert"></div></div>
  <div class="side" id="side"></div>
 </main>
@@ -142,7 +156,7 @@ const STYLES=[
  {id:'ocean',n:'Ocean Tokens',set:'letters',sw:['#bfe6fb','#3f8fc4']},
  {id:'zoo',n:'Royal Zoo',set:'zoo',sw:['#d9eea0','#7fb35a']}
 ];
-const MODE_INFO={feelings:['💗 Feelings','Moods & status effects'],etiquette:['🌸 Etiquette','Passive-aggressive capture phrases'],chaos:['🎲 Chaos','Rule mutation every 5 plies'],betrayal:['🐍 Betrayal','Hidden traitor on each side'],powers:['✨ Superpowers','Glowing squares grant permanent powers'],shop:['🪙 Shop','Earn coins, buy reinforcements']};
+const MODE_INFO={feelings:['💗 Feelings','Moods & status effects'],etiquette:['🌸 Etiquette','Passive-aggressive capture phrases'],chaos:['🎲 Chaos','Rule mutation every 5 plies'],betrayal:['🐍 Betrayal','Hidden traitor on each side'],powers:['✨ Superpowers','Glowing squares grant permanent powers'],shop:['🪙 Shop','Spend Chesscoin on board-wrecking attacks']};
 const SET={modes:{feelings:true,etiquette:true,chaos:true,betrayal:true,powers:true,shop:true},elo:1200,style:'classic',fx:true};
 try{const sv=JSON.parse(localStorage.getItem('chaosChessSet')||'{}');const dm={...SET.modes};Object.assign(SET,sv);SET.modes={...dm,...(sv.modes||{})};}catch(e){}
 function saveSet(){try{localStorage.setItem('chaosChessSet',JSON.stringify(SET));}catch(e){}}
@@ -389,7 +403,7 @@ const kingOf=c=>all(c).find(p=>p.t==='K');
 function newGame(mode){
   G={mode,modes:{...SET.modes},B:Array.from({length:8},()=>Array(8).fill(null)),turn:'w',ply:0,over:false,winner:null,sel:null,insp:null,phase:'select',log:[],nextId:1,
      gravity:false,mut:null,lastMut:null,last:null,streak:{w:{id:0,n:0},b:{id:0,n:0}},con:{w:0,b:0},acc:{w:2,b:2},lastPhrase:{w:null,b:null},
-     extraUsed:false,accuse:false,pending:null,skips:0,timer:null,banner:'',ep:null,energy:{w:0,b:0},orb:null,nextOrb:4+Math.floor(Math.random()*5),coins:{w:0,b:0},act:null,usedPower:false};
+     extraUsed:false,accuse:false,pending:null,skips:0,timer:null,banner:'',ep:null,energy:{w:0,b:0},strikes:[],animCells:null,orb:null,nextOrb:4+Math.floor(Math.random()*5),coins:{w:0,b:0},act:null,usedPower:false};
   const back=['R','N','B','Q','K','B','N','R'];
   for(let x=0;x<8;x++){mk(back[x],'b',x,0);mk('P','b',x,1);mk('P','w',x,6);mk(back[x],'w',x,7);}
   if(G.modes.betrayal){for(const c of['w','b'])pick(all(c).filter(p=>p.t!=='K')).traitor=true;
@@ -403,6 +417,7 @@ function newGame(mode){
 function startTurn(c){
   if(G.over)return;
   G.turn=c;G.sel=null;G.insp=null;G.phase='select';G.accuse=false;
+  if(G.strikes&&G.strikes.some(s=>G.ply>=s.fireAt)){fireStrikes(c,()=>{if(!G.over)startTurn(c);});return;}
   if(G.ply>=MAX_PLY){return endGame(null,'The pieces got bored and went home. Draw.');}
   if(G.modes.chaos&&G.ply>0&&G.ply%MUT_EVERY===0)runMutation();
   const mine=all(c);
@@ -443,7 +458,6 @@ function startTurn(c){
   if(G.con[c]<=-4){const v=pick(mine.filter(p=>p.t!=='K'));addFx(v,'mutinous',3,{fresh:false});G.con[c]=-3;L(`🏴 ${cname(c)}'s conscience is awful. ${nm(v)} on ${sq(v.x,v.y)} goes rogue.`,'b');}
   if(G.con[c]>=4){const bad=['anxious','grieving','seething','gaslit','tipsy','hungover','cancelled','flustered','mutinous','burnout'];for(const p of mine){p.fx=p.fx.filter(f=>!bad.includes(f.id));changeMood(p,1);}G.con[c]=2;L(`✨ ${cname(c)}'s clean conscience wipes every bad status off the team.`,'g');}
   G.usedPower=false;G.act=null;
-  if(G.modes.shop)G.coins[c]+=1;
   // stalemate-by-strike
   if(!anyMoves(c)){
     const k=kingOf(c);
@@ -508,7 +522,7 @@ function execMove(p,m,phrase){
   if(m.castle){const r=B[m.y][m.castle.rx];B[m.y][m.castle.rx]=null;B[m.y][m.castle.nx]=r;r.x=m.castle.nx;r.moved=true;L(`🏰 ${cname(c)} castles ${m.castle.rx===7?'kingside':'queenside'}. The Rook grumbles about the commute.`,'m');}
   p.moved=true;if(m.swap)B[fy0][fx0].moved=true;
   G.ep=(p.t==='P'&&Math.abs(m.y-fy0)===2&&m.x===fx0&&!m.swap)?{x:m.x,y:(m.y+fy0)/2,py:m.y,c}:null;
-  if(victim&&G.modes.shop){const gain=VAL[victim.t]*2;G.coins[c]+=gain;L(`🪙 ${cname(c)} pockets ${gain} coins.`);}
+  if(victim&&G.modes.shop){const gain=COIN[victim.t];G.coins[c]+=gain;L(`🪙 ${cname(c)} earns ${gain} Chesscoin.`);}
   G.last={from:[fx0,fy0],to:[m.x,m.y]};G.sel=null;G.insp=null;
   if(G.orb&&p.x===G.orb.x&&p.y===G.orb.y)claimOrb(p);
   p.idle=-1;
@@ -645,93 +659,194 @@ function claimOrb(p){
   L(`🌟 ${nm(p)} gains a superpower: <b>${FX[id].i} ${FX[id].n}</b>. ${FX[id].d.replace('Superpower: ','')}`,'g');
   shake(8,.4);flash('rgba(255,210,63,.75)',.6);
 }
-// ---------- shop ----------
-const POWERS=[
- {id:'teleport',n:'Teleport',i:'⚡',cost:4,d:'Move one of your pieces (not the King) to any empty square.'},
- {id:'shield',n:'Shield',i:'🛡️',cost:2,d:'One of your pieces cannot be captured for 2 turns.'},
- {id:'freeze',n:'Freeze Ray',i:'🧊',cost:3,d:'Freeze an enemy piece (not the King) for 2 turns.'},
- {id:'swap',n:'Body Swap',i:'🔄',cost:2,d:'Two of your pieces trade places.'}
-];
+// ---------- shop: Chesscoin attack items ----------
+const COIN={P:1,N:3,B:3,R:5,Q:8,K:0};
 const SHOP=[
- {id:'pawn',n:'Recruit Pawn',i:'🐣',cost:3,d:'Place a pawn on an empty square of your two home ranks.'},
- {id:'knight',n:'Hire a Knight',i:'🐴',cost:8,d:'Place a knight on an empty square of your two home ranks.'},
- {id:'promo',n:'Field Promotion',i:'🎖️',cost:6,d:'Upgrade one of your pawns to a Bishop.'},
- {id:'guard',n:'Bodyguard',i:'💂',cost:4,d:'Shield one of your pieces for 2 turns.'},
- {id:'potion',n:'Mood Potion',i:'🧪',cost:2,d:'+2 mood to one of your pieces (Feelings mode).',feel:1}
+ {id:'stampede',n:'Pawn Stampede',i:'🐏',cost:5,d:'Pick a column. A herd of pawns hops down it and flattens 2 random pieces there, yours included (never a King).',hint:'Click any square to pick its column. Click again (or Confirm) to unleash the stampede.'},
+ {id:'cavalry',n:'Cavalry Charge',i:'🐎',cost:7,d:'Pick a row. Knights gallop across it and trample 3 random pieces there, yours included (never a King).',hint:'Click any square to pick its row. Click again (or Confirm) to charge.'},
+ {id:'snipe',n:'Bishop Snipe',i:'🎯',cost:6,d:'Mark a whole diagonal. Each player gets one more move, then a Bishop with a very large rifle evaporates every piece on it (never a King).',hint:'Click a square to aim along a diagonal. Click the same square to flip diagonals. Confirm to place.'},
+ {id:'cannon',n:'Castle Cannon',i:'🏰',cost:8,d:'Mark a 2×2 area. Each player gets one more move, then a Rook-tower lobs a cannonball that blows up everything there (never a King).',hint:'Click the top-left square of the 2×2 target. Click again (or Confirm) to place.'},
+ {id:'stomp',n:'Queen Stomp',i:'👠',cost:10,d:'A giant Queen lands on a plus-shaped 5-square area and flattens every piece in it, from either side (never a King).',hint:'Click the centre square of the stomp. Click again (or Confirm) to call in the Queen.'}
 ];
-const homeRow=(c,y)=>c==='w'?y>=6:y<=1;
-function startAct(kind,id){
-  if(G.over||G.phase!=='select'||isAI(G.turn))return;
-  const c=G.turn,it=(kind==='power'?POWERS:SHOP).find(z=>z.id===id);
-  if(kind==='power'&&(G.usedPower||G.energy[c]<it.cost))return;
-  if(kind==='buy'&&G.coins[c]<it.cost)return;
-  G.sel=null;G.accuse=false;G.act={kind,id,it,step:0,hint:`${it.i} ${it.n}: ${it.d}`};
-  if(!actTargets().length){L(`No valid target for ${it.n}.`);G.act=null;}
-  render();
-}
-function actTargets(a){
-  a=a||G.act;if(!a)return[];const c=G.turn,r=[];
-  for(let y=0;y<8;y++)for(let x=0;x<8;x++){const q=G.B[y][x];let ok=false;
-    switch(a.id){
-      case'teleport':ok=a.step===0?(q&&q.c===c&&q.t!=='K'):(!q);break;
-      case'shield':case'guard':case'potion':ok=q&&q.c===c&&!(a.id!=='potion'&&q.t==='K');break;
-      case'freeze':ok=q&&q.c!==c&&q.t!=='K';break;
-      case'swap':ok=q&&q.c===c&&q.t!=='K'&&(a.step===0||q!==a.first);break;
-      case'pawn':case'knight':ok=!q&&homeRow(c,y)&&!(G.orb&&G.orb.x===x&&G.orb.y===y);break;
-      case'promo':ok=q&&q.c===c&&q.t==='P';break;
-    }
-    if(ok)r.push([x,y]);}
+const DELAYED={snipe:1,cannon:1};
+function shopCells(id,ax,ay,dir){
+  const r=[];
+  if(id==='stampede')for(let y=0;y<8;y++)r.push([ax,y]);
+  if(id==='cavalry')for(let x=0;x<8;x++)r.push([x,ay]);
+  if(id==='snipe'){let x=ax,y=ay;while(inb(x-1,y-dir)){x--;y-=dir;}while(inb(x,y)){r.push([x,y]);x++;y+=dir;}}
+  if(id==='cannon'){const x0=Math.min(ax,6),y0=Math.min(ay,6);r.push([x0,y0],[x0+1,y0],[x0,y0+1],[x0+1,y0+1]);}
+  if(id==='stomp')[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(inb(ax+dx,ay+dy))r.push([ax+dx,ay+dy]);});
   return r;
 }
+const piecesIn=cells=>cells.map(([x,y])=>G.B[y][x]).filter(p=>p&&p.t!=='K');
+function victimsFor(id,cells){
+  const ps=piecesIn(cells);
+  if(id==='stampede')return shuffle(ps).slice(0,2);
+  if(id==='cavalry')return shuffle(ps).slice(0,3);
+  return ps;
+}
+function shopBlocked(c){const k=kingOf(c);return k&&attackedBy(k);}
+function startAct(kind,id){
+  if(G.over||G.phase!=='select'||isAI(G.turn))return;
+  const it=SHOP.find(z=>z.id===id);if(!it||G.coins[G.turn]<it.cost)return;
+  if(shopBlocked(G.turn)){L('You’re in check. Deal with your King before going shopping.','b');render();return;}
+  G.sel=null;G.accuse=false;G.act={id,it,cells:null,ax:null,ay:null,dir:1,hint:`${it.i} ${it.n}: ${it.hint}`};render();
+}
 function actClick(x,y){
-  const a=G.act;if(!actTargets().some(t=>t[0]===x&&t[1]===y)){G.act=null;render();return;}
-  if((a.id==='teleport'||a.id==='swap')&&a.step===0){a.first=G.B[y][x];a.step=1;a.hint=a.id==='teleport'?'Now pick an empty destination square.':'Now pick the piece to swap with.';render();return;}
-  applyAct(a,x,y);
+  const a=G.act;
+  if(a.cells&&a.ax===x&&a.ay===y){if(a.id==='snipe'){a.dir=-a.dir;a.cells=shopCells('snipe',x,y,a.dir);render();return;}return confirmAct();}
+  a.ax=x;a.ay=y;a.cells=shopCells(a.id,x,y,a.dir);render();
 }
-function applyAct(a,x,y){
-  const c=G.turn,B=G.B,q=B[y][x],it=a.it;
-  const snapshot=B.map(r=>r.slice()),pos=all().map(p=>[p,p.x,p.y,p.t]);
-  let msg='';
-  switch(a.id){
-    case'teleport':{const p=a.first;B[p.y][p.x]=null;B[y][x]=p;p.x=x;p.y=y;p.moved=true;msg=`⚡ ${nm(p)} teleports to ${sq(x,y)}!`;break;}
-    case'swap':{const p=a.first;B[p.y][p.x]=q;B[y][x]=p;const px=p.x,py=p.y;p.x=x;p.y=y;q.x=px;q.y=py;p.moved=q.moved=true;msg=`🔄 Freaky Friday! ${TN[p.t]} and ${TN[q.t]} swap bodies.`;break;}
-    case'shield':case'guard':addFx(q,'shielded',2,{fresh:true});msg=`${it.i} ${nm(q)} on ${sq(x,y)} is shielded.`;break;
-    case'freeze':addFx(q,'frozen',2,{fresh:false});msg=`🧊 ${nm(q)} on ${sq(x,y)} is frozen solid.`;break;
-    case'pawn':case'knight':{const p=mk(a.id==='pawn'?'P':'N',c,x,y);p.moved=true;msg=`${it.i} ${cname(c)} ${a.id==='pawn'?'recruits a pawn':'hires a knight'} on ${sq(x,y)}.`;break;}
-    case'promo':q.t='B';msg=`🎖️ Field promotion! The pawn on ${sq(x,y)} is now a Bishop.`;break;
-    case'potion':changeMood(q,2);msg=`🧪 ${nm(q)} drinks a mood potion.`;break;
-  }
-  const k=kingOf(c);
-  if(k&&attackedBy(k)&&!['shield','guard','freeze','potion'].includes(a.id)){
-    for(let yy=0;yy<8;yy++)G.B[yy]=snapshot[yy];pos.forEach(([p,px,py,t])=>{p.x=px;p.y=py;p.t=t;});
-    L(`That would leave your King exposed. ${it.n} cancelled.`,'b');G.act=null;render();return false;
-  }
-  if(a.kind==='power'){G.energy[c]-=it.cost;G.usedPower=true;}else G.coins[c]-=it.cost;
-  L(msg,'m');shake(5,.25);flash('rgba(122,92,255,.45)',.35);G.act=null;
-  if(!anyMoves(c)){render();endTurn();return true;}
-  render();return true;
+function confirmAct(){
+  const a=G.act;if(!a||!a.cells)return;
+  buyItem(G.turn,a.id,a.cells);
 }
+function buyItem(c,id,cells){
+  const it=SHOP.find(z=>z.id===id);
+  G.coins[c]-=it.cost;G.act=null;G.sel=null;G.insp=null;
+  if(DELAYED[id]){
+    G.strikes.push({id,cells,owner:c,fireAt:G.ply+3});
+    L(`${it.i} ${cname(c)} buys a <b>${it.n}</b>. The target is marked… one move each, then it fires.`,'b');
+    flash('rgba(255,40,40,.35)',.4);
+    return endTurn();
+  }
+  L(`${it.i} ${cname(c)} buys a <b>${it.n}</b>!`,'b');
+  const vic=victimsFor(id,cells);
+  G.phase='anim';G.animCells=cells;render();
+  playAnim(id,cells,vic,c,()=>{destroy(vic,it);G.animCells=null;G.phase='select';render();endTurn();});
+}
+function destroy(vic,it){
+  for(const p of vic){if(G.B[p.y][p.x]!==p)continue;G.B[p.y][p.x]=null;}
+  L(vic.length?`${it.i} Destroyed: ${vic.map(p=>`${nm(p)} (${sq(p.x,p.y)})`).join(', ')}.`:`${it.i} …and it hits nothing but air. Awkward.`,'b');
+  if(vic.length){shake(10+vic.length*3,.45);flash('rgba(255,255,255,.6)',.4);}
+}
+function fireStrikes(c,done){
+  const due=G.strikes.filter(s=>G.ply>=s.fireAt);
+  G.strikes=G.strikes.filter(s=>G.ply<s.fireAt);
+  let i=0;
+  const next=()=>{
+    if(i>=due.length)return done();
+    const s=due[i++],it=SHOP.find(z=>z.id===s.id),vic=victimsFor(s.id,s.cells);
+    L(`${it.i} ${cname(s.owner)}'s <b>${it.n}</b> fires!`,'b');
+    G.phase='anim';G.animCells=s.cells;render();
+    playAnim(s.id,s.cells,vic,s.owner,()=>{destroy(vic,it);G.animCells=null;G.phase='select';render();next();});
+  };
+  next();
+}
+// ---------- animations ----------
+function sprite(html,cls,style){const d=document.createElement('div');d.className='spr '+(cls||'');d.innerHTML=html;Object.assign(d.style,style||{});$('fxl').appendChild(d);return d;}
+const pct=v=>(v*12.5)+'%';
+function puffs(vic,glyph){vic.forEach(p=>{const s=sprite(glyph||'💥','',{left:pct(p.x),top:pct(p.y)});s.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>s.remove();});}
+function playAnim(id,cells,vic,owner,done){
+  if(!SET.fx||AI_DELAY===0){return done();}
+  const W=owner==='w',ghost=W?'w':'b';
+  if(id==='stampede'||id==='cavalry'){
+    const n=id==='stampede'?6:4,g=id==='stampede'?GL.P:GL.N,col=id==='stampede';
+    const [ax,ay]=cells[0];
+    for(let i=0;i<n;i++){
+      const s=sprite(`<span class="pc ${ghost}">${g}︎</span>`,'',{left:col?pct(ax):'-12.5%',top:col?'-12.5%':pct(ay)});
+      const kf=[];for(let k=0;k<=10;k++){const t=k/10,hop=(k%2?-30:0);kf.push({transform:col?`translate(0,${t*900}%) translateY(${hop}%)`:`translate(${t*900}%,0) translateY(${hop}%)`});}
+      s.animate(kf,{duration:1500,delay:i*120,easing:'linear',fill:'forwards'}).onfinish=()=>s.remove();
+    }
+    setTimeout(()=>puffs(vic),900);setTimeout(done,1500+n*120);
+    return;
+  }
+  if(id==='snipe'){
+    const [x0,y0]=cells[0],[x1,y1]=cells[cells.length-1];
+    const b=sprite(`<span class="pc ${ghost}">${GL.B}︎</span><span class="rifle">🔫</span>`,'big',{left:pct(x0-1.2),top:pct(y0-1.2)});
+    b.animate([{transform:'scale(0) rotate(-30deg)'},{transform:'scale(1.4) rotate(0)'}],{duration:500,fill:'forwards',easing:'cubic-bezier(.3,1.6,.6,1)'});
+    setTimeout(()=>{
+      const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy)*12.5+20;
+      const beam=sprite('','beam',{left:pct(x0+.5),top:pct(y0+.5),width:len+'%',transform:`rotate(${Math.atan2(dy,dx)}rad)`});
+      flash('rgba(255,255,255,.9)',.3);shake(14,.3);
+      beam.animate([{opacity:1},{opacity:0}],{duration:700}).onfinish=()=>beam.remove();
+      vic.forEach(p=>{const s=sprite('✨','',{left:pct(p.x),top:pct(p.y)});s.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-60%) scale(1.5)',opacity:0}],{duration:900}).onfinish=()=>s.remove();});
+      const cell=document.querySelectorAll('.cell');vic.forEach(p=>{const el=cell[p.y*8+p.x];el&&el.animate([{filter:'none',opacity:1},{filter:'blur(6px) brightness(3)',opacity:.2}],{duration:800,fill:'forwards'});});
+    },1100);
+    setTimeout(()=>{b.animate([{opacity:1},{opacity:0}],{duration:300}).onfinish=()=>b.remove();},1700);
+    setTimeout(done,2000);
+    return;
+  }
+  if(id==='cannon'){
+    const [x0,y0]=cells[0],tx=x0+.5,ty=y0+.5,sy=W?7.2:-.6;
+    const r=sprite('🏰','big',{left:pct(-1.3),top:pct(sy-.5)});
+    r.animate([{transform:'scale(0)'},{transform:'scale(1.3)'}],{duration:400,fill:'forwards'});
+    const ball=sprite('⚫','',{left:pct(-.5),top:pct(sy)});
+    ball.animate([{transform:'translate(0,0)'},{transform:`translate(${(tx+.5)*50}%,${(ty-sy)*50-250}%)`},{transform:`translate(${(tx+.5)*100}%,${(ty-sy)*100}%)`}],{duration:900,delay:500,fill:'forwards',easing:'ease-in'}).onfinish=()=>{ball.remove();const e=sprite('💥','huge',{left:pct(x0),top:pct(y0)});e.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(2.4)',opacity:0}],{duration:700}).onfinish=()=>e.remove();shake(18,.5);flash('rgba(255,140,0,.6)',.5);puffs(vic,'🔥');};
+    setTimeout(()=>{r.animate([{opacity:1},{opacity:0}],{duration:300}).onfinish=()=>r.remove();},1700);
+    setTimeout(done,2100);
+    return;
+  }
+  if(id==='stomp'){
+    const [cx,cy]=cells[0];
+    const q=sprite(`<span class="pc ${ghost}">${GL.Q}︎</span>`,'giant',{left:pct(cx-1),top:pct(cy-2)});
+    q.animate([{transform:'translateY(-260%) scale(1.6)',opacity:.6},{transform:'translateY(0) scale(1)',opacity:1}],{duration:550,easing:'cubic-bezier(.6,0,1,1)',fill:'forwards'}).onfinish=()=>{
+      shake(26,.6);flash('rgba(255,255,255,.8)',.5);puffs(vic,'💨');cells.forEach(([x,y])=>{const d=sprite('💨','',{left:pct(x),top:pct(y)});d.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(1.8)',opacity:0}],{duration:700}).onfinish=()=>d.remove();});
+      setTimeout(()=>{q.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(20%) scale(1.05,.9)'},{transform:'translateY(-320%) scale(1.3)',opacity:0}],{duration:700,easing:'ease-out',fill:'forwards'}).onfinish=()=>q.remove();},450);
+    };
+    setTimeout(done,1800);
+    return;
+  }
+  done();
+}
+// ---------- side panels ----------
 function specialsPanel(){
   const c=G.turn,me=!isAI(c)&&!G.over&&G.phase==='select';let h='';
   if(G.modes.powers)h+=`<div class="card"><h3>✨ Superpowers</h3><small>${G.orb?`A square is glowing on <b>${sq(G.orb.x,G.orb.y)}</b>. Step on it to gain a random permanent superpower!`:`Next glowing square in ${Math.max(0,G.nextOrb-G.ply)} ply.`}</small></div>`;
-  if(G.modes.shop)h+=`<div class="card"><h3>🪙 Shop <span class="chip">${cname(c)} coins ${G.coins[c]}</span></h3><div class="btns">${SHOP.filter(i=>!i.feel||G.modes.feelings).map(i=>`<button class="b ye" data-act="buy" data-id="${i.id}" title="${i.d}" ${!me||G.coins[c]<i.cost?'disabled':''}>${i.i} ${i.n} (${i.cost})</button>`).join('')}</div><small>+1 coin per turn, +2× piece value per capture. Buying doesn't end your turn.</small></div>`;
+  if(G.modes.shop){const chk=me&&shopBlocked(c);
+    h+=`<div class="card"><h3>🪙 Shop <span class="chip">${cname(c)}: ${G.coins[c]} Chesscoin</span> <span class="chip" style="background:#ddd">${cname(other(c))}: ${G.coins[other(c)]}</span></h3><div class="btns">${SHOP.map(i=>`<button class="b ye" data-act="buy" data-id="${i.id}" title="${i.d}" ${!me||chk||G.coins[c]<i.cost?'disabled':''}>${i.i} ${i.n} (${i.cost})</button>`).join('')}</div>
+    <small>Captures pay Chesscoin: pawn 1, bishop/knight 3, rook 5, queen 8. Using an item is your move for the turn.${chk?' <b>Not while in check.</b>':''} Hover an item for details.</small>
+    ${G.strikes.length?`<div style="margin-top:6px">${G.strikes.map(s=>{const it=SHOP.find(z=>z.id===s.id);return `<span class="chip" style="background:#ff9a9a">${it.i} ${cname(s.owner)}'s ${it.n}: fires in ${Math.max(0,s.fireAt-G.ply)} ply</span>`;}).join(' ')}</div>`:''}</div>`;}
   return h;
 }
-// The bot uses powers and the shop too, more cleverly at higher Elo.
+// ---------- bot shopping: expected-value targeting ----------
 function aiSpecials(c,skill){
-  if(rnd()>.3+skill*.6)return false;
-  const mine=all(c),enemy=all(other(c));
-  const hanging=mine.filter(p=>p.t!=='K'&&!hasFx(p,'shielded')&&enemy.some(e=>legalMoves(e).some(m=>m.cap&&victimOf(e,m)===p))).sort((a,b)=>VAL[b.t]-VAL[a.t])[0];
-  const doIt=(kind,id,x,y,first)=>{const it=(kind==='power'?POWERS:SHOP).find(z=>z.id===id);const a={kind,id,it,first,step:1};const r=applyAct(a,x,y);if(r)L(`🤖 ${cname(c)} used ${it.i} ${it.n}.`);return G.turn!==c||G.over;};
-  if(G.modes.shop){
-    const empt=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(!G.B[y][x]&&homeRow(c,y))empt.push([x,y]);
-    if(hanging&&VAL[hanging.t]>=5&&G.coins[c]>=4&&!hasFx(hanging,'shielded')){if(doIt('buy','guard',hanging.x,hanging.y))return true;}
-    if(G.coins[c]>=8&&empt.length){const e=pick(empt);if(doIt('buy','knight',e[0],e[1]))return true;}
-    else if(G.coins[c]>=6&&rnd()<.5){const p=mine.find(q=>q.t==='P');if(p&&doIt('buy','promo',p.x,p.y))return true;}
-    else if(G.coins[c]>=3&&empt.length&&rnd()<.3){const e=pick(empt);if(doIt('buy','pawn',e[0],e[1]))return true;}
+  if(!G.modes.shop||shopBlocked(c))return false;
+  const val=p=>(p.c===c?-1:1)*VAL[p.t];
+  let best=null;
+  for(const it of SHOP){
+    if(G.coins[c]<it.cost)continue;
+    const tries=[];
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+      if(it.id==='snipe'){tries.push([x,y,1],[x,y,-1]);}
+      else tries.push([x,y,1]);
+    }
+    for(const[x,y,dir]of tries){
+      const cells=shopCells(it.id,x,y,dir),ps=piecesIn(cells);if(!ps.length)continue;
+      const sum=ps.reduce((a,p)=>a+val(p),0);
+      let ev=it.id==='stampede'?sum*Math.min(1,2/ps.length):it.id==='cavalry'?sum*Math.min(1,3/ps.length):sum;
+      if(DELAYED[it.id])ev*=.6;
+      ev-=it.cost*.35;
+      if(!best||ev>best.ev)best={it,cells,ev};
+    }
   }
+  if(!best)return false;
+  const sloppy=rnd()<(1-skill)*.25;
+  if(sloppy||(best.ev>=2.5-skill&&rnd()<.4+skill*.6)){buyItem(c,best.it.id,best.cells);return true;}
   return false;
 }
+// ---------- drag to move ----------
+let drag=null,eatClick=false;
+document.addEventListener('pointerdown',e=>{
+  const cell=e.target.closest('.cell');if(!cell||!G||G.over||G.phase!=='select'||isAI(G.turn)||G.act||G.accuse)return;
+  const x=+cell.dataset.x,y=+cell.dataset.y,p=G.B[y][x];if(!p||p.c!==G.turn)return;
+  e.preventDefault();G.sel=p;G.insp=p;render();
+  const b=$('board').getBoundingClientRect(),g=document.createElement('div');
+  g.className='ghost';g.style.width=b.width+'px';g.style.height=b.width/8+'px';g.innerHTML=pieceHTML(p);document.body.appendChild(g);
+  drag={p,g,sx:e.clientX,sy:e.clientY,moved:false,cw:b.width};moveGhost(e);
+});
+function moveGhost(e){if(!drag)return;drag.g.style.left=(e.clientX-drag.cw/2)+'px';drag.g.style.top=(e.clientY-drag.cw/16)+'px';
+  if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5&&!drag.moved){drag.moved=true;const src=document.querySelector(`.cell[data-x="${drag.p.x}"][data-y="${drag.p.y}"]`);src&&src.classList.add('lifted');drag.g.classList.add('on');}}
+document.addEventListener('pointermove',e=>{if(drag){e.preventDefault();moveGhost(e);}});
+document.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;d.g.remove();
+  if(!d.moved)return;
+  eatClick=true;setTimeout(()=>eatClick=false,50);
+  const el=document.elementFromPoint(e.clientX,e.clientY),cell=el&&el.closest('.cell');
+  if(cell){const x=+cell.dataset.x,y=+cell.dataset.y,m=legalMoves(d.p).find(z=>z.x===x&&z.y===y);if(m){commit(d.p,m);return;}}
+  render();
+});
+document.addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag=null;render();}});
 
 // ---------- input ----------
 function onCell(x,y){
@@ -764,7 +879,8 @@ function render(){
     if(danger[x+','+y])cl.push('danger');
     if(G.orb&&G.orb.x===x&&G.orb.y===y)cl.push('orb');
     if(G.accuse&&p&&p.c===G.turn&&p.t!=='K')cl.push('acc');
-    if(G.act&&actTargets().some(t=>t[0]===x&&t[1]===y))cl.push('acc');
+    if((G.act&&G.act.cells&&G.act.cells.some(t=>t[0]===x&&t[1]===y))||(G.animCells&&G.animCells.some(t=>t[0]===x&&t[1]===y)))cl.push('target');
+    if(G.strikes.some(st=>st.cells.some(t=>t[0]===x&&t[1]===y)))cl.push('pend');
     h+=`<button class="${cl.join(' ')}" data-x="${x}" data-y="${y}" aria-label="${p?nm(p)+' ':''}${sq(x,y)}">`+
       (p?`${pieceHTML(p)}${G.modes.feelings?`<span class="face">${FACE[p.mood]}</span>`:''}${p.fx.length?`<span class="fxs">${p.fx.map(f=>FX[f.id].i).join('')}</span>`:''}${p.revealed?'<span class="snake">🐍</span>':''}`:'')+
       (x===0?`<span class="coord">${8-y}</span>`:y===7?`<span class="coord">${'abcdefgh'[x]}</span>`:'')+`</button>`;
@@ -774,7 +890,7 @@ function render(){
   const al=$('alert'),k=kingOf(G.turn);
   if(G.over){al.className='card';al.innerHTML='Game over. Hit <b>New game</b> to run it back.';}
   else if(k&&attackedBy(k)){al.className='card warn';al.innerHTML=`🚨 CHECK! ${cname(G.turn)}'s King is under attack: move it, block, or capture the attacker.`;}
-  else{al.className='card';al.innerHTML=G.act?`🎯 ${G.act.hint} <button class="b" data-act="cancelact">Cancel</button>`:G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Checkmate the King!';}
+  else{al.className='card';al.innerHTML=G.act?`🎯 ${G.act.hint} ${G.act.cells?'<button class="b pk" data-act="confirmact">Confirm</button>':''} <button class="b" data-act="cancelact">Cancel</button>`:G.accuse?'🕵️ Click one of your pieces to accuse it of treason (not the King).':isAI(G.turn)?'🤖 The opponent is overthinking…':'Your move. Tap a piece, tap a highlighted square. Checkmate the King!';}
   // side
   const nextMut=MUT_EVERY-(G.ply%MUT_EVERY);
   const ip=G.insp||G.sel;
@@ -816,7 +932,7 @@ function showHelp(){
   <li><b>Etiquette:</b> every capture needs a passive-aggressive phrase. Each one hands a status effect to someone nearby. Repeat yourself and your piece gets Cancelled.</li>
   <li><b>Chaos:</b> every ${MUT_EVERY} plies the rules mutate: drunk knights, bishop holidays, pawn uprisings, reversed gravity…</li>
   <li><b>Betrayal:</b> each side has a hidden traitor. Traitors have wilder mood swings and sometimes fumble their moves; at −3 mood they defect. Use <b>Accuse</b> (2 per game) on a suspect. Right: no turn lost, the traitor repents. Wrong: the innocent piece is Cancelled and you lose your turn.</li>
-  <li><b>Superpowers:</b> every 2–4 turns an empty square glows yellow. The first piece (not a King) to land on it gains a random permanent superpower: Winged, Rocket Boots, Sidestepper, Lancer, Blessed, Blink, Armored, Swapper or Double Tap.</li><li><b>Shop:</b> earn coins per turn and per capture; buy pawns, knights, promotions, bodyguards and mood potions.</li><li><b>Castling &amp; en passant</b> work as in real chess (an affected King or Rook can't castle).</li><li><b>Conscience:</b> being rude lowers it, being nice raises it. Very low and your pieces mutiny.</li></ul>
+  <li><b>Superpowers:</b> every 2–4 turns an empty square glows yellow. The first piece (not a King) to land on it gains a random permanent superpower: Winged, Rocket Boots, Sidestepper, Lancer, Blessed, Blink, Armored, Swapper or Double Tap.</li><li><b>Shop:</b> captures earn Chesscoin (pawn 1, bishop/knight 3, rook 5, queen 8). Spend it on Pawn Stampede (5), Bishop Snipe (6), Cavalry Charge (7), Castle Cannon (8) or Queen Stomp (10). Using an item is your whole move, and you can’t shop while in check. Kings are never destroyed.</li><li><b>Castling &amp; en passant</b> work as in real chess (an affected King or Rook can't castle).</li><li><b>Conscience:</b> being rude lowers it, being nice raises it. Very low and your pieces mutiny.</li></ul>
   <div class="btns"><button class="b" data-act="close">Got it</button></div>`);
 }
 function showCodex(){
@@ -850,6 +966,7 @@ function showEnd(w,msg){
 }
 
 document.addEventListener('click',e=>{
+  if(eatClick)return;
   const cell=e.target.closest('.cell');if(cell&&G){onCell(+cell.dataset.x,+cell.dataset.y);return;}
   const ph=e.target.closest('[data-phr]');if(ph&&G.pending){const{p,m}=G.pending;execMove(p,m,ph.dataset.phr);return;}
   const sb=e.target.closest('[data-style]');if(sb&&sb.tagName==='BUTTON'){SET.style=sb.dataset.style;saveSet();document.body.dataset.style=SET.style;render();showSettings();return;}
@@ -860,6 +977,7 @@ document.addEventListener('click',e=>{
     case'codex':showCodex();break;
     case'close':closeModal();break;
     case'cancelact':G.act=null;render();break;
+    case'confirmact':confirmAct();break;
     case'power':case'buy':startAct(a.dataset.act,a.dataset.id);break;
     case'settings':showSettings();break;
     case'applynew':clearTimeout(G.timer);newGame(G.mode);break;
