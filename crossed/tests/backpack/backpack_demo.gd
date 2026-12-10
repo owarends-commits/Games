@@ -100,7 +100,7 @@ static func _close(d) -> void:
 
 ## Turn her three-quarters toward the camera so what's in her hand shows.
 static func _face_camera(d) -> void:
-	var cam := d.get_viewport().get_camera_3d()
+	var cam: Camera3D = d.get_viewport().get_camera_3d()
 	if cam == null: return
 	var to: Vector3 = cam.global_position - d.player.global_position
 	d.player.place(d.player.global_position, rad_to_deg(atan2(-to.x, -to.z)) + 50.0)
