@@ -163,4 +163,5 @@ Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 to
 - **Motion:** the panel settles in when opened, the tab underline slides, the selected slot lifts and glows, and the info fades in.
 - **Tabs** show item counts. A scanline, vignette and grain pass sits over the whole screen (`shaders/ui_screen_fx.gdshader`).
 - **Unchanged:** all controls and actions (use, load, combine, inspect, read) and the mouse.
+- **Video:** `docs/project/items_v2/ui/items_screen_demo.mp4` (19 s), recorded from `tests/ui/items_screen_demo.tscn` with `--write-movie out.avi --fixed-fps 30`.
 - **Screenshots without a level:** `xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/ui/items_screen_shots.tscn -- out=<dir>`.
