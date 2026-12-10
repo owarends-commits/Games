@@ -1,0 +1,59 @@
+{
+  "_note": "Character/monster model contract (A2). Checked by tests/model_check.gd. Current models are placeholders (decided 2026-12-10); a replacement model passes if it meets this.",
+  "files": "res://assets/characters/<id>.glb plus optional textures <id>.png, <id>_cloth.png, _skirt, _hair, _eyes, _detail, _face",
+  "required_bones": [
+    "hips",
+    "chest",
+    "head"
+  ],
+  "material_slots": [
+    "body",
+    "cloth",
+    "skirt",
+    "hair",
+    "eyes",
+    "detail",
+    "face",
+    "glow",
+    "flesh"
+  ],
+  "default_role": "human",
+  "roles": {
+    "monster": {
+      "ids": [
+        "across",
+        "louis"
+      ],
+      "required_animations": [
+        "still",
+        "shamble",
+        "lunge",
+        "swipe"
+      ],
+      "max_tris": 60000
+    },
+    "human": {
+      "ids": [],
+      "required_animations": [
+        "idle",
+        "walk",
+        "run",
+        "talk"
+      ],
+      "max_tris": 60000,
+      "_note": "default role: any model not matched by another role"
+    },
+    "variant": {
+      "ids": [
+        "*_bold",
+        "*_storybook",
+        "*_gritty",
+        "*_lp",
+        "mh_test"
+      ],
+      "optional": true,
+      "required_animations": [],
+      "max_tris": 60000
+    }
+  }
+}
