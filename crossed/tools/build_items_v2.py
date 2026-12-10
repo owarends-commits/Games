@@ -14,7 +14,7 @@ The v1 items (data/items/items.json from the Item Modeler) are not touched. Item
 exists and ItemModels.USE_V2 is on; turn it off to get the old models back.
 Units are metres. +Y up, long items along X, the front (muzzle, blade tip, head) toward -X. Models are centred.
 """
-import json, math, os, sys
+import json, math, os, sys, zlib
 import numpy as np
 from PIL import Image
 
@@ -492,7 +492,7 @@ def _sheet(name, w, h, mat, nx=8, ny=10, bend=None, torn=None, thick=0.0003):
     """A paper sheet (XZ plane, lying flat, facing +Y), UV 0..1. torn: {"top"/"bottom"/"left"/"right": depth} gives
     ragged edges; bend(x, z) lifts it (curl, creases, crumples)."""
     p = card(name, w, h, mat, nx, ny, thick=thick)
-    r = _rng(abs(hash(name)) % 1000)
+    r = _rng(zlib.crc32(name.encode()) % 1000)
     torn = torn or {}
     jag = {k: r.random(max(nx, ny) + 1) * v for k, v in torn.items()}
     V = p.V
@@ -694,8 +694,128 @@ def story_textures(T):
     T["rosary_tag"] = _save("rosary_tag", _noise(np.asarray(im, float), 8, 31))
     return T
 
+# ------------------------------------------------------------------ more weapons (late-1990s house and garage finds; names and lines are placeholders)
+def more_weapon_textures(T):
+    s = 64; yy, xx = np.mgrid[0:s, 0:s]; r = _rng(50)
+    a = np.zeros((s, s, 3)); a[:] = (150, 28, 24)                     # red paint, chipped to grey steel
+    m = np.kron(_rng(51).random((16, 16)) < .22, np.ones((4, 4), bool)); a[m] = (84, 84, 88)
+    T["red_chipped"] = _save("red_chipped", _noise(a, 16, 52))
+    a = np.zeros((s, s, 3)); a[:] = (226, 92, 24); a[(yy % 16) == 0] *= .85       # flare-gun orange plastic
+    T["orange_plastic"] = _save("orange_plastic", _noise(a, 10, 53))
+    a = np.zeros((s, s, 3)); a[:] = (96, 98, 96)                       # galvanised pipe: spangled grey, rust at the joints
+    for _ in range(80):
+        y, x = r.integers(0, s), r.integers(0, s); a[y:y + 2, x:x + 3] += r.choice([14, -12])
+    T["galvanised"] = _save("galvanised", _noise(a, 12, 54))
+    a = np.zeros((s, s, 3)); g = np.sin(xx * .3 + np.sin(yy * .12) * 2) * 10     # birch-ish rifle stock
+    a[..., 0] = 150 + g; a[..., 1] = 104 + g * .8; a[..., 2] = 62 + g * .5
+    T["birch"] = _save("birch", _noise(a, 10, 55))
+    return T
+
+def rifle_22(T):
+    steel = Mat("Blued steel", "#ffffff", T["blued_worn"], "metal")
+    dark = Mat("Bore", "#0c0c0e", None, "matte")
+    wood = Mat("Stock", "#ffffff", T["birch"], "glossy")
+    pad = Mat("Butt plate", "#1c1c1e", None, "matte")
+    P = []
+    by = 0.028
+    P.append(lathe("Barrel", [(0.0090, 0), (0.0090, 0.03), (0.0075, 0.06), (0.0068, 0.50), (0.0065, 0.505)], 8, steel, 'x').at((-0.09, by, 0)))
+    P.append(lathe("Muzzle", [(0.0028, 0), (0.0028, 0.0008)], 6, dark, 'x').at((-0.5955, by, 0)))
+    P.append(lathe("Receiver", [(0.0, 0), (0.0120, 0.002), (0.0125, 0.008), (0.0125, 0.17), (0.0100, 0.176)], 8, steel, 'x').at((0.085, by, 0)))
+    P.append(box("Ejection port", 0.040, 0.010, 0.0008, dark).at((0.0, by + 0.004, 0.0124)))
+    P.append(sweep("Bolt handle", [(0.045, by + 0.004, 0.010), (0.046, by - 0.002, 0.024), (0.048, by - 0.010, 0.034)], 0.0024, steel, 5))
+    P.append(lathe("Bolt knob", [(0.0, -0.005), (0.0045, -0.003), (0.0048, 0.0), (0.0045, 0.003), (0.0, 0.005)], 6, steel, 'y').at((0.048, by - 0.012, 0.036)))
+    P.append(extrude("Front sight", [(0, 0), (0.010, 0), (0.008, 0.008), (0.004, 0.009)], 0.0025, steel, 0.0005).at((-0.585, by + 0.0062, 0)))
+    P.append(extrude("Rear sight", [(0, 0), (0.016, 0), (0.016, 0.004), (0.010, 0.008), (0.006, 0.008), (0, 0.004)], 0.008, steel, 0.0008).at((-0.24, by + 0.006, 0)))
+    stock = [(-0.40, 0.024), (-0.40, 0.012), (-0.36, 0.006), (-0.10, 0.002), (0.02, -0.004), (0.05, -0.040), (0.08, -0.050), (0.11, -0.030),
+             (0.24, -0.050), (0.40, -0.090), (0.40, 0.030), (0.30, 0.032), (0.12, 0.024)]
+    P.append(extrude("Stock", stock, 0.036, wood, 0.006))
+    P.append(extrude("Butt plate", [(0, 0.030), (0.008, 0.031), (0.008, -0.091), (0, -0.090)], 0.038, pad, 0.003).at((0.399, 0, 0)))
+    P.append(extrude("Magazine", [(0, 0), (0.024, 0), (0.026, -0.030), (0.002, -0.030)], 0.012, steel, 0.0015).at((-0.020, 0.012, 0)))
+    P.append(sweep("Trigger guard", [(0.090, 0.004, 0)] + [(0.068 + 0.022 * math.cos(math.radians(t)), 0.0 + 0.016 * math.sin(math.radians(t)), 0) for t in range(0, -181, -20)] + [(0.046, 0.004, 0)], 0.0026, steel, 6))
+    P.append(extrude("Trigger", [(0, 0), (0.004, 0), (0.003, -0.009), (0.0, -0.016), (-0.003, -0.017), (-0.002, -0.008)], 0.004, steel, 0.0006).at((0.070, 0.002, 0)))
+    return P, {"name": ".22 Rifle", "cat": "weapon", "desc": "A bolt-action .22. A farm gun, light and quiet.",
+               "pose": {"yaw": -28, "pitch": 16, "zoom": 1},
+               "pins": [("Bolt knob", (0.048, by - 0.012, 0.041), (0, 0, 1), "examine", "Work the bolt to chamber a round."),
+                        ("Magazine", (-0.008, -0.004, 0.007), (0, 0, 1), "examine", "A small box magazine.")],
+               "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
+
+def crowbar(T):
+    paint = Mat("Painted steel", "#ffffff", T["red_chipped"], "matte")
+    P = []
+    path = [(0.30, 0.0, 0)] + [(-0.20 + 0.0, 0.0, 0)] + [(-0.22 - 0.04 * math.sin(math.radians(t)), 0.04 - 0.04 * math.cos(math.radians(t)), 0) for t in range(20, 181, 20)]
+    P.append(sweep("Bar", path, 0.0095, paint, 6, smooth=False))
+    P.append(extrude("Claw", [(0, -0.009), (0.030, -0.006), (0.034, -0.002), (0.034, 0.002), (0.030, 0.006), (0, 0.009)], 0.007, paint, 0.0015).at((0, 0, 0), (90, 0, 0)).at((-0.22, 0.08, 0), (0, 0, 180)))
+    P.append(box("Claw slot", 0.022, 0.0075, 0.003, Mat("Slot", "#0c0c0e", None, "matte")).at((-0.20, 0.08, 0)))
+    P.append(extrude("Chisel end", [(0, -0.009), (0.030, -0.011), (0.036, -0.009), (0.036, 0.009), (0.030, 0.011), (0, 0.009)], 0.006, paint, 0.0012).at((0, 0, 0), (90, 0, 0)).at((0.295, 0.0, 0), (0, 0, 8)))
+    return P, {"name": "Crowbar", "cat": "weapon", "desc": "A two-foot wrecking bar. The red paint is mostly gone.",
+               "pose": {"yaw": -30, "pitch": 24, "zoom": 1},
+               "pins": [("Claw", (-0.23, 0.08, 0.004), (0, 0, 1), "examine", "A split claw for nails, curled into a hook."),
+                        ("Chisel end", (0.32, 0.004, 0.0), (0, 1, 0), "examine", "The flat end is worn bright from prying.")],
+               "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
+
+def hatchet(T):
+    steel = Mat("Forged steel", "#ffffff", T["forged"], "metal")
+    edge = Mat("Edge", "#ffffff", T["polished"], "metal")
+    wood = Mat("Handle", "#ffffff", B % "wood", "glossy")
+    P = []
+    P.append(lathe("Handle", [(0.0, 0), (0.0150, 0.003), (0.0160, 0.015), (0.0130, 0.06), (0.0120, 0.20), (0.0130, 0.30), (0.0135, 0.33)], 8, wood, 'x').at((0.03, 0, 0), s=(1, 1, 0.7)))
+    hx = -0.282
+    head = [(-0.016, 0.022), (0.016, 0.022), (0.018, -0.006), (0.030, -0.040), (0.046, -0.070), (0.010, -0.074), (-0.022, -0.068), (-0.016, -0.040), (-0.018, -0.006)]
+    P.append(extrude("Head", head, 0.016, steel, 0.0025).at((hx, 0, 0)))
+    P.append(extrude("Poll", [(-0.016, 0.020), (0.016, 0.020), (0.015, 0.032), (-0.015, 0.032)], 0.022, steel, 0.003).at((hx, 0, 0)))
+    P.append(extrude("Edge", [(0.046, -0.070), (0.010, -0.074), (-0.022, -0.068), (-0.020, -0.062), (0.010, -0.067), (0.042, -0.064)], 0.006, edge, 0.0015).at((hx, 0, 0)))
+    P.append(box("Wedge", 0.004, 0.002, 0.012, steel).at((hx, 0.0325, 0)))
+    return P, {"name": "Hatchet", "cat": "weapon", "desc": "A camp hatchet from the woodpile.",
+               "pose": {"yaw": -32, "pitch": 22, "zoom": 1},
+               "pins": [("Edge", (hx + 0.012, -0.07, 0.003), (0, 0, 1), "examine", "Sharpened by hand. The edge is uneven."),
+                        ("Handle", (-0.10, 0.0, 0.009), (0, 0, 1), "examine", "Smooth hickory, dark where it's been held.")],
+               "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
+
+def flare_gun(T):
+    orange = Mat("Orange plastic", "#ffffff", T["orange_plastic"], "glossy")
+    dark = Mat("Bore", "#0c0c0e", None, "matte")
+    black = Mat("Black plastic", "#ffffff", B % "black_plastic", "matte")
+    red = Mat("Flare shell", "#b02a22", None, "glossy")
+    brass = Mat("Brass base", "#ffffff", B % "brass", "metal")
+    P = []
+    by = 0.028
+    P.append(lathe("Barrel", [(0.0150, 0), (0.0150, 0.008), (0.0135, 0.012), (0.0135, 0.11), (0.0150, 0.114), (0.0150, 0.12)], 10, orange, 'x').at((0.010, by, 0)))
+    P.append(lathe("Bore", [(0.0108, 0), (0.0108, 0.001)], 10, dark, 'x').at((-0.1105, by, 0)))
+    P.append(extrude("Frame", [(0.0, 0.044), (0.045, 0.044), (0.052, 0.030), (0.050, 0.012), (0.010, 0.012), (0.0, 0.020)], 0.026, orange, 0.003))
+    P.append(extrude("Grip", [(0.020, 0.014), (0.050, 0.014), (0.068, -0.050), (0.064, -0.060), (0.040, -0.060), (0.030, -0.020)], 0.028, orange, 0.004))
+    P.append(box("Grip panel R", 0.024, 0.040, 0.001, black).at((0.045, -0.025, 0.0142), r=(0, 0, -18)))
+    P.append(box("Grip panel L", 0.024, 0.040, 0.001, black).at((0.045, -0.025, -0.0142), r=(0, 0, -18)))
+    P.append(lathe("Hinge pin", [(0.0035, 0), (0.0035, 0.030)], 6, black, 'z').at((0.006, 0.014, -0.015)))
+    P.append(extrude("Hammer", [(0, 0), (0.006, 0), (0.012, 0.012), (0.008, 0.015), (-0.002, 0.006)], 0.007, black, 0.001).at((0.044, 0.040, 0)))
+    P.append(sweep("Trigger guard", [(0.036, 0.012, 0)] + [(0.022 + 0.014 * math.cos(math.radians(t)), 0.006 + 0.012 * math.sin(math.radians(t)), 0) for t in range(0, -181, -30)] + [(0.008, 0.012, 0)], 0.0028, orange, 6))
+    P.append(extrude("Trigger", [(0, 0), (0.004, 0), (0.003, -0.008), (0.0, -0.013), (-0.003, -0.012)], 0.005, black, 0.0007).at((0.023, 0.010, 0)))
+    P.append(lathe("Spare flare", [(0.0, 0), (0.0106, 0), (0.0106, 0.075), (0.0090, 0.080), (0.0, 0.081)], 8, red, 'x').at((0.07, -0.050, 0.040), (0, -20, 0)))
+    P.append(lathe("Spare flare base", [(0.0, 0), (0.0120, 0), (0.0120, 0.010), (0.0106, 0.0115)], 8, brass, 'x').at((0.08, -0.050, 0.040), (0, -20, 0)))
+    return P, {"name": "Flare Gun", "cat": "weapon", "desc": "An orange signal pistol and one red flare.",
+               "pose": {"yaw": -28, "pitch": 20, "zoom": 1},
+               "pins": [("Barrel", (-0.06, by + 0.014, 0.0), (0, 1, 0), "examine", "It breaks open at the hinge to load a flare."),
+                        ("Spare flare", (0.03, -0.040, 0.044), (0, 1, 0), "examine", "One 12-gauge flare. It will burn bright for a few seconds.")],
+               "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
+
+def lead_pipe(T):
+    pipe = Mat("Galvanised pipe", "#ffffff", T["galvanised"], "metal")
+    dark = Mat("Bore", "#0c0c0e", None, "matte")
+    P = []
+    P.append(lathe("Pipe", [(0.0105, 0), (0.0105, 0.38)], 8, pipe, 'x', cap=False).at((0.19, 0, 0)))
+    P.append(lathe("Pipe inside", [(0.0085, 0), (0.0085, 0.38)], 8, dark, 'x', cap=False).at((0.19, 0, 0)))
+    for x, nm in ((0.19, "End ring"), (-0.19, "Front ring")):
+        P.append(lathe(nm, [(0.0085, 0), (0.0105, 0.0), (0.0105, 0.001), (0.0085, 0.001)], 8, pipe, 'x', cap=False).at((x + 0.0005, 0, 0)))
+    P.append(lathe("Coupling", [(0.0090, 0), (0.0135, 0.0), (0.0140, 0.004), (0.0140, 0.032), (0.0135, 0.036), (0.0090, 0.036)], 8, pipe, 'x', cap=False).at((-0.170, 0, 0)))
+    P.append(lathe("Threads", [(0.0108 if k % 2 else 0.0102, k * 0.002) for k in range(10)], 8, pipe, 'x', cap=False).at((0.208, 0, 0)))
+    return P, {"name": "Lead Pipe", "cat": "weapon", "desc": "A length of old plumbing pipe with a coupling on the end.",
+               "pose": {"yaw": -28, "pitch": 22, "zoom": 1},
+               "pins": [("Coupling", (-0.19, 0.014, 0.0), (0, 1, 0), "examine", "The coupling makes the end heavy."),
+                        ("Threads", (0.20, 0.011, 0.0), (0, 1, 0), "examine", "Threaded at the other end, crusted with rust.")],
+               "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
+
 GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), ("claw_hammer", claw_hammer),
-                      ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun)],
+                      ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun),
+                      ("rifle_22", rifle_22), ("crowbar", crowbar), ("hatchet", hatchet), ("flare_gun", flare_gun), ("lead_pipe", lead_pipe)],
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
                          ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
@@ -705,7 +825,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = story_textures(essential_textures(make_textures()))
+    T = more_weapon_textures(story_textures(essential_textures(make_textures())))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

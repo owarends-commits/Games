@@ -153,4 +153,5 @@ Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 to
 - Output: `assets/meshes/items_v2/*.glb`, `assets/textures/items_v2/`, `data/items/items_v2.json`; previews and contact sheets in `docs/project/items_v2/`.
 - `ItemModels.USE_V2` (scripts/items/item_models.gd) switches them on; off brings back the v1 models. v1 `items.json` is untouched.
 - Story props take their words or pictures from overrides: `Print` (photo, picture frames), `Page` / `Page right` (notebook), `Note` (torn / crumpled / folded notes), `Cover` / `Strap` (journal). The built-in writing is placeholder scribble.
-- New items with no place in the game yet: kitchen knife, claw hammer, tire iron, baseball bat, pump shotgun, picture frame (whole and broken), notebook, three notes.
+- New items with no place in the game yet: kitchen knife, claw hammer, tire iron, baseball bat, pump shotgun, .22 rifle, crowbar, hatchet, flare gun, lead pipe, picture frame (whole and broken), notebook, three notes.
+- Full catalogue (every model, file, budget, examine lines): `docs/project/items_v2/README.md`.

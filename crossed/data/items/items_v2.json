@@ -1068,7 +1068,7 @@
     {
      "part": "Note",
      "pos": [
-      0.0005,
+      0.0003,
       0.0034,
       -0.0003
      ],
@@ -1258,6 +1258,317 @@
    ],
    "textures": [
     "res://assets/textures/items_v2/v2_rosary_tag.png"
+   ]
+  },
+  "rifle_22": {
+   "name": ".22 Rifle",
+   "cat": "weapon",
+   "desc": "A bolt-action .22. A farm gun, light and quiet.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 16,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "rifle_22",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/rifle_22.glb",
+   "pins": [
+    {
+     "part": "Bolt knob",
+     "pos": [
+      0.1426,
+      0.0399,
+      0.0304
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Work the bolt to chamber a round."
+    },
+    {
+     "part": "Magazine",
+     "pos": [
+      0.0866,
+      0.0199,
+      -0.0036
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A small box magazine."
+    }
+   ],
+   "size_cm": [
+    100.3,
+    13.4,
+    5.9
+   ],
+   "tris": 682,
+   "parts": 13,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Butt plate",
+    "Stock"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_birch.png",
+    "res://assets/textures/items_v2/v2_blued_worn.png"
+   ]
+  },
+  "crowbar": {
+   "name": "Crowbar",
+   "cat": "weapon",
+   "desc": "A two-foot wrecking bar. The red paint is mostly gone.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "crowbar",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/crowbar.glb",
+   "pins": [
+    {
+     "part": "Claw",
+     "pos": [
+      -0.2617,
+      0.0401,
+      0.004
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A split claw for nails, curled into a hook."
+    },
+    {
+     "part": "Chisel end",
+     "pos": [
+      0.2883,
+      -0.0359,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The flat end is worn bright from prying."
+    }
+   ],
+   "size_cm": [
+    59.8,
+    9.6,
+    2.2
+   ],
+   "tris": 232,
+   "parts": 4,
+   "materials": [
+    "Painted steel",
+    "Slot"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_red_chipped.png"
+   ]
+  },
+  "hatchet": {
+   "name": "Hatchet",
+   "cat": "weapon",
+   "desc": "A camp hatchet from the woodpile.",
+   "pose": {
+    "yaw": -32,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "hatchet",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/hatchet.glb",
+   "pins": [
+    {
+     "part": "Edge",
+     "pos": [
+      -0.133,
+      -0.0498,
+      0.003
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Sharpened by hand. The edge is uneven."
+    },
+    {
+     "part": "Handle",
+     "pos": [
+      0.037,
+      0.0202,
+      0.009
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Smooth hickory, dark where it's been held."
+    }
+   ],
+   "size_cm": [
+    33.4,
+    10.8,
+    2.2
+   ],
+   "tris": 256,
+   "parts": 5,
+   "materials": [
+    "Edge",
+    "Forged steel",
+    "Handle"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_wood.png",
+    "res://assets/textures/items_v2/v2_forged.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "flare_gun": {
+   "name": "Flare Gun",
+   "cat": "weapon",
+   "desc": "An orange signal pistol and one red flare.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 20,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "flare_gun",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/flare_gun.glb",
+   "pins": [
+    {
+     "part": "Barrel",
+     "pos": [
+      -0.0463,
+      0.0455,
+      -0.0181
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "It breaks open at the hinge to load a flare."
+    },
+    {
+     "part": "Spare flare",
+     "pos": [
+      0.0437,
+      -0.0365,
+      0.0259
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "One 12-gauge flare. It will burn bright for a few seconds."
+    }
+   ],
+   "size_cm": [
+    19.6,
+    11.7,
+    6.6
+   ],
+   "tris": 596,
+   "parts": 12,
+   "materials": [
+    "Black plastic",
+    "Bore",
+    "Brass base",
+    "Flare shell",
+    "Orange plastic"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_black_plastic.png",
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_orange_plastic.png"
+   ]
+  },
+  "lead_pipe": {
+   "name": "Lead Pipe",
+   "cat": "weapon",
+   "desc": "A length of old plumbing pipe with a coupling on the end.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "key": "lead_pipe",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/lead_pipe.glb",
+   "pins": [
+    {
+     "part": "Coupling",
+     "pos": [
+      -0.191,
+      0.014,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The coupling makes the end heavy."
+    },
+    {
+     "part": "Threads",
+     "pos": [
+      0.199,
+      0.011,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Threaded at the other end, crusted with rust."
+    }
+   ],
+   "size_cm": [
+    41.4,
+    2.8,
+    2.8
+   ],
+   "tris": 352,
+   "parts": 6,
+   "materials": [
+    "Bore",
+    "Galvanised pipe"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_galvanised.png"
    ]
   }
  }
