@@ -20,4 +20,13 @@ All Godot code and scenes, the prologue and Chapter One levels, the audio and fo
 ## Notes
 - Character models are 29–41k triangles and look too zombie-like for the intended style. A restyle is expected (see `docs/project/model-style-reference.md`).
 - `tools/mh_data/` (MakeHuman base data, 126 MB) was never in the repo; character builders need it.
-- Next: define the new design direction, then choose how to rebuild.
+
+## Rebuild status (groundwork first, story second)
+
+Engine: Godot 4.4.1, GL Compatibility. The project was rebuilt from scratch in `crossed/`; the old systems are only in git history (`6a6163d`).
+
+- **A1 Project setup: done.** `project.godot`, modular `scenes/` and `scripts/` folders, `scripts/systems/look_presets.gd` (restored), and `scenes/test/ps1_test.tscn`, which renders the 320x240 PS1 pipeline. Verified by running it in Godot 4.4.1 with software GL: no errors, screenshot checked. Run it with `godot --path . res://scenes/test/ps1_test.tscn`.
+- **A2 Asset intake:** next. Model contract and checker, Map Designer importer, items and monsters.
+- **A3 Character art:** current models are kept as placeholders (decided 2026-12-10).
+- **A4-A7:** core systems, combat foundations, test and video tooling, vertical slice room.
+- **Gate B (story):** prologue, Chapter One, Chapter Two, after Gate A.

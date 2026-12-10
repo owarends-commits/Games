@@ -1,0 +1,41 @@
+; Engine configuration file.
+; Crossed (working title: The Extrecated). Rebuilt 2026-12-10: groundwork first (see README_CROSSED.md).
+
+config_version=5
+
+[application]
+
+config/name="Crossed"
+config/description="Survival horror, fixed cameras, PS1 look."
+run/main_scene="res://scenes/test/ps1_test.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="npc"
+3d_physics/layer_4="enemy"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+textures/default_filters/use_nearest_mipmap_filter=true
+anti_aliasing/quality/msaa_3d=0
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
