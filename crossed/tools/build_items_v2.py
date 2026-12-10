@@ -291,8 +291,8 @@ def flashlight(T, lit=True):
                           ("Lens", (-0.111, 0.0, 0.0), (-1, 0, 0), "examine", "A plain glass lens over a dented reflector.")]})
     return P, info
 
-def _d_cell(name, T, pos=(0, 0, 0), r=(0, 0, 0)):
-    wrap = Mat("Cell wrap", "#ffffff", T["dcell"], "glossy")
+def _d_cell(name, T, pos=(0, 0, 0), r=(0, 0, 0), tex="dcell"):
+    wrap = Mat("Cell wrap" if tex == "dcell" else "Worn cell wrap", "#ffffff", T[tex], "glossy")
     steel = Mat("Terminal", "#c8ccd2", None, "metal")
     c = wrap01(lathe(name, [(0.0158, 0), (0.0166, 0.0012), (0.0166, 0.0588), (0.0158, 0.060)], 10, wrap, 'y', cap=True, uvs=1.0), 0.0166, 0.060)
     t = lathe(name + " terminal", [(0.0045, 0), (0.0045, 0.0015), (0.0035, 0.0022), (0.0, 0.0022)], 8, steel, 'y').at((0, 0.060, 0))
@@ -306,15 +306,11 @@ def batteries(T):
                "pins": [("Cell 1", (-0.017, 0.03, 0.0167), (0, 0, 1), "examine", "Size D, 1.5 volts. Still sealed in their wrap.")]}
 
 def battery_half(T):
-    wrap = Mat("AA wrap", "#ffffff", T["aacell"], "glossy")
-    steel = Mat("Terminal", "#c8ccd2", None, "metal")
-    P = [wrap01(lathe("Cell", [(0.0068, 0), (0.0072, 0.0008), (0.0072, 0.0485), (0.0068, 0.0495)], 8, wrap, 'y', uvs=1.0), 0.0072, 0.0495),
-         lathe("Terminal", [(0.0026, 0), (0.0026, 0.0012), (0.0, 0.0014)], 6, steel, 'y').at((0, 0.0495, 0)),
-         lathe("Base", [(0.0, 0), (0.0062, 0), (0.0062, 0.0004)], 8, steel, 'y').at((0, -0.0004, 0))]
-    for p in P: p.at(r=(0, 0, 8))
+    """A used D cell (the flashlight takes D): the same model as the fresh pair, with a scuffed, peeling wrap."""
+    P = _d_cell("Cell", T, (0, 0, 0), (0, 0, 8), tex="dcell_worn")
     return P, {"name": "Battery (half charge)", "replaces": "battery_half", "cat": "item", "desc": "From Louis's coat pocket. Half a charge, maybe.",
                "pose": {"yaw": -20, "pitch": 18, "zoom": 1},
-               "pins": [("Cell", (0.0, 0.025, 0.0074), (0, 0, 1), "examine", "The wrapper is scuffed and peeling at the seam.")]}
+               "pins": [("Cell", (0.0, 0.03, 0.0167), (0, 0, 1), "examine", "The wrapper is scuffed and peeling at the seam.")]}
 
 def _round(name, T, pos=(0, 0, 0), r=(0, 0, 0)):
     brass = Mat("Brass case", "#ffffff", B % "brass", "metal")
@@ -361,9 +357,9 @@ def medicine(T):
     P.append(lathe("Bottle", [(0.0, 0), (0.0160, 0.0), (0.0172, 0.002), (0.0172, 0.056), (0.0160, 0.058), (0.0150, 0.062)], 12, amber, 'y'))
     ribs = [(0.0, 0.0), (0.0185, 0.0)] + [(0.0190 if k % 2 else 0.0182, 0.002 + k * 0.0016) for k in range(10)] + [(0.0175, 0.0185), (0.0, 0.0190)]
     P.append(lathe("Cap", ribs, 12, cap, 'y').at((0, 0.058, 0)))
-    lab = lathe("Label", [(0.01755, 0), (0.01755, 0.038)], 12, label, 'y', cap=False, uvs=1.0)
-    wrap01(lab, 0.01755, 0.038)
-    P.append(lab.at((0, 0.010, 0), (0, 200, 0)))
+    lab = lathe("Label", [(0.0180, 0), (0.0180, 0.038)], 12, label, 'y', cap=False, uvs=1.0)
+    wrap01(lab, 0.0180, 0.038)
+    P.append(lab.at((0, 0.010, 0), (0, 92, 0)))
     for k, (x, y, z, rr) in enumerate([(-0.004, 0.006, 0.003, 20), (0.005, 0.006, -0.004, 70), (0.0, 0.0115, 0.0, 40)]):
         q = lathe("Pill %d" % (k + 1), [(0.0, 0), (0.0035, 0.0012), (0.0042, 0.0042), (0.0042, 0.0118), (0.0035, 0.0148), (0.0, 0.016)], 6, pill, 'x', phase=0.3)
         P.append(q.at((0.008, 0, 0)).at((x, y, z), (0, rr, 0)))
@@ -442,12 +438,27 @@ def truck_keys(T):
                "pose": {"yaw": -10, "pitch": 52, "zoom": 1},
                "pins": [("Fob", (0.024, 0.028, 0.0015), (0, 0, 1), "examine", "A red rubber fob, cracked with age. FERMIN in faded marker.")]}
 
+def _pill_label():
+    """The prescription label, its text in one block on the front (the middle of the wrap), so it reads at the pose."""
+    from PIL import ImageDraw
+    im = Image.new("RGB", (256, 64), (242, 239, 230)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 256, 8], fill=(200, 58, 42))
+    for k, t in enumerate(["TAKE ONE", "AS NEEDED", "FOR PAIN.", "REFILLS: 0"]):
+        w = d.textlength(t)
+        d.text((128 - w / 2, 12 + k * 12), t, fill=(30, 30, 30))
+    return _save("pill_label", _noise(np.asarray(im, float), 6, 77))
+
 def essential_textures(T):
     T["dcell"] = _text_tex("dcell", (64, 64), (24, 24, 26), [(30, "D  1.5V", (220, 200, 140)), (42, "ALKALINE", (150, 150, 150))], bands=((0, 14, (186, 140, 46)),))
-    T["aacell"] = _text_tex("aacell", (32, 64), (36, 70, 120), [(26, "AA", (230, 230, 230))], bands=((0, 10, (200, 200, 206)), (52, 54, (20, 20, 20))))
+    w = np.asarray(Image.open(T["dcell"].replace("res://", ROOT + "/")), float).copy()
+    r = _rng(31)
+    for _ in range(26):                                   # scuffs and lint
+        y, x = r.integers(0, 64), r.integers(0, 64); w[y, x:x + r.integers(2, 7)] = (90, 88, 84)
+    w[:, 58:61] = (150, 150, 152)                         # the wrap peeling back at the seam: bare steel
+    w[18:46, 56:58] = (60, 60, 62)
+    T["dcell_worn"] = _save("dcell_worn", w * 0.92)
     T["ammo_label"] = _text_tex("ammo_label", (64, 32), (226, 216, 190), [(4, ".38 SPECIAL", (120, 24, 20)), (16, "50 CTGS", (40, 40, 40))], bands=((0, 2, (120, 24, 20)), (29, 31, (120, 24, 20))))
-    T["pill_label"] = _text_tex("pill_label", (128, 64), (242, 239, 230),
-                                [(14, "TAKE ONE AS NEEDED", None), (26, "FOR PAIN.", None), (40, "REFILLS: 0", None)], bands=((0, 9, (200, 58, 42)),))
+    T["pill_label"] = _pill_label()
     T["fob"] = _text_tex("fob", (64, 32), (150, 30, 26), [(10, " FERMIN", (210, 190, 180))])
     return T
 

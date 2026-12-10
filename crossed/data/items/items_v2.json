@@ -594,9 +594,9 @@
     {
      "part": "Cell",
      "pos": [
-      0.0034,
+      0.0042,
       0.0003,
-      0.0074
+      0.0167
      ],
      "nrm": [
       0,
@@ -608,18 +608,18 @@
     }
    ],
    "size_cm": [
-    2.1,
-    5.2,
-    1.4
+    4.1,
+    6.5,
+    3.2
    ],
-   "tris": 134,
+   "tris": 186,
    "parts": 3,
    "materials": [
-    "AA wrap",
-    "Terminal"
+    "Terminal",
+    "Worn cell wrap"
    ],
    "textures": [
-    "res://assets/textures/items_v2/v2_aacell.png"
+    "res://assets/textures/items_v2/v2_dcell_worn.png"
    ]
   },
   "ammo": {
