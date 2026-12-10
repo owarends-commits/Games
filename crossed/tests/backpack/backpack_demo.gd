@@ -94,7 +94,16 @@ static func _open(d) -> void:
 static func _close(d) -> void:
 	_show(d, "Tab  Close")
 	d._inv_close()
+	await _w(d, 0.3)
+	_face_camera(d)
 	await _w(d, 0.8)
+
+## Turn her three-quarters toward the camera so what's in her hand shows.
+static func _face_camera(d) -> void:
+	var cam := d.get_viewport().get_camera_3d()
+	if cam == null: return
+	var to: Vector3 = cam.global_position - d.player.global_position
+	d.player.place(d.player.global_position, rad_to_deg(atan2(-to.x, -to.z)) + 50.0)
 
 static func run(d) -> void:
 	d.combat.autoplay = false

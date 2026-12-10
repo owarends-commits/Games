@@ -2219,9 +2219,10 @@ func _ui_hold(on: bool) -> void:
 
 ## A wait that keeps counting while the game is paused (for menus and overlays).
 func _uwait(t: float) -> void:
-	var end := Time.get_ticks_msec() + int(t * 1000.0)
-	while Time.get_ticks_msec() < end and not dead:
+	var left := t                         # game time, so a recording at a fixed frame rate keeps the pacing
+	while left > 0.0 and not dead:
 		await get_tree().process_frame
+		left -= get_process_delta_time()
 
 ## Feedback from using or combining things: on the items screen while it's open, a caption otherwise.
 func _say(t: String, col := Color(0.9, 0.9, 0.85), secs := 2.4) -> void:
