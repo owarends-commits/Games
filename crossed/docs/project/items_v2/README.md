@@ -172,6 +172,9 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `medicine` | Pills | `medicine` | 648 | 6 | 3.8 x 7.7 x 3.8 | in the game |
 | `house_keys` | House keys | `house_keys` | 768 | 9 | 8.7 x 6.5 x 0.6 | in the game |
 | `truck_keys` | Truck keys | `truck_keys` | 914 | 11 | 7.2 x 7.3 x 0.9 | in the game |
+| `shells` | 12-Gauge Shells | (new) | 512 | 8 | 8 x 2.2 x 6.7 | not placed yet |
+| `rounds_22` | .22 Rounds | (new) | 208 | 7 | 5.7 x 2.2 x 5.3 | not placed yet |
+| `flares` | Flares | (new) | 240 | 4 | 9.1 x 2.4 x 5 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -255,6 +258,39 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Materials:** Fob strap, Hole, Key groove, Nickel key, Red fob, Rubber head, Split ring
 - **Textures:** `assets/textures/items/b_brushed_metal.png`, `assets/textures/items_v2/v2_fob.png`
 - **Examine (Fob):** A red rubber fob, cracked with age. FERMIN in faded marker.
+
+### 12-Gauge Shells (`shells`)
+
+![](shells.png)
+
+- **Model:** `assets/meshes/items_v2/shells.glb`
+- **Description:** Red plastic shotgun shells.
+- **Materials:** Brass base, Shell hull
+- **Textures:** `assets/textures/items/b_brass.png`
+- **Examine (Shell 1):** 12-gauge buckshot.
+- **Note:** Ammo for the pump shotgun. Not placed in the game yet.
+
+### .22 Rounds (`rounds_22`)
+
+![](rounds_22.png)
+
+- **Model:** `assets/meshes/items_v2/rounds_22.glb`
+- **Description:** A small box of .22 long rifle cartridges.
+- **Materials:** Brass case, Lead, Small box
+- **Textures:** `assets/textures/items/b_brass.png`, `assets/textures/items_v2/v2_box22.png`
+- **Examine (Small box):** Fifty rounds when it was new.
+- **Note:** Ammo for the .22 rifle. Not placed in the game yet.
+
+### Flares (`flares`)
+
+![](flares.png)
+
+- **Model:** `assets/meshes/items_v2/flares.glb`
+- **Description:** 12-gauge signal flares, for the flare gun.
+- **Materials:** Brass base, Flare shell
+- **Textures:** `assets/textures/items/b_brass.png`
+- **Examine (Flare 1):** They burn bright red for a few seconds.
+- **Note:** Ammo for the flare gun. Not placed in the game yet.
 
 ## Story items
 

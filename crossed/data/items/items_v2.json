@@ -11,6 +11,11 @@
     "pitch": 18,
     "zoom": 1
    },
+   "grip": [
+    0.0806,
+    -0.0148,
+    -0.0
+   ],
    "key": "revolver",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/revolver.glb",
@@ -90,6 +95,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1085,
+    0.0023,
+    0.0
+   ],
    "key": "kitchen_knife",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/kitchen_knife.glb",
@@ -154,6 +164,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.132,
+    0.0189,
+    0.0
+   ],
    "key": "claw_hammer",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/claw_hammer.glb",
@@ -219,6 +234,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1203,
+    -0.0649,
+    0.0
+   ],
    "key": "tire_iron",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/tire_iron.glb",
@@ -279,6 +299,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.33,
+    -0.0,
+    0.0
+   ],
    "key": "baseball_bat",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/baseball_bat.glb",
@@ -340,6 +365,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.2362,
+    0.0068,
+    0.0
+   ],
    "key": "pump_shotgun",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/pump_shotgun.glb",
@@ -1270,6 +1300,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1647,
+    0.0039,
+    -0.0106
+   ],
    "key": "rifle_22",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/rifle_22.glb",
@@ -1333,6 +1368,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1883,
+    -0.0399,
+    0.0
+   ],
    "key": "crowbar",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/crowbar.glb",
@@ -1393,6 +1433,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.137,
+    0.0202,
+    0.0
+   ],
    "key": "hatchet",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/hatchet.glb",
@@ -1456,6 +1501,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.0607,
+    -0.0245,
+    -0.0181
+   ],
    "key": "flare_gun",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/flare_gun.glb",
@@ -1521,6 +1571,11 @@
     "zoom": 1
    },
    "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.129,
+    -0.0,
+    0.0
+   ],
    "key": "lead_pipe",
    "group": "weapons",
    "glb": "res://assets/meshes/items_v2/lead_pipe.glb",
@@ -1569,6 +1624,143 @@
    ],
    "textures": [
     "res://assets/textures/items_v2/v2_galvanised.png"
+   ]
+  },
+  "shells": {
+   "name": "12-Gauge Shells",
+   "cat": "item",
+   "desc": "Red plastic shotgun shells.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 40,
+    "zoom": 1
+   },
+   "note": "Ammo for the pump shotgun. Not placed in the game yet.",
+   "key": "shells",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/shells.glb",
+   "pins": [
+    {
+     "part": "Shell 1",
+     "pos": [
+      -0.0193,
+      0.011,
+      -0.0292
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "12-gauge buckshot."
+    }
+   ],
+   "size_cm": [
+    8.0,
+    2.2,
+    6.7
+   ],
+   "tris": 512,
+   "parts": 8,
+   "materials": [
+    "Brass base",
+    "Shell hull"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png"
+   ]
+  },
+  "rounds_22": {
+   "name": ".22 Rounds",
+   "cat": "item",
+   "desc": "A small box of .22 long rifle cartridges.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 32,
+    "zoom": 1
+   },
+   "note": "Ammo for the .22 rifle. Not placed in the game yet.",
+   "key": "rounds_22",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/rounds_22.glb",
+   "pins": [
+    {
+     "part": "Small box",
+     "pos": [
+      0.0045,
+      0.012,
+      -0.0104
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Fifty rounds when it was new."
+    }
+   ],
+   "size_cm": [
+    5.7,
+    2.2,
+    5.3
+   ],
+   "tris": 208,
+   "parts": 7,
+   "materials": [
+    "Brass case",
+    "Lead",
+    "Small box"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_box22.png"
+   ]
+  },
+  "flares": {
+   "name": "Flares",
+   "cat": "item",
+   "desc": "12-gauge signal flares, for the flare gun.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "note": "Ammo for the flare gun. Not placed in the game yet.",
+   "key": "flares",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flares.glb",
+   "pins": [
+    {
+     "part": "Flare 1",
+     "pos": [
+      -0.0045,
+      0.011,
+      -0.013
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "They burn bright red for a few seconds."
+    }
+   ],
+   "size_cm": [
+    9.1,
+    2.4,
+    5.0
+   ],
+   "tris": 240,
+   "parts": 4,
+   "materials": [
+    "Brass base",
+    "Flare shell"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png"
    ]
   }
  }

@@ -459,6 +459,7 @@ def essential_textures(T):
     T["dcell_worn"] = _save("dcell_worn", w * 0.92)
     T["ammo_label"] = _text_tex("ammo_label", (64, 32), (226, 216, 190), [(4, ".38 SPECIAL", (120, 24, 20)), (16, "50 CTGS", (40, 40, 40))], bands=((0, 2, (120, 24, 20)), (29, 31, (120, 24, 20))))
     T["pill_label"] = _pill_label()
+    T["box22"] = _text_tex("box22", (64, 32), (40, 70, 130), [(4, " .22 LR", (240, 230, 200)), (16, " 50", (240, 230, 200))], bands=((0, 2, (230, 200, 60)),))
     T["fob"] = _text_tex("fob", (64, 32), (150, 30, 26), [(10, " FERMIN", (210, 190, 180))])
     return T
 
@@ -813,11 +814,56 @@ def lead_pipe(T):
                         ("Threads", (0.20, 0.011, 0.0), (0, 1, 0), "examine", "Threaded at the other end, crusted with rust.")],
                "note": "New weapon. Not placed in the game yet; the name and lines are placeholders."}
 
+# ------------------------------------------------------------------ ammo for the extra guns
+def _shell(name, pos=(0, 0, 0), r=(0, 0, 0)):
+    red = Mat("Shell hull", "#b02a22", None, "glossy")
+    brass = Mat("Brass base", "#ffffff", B % "brass", "metal")
+    hull = lathe(name, [(0.0, 0), (0.0100, 0.0), (0.0100, 0.052), (0.0085, 0.056), (0.0, 0.057)], 8, red, 'y')
+    base = lathe(name + " base", [(0.0, 0), (0.0112, 0.0), (0.0112, 0.0015), (0.0104, 0.002), (0.0104, 0.012)], 8, brass, 'y', cap=False).at((0, -0.0015, 0))
+    return [p.at(pos, r) for p in (hull, base)]
+
+def shells(T):
+    P = []
+    for i, (x, z, rr) in enumerate([(-0.024, 0.0, (90, 0, 12)), (0.0, 0.006, (90, 0, -8)), (0.024, -0.002, (90, 0, 4)), (0.012, 0.03, (90, 0, 70))]):
+        P += _shell("Shell %d" % (i + 1), (x, 0.011, z), rr)
+    return P, {"name": "12-Gauge Shells", "cat": "item", "desc": "Red plastic shotgun shells.", "pose": {"yaw": -20, "pitch": 40, "zoom": 1},
+               "pins": [("Shell 1", (-0.024, 0.022, 0.0), (0, 1, 0), "examine", "12-gauge buckshot.")],
+               "note": "Ammo for the pump shotgun. Not placed in the game yet."}
+
+def rounds_22(T):
+    card_m = Mat("Small box", "#ffffff", T["box22"], "matte")
+    brass = Mat("Brass case", "#ffffff", B % "brass", "metal")
+    lead = Mat("Lead", "#8a8a90", None, "metal")
+    P = [box("Small box", 0.048, 0.022, 0.032, card_m, 0.001)]
+    for i in range(3):
+        c = lathe("Round %d" % (i + 1), [(0.0, 0), (0.0030, 0.0), (0.0029, 0.0155)], 6, brass, 'y')
+        b = lathe("Round %d bullet" % (i + 1), [(0.0028, 0), (0.0026, 0.003), (0.0, 0.0058)], 6, lead, 'y').at((0, 0.0155, 0))
+        for q in (c, b): P.append(q.at((0, 0, 0), (90, 0, 80 + i * 14)).at((-0.012 + i * 0.012, -0.008, 0.026 + i * 0.004)))
+    return P, {"name": ".22 Rounds", "cat": "item", "desc": "A small box of .22 long rifle cartridges.", "pose": {"yaw": -25, "pitch": 32, "zoom": 1},
+               "pins": [("Small box", (0.0, 0.012, 0.0), (0, 1, 0), "examine", "Fifty rounds when it was new.")],
+               "note": "Ammo for the .22 rifle. Not placed in the game yet."}
+
+def flares(T):
+    red = Mat("Flare shell", "#b02a22", None, "glossy")
+    brass = Mat("Brass base", "#ffffff", B % "brass", "metal")
+    P = []
+    for i, z in enumerate((-0.013, 0.013)):
+        P.append(lathe("Flare %d" % (i + 1), [(0.0, 0), (0.0106, 0), (0.0106, 0.075), (0.0090, 0.080), (0.0, 0.081)], 8, red, 'x').at((0.04, 0.0, z)))
+        P.append(lathe("Flare %d base" % (i + 1), [(0.0, 0), (0.0120, 0), (0.0120, 0.010), (0.0106, 0.0115)], 8, brass, 'x').at((0.05, 0.0, z)))
+    return P, {"name": "Flares", "cat": "item", "desc": "12-gauge signal flares, for the flare gun.", "pose": {"yaw": -25, "pitch": 30, "zoom": 1},
+               "pins": [("Flare 1", (0.0, 0.011, -0.013), (0, 1, 0), "examine", "They burn bright red for a few seconds.")],
+               "note": "Ammo for the flare gun. Not placed in the game yet."}
+
+GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
+         "tire_iron": (0.15, 0, 0), "lead_pipe": (0.13, 0, 0), "crowbar": (0.22, 0, 0), "baseball_bat": (0.33, 0, 0),
+         "pump_shotgun": (0.13, -0.03, 0), "rifle_22": (0.07, -0.02, 0), "flare_gun": (0.047, -0.028, 0)}
+
 GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), ("claw_hammer", claw_hammer),
                       ("tire_iron", tire_iron), ("baseball_bat", baseball_bat), ("pump_shotgun", pump_shotgun),
                       ("rifle_22", rifle_22), ("crowbar", crowbar), ("hatchet", hatchet), ("flare_gun", flare_gun), ("lead_pipe", lead_pipe)],
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
-                         ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys)],
+                         ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys),
+                         ("shells", shells), ("rounds_22", rounds_22), ("flares", flares)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
                     ("photo", photo), ("rosary", rosary)]}
@@ -836,6 +882,8 @@ def build(groups):
             pins = []
             for part, pos, nrm, kind, text in info.pop("pins", []):
                 pins.append({"part": part, "pos": [round(v, 4) for v in (np.asarray(pos) - offset)], "nrm": list(nrm), "kind": kind, "text": text})
+            if key in GRIPS:
+                info["grip"] = [round(v, 4) for v in (np.asarray(GRIPS[key]) - offset)]
             tris = sum(p.tris() for p in parts)
             glb = os.path.join(MESH_DIR, key + ".glb")
             write_glb(glb, "Item_" + key, parts, ROOT, {"key": key})
