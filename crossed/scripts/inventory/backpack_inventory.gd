@@ -33,7 +33,8 @@ var bag_home := Vector3(0, 0.22, 0)
 var bag_side := Vector3(-0.265, 0.19, 0)
 var bag_home_s := 1.0             # the bag's scale shut / beside the book; both shrink to fit a long arm on a strap
 var bag_side_s := 0.72
-const BAG_YAW := 26.0             # degrees the bag is turned, front toward the right, to show its side and depth
+const BAG_YAW := 14.0             # degrees the bag turns, front toward the right, when it stands beside the open book (shut it faces forward)
+const BAG_HOME_S := 1.08          # shut, the bag is centred and a little closer
 const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
 const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
 const BAG_OPEN_S := 0.68          # the bag's scale beside the open book (it is 1.0 shut)
@@ -106,7 +107,8 @@ func _ready() -> void:
 	bag = BackpackMesh.build()
 	add_child(bag)
 	bag.position = bag_home
-	bag.rotation.y = deg_to_rad(BAG_YAW)
+	bag.scale = Vector3.ONE * BAG_HOME_S
+	bag.rotation.y = 0.0
 	parts = bag.get_meta("parts")
 	for i in 3: closures.append({"v": 0.0, "target": 0.0, "vel": 0.0, "drag": false})
 	_book()
@@ -504,9 +506,9 @@ func _length(id: String) -> float:
 ## The bag keeps one size and place whatever is strapped to it: long arms may run off the screen.
 ## Shut, it is centred; open, it stands just left of the book, the pair centred together.
 func _fit_bag() -> void:
-	bag_home_s = 1.0
+	bag_home_s = BAG_HOME_S
 	bag_side_s = BAG_OPEN_S
-	bag_home = Vector3(0, 0.205, 0)
+	bag_home = Vector3(0, 0.205 * BAG_HOME_S, 0)
 	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.01, -0.1)   # a little behind the book, so an opened flap tucks under it
 
 func _side_on_bag(pos: Vector2) -> int:
@@ -1068,6 +1070,7 @@ func _open_pocket(i: int) -> void:
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(bag, "position", bag_side, 0.45)
 	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_side_s, 0.45)
+	tw.parallel().tween_property(bag, "rotation:y", deg_to_rad(BAG_YAW), 0.45)
 	book.scale = Vector3.ONE * 0.92
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(book, "scale", Vector3.ONE, 0.35)
 	if i == 2:
@@ -1082,6 +1085,7 @@ func _close_pocket() -> void:
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(bag, "position", bag_home, 0.4)
 	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_home_s, 0.4)
+	tw.parallel().tween_property(bag, "rotation:y", 0.0, 0.4)
 	_refresh()
 
 func _goto_page(i: int) -> void:
