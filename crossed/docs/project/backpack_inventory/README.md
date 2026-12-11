@@ -72,3 +72,10 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Open: the bag stands just left of the book (`BAG_OPEN_X` -0.31, scale `BAG_OPEN_S` 0.68, 0.1 m behind it so an opened flap tucks under the book) and the book sits at `BOOK_X` 0.17 at full size; the pair is centred on screen.
 - Fuller body: `BODY_DEPTH` 0.14 -> 0.17 m, `BODY_PUFF` 0.018 -> 0.026 m, and a new `BODY_SAG` (0.03 m) that adds fullness toward the bottom; the zip strip and front pocket move forward with the bulge so they stay sewn on.
 - Shut, the bag faces straight forward, centred and a little closer (`BAG_HOME_S` 1.08). Opening a pocket turns it `BAG_YAW` (14°, front to the right) as it slides and shrinks beside the book; closing plays the same move back. Position, scale and turn animate together.
+
+## Pass 7 (Keepsakes flap rolls down, slower overlapped bag move)
+- The Keepsakes flap is hinged along its bottom edge (`FrontHinge`) and rolls down and out in three rows; the snap tab is on its top edge and a drag pulls it downward. It hangs below the pocket, clear of the book.
+- The bag starts sliding aside, shrinking and turning the moment a flap starts to open (click or drag), and comes back to the middle as soon as a flap starts to close. A drag let go before it opens sends the bag back.
+- Bag move: `BAG_MOVE_OPEN` 0.65 s (was 0.45), `BAG_MOVE_CLOSE` 0.6 s (was 0.4). Page turns: `PAGE_TURN_SPEED` 1.6 per second (was 2.4).
+- The open bag stands further back: `BAG_OPEN_Z` -0.2 (was -0.1), at `BAG_OPEN_S` 0.74 and `BAG_OPEN_X` -0.33.
+- Shot `06a_opening_midway.png` is taken partway through opening the Keepsakes pocket.

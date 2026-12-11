@@ -4,7 +4,7 @@ extends RefCounted
 ## Front of the bag faces +Z. Parts that move are returned by name in `parts`:
 ##   lid_hinge   Node3D at the top edge of the flap; rotate X to open (Supplies)
 ##   zip_pull    Node3D that slides along X (Crafting Kit); zip_mouth is the dark opening it leaves
-##   front_hinge Node3D at the front pocket's right edge; rotate Y to open (Keepsakes)
+##   front_hinge Node3D along the front pocket's bottom edge; its rows rotate X to roll the flap down (Keepsakes)
 ##   handles     {"lid": Area3D, "zip": Area3D, "front": Area3D} for picking
 ##   date_label  Label3D on the left plate; ecg_mat ShaderMaterial on the right plate
 ## The fabric is a texture made here (nylon weave, scuffs, grime), so nothing is loaded from disk.
@@ -28,7 +28,7 @@ const SIDE_STANDOFF := 0.001     # the side straps' backing sits on the side pan
 const SIDE_TURN := 90.0           # long arms lie flat along the side panel
 const SIDE_LOOP := 0.066          # how far a side strap's loop stands out from the panel: room for the thickest long arm
 const LID_SEGS := 3                # rows the lid folds along as it lifts
-const FRONT_SEGS := 3              # columns the front flap folds along
+const FRONT_SEGS := 3              # rows the front flap rolls down along
 const LID_FOLD := [100.0, 18.0, 10.0]     # degrees each lid joint ends at, fully open (sums to the old 128)
 const LID_LAG := [0.0, 0.12, 0.25]        # how much later each joint starts, as a share of the lift
 const LID_CURL := [0.0, 24.0, 28.0]       # how far a joint trails (bends back) mid-swing, degrees
@@ -566,35 +566,37 @@ static func build() -> Node3D:
 	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF + fb, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF - fb) * 0.5), 0.02)
 	var ff := fc.z + FRONT_POCKET_DEPTH + 0.006
 	_mi(root, slab(0.262, 0.072, 0.002, [0.01, 0.01, 0.012, 0.012]), inside, Vector3(fc.x, fc.y, ff + 0.0005), "FrontSlot")
+	# the flap is hinged along its bottom edge and rolls down and out, row by row, from the snap at its top
 	var fh := Node3D.new()
 	fh.name = "FrontHinge"
-	fh.position = Vector3(fc.x + 0.142, fc.y, ff + 0.001)
-	root.add_child(fh)
 	var FW := 0.284
-	var cw := FW / FRONT_SEGS
+	var FH := 0.09
+	fh.position = Vector3(fc.x, fc.y - FH * 0.5, ff + 0.001)
+	root.add_child(fh)
+	var rh := FH / FRONT_SEGS
 	var flap_front := FRONT_FLAP_T * 0.5 + 0.003
 	var fjoints := []
 	var fsegs := []
 	var fat: Node3D = fh
-	for k in FRONT_SEGS:       # k = 0 by the hinge (right) out to the snap (left)
+	for k in FRONT_SEGS:       # k = 0 by the hinge (bottom) up to the snap (top)
 		var j := Node3D.new()
 		j.name = "FrontJoint%d" % k
-		if k > 0: j.position = Vector3(-cw, 0, 0)
+		if k > 0: j.position = Vector3(0, rh, 0)
 		fat.add_child(j)
-		var rr := 0.016 if k == 0 else 0.004
-		var rl := 0.016 if k == FRONT_SEGS - 1 else 0.004
-		var seg := panel(j, "FrontSeg%d" % k, cw, 0.09, [rl, rr, rr, rl], FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(-cw * 0.5, 0, FRONT_FLAP_T * 0.5), 0.012)
-		var hd := _handle(seg, "front", Vector3(cw, 0.096, 0.04), Vector3(0, 0, 0.01))
+		var rb := 0.016 if k == 0 else 0.004
+		var rt := 0.016 if k == FRONT_SEGS - 1 else 0.004
+		var seg := panel(j, "FrontSeg%d" % k, FW, rh, [rt, rt, rb, rb], FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(0, rh * 0.5, FRONT_FLAP_T * 0.5), 0.01)
+		var hd := _handle(seg, "front", Vector3(FW, rh + 0.006, 0.04), Vector3(0, 0, 0.01))
 		if k == 1: parts["handles"]["front"] = hd
 		fjoints.append(j)
 		fsegs.append(seg)
 		fat = j
 	parts["front_joints"] = fjoints
 	var outer: Node3D = fsegs[FRONT_SEGS - 1]
-	var stab := _mi(outer, slab(0.07, 0.05, LEATHER_T, [0.024, 0.006, 0.006, 0.024]), leather, Vector3(-0.0233, 0, flap_front + LEATHER_T * 0.5), "SnapTab")
+	var stab := _mi(outer, slab(0.05, 0.04, LEATHER_T, [0.006, 0.006, 0.02, 0.02]), leather, Vector3(0, 0.002, flap_front + LEATHER_T * 0.5), "SnapTab")
 	var snap := CylinderMesh.new()
-	snap.top_radius = 0.0135; snap.bottom_radius = 0.016; snap.height = 0.005
-	var sn := _mi(stab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(-0.012, 0, LEATHER_T * 0.5 + 0.0025))
+	snap.top_radius = 0.0115; snap.bottom_radius = 0.014; snap.height = 0.005
+	var sn := _mi(stab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(0, -0.004, LEATHER_T * 0.5 + 0.0025))
 	sn.rotation.x = PI * 0.5
 	parts["front_hinge"] = fh
 	# the side straps: a canvas boot at the bottom and two leather straps on each side, for one long item each.
@@ -674,7 +676,7 @@ static func pose(parts: Dictionary, lid: float, zip: float, front: float) -> voi
 	for k in fj.size():
 		var p := clampf((f - FRONT_LAG[k]) / (1.0 - FRONT_LAG[k]), -0.05, 1.06)
 		var a: float = FRONT_FOLD[k] * ease(maxf(p, 0.0), -1.4) - FRONT_CURL[k] * sin(PI * clampf(f, 0.0, 1.0))
-		(fj[k] as Node3D).rotation.y = deg_to_rad(a)
+		(fj[k] as Node3D).rotation.x = deg_to_rad(a)       # top comes forward and down
 
 static func _label(parent: Node3D, text: String, pos: Vector3, size: int, col: Color) -> Label3D:
 	var l := Label3D.new()

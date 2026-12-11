@@ -34,11 +34,15 @@ var bag_side := Vector3(-0.265, 0.19, 0)
 var bag_home_s := 1.0             # the bag's scale shut / beside the book; both shrink to fit a long arm on a strap
 var bag_side_s := 0.72
 const BAG_YAW := 14.0             # degrees the bag turns, front toward the right, when it stands beside the open book (shut it faces forward)
-const BAG_HOME_S := 1.08          # shut, the bag is centred and a little closer
+const BAG_HOME_S := 1.08
+const BAG_MOVE_OPEN := 0.65       # seconds the bag takes to slide, shrink and turn beside the book
+const BAG_MOVE_CLOSE := 0.6       # and back to the middle
+const PAGE_TURN_SPEED := 1.6      # page turns per second (was 2.4)          # shut, the bag is centred and a little closer
 const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
 const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
-const BAG_OPEN_S := 0.68          # the bag's scale beside the open book (it is 1.0 shut)
-const BAG_OPEN_X := -0.31         # and its place: just left of the book, the pair centred on screen
+const BAG_OPEN_S := 0.74          # the bag's scale beside the open book (it is 1.0 shut)
+const BAG_OPEN_Z := -0.2          # how far behind the book the open bag stands
+const BAG_OPEN_X := -0.33         # and its place: just left of the book, the pair centred on screen
 const BOOK_X := 0.17              # the book's centre
 
 # supplies page
@@ -509,7 +513,7 @@ func _fit_bag() -> void:
 	bag_home_s = BAG_HOME_S
 	bag_side_s = BAG_OPEN_S
 	bag_home = Vector3(0, 0.205 * BAG_HOME_S, 0)
-	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.01, -0.1)   # a little behind the book, so an opened flap tucks under it
+	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.02, BAG_OPEN_Z)   # a little behind the book, so an opened flap tucks under it
 
 func _side_on_bag(pos: Vector2) -> int:
 	var hit := _ray(pos)
@@ -1057,6 +1061,18 @@ func _keep_pick(id: String) -> void:
 	_render_bag_plates()
 
 # ================================================================== pockets and pages
+var bag_out := false               # the bag is at (or moving to) its place beside the book
+
+## Moves the bag beside the book (out) or back to the middle; starts as soon as a flap starts to open or close.
+func _bag_move(out: bool) -> void:
+	if out == bag_out: return
+	bag_out = out
+	var d := BAG_MOVE_OPEN if out else BAG_MOVE_CLOSE
+	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(bag, "position", bag_side if out else bag_home, d)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE * (bag_side_s if out else bag_home_s), d)
+	tw.parallel().tween_property(bag, "rotation:y", deg_to_rad(BAG_YAW) if out else 0.0, d)
+
 func _open_pocket(i: int) -> void:
 	if pocket == i: return
 	var was_open := pocket >= 0
@@ -1067,10 +1083,7 @@ func _open_pocket(i: int) -> void:
 		page = i
 		_show_pages()
 		book.visible = true
-	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(bag, "position", bag_side, 0.45)
-	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_side_s, 0.45)
-	tw.parallel().tween_property(bag, "rotation:y", deg_to_rad(BAG_YAW), 0.45)
+	_bag_move(true)
 	book.scale = Vector3.ONE * 0.92
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(book, "scale", Vector3.ONE, 0.35)
 	if i == 2:
@@ -1082,10 +1095,7 @@ func _close_pocket() -> void:
 	pocket = -1
 	for k in 3: closures[k]["target"] = 0.0
 	book.visible = false
-	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(bag, "position", bag_home, 0.4)
-	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_home_s, 0.4)
-	tw.parallel().tween_property(bag, "rotation:y", 0.0, 0.4)
+	_bag_move(false)
 	_refresh()
 
 func _goto_page(i: int) -> void:
@@ -1116,7 +1126,7 @@ func _start_turn() -> void:
 
 func _step_turn(dt: float) -> void:
 	if turn_anim.is_empty(): return
-	if not turn_anim.get("held", false): turn_anim["t"] = minf(1.0, turn_anim["t"] + dt * 2.4)
+	if not turn_anim.get("held", false): turn_anim["t"] = minf(1.0, turn_anim["t"] + dt * PAGE_TURN_SPEED)
 	var k := ease(turn_anim["t"], -2.0)
 	var f: int = turn_anim["from"]
 	var t: int = turn_anim["to"]
@@ -1333,6 +1343,8 @@ func _release(pos: Vector2) -> void:
 				else: _goto_page(i)
 			elif pocket == i: _close_pocket()
 		c["auto"] = {"from": c["v"], "to": to, "t": 0.0, "dur": maxf(dur, 0.05), "done": done}
+		if to > 0.5 and pocket < 0: _bag_move(true)
+		elif to < 0.5 and pocket == i: _bag_move(false)
 		return
 	elif c["vel"] > 1.4: open = true
 	elif c["vel"] < -1.4: open = false
@@ -1342,7 +1354,9 @@ func _release(pos: Vector2) -> void:
 		if pocket < 0: _open_pocket(i)
 		else: _goto_page(i)
 	elif pocket == i: _close_pocket()
-	else: c["target"] = 0.0
+	else:
+		c["target"] = 0.0
+		if pocket < 0: _bag_move(false)
 
 func _hidx(h: String) -> int: return {"lid": 0, "zip": 1, "front": 2}[h]
 
@@ -1365,13 +1379,15 @@ func _motion(pos: Vector2, rel: Vector2) -> void:
 		match drag_handle:
 			"lid": amount = -d.y / 150.0
 			"zip": amount = d.x / 230.0
-			"front": amount = d.x / 150.0
+			"front": amount = d.y / 120.0
 		var nv := clampf(drag_v0 + amount, 0.0, 1.0)
 		var now := Time.get_ticks_msec() / 1000.0
 		var dts := maxf(0.008, now - drag_last_t)
 		drag_last_t = now
 		c["vel"] = c["vel"] * 0.4 + ((nv - c["v"]) / dts) * 0.6
 		c["v"] = nv
+		if pocket < 0 and nv > 0.2: _bag_move(true)
+		elif pocket < 0 and nv < 0.1: _bag_move(false)
 		return
 	if not kit_drag.is_empty():
 		_kit_motion(pos)
@@ -1671,8 +1687,13 @@ func _shots(dir: String) -> void:
 	_grid_to_mat()
 	_render_kit()
 	await snap.call("05_crafting_kit")
-	_goto_page(2)
-	await get_tree().create_timer(0.6).timeout
+	_close_pocket()
+	await get_tree().create_timer(1.6).timeout
+	await _click(cam.unproject_position(parts["handles"]["front"].global_position))
+	await get_tree().create_timer(0.38).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("06a_opening_midway.png"))
+	await get_tree().create_timer(1.6).timeout
 	_keep_pick("journal")
 	await snap.call("06_keepsakes")
 	_goto_page(0)
@@ -1791,6 +1812,7 @@ func _selftest() -> void:
 	await _click(front_px)
 	await get_tree().create_timer(0.3).timeout
 	ok.call("a click on a pocket plays the opening at a hand's pace", closures[2]["v"] > 0.05 and closures[2]["v"] < 0.95)
+	ok.call("the bag starts moving aside as the flap opens", bag_out and bag.rotation.y > 0.01 and pocket == -1)
 	await get_tree().create_timer(1.2).timeout
 	ok.call("clicking the front pocket opens Keepsakes", pocket == 2 and page == 2)
 	await _keypress(KEY_ESCAPE)
