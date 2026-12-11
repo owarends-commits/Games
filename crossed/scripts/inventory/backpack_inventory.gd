@@ -30,7 +30,7 @@ var page := 0                  # the page showing
 var pocket := -1               # the open pocket, -1 when the bag is shut
 var closures := []             # {v, target, vel, drag}
 var bag_home := Vector3(0, 0.22, 0)
-var bag_side := Vector3(-0.29, 0.19, 0)
+var bag_side := Vector3(-0.265, 0.19, 0)
 
 # supplies page
 var grid_root: Node3D
@@ -50,7 +50,8 @@ const KIT_OUT := Vector3(0.2, 0.024, 0.004)
 const SIDE_SLOT := Vector2(0.132, 0.058)   # the two strap slots under the grid, metres
 var side_root: Node3D
 var side_press := -1              # the side slot a press started on
-var side_hold := -1               # a side item lifted to move to the other side
+var side_hold := -1
+var side_drag_px := Vector2.ZERO               # a side item lifted to move to the other side
 var kit_grid: Array = ["", "", ""]   # what lies in each of the three input squares
 var kit_models: Node3D
 var kit_ghost: Node3D
@@ -399,8 +400,6 @@ func _render_bag_plates() -> void:
 	parts["ecg_label"].modulate = col
 	var ch: Dictionary = inv.cfg["chapters"][inv.chapter]
 	parts["date_label"].text = "%s\n%s\n%s" % [ch["name"], ch["date"], ch["wxText"]]
-	parts["lid_cap"].text = "%d/%d" % [inv.used_cells(), inv.total_cells()]
-	parts["front_new"].visible = not inv.fresh.is_empty() and pocket != 2
 
 func _build_grid() -> void:
 	for n in cell_nodes.values(): n.queue_free()
@@ -482,6 +481,17 @@ func _build_sides() -> void:
 			w.set_meta("carried", true)
 			w.position = Vector3(0, -0.02, 0.01)
 			mnt.add_child(w)
+
+## Which side of the bag a screen point is over: the strap's own grab area, or just beside the bag's edge.
+func _side_on_bag(pos: Vector2) -> int:
+	var hit := _ray(pos)
+	if hit and hit["collider"].has_meta("side"): return hit["collider"].get_meta("side")
+	for k in 2:
+		var m: Node3D = parts["side_mounts"][k]
+		var px := cam.unproject_position(m.global_position)
+		var top := cam.unproject_position(m.global_position + Vector3(0, 0.3, 0))
+		if absf(pos.x - px.x) < 40 and absf(pos.y - px.y) < absf(px.y - top.y): return k
+	return -1
 
 func _side_hit(pos: Vector2) -> int:
 	var lp := _on_panel(page_panels[0], pos)
@@ -575,12 +585,14 @@ func _ui() -> void:
 	root.add_child(hud_cap)
 	hud_cap_txt = _lbl(root, "", 12, Color("#b9ad98"))
 	hud_cap_txt.position = Vector2(760, 34)
+	hud_cap.hide(); hud_cap_txt.hide()
 	hud_msg = _para(root, "", 14, Color("#e6dccb"), 920)
 	hud_msg.position = Vector2(20, 660)
 	hud_msg.size = Vector2(920, 24)
 	hud_hint = _para(root, "", 11, Color("#7d7464"), 920)
 	hud_hint.position = Vector2(20, 690)
 	hud_hint.size = Vector2(920, 20)
+	hud_msg.hide(); hud_hint.hide()
 	detail = VBoxContainer.new()
 	detail.size = Vector2(230, 300)
 	root.add_child(detail)
@@ -642,8 +654,6 @@ func _hud() -> void:
 	hud_cap.max_value = tot
 	hud_cap.value = used
 	hud_cap_txt.text = "SPACE %d / %d" % [used, tot]
-	hud_cap.visible = pocket >= 0 and page == 0
-	hud_cap_txt.visible = hud_cap.visible
 	if examining: hud_hint.text = "Drag to turn it any way · double-click or F flips it · Q / E turn · W / S tilt · Esc puts it back"
 	elif pocket < 0: hud_hint.text = "Drag the buckle flap up · the zipper across · the front pocket open to the right (or click them)"
 	elif page == 0: hud_hint.text = "Click an item to pick it up, click to put it down · R / right click / wheel turn it · drag Inspect to turn it · Left / Right or a page corner turns the page · Esc closes"
@@ -1187,6 +1197,13 @@ func _press(pos: Vector2, dbl: bool) -> void:
 		return
 	# the bag's handles
 	var hit := _ray(pos)
+	if hit and hit["collider"].has_meta("side"):
+		if side_hold >= 0:
+			_side_click(hit["collider"].get_meta("side"))
+			return
+		side_press = hit["collider"].get_meta("side")
+		side_drag_px = pos
+		return
 	if hit and hit["collider"].has_meta("handle"):
 		if not closures[_hidx(hit["collider"].get_meta("handle"))].get("auto", {}).is_empty(): return
 		drag_handle = hit["collider"].get_meta("handle")
@@ -1239,7 +1256,8 @@ func _release(pos: Vector2) -> void:
 	turning = ""
 	if side_press >= 0:
 		# dragged from one strap to the other: move it there in one go
-		var to := _side_hit(pos)
+		var to := _side_hit(pos) if pocket == 0 and page == 0 else -1
+		if to < 0: to = _side_on_bag(pos)
 		var from := side_press
 		side_press = -1
 		if to >= 0 and to != from and not inv.sides[from].is_empty():
@@ -1643,6 +1661,9 @@ func _selftest() -> void:
 	ok.call("click a strap selects what is on it", sel == inv.sides[0]["uid"])
 	await _drag(s0, s1, 10)
 	ok.call("drag from one strap to the other moves it", inv.sides[1].get("id", "") == "pump_shotgun" and inv.sides[0].get("id", "") == "baseball_bat")
+	var bag_l := cam.unproject_position((parts["side_mounts"][0] as Node3D).global_position)
+	await _drag(s1, bag_l, 10)
+	ok.call("drag a long arm from its slot onto the bag's other side straps it there", inv.sides[0].get("id", "") == "pump_shotgun" and inv.sides[1].get("id", "") == "baseball_bat")
 	var ammo_n := inv.count("ammo")
 	inv.add("ammo", 1)
 	ok.call("ammo stacks", inv.count("ammo") == ammo_n + 1)

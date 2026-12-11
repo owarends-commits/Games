@@ -452,8 +452,6 @@ static func build() -> Node3D:
 	parts["lid_joints"] = lid_joints
 	var seg0: Node3D = lid_segs[0]
 	var segN: Node3D = lid_segs[LID_SEGS - 1]
-	_patch(seg0, "1 · SUPPLIES", Vector3(-0.072, -0.005, lid_front + 0.002))
-	parts["lid_cap"] = _patch(seg0, "", Vector3(0.1, -0.005, lid_front + 0.002), 30)
 	# the strap: sewn down every row of the lid but the last, whose free end (the tongue) runs through the buckle
 	var sz := lid_front + LEATHER_T * 0.5
 	for k in range(1, LID_SEGS):
@@ -548,7 +546,6 @@ static func build() -> Node3D:
 	tab.rotation.x = -0.25
 	parts["zip_pull"] = pull
 	parts["zip_x"] = [zc.x - 0.131, zc.x + 0.131]
-	_patch(root, "2 · KIT", zc + Vector3(0.11, -0.014, ZIP_STRIP_T * 0.5 + 0.006), 26)
 	parts["handles"]["zip"] = _handle(root, "zip", Vector3(0.292, 0.044, 0.04), zc + Vector3(0, 0, 0.01))
 
 	# pocket 3 (Keepsakes): a stuffed front pocket whose front panel swings open from a snap on the left
@@ -580,7 +577,6 @@ static func build() -> Node3D:
 		fsegs.append(seg)
 		fat = j
 	parts["front_joints"] = fjoints
-	_patch(fsegs[1], "3 · KEEPSAKES", Vector3(0.0, 0, flap_front + 0.002), 30)
 	var outer: Node3D = fsegs[FRONT_SEGS - 1]
 	var stab := _mi(outer, slab(0.07, 0.05, LEATHER_T, [0.024, 0.006, 0.006, 0.024]), leather, Vector3(-0.0233, 0, flap_front + LEATHER_T * 0.5), "SnapTab")
 	var snap := CylinderMesh.new()
@@ -588,7 +584,6 @@ static func build() -> Node3D:
 	var sn := _mi(stab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(-0.012, 0, LEATHER_T * 0.5 + 0.0025))
 	sn.rotation.x = PI * 0.5
 	parts["front_hinge"] = fh
-	parts["front_new"] = _label(outer, "NEW", Vector3(0.0, 0.03, flap_front + 0.008), 26, Color("#ff6a55"))
 	# the side straps: a canvas boot at the bottom and two leather straps on each side, for one long item each.
 	# The item (set by the inventory) stands in the mount, turned mostly to face out from the side.
 	var mounts := []
@@ -605,6 +600,9 @@ static func build() -> Node3D:
 			var bkl := _box(mnt, Vector3(0.016, 0.02, 0.004), flat(Color("#b8994a"), 0.85, 0.32), Vector3(0.022, sy, 0.027), "SideBuckle")
 		# where the straps are sewn to the bag's side seam
 		_box(root, Vector3(0.02, 0.09, 0.03), olive, Vector3(sx * 0.158, -0.16, 0.0), "SideAnchor")
+		var ha := _handle(mnt, "side", Vector3(0.09, 0.62, 0.08), Vector3(0, -0.02, 0.01))
+		ha.set_meta("side", k)
+		ha.remove_meta("handle")
 		mounts.append(mnt)
 	parts["side_mounts"] = mounts
 	root.set_meta("parts", parts)
