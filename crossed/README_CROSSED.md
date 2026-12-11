@@ -32,5 +32,8 @@ Engine: Godot 4.4.1, GL Compatibility. The project was rebuilt from scratch in `
   - Item loader: `scripts/items/item_models.gd` builds all 12 items; `tests/item_check.gd` runs it (no failures).
   - Unverified guesses: camera yaw sign, stair and roof orientation, texture tile sizes, item sizes under rotation. Not built: floor holes under stairs, true hip roofs, item examine pins and poses.
 - **A3 Character art:** current models are kept as placeholders (decided 2026-12-10).
-- **A4-A7:** core systems, combat foundations, test and video tooling, vertical slice room.
+- **Perspective: first person (decided 2026-12-11).** Fixed cameras, camera zones and tank controls are dropped. The map's CAM_xx cameras are still imported as nodes but are unused; the old over-the-shoulder and fixed-camera docs in `docs/project/` are historical.
+- **A4 Core systems: done (v1, keyboard and mouse only).** Autoloads: `GameSettings` (input actions, mouse look), `Inventory`, `HUD` (crosshair, prompt, subtitles, toasts, fades), `Dialogue` (plays `dialogue/*.json` as subtitles), `Menus` (pause, items screen with a spinning 3D item preview). Modules: `Player` (walk, run, crouch, mouse look, flashlight unlocked by the flashlight item, interaction ray), `Interactable`, `Door` (hinged, lockable with a key item), `Searchable`. Test room: `scenes/test/core_test.tscn`. `godot --headless --path . res://scenes/test/core_test.tscn -- autotest` runs 15 checks (all pass).
+  - Not yet: gamepad, audio (the old placeholder sounds were removed), save/load, item use (healing, reloading), codes and notes reading, importing map doors and searchables into the player's world, footsteps and head bob.
+- **A5-A7:** combat and enemy foundations, test and video tooling, vertical slice room.
 - **Gate B (story):** prologue, Chapter One, Chapter Two, after Gate A.

@@ -31,3 +31,6 @@ Recorded 2026-12-10 at the user's request. Decision: the entire beginning of the
 
 ## Characters and models
 - The current character models and concepts are kept for now. The user finds the models too zombie-like, so expect a restyle (see `model-style-reference.md`). Keep model use behind swappable files so a new pack can drop in.
+
+## Perspective (2026-12-11)
+The game is first person. Fixed cameras and camera angles from the earlier design are dropped. Cutscenes become in-engine first-person moments, and the player character's body is seen only in mirrors, shadows or other characters' reactions.

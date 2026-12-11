@@ -10,6 +10,14 @@ config/description="Survival horror, fixed cameras, PS1 look."
 run/main_scene="res://scenes/test/ps1_test.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[autoload]
+
+GameSettings="*res://scripts/systems/game_settings.gd"
+Inventory="*res://scripts/systems/inventory.gd"
+HUD="*res://scripts/ui/hud.gd"
+Dialogue="*res://scripts/dialogue/dialogue_manager.gd"
+Menus="*res://scripts/ui/menus.gd"
+
 [display]
 
 window/size/viewport_width=960
