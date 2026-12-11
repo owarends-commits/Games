@@ -65,3 +65,9 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - The zip strip and front pocket reach back under the body's padding to its edge line, and a canvas gusset fills the gap under the lid's hinge, so nothing floats when seen from the side.
 - The Crafting Kit no longer shows any text under the squares (no "Makes", "Missing" or Clear button); drag a part off the kit to take it back.
 - New shot: `04e_side_strap_closeup.png`.
+
+## Pass 6 (fixed framing, fuller bag)
+- The bag no longer shrinks for strapped long arms; they may run off the screen.
+- Shut: the bag is centred at full size (scale 1.0).
+- Open: the bag stands just left of the book (`BAG_OPEN_X` -0.31, scale `BAG_OPEN_S` 0.68, 0.1 m behind it so an opened flap tucks under the book) and the book sits at `BOOK_X` 0.17 at full size; the pair is centred on screen.
+- Fuller body: `BODY_DEPTH` 0.14 -> 0.17 m, `BODY_PUFF` 0.018 -> 0.026 m, and a new `BODY_SAG` (0.03 m) that adds fullness toward the bottom; the zip strip and front pocket move forward with the bulge so they stay sewn on.

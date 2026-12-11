@@ -12,8 +12,9 @@ extends RefCounted
 
 const PX := 0.001          # one prototype pixel
 ## Thicknesses, in metres, as a real pack's materials would be:
-const BODY_DEPTH := 0.14          # the main compartment, front to back, at its seams
-const BODY_PUFF := 0.018          # how much fuller the body is in the middle than at its piping
+const BODY_DEPTH := 0.17          # the main compartment, front to back, at its seams
+const BODY_PUFF := 0.026          # how much fuller the body is in the middle than at its piping
+const BODY_SAG := 0.03            # and how much more toward the bottom, where the load settles
 const LID_T := 0.016              # the top flap: two layers of cordura with foam between
 const LID_PUFF := 0.006
 const ZIP_STRIP_T := 0.012        # the padded band the zipper is sewn into
@@ -251,7 +252,7 @@ static func outline(w: float, h: float, radii: Array, seg := 6) -> PackedVector2
 
 ## A padded panel: a slab `edge` thick with a stuffed front that rises `puff` higher toward the middle
 ## (over `bevel` metres in from the edge), so a pocket reads as filled, not flat. Centred, front at +Z.
-static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16) -> ArrayMesh:
+static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16, sag := 0.0) -> ArrayMesh:
 	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
 	var mesh := slab(w, h, edge, radii)
 	var st := SurfaceTool.new()
@@ -273,7 +274,8 @@ static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, be
 			var dq := Vector2(absf(p.x) - (hw - r), absf(p.y) - (hh - r))
 			var sd := Vector2(maxf(dq.x, 0), maxf(dq.y, 0)).length() + minf(maxf(dq.x, dq.y), 0.0) - r
 			var t := clampf(-sd / bevel, 0.0, 1.0)
-			var z := edge * 0.5 + puff * (1.0 - (1.0 - t) * (1.0 - t))
+			var low := clampf(-p.y / hh, 0.0, 1.0)             # 0 at the middle, 1 at the bottom
+			var z := edge * 0.5 + (puff + sag * low * low) * (1.0 - (1.0 - t) * (1.0 - t))
 			row.append(Vector3(p.x, p.y, z))
 		grid.append(row)
 	for j in ny:
@@ -344,9 +346,9 @@ static func stitches(parent: Node3D, pts: PackedVector2Array, z: float, inset :=
 	parent.add_child(mi)
 
 ## A padded panel with its piping and a stitched line, added to `parent` at `pos`.
-static func panel(parent: Node3D, name: String, w: float, h: float, rr: Variant, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03) -> MeshInstance3D:
+static func panel(parent: Node3D, name: String, w: float, h: float, rr: Variant, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03, sag := 0.0) -> MeshInstance3D:
 	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
-	var m := _mi(parent, pillow(w, h, radii, edge, puff, bevel), mat, pos, name)
+	var m := _mi(parent, pillow(w, h, radii, edge, puff, bevel, 22, 16, sag), mat, pos, name)
 	var pts := outline(w, h, radii)
 	_mi(m, piping(pts, edge * 0.5), pipe_mat)
 	stitches(m, pts, edge * 0.5 + puff * 0.45, minf(0.008, bevel * 0.3))
@@ -408,7 +410,11 @@ static func build() -> Node3D:
 	var body_front := BODY_DEPTH * 0.5 + BODY_PUFF   # the front of the body at its fullest
 
 	# body: a stuffed pack, its back panel, straps and the carry handle
-	panel(root, "Body", 0.32, 0.44, 0.045, BODY_DEPTH, BODY_PUFF, olive, pipe, Vector3(0, -0.22, 0), 0.06)
+	panel(root, "Body", 0.32, 0.44, 0.045, BODY_DEPTH, BODY_PUFF, olive, pipe, Vector3(0, -0.22, 0), 0.06, BODY_SAG)
+	# how much further forward the body's front sits at a height (root y), from its bottom-heavy sag
+	var bulge := func(y: float) -> float:
+		var low := clampf(-(y + 0.22) / 0.2196, 0.0, 1.0)
+		return BODY_SAG * low * low
 	_mi(root, slab(0.3, 0.42, 0.02, [0.04, 0.04, 0.03, 0.03]), dark, Vector3(0, -0.22, -BODY_DEPTH * 0.5 - 0.01), "BackPanel")
 	var strap := cloth(Color("#22251b"), 3.0)
 	for sx in [-1.0, 1.0]:
@@ -521,8 +527,10 @@ static func build() -> Node3D:
 
 	# pocket 2 (Crafting Kit): a long zipper, tooth by tooth, on a padded strip
 	var zc: Vector3 = P.call(160, 371, body_front + ZIP_STRIP_T * 0.5)
+	var zb: float = bulge.call(zc.y)
+	zc.z += zb
 	# the strip is sewn to the body: its back reaches the body's edge line, under the body's padding
-	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T + BODY_PUFF, 0.004, olive_lt, pipe, zc - Vector3(0, 0, BODY_PUFF * 0.5), 0.012)
+	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T + BODY_PUFF + zb, 0.004, olive_lt, pipe, zc - Vector3(0, 0, (BODY_PUFF + zb) * 0.5), 0.012)
 	var zf := zc.z + ZIP_STRIP_T * 0.5 + 0.004 + ZIP_TAPE_T * 0.5
 	var link := _zip_link()
 	var mm := MultiMesh.new()
@@ -553,7 +561,9 @@ static func build() -> Node3D:
 
 	# pocket 3 (Keepsakes): a stuffed front pocket whose front panel swings open from a snap on the left
 	var fc: Vector3 = P.call(160, 442, body_front)
-	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF) * 0.5), 0.02)
+	var fb: float = bulge.call(fc.y)
+	fc.z += fb
+	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF + fb, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF - fb) * 0.5), 0.02)
 	var ff := fc.z + FRONT_POCKET_DEPTH + 0.006
 	_mi(root, slab(0.262, 0.072, 0.002, [0.01, 0.01, 0.012, 0.012]), inside, Vector3(fc.x, fc.y, ff + 0.0005), "FrontSlot")
 	var fh := Node3D.new()

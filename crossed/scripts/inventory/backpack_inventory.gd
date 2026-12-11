@@ -36,8 +36,9 @@ var bag_side_s := 0.72
 const BAG_YAW := 26.0             # degrees the bag is turned, front toward the right, to show its side and depth
 const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
 const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
-const FIT_HOME := 0.62            # metres of screen height the bag and its long arms may fill when shut
-const FIT_SIDE := 0.6             # and beside the open book
+const BAG_OPEN_S := 0.68          # the bag's scale beside the open book (it is 1.0 shut)
+const BAG_OPEN_X := -0.31         # and its place: just left of the book, the pair centred on screen
+const BOOK_X := 0.17              # the book's centre
 
 # supplies page
 var grid_root: Node3D
@@ -186,7 +187,7 @@ func _world() -> void:
 func _book() -> void:
 	book = Node3D.new()
 	book.name = "Book"
-	book.position = Vector3(0.17, 0.0, 0.0)
+	book.position = Vector3(BOOK_X, 0.0, 0.0)
 	book.visible = false
 	add_child(book)
 	var cover := MeshInstance3D.new()
@@ -500,27 +501,14 @@ func _build_sides() -> void:
 func _length(id: String) -> float:
 	return float(inv.D(id).get("length", 0.6))
 
-## Shrinks and re-centres the bag so it and the tallest long arm on its straps stay on screen.
+## The bag keeps one size and place whatever is strapped to it: long arms may run off the screen.
+## Shut, it is centred; open, it stands just left of the book, the pair centred together.
 func _fit_bag() -> void:
-	var hi := 0.045                                    # the carry handle
-	var lo := BOOT_BOTTOM
-	for it in inv.sides:
-		if not it.is_empty():
-			hi = maxf(hi, HANG_TOP)
-			lo = minf(lo, HANG_TOP - _length(it["id"]))
-	var span := hi - lo
-	var mid := (hi + lo) * 0.5
-	bag_home_s = minf(1.0, FIT_HOME / span)
-	bag_side_s = minf(0.72, FIT_SIDE / span)
-	bag_home = Vector3(0, -mid * bag_home_s, 0)
-	bag_side = Vector3(-0.265, -0.035 - mid * bag_side_s, 0)
-	if not bag: return
-	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	var to_s := bag_home_s if pocket < 0 else bag_side_s
-	tw.tween_property(bag, "position", bag_home if pocket < 0 else bag_side, 0.35)
-	tw.parallel().tween_property(bag, "scale", Vector3.ONE * to_s, 0.35)
+	bag_home_s = 1.0
+	bag_side_s = BAG_OPEN_S
+	bag_home = Vector3(0, 0.205, 0)
+	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.01, -0.1)   # a little behind the book, so an opened flap tucks under it
 
-## Which side of the bag a screen point is over: the strap's own grab area, or just beside the bag's edge.
 func _side_on_bag(pos: Vector2) -> int:
 	var hit := _ray(pos)
 	if hit and hit["collider"].has_meta("side"): return hit["collider"].get_meta("side")
