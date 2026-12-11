@@ -491,7 +491,7 @@ button{font:inherit;color:inherit}
         <div class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Examine item">
           <div class="ibox">
             <div class="istage" id="istage"><div class="iart" id="iart"></div></div>
-            <h3 id="iname"></h3><p id="idesc"></p><small>Drag to turn it over. Esc or click outside to put it back.</small>
+            <h3 id="iname"></h3><p id="idesc"></p><small>Drag to turn it any way. Double-click or F flips it over. Q / E turn, W / S tilt. Esc or click outside to put it back.</small>
             <button class="tbtn" id="iclose">Put back</button>
           </div>
         </div>
@@ -648,6 +648,7 @@ const M3 = (() => {
   const key = new T.DirectionalLight(0xfff0d2, 2.4); key.position.set(-2, 3, 4); scene.add(key);
   const rim = new T.DirectionalLight(0x8fb0d0, .9); rim.position.set(3, -1, -2); scene.add(rim);
   const roll = new T.Group(), tilt = new T.Group(); roll.add(tilt); scene.add(roll);
+  const X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0);
   const cam = new T.OrthographicCamera(-1, 1, 1, -1, -20, 20); cam.position.set(0, 0, 10);
   const loader = new window.GLTFLoader(), models = {}, st = new Map();
   function load(k) {
@@ -670,7 +671,10 @@ const M3 = (() => {
   const POSE = { grid: [.32, -.42], spin: [.28, 0], free: [.2, -.5] };
   function S(id, pose) {
     let s = st.get(id);
-    if (!s) { const p = POSE[pose] || POSE.grid; s = { roll: null, rollT: 0, pitch: p[0], yaw: p[1], pitchT: p[0], yawT: p[1], basePitch: p[0], baseYaw: p[1], swayX: 0, swayY: 0, free: pose !== 'grid' }; st.set(id, s); }
+    if (!s) { const p = POSE[pose] || POSE.grid; s = { roll: null, rollT: 0, pitch: p[0], yaw: p[1], pitchT: p[0], yawT: p[1], basePitch: p[0], baseYaw: p[1], swayX: 0, swayY: 0, free: pose !== 'grid' };
+      // inspect views turn freely all the way round, both ways (a trackball), so an item can be flipped to see its underside
+      if (pose !== 'grid') { s.q = new T.Quaternion().setFromEuler(new T.Euler(p[0], p[1], 0, 'XYZ')); s.qc = s.q.clone(); s.touched = false; }
+      st.set(id, s); }
     return s;
   }
   const isHidden = el => !el.isConnected || el.closest('[inert]') || el.closest('.book.closed') || (el.offsetParent === null && getComputedStyle(el).position !== 'fixed');
@@ -702,16 +706,17 @@ const M3 = (() => {
       else { let d = (((want - s.rollT) % 4) + 4) % 4; if (d > 2) d -= 4; s.rollT += d; }
       const k = reduced() ? 1 : 1 - Math.exp(-dt * 14);
       s.roll += (s.rollT - s.roll) * k;
-      if (pose === 'spin' && !reduced()) s.yawT += dt * .6;
+      if (s.q && pose === 'spin' && !s.touched && !reduced()) s.q.premultiply(new T.Quaternion().setFromAxisAngle(Y, dt * .6));
       if (!s.free) { s.yawT = s.baseYaw; s.pitchT = s.basePitch; }
       s.yaw += (s.yawT - s.yaw) * k; s.pitch += (s.pitchT - s.pitch) * k;
       s.swayX *= Math.exp(-dt * 7); s.swayY *= Math.exp(-dt * 7);
       roll.rotation.set(0, 0, -s.roll * Math.PI / 2 + s.swayX * .25);
-      tilt.rotation.set(s.pitch + s.swayY * .3, s.yaw + s.swayX, 0);
+      if (s.q) { if (reduced()) s.qc.copy(s.q); else s.qc.slerp(s.q, 1 - Math.exp(-dt * 12)); tilt.quaternion.copy(s.qc); }
+      else tilt.rotation.set(s.pitch + s.swayY * .3, s.yaw + s.swayX, 0);
       tilt.add(m.obj);
       // fit: size of the model seen at this roll angle, inside the element's box
       const a = s.roll * Math.PI / 2, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
-      const sx = m.size.x, sy = Math.max(m.size.y, m.size.z * .55);
+      const big = Math.max(m.size.x, m.size.y, m.size.z), sx = s.q ? big : m.size.x, sy = s.q ? big : Math.max(m.size.y, m.size.z * .55);
       const w = ca * sx + sa * sy, h = sa * sx + ca * sy, asp = r.width / r.height;
       const pad = pose === 'grid' ? .86 : .72;
       const halfH = Math.max(h / 2, w / 2 / asp) / pad, halfW = halfH * asp;
@@ -726,14 +731,18 @@ const M3 = (() => {
   return {
     has: k => !!(models[k] && models[k].ready),
     reset(id) { st.delete(id); },
-    turn(id, dyaw, dpitch, snap) { const s = st.get(id); if (!s) return; s.free = true; s.yawT += dyaw; s.pitchT = clamp(s.pitchT + dpitch, -1.4, 1.4); if (snap && reduced()) { s.yaw = s.yawT; s.pitch = s.pitchT; } },
+    turn(id, dyaw, dpitch, snap) { const s = st.get(id); if (!s) return; s.free = true;
+      if (s.q) { s.touched = true; s.q.premultiply(new T.Quaternion().setFromAxisAngle(Y, dyaw)).premultiply(new T.Quaternion().setFromAxisAngle(X, dpitch)).normalize(); if (snap && reduced()) s.qc.copy(s.q); return; } s.yawT += dyaw; s.pitchT = clamp(s.pitchT + dpitch, -1.4, 1.4); if (snap && reduced()) { s.yaw = s.yawT; s.pitch = s.pitchT; } },
     sway(id, dx, dy) { const s = st.get(id); if (!s || reduced()) return; s.swayX = clamp(s.swayX + dx * .012, -.6, .6); s.swayY = clamp(s.swayY + dy * .012, -.5, .5); },
+    /** turns the item over, end over end (axis 'x') or side to side ('y') */
+    flip(id, axis = 'x') { const s = st.get(id); if (!s || !s.q) return; s.touched = true; s.q.premultiply(new T.Quaternion().setFromAxisAngle(axis === 'x' ? X : Y, Math.PI)).normalize(); if (reduced()) s.qc.copy(s.q); },
     freeDrag(zone, id) {
       let on = false;
       zone.style.cursor = 'grab'; zone.style.touchAction = 'none';
       zone.addEventListener('pointerdown', e => { on = true; try { zone.setPointerCapture(e.pointerId); } catch (_) {} });
       zone.addEventListener('pointermove', e => { if (on) this.turn(id, e.movementX * .012, e.movementY * .012); });
       const end = () => { on = false; }; zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+      zone.addEventListener('dblclick', e => { e.preventDefault(); this.flip(id); Sfx.pick(); });
     },
   };
 })();
@@ -1141,7 +1150,6 @@ function renderDetail() {
     ...(it.id === 'revolver' ? [['load', 'Load', true]] : []),
     ['combine', 'Combine', INGR.has(it.id)],
     ['examine', 'Examine', true],
-    ['rotate', 'Rotate', uniqRots(it.id).length > 1],
     ...(it.qty > 1 ? [['split', 'Split stack', true]] : []),
     ['drop', state.dropArm === it.uid ? 'Drop? press again' : 'Drop', !d.noDrop],
   ];
@@ -1151,7 +1159,7 @@ function renderDetail() {
     <p class="ddesc">${esc(d.desc)}${d.noDrop ? ' <span style="color:var(--dim)">(Key items can\'t be dropped.)</span>' : ''}</p>
     <ul class="acts">${acts.map(([k, label, on]) => `<li><button data-act="${k}" ${on ? '' : 'disabled'} class="${k === 'drop' && state.dropArm === it.uid ? 'arm' : ''}">${label}</button></li>`).join('')}</ul>`;
   box.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { Sfx.ensure(); doAction(b.dataset.act, it); }));
-  if (!(d.model && M3)) tiltable($('#dview'), $('#dview .dart'), 28);
+  if (d.model && M3) { M3.freeDrag($('#dview'), 'd'); $('#dview').title = 'Drag to turn it, double-click to flip it over'; } else tiltable($('#dview'), $('#dview .dart'), 28);
 }
 function tiltable(zone, target, amt) {
   if (!zone || reduced()) return;
@@ -1382,6 +1390,7 @@ $('#inspect').addEventListener('click', e => { if (e.target.id === 'inspect') cl
   st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry, rx }; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
   st.addEventListener('pointermove', e => { if (!drag) return; if (M3 && st.dataset.m3) { M3.turn('x', e.movementX * .012, e.movementY * .012); return; } ry = drag.ry + (e.clientX - drag.x) * .8; rx = clamp(drag.rx - (e.clientY - drag.y) * .5, -50, 50); a.style.setProperty('--ry', ry + 'deg'); a.style.setProperty('--rx', rx + 'deg'); });
   const end = () => { drag = null; }; st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('dblclick', e => { e.preventDefault(); if (M3 && st.dataset.m3) { M3.flip('x'); Sfx.pick(); } });
 })();
 
 /* ===================================================================== pocket 2: crafting kit */
@@ -1545,6 +1554,11 @@ function spatial(dx, dy) {
 }
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea, select')) return;
+  if (M3 && inspectOpen && /^[wsfWSF]$/.test(e.key)) {
+    const k = e.key.toLowerCase();
+    if (k === 'f') { M3.flip('x'); Sfx.pick(); } else M3.turn('x', 0, (k === 'w' ? -1 : 1) * Math.PI / 8, true);
+    e.preventDefault(); return;
+  }
   if (M3 && (e.key === 'q' || e.key === 'e' || e.key === 'Q' || e.key === 'E')) {
     const id = inspectOpen ? 'x' : (state.carry ? 'g' + state.carry.inst.uid : 'd');
     M3.turn(id, (e.key.toLowerCase() === 'q' ? -1 : 1) * Math.PI / 8, 0, true); e.preventDefault(); return;
