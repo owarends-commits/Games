@@ -786,7 +786,7 @@ func _render_kit() -> void:
 	kit_ui.add_child(res)
 	var keys: Array = inv.mat.keys()
 	if keys.is_empty():
-		_para(res, "Drag parts into the squares. Nothing is kept here: what you craft goes into Supplies.", 12, Color("#b9ad98"), 300)
+		pass
 	elif r.is_empty():
 		var hint := ""
 		for rr in inv.cfg["recipes"]:
