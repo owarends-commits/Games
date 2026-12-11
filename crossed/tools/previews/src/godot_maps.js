@@ -11,6 +11,6 @@ const OUTD=process.argv[2]||path.resolve(__dirname,'../../../data/playground/map
     for(const R of SIM_ROOMS) add("sim",R.key,R.name,R.desc,R.make());
     for(const P of PRESETS){ try{ add("map",P.key,P.name,P.desc||"",P.make()); }catch(e){ out.push({kind:"err",key:P.key,err:e.message}); } }
     return {out,assets,kinds:typeof SIM_KINDS!=="undefined"?SIM_KINDS:null}; });
-  for(const m of r.out){ if(m.kind==="err"){ console.log("skip",m.key,m.err); continue; } fs.writeFileSync(path.join(OUTD,m.kind+"_"+m.key+".json"),JSON.stringify(m)); }
-  fs.writeFileSync(path.join(OUTD,"_assets.json"),JSON.stringify(r.assets)); fs.writeFileSync(path.join(OUTD,"_sim_kinds.json"),JSON.stringify(r.kinds));
+  for(const m of r.out){ if(m.kind==="err"){ console.log("skip",m.key,m.err); continue; } fs.writeFileSync(path.join(OUTD,m.kind+"_"+m.key+".json"),JSON.stringify(m).replace(/\u00c2\u00b7/g,"\u00b7")); }
+  fs.writeFileSync(path.join(OUTD,"_assets.json"),JSON.stringify(r.assets)); fs.writeFileSync(path.join(OUTD,"_sim_kinds.json"),JSON.stringify(r.kinds).replace(/\u00c2\u00b7/g,"\u00b7"));
   console.log(r.out.map(m=>m.kind+":"+m.key).join(" ")); console.log(Object.keys(r.assets).length,"assets"); await b.close(); })();

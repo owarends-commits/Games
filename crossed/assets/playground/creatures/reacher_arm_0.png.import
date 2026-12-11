@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c8ir1qe1xk572"
+path="res://.godot/imported/reacher_arm_0.png-ee99a9e33d021df72cd62f82fb06e251.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "cf2e15d734124591a9cf10d53954b8e1"
+}
+
+[deps]
+
+source_file="res://assets/playground/creatures/reacher_arm_0.png"
+dest_files=["res://.godot/imported/reacher_arm_0.png-ee99a9e33d021df72cd62f82fb06e251.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
