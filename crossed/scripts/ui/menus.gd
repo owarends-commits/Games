@@ -12,8 +12,12 @@ var _holder: Node3D
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_pause = _panel("PAUSED", ["Resume", "Quit"])
+	_pause = _panel("PAUSED", ["Resume", "Menu", "Quit"])
 	(_pause.find_child("Resume", true, false) as Button).pressed.connect(close_all)
+	(_pause.find_child("Menu", true, false) as Button).pressed.connect(func():
+		close_all()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().change_scene_to_file("res://scenes/test/launcher.tscn"))
 	(_pause.find_child("Quit", true, false) as Button).pressed.connect(func(): get_tree().quit())
 	_build_items()
 	close_all()

@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Crossed"
 config/description="Survival horror, fixed cameras, PS1 look."
-run/main_scene="res://scenes/test/ps1_test.tscn"
+run/main_scene="res://scenes/test/launcher.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]

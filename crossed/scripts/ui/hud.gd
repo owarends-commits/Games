@@ -53,6 +53,10 @@ func _label(parent: Control, size: int, preset: int) -> Label:
 	parent.add_child(l)
 	return l
 
+func _process(_delta: float) -> void:
+	# the crosshair only belongs in play, not on menus
+	_dot.visible = not get_tree().paused and not get_tree().get_nodes_in_group("player").is_empty()
+
 func set_prompt(text: String) -> void:
 	_prompt.text = text
 
@@ -87,5 +91,3 @@ func fade_to(alpha: float, secs := 1.0) -> void:
 	tw.tween_property(_fade, "color:a", alpha, secs)
 	await tw.finished
 
-func show_crosshair(on: bool) -> void:
-	_dot.visible = on

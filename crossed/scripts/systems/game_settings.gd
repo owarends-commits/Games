@@ -29,6 +29,10 @@ func _ready() -> void:
 			InputMap.action_add_event(a, ev)
 
 func _input(e: InputEvent) -> void:
+	# browsers only lock the mouse after a click; grab it on the first click during play
+	if e is InputEventMouseButton and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+			and not get_tree().paused and not get_tree().get_nodes_in_group("player").is_empty():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		mouse_delta += (e as InputEventMouseMotion).relative
 

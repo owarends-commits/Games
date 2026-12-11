@@ -1,0 +1,34 @@
+<meta name="claude:search" content="A first-person PS1-style survival horror playtest build running in the browser. Pick a test from the menu: a small room with a door, a searchable crate and a flashlight, or the Chapter One night map. Dark, low-resolution, dithered 3D. Walk with WASD and look with the mouse.">
+<script>
+// Playtest shim. The page host serves only common file types and at most 32 MiB a file, so the engine
+// (index.wasm, gzipped) and the game data (index.pck) ship as base64 inside two .js files. When the engine
+// asks for index.wasm or index.pck, load the matching .js and hand back the decoded bytes.
+(function () {
+	const realFetch = window.fetch.bind(window);
+	const DATA = { ".wasm": ["engine_wasm.js", "CROSSED_WASM_GZ", "application/wasm", true],
+	               ".pck": ["game_pck.js", "CROSSED_PCK", "application/octet-stream", false] };
+	function loadScript(src) {
+		return new Promise((ok, fail) => {
+			const s = document.createElement("script");
+			s.src = src; s.onload = ok; s.onerror = () => fail(new Error("could not load " + src));
+			document.head.appendChild(s);
+		});
+	}
+	function bytes(b64) {
+		const bin = atob(b64), out = new Uint8Array(bin.length);
+		for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+		return out;
+	}
+	window.fetch = async function (input, init) {
+		const url = (typeof input === "string" ? input : input.url).split("?")[0];
+		const ext = Object.keys(DATA).find(e => url.endsWith(e));
+		if (!ext) return realFetch(input, init);
+		const [src, name, type, gz] = DATA[ext];
+		if (!window[name]) await loadScript(src);
+		let body = new Blob([bytes(window[name])]).stream();
+		window[name] = null;
+		if (gz) body = body.pipeThrough(new DecompressionStream("gzip"));
+		return new Response(body, { status: 200, headers: { "Content-Type": type } });
+	};
+})();
+</script>
