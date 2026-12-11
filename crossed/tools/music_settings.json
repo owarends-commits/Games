@@ -1,11 +1,3 @@
-music_custom_b_150bpm.wav
-
-Made with Encounter Score for The Extrecated.
-Seamless loop, 6.40 s, 44.1 kHz 16-bit stereo.
-
-Godot: put it in assets/audio/music/, select it, Import tab > Loop Mode: Forward > Reimport.
-
-Settings (paste to Claude to rebuild or tweak):
 {
  "preset": "custom",
  "key": 11,

@@ -1,44 +1,58 @@
-# The Extrecated: Prologue (Godot 4)
+# Crossed (working title: The Extrecated)
 
-The playable prologue, from the rainy opening shot to the wreck on the last corner of Kennedy:
-- the Kennedy, WA community center as true 3D: foyer, hallway, party room, parking lot, town backdrop
-- low-poly, rigid-skinned PS1-style characters with 3D heads, hair and clothing: Kenneth, Adaline, the Stranger, Rachel, Marcus, Denise, background parents, kids and the ACROSS
-- a dialogue box with your premade 12-frame portraits, mouth flaps included
-- every story beat scripted, including the full ACROSS breach state machine from the debrief
-- placeholder synthesized sound
+A PS1-style survival horror game in Godot 4.4.1: fixed cameras, low-poly 3D, tank controls or over-the-shoulder aiming. Set during the Second Coming: the saved are taken, and demons (the Extrecated) wear the bodies left behind, each marked with a burned-in cross.
+
+This folder is the whole Godot project plus every design and story document, kept here so other sessions and tools can work from it.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Story (narrative sheet and master brief) | `docs/story.txt` |
+| Look, camera, controls, working preferences, 1990s setting rules | `docs/direction.md` |
+| Chapter One (current v14 notes plus archived v13) | `docs/chapter1.md` |
+| Prologue (all four passes) | `docs/prologue.md` |
+| Combat and stealth design | `docs/design.md` |
+| Character models, target style, portrait spec | `docs/characters.md` |
+| Browser tools (Map Designer, Item Modeler, Combat Playground, Character Creator) | `docs/tools.md`; pages in `tools/` |
+| Every asset, by type | `ASSETS.md` |
 
 ## Running it
 
-1. Install **Godot 4.4** (standard build, not .NET).
-2. Choose **Import**, select `project.godot`, then **Run** (F5). The main scene is `scenes/prologue/prologue.tscn`.
+- Open the folder in Godot 4.4.1. The prologue is `scenes/prologue/prologue.tscn`; Chapter One is `scenes/chapter1/chapter1.tscn` (F6).
+- Chapter One jump-ahead args (Project Settings → Run → Main Run Args, after `--`): `start=walk | sprint | inside | wardrobe | duel | after | louis | road`, plus `autoplay` to play itself and `stop=<phase>` to quit at a phase.
+- Headless test recording: `godot --path . --rendering-driver opengl3 --write-movie out.avi --fixed-fps 30 res://scenes/chapter1/chapter1.tscn -- autoplay`.
 
-The first open takes a little while as models, textures and sounds import. If the first run shows errors about textures, close Godot and open it again; a second import always cleans these up.
+## Code map
 
-| Key | Action |
+| Area | Files |
 |---|---|
-| W / S or ↑ / ↓ | Forward / back |
-| A / D or ← / → | Turn (tank) or move (camera-relative) |
-| Shift | Run |
-| Q, or back + Shift | Quick turn (180°) |
-| **E / Space** | Talk / use / advance dialogue |
-| F1 | Switch between tank controls (default) and camera-relative |
-| F3 | Debug readout: live camera, control scheme, position |
-| F5 (in game) | Restart the prologue |
+| Chapter One director (all its scenes and beats) | `scripts/cutscenes/chapter1_director.gd` |
+| Prologue | `scripts/cutscenes/prologue_director.gd`, `breach_sequence.gd`, `drive_sequence.gd` |
+| Louis (the Brute) and the stalker | `scripts/enemies/louis_ai.gd`, `scripts/enemies/louis_stalker.gd`, `scripts/enemies/cross_body.gd` |
+| Norah | `scripts/player/player.gd`, `scripts/player/norah_combat.gd` |
+| Cutscene and NPC movement that respects walls | `scripts/systems/body_sweep.gd` |
+| Cameras | `scripts/cameras/` |
+| HUD, items screen, pause menu | `scripts/ui/` |
+| Dialogue (all lines) | `dialogue/chapter1.json`, `dialogue/prologue.json` |
+| Map and character builders | `tools/build_ch1_map.py`, `tools/build_humans.py`, `tools/build_community_center.py` |
 
-Gamepad: left stick or D-pad to move, B to run, X to quick turn, A to interact.
+## Left out of the repository
 
-**Skip ahead while testing:** under Project → Project Settings → Run, set Main Run Args to `-- start=party`, `-- start=breach` or `-- start=lot`.
+- `.godot/`: Godot's cache. It rebuilds itself on first open.
+- `tests/captures/`: test screenshots.
+- `tools/mh_data/` (126 MB): the MakeHuman base data, only needed to rebuild characters. It's CC0, from github.com/makehumancommunity/makehuman.
 
-## Chapter One (separate scene)
+## Status (Nov 4, 2026)
 
-Open `scenes/chapter1/chapter1.tscn` and press **F6** (Run Current Scene). It runs the whole chapter, from the drive home to the turn onto the chapel road and the CHAPTER TWO: THE OLD CHAPEL card.
-- C or right mouse aims and F or left mouse fires (in the bathroom).
-- Tab opens the items screen, which has ITEMS, KEYS (keys and the codes she has found) and FILES (every note and photo, to reread).
-- Skip ahead with `-- start=sprint|inside|barricade|window|bathroom|after|louis|road`.
+- **The prologue and Chapter One play through end to end in the self-playing test with no script errors.**
+- **Louis as a stalker (v14):** built and running.
+  - He collapses in the house fight and vanishes during the broadcast.
+  - He's revealed at Norah's car, hunts her outside and in his house, comes through the upstairs window, and hits the truck in the finale.
+  - His real death and the Rose's ring treasure drop are built but haven't been seen in a test yet.
+- **Character models:** waiting on the user's reference images or character pack. See `docs/characters.md`.
 
-The beat list, controls and known placeholders are in `docs/CHAPTER1_PLAYTEST.md`.
-
-## What's in it
+## Prologue file map
 
 | Path | Contents |
 |---|---|
@@ -54,7 +68,7 @@ The beat list, controls and known placeholders are in `docs/CHAPTER1_PLAYTEST.md
 | `scripts/player/player.gd` | Movement, animation, footsteps, interaction, stagger |
 | `scripts/systems/audio_director.gd` | Ambience presets and one-shot sounds |
 | `tools/` | Python generators for the level, characters, textures, sounds and the prologue scene |
-| `docs/` | `BLOCKOUT_NOTES.md` (the building), `STORY_PASS_NOTES.md` (models, first story pass), `ENDING_PASS_NOTES.md` (cameras, dialogue, the chase, the ending), `MODEL_PASS_NOTES.md` (3D clothes, heads and hair; the feeding chase) |
+| `docs/` | Consolidated notes, see the table above |
 
 ## Generated content
 

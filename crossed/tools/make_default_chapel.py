@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Map Designer's default start: the user's chapel (data/maps/exports/sample_cabin_2026-10-27.json), plus what their notes asked for.
+"""The Map Designer's default start: the user's chapel (data/maps/exports/sample_cabin.json), plus what their notes asked for.
 
 Keeps every object they made (same ids), then:
   - the white boards: worn white inside, ruined white outside (each wall's inside face found from the room it closes);
@@ -8,12 +8,12 @@ Keeps every object they made (same ids), then:
   - the stage at the head of the chapel, 0.6 m up, small sets of steps at both front corners, the altar and Bellemood on it,
     and the Mass things in their places
   - a ceiling and a gable roof over the chapel, a shed roof over the upstairs room
-Writes data/maps/designer_default_chapel.json (tools/designer_library.py embeds it in the designer).
+Writes data/maps/default_chapel.json (tools/designer_library.py embeds it in the designer).
 """
 import json, math, os, copy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'data/maps/exports/sample_cabin_2026-10-27.json')
-OUT = os.path.join(ROOT, 'data/maps/designer_default_chapel.json')
+SRC = os.path.join(ROOT, 'data/maps/exports/sample_cabin.json')
+OUT = os.path.join(ROOT, 'data/maps/default_chapel.json')
 VERSION = 'chapel-2026-10-27b'
 
 src = json.load(open(SRC))

@@ -808,7 +808,7 @@ def main():
              'const LIB_CATS = ' + json.dumps(CATS) + ';\n'
              'const LIB_TEXTURES = ' + json.dumps(imgs, separators=(',', ':')) + ';\n'
              '/*LIB:END*/')
-    chapel = json.load(open(os.path.join(ROOT, 'data/maps/designer_default_chapel.json')))
+    chapel = json.load(open(os.path.join(ROOT, 'data/maps/default_chapel.json')))
     dblock = '/*DEFAULT:BEGIN (generated: tools/make_default_chapel.py)*/\nconst DEFAULT_MAP = ' + json.dumps(chapel, separators=(',', ':')) + ';\n/*DEFAULT:END*/'
     html = re.sub(r'/\*DEFAULT:BEGIN.*?/\*DEFAULT:END\*/', lambda m: dblock, html, flags=re.S)
     if '/*LIB:BEGIN' in html:

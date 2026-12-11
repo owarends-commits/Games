@@ -1,6 +1,13 @@
-# Tools
+# Browser tools
 
-## Combat Playground (https://claude.ai/artifact/FzEykM1KVDwwpKjrgcwXzv) — v2, Nov 4 (now v14)
+Combat Playground, Map Designer, Item Modeler and Character Creator. Page copies live in `tools/`.
+
+## Combat Playground, Map Designer, Item Modeler
+
+_Merged from `docs/project/tools-roadmap.md`._
+
+
+### Combat Playground (https://claude.ai/artifact/FzEykM1KVDwwpKjrgcwXzv) — v2, Nov 4 (now v14)
 
 A browser sandbox for testing combat outside the game code, playable on the Chromebook. It re-implements the rules in combat-design.md rather than running the Godot scripts, so values tuned here have to be carried into the game by hand ("Copy changed values" gives the JSON).
 
@@ -33,7 +40,7 @@ A browser sandbox for testing combat outside the game code, playable on the Chro
 - **Tested:** since v14 (Nov 5), headless against the real three.js r128 with software WebGL, so Claude can screenshot it. three.js is fetched by a sparse git clone of mrdoob/three.js at tag r128, because the CDN and npm are blocked here. The game repo is github.com/owarends-commits/Games (`crossed/`).
 - **Not yet in it:** accurate character models, a notes section, BCROSS variants other than the Brute, CCROSS, bosses, and an attack for a legless ACROSS.
 
-### v14 polish (Nov 5)
+#### v14 polish (Nov 5)
 - **Norah's model:** the user chose to keep the playground's box Norah. `norah.glb` from the repo was tried and then removed.
 - **Settings panel:**
   - **Tabs:** Play, Norah, Enemies, Stealth, World. Within each, sections are smaller (for example ACROSS movement, attacks, grabs, and body & wounds). The first section of a tab starts open and the rest are collapsed.
@@ -62,11 +69,11 @@ A browser sandbox for testing combat outside the game code, playable on the Chro
 - **Camera:** the shoulder offset shrinks when a wall is on that side, and the lens stays 0.25 m off walls. The clinic scenario now starts inside the hallway (z 3.1), not in the entrance.
 - **Push:** checked against v13. Shove, furniture push (E) and the grab push-off behave the same.
 
-## Map Designer (https://claude.ai/artifact/7jF5UaMLE7bqX1BqxHfUhk)
+### Map Designer (https://claude.ai/artifact/7jF5UaMLE7bqX1BqxHfUhk)
 
 Lay out maps in plan or 3D: walls, floors, props, cameras with trigger zones, lights and notes for Claude.
 
-### Version 6 (Oct 27)
+#### Version 6 (Oct 27)
 - **Default start: the chapel.** This is the user's "Sample cabin" export (kept in `data/maps/exports/`), with everything their notes asked for. Built by `tools/make_default_chapel.py`.
   - **Walls:** worn white boards inside, ruined white boards outside.
   - **Stairs:** both flights are concrete, and the second one goes down to a new dark Basement (with a few searchable things in it).
@@ -97,7 +104,7 @@ Lay out maps in plan or 3D: walls, floors, props, cameras with trigger zones, li
 - **Walls:** the inspector now names the face that actually looks into the room. The Room tool winds walls so face A is inside; it used to put the outside texture on the inside.
 - **Bellemood figure:** a stand-in for the CROSS (see character-model-notes).
 
-### Floors and basements (v5)
+#### Floors and basements (v5)
 - **Floor stack:** top right of the view, with **+ Floor** and **+ Basement**. Switch floors with PageUp / PageDown or `[` / `]`.
 - **OTHER FLOORS:** controls the ghosting in the plan.
 - **3D cutaway:** hides the floors above the one you're editing.
@@ -113,14 +120,14 @@ Lay out maps in plan or 3D: walls, floors, props, cameras with trigger zones, li
 - **Searchables:** they get Marker3Ds under Map/Searchables.
 - **Textures:** they resolve from md, then v11, then v12.
 
-### The ledge drop (game)
+#### The ledge drop (game)
 - **The rule:** any drop of more than 0.45 m (`stun_drop` in `player.gd`) ends in a hard landing.
 - **The animations:** Norah's `airborne` pose while falling, then `land_hard`: a crouch with a hand to the floor and a woozy beat.
 - **The stun:** controls are locked for about 0.9–1.4 s, with a thud and a small shake.
 - **Steps:** walking down steps never triggers it.
 - **Test:** `tests/ledge_drop.tscn`.
 
-## Item Modeler (https://claude.ai/artifact/AsEEzP48H6wrtQ46HVig25)
+### Item Modeler (https://claude.ai/artifact/AsEEzP48H6wrtQ46HVig25)
 
 A 3D tool for the items Norah finds.
 
@@ -132,7 +139,7 @@ A 3D tool for the items Norah finds.
 - **PLAYER VIEW:** previews the inspection. "Save this pose" sets how the item first faces the player.
 - **Saving:** undo/redo, autosave, "Send to Claude" downloads JSON.
 
-### In the game (added Oct 27, from the user's export of 17:34)
+#### In the game (added Oct 27, from the user's export of 17:34)
 - **Import:** `python3 tools/import_items.py <export.json>`, then Godot `--import`.
   - It writes `data/items/items.json` and bakes the textures to `assets/textures/items/`.
   - It prints any "notes for Claude".
@@ -147,3 +154,62 @@ A 3D tool for the items Norah finds.
 **Still to do:** the new in-game inventory UI. The user will send a picture of the layout they want. (Built since: the items screen, `scripts/ui/items_screen.gd`.)
 
 Copies of both tools' HTML are kept in `tools/map_designer.html` and `tools/item_modeler.html`.
+
+## Character Creator
+
+_Merged from `docs/project/character-creator.md`._
+
+
+Link: https://claude.ai/artifact/KYV7huwhLpmzP3A186gA7t
+(A copy of the page is in `tools/creator/character_creator.html`.)
+
+Builds and dresses characters on the game's own MakeHuman body, so what it shows is what the game builds.
+
+### Tabs
+- **START:** the whole cast as starting points (Norah, Kenneth, Adaline, the Stranger, Rachel, Marcus, Denise, the parents and kids, Louis, the ACROSS, the photo versions), a blank average person, Randomize, name / game id / height, and characters saved in this browser.
+- **BODY:**
+  - 12 body types: Average, Slim, Athletic, Muscular, Heavyset, Stocky, Curvy, Lanky, Frail elder, Child, Teen, Gaunt.
+  - Build: female ↔ male, age, muscle, weight, proportions; heritage mix (European / African / Asian).
+  - 33 sculpting sliders: torso (shoulders, V-shape, length, chest, muscle, bust, belly, tone), hips and neck, arms, legs, hands and feet.
+- **FACE:**
+  - 8 face presets (Soft round, Long narrow, Square jaw, Sharp, Heart, Weathered, Wide-eyed, Heavy brow) and every cast member's face.
+  - Head shape (7 shapes with a strength) and 53 sculpting sliders: head, brows and eyes, nose, mouth, cheeks / jaw / chin, ears.
+  - Resting expression: the game's 8 moods (determined, worried, scared, warm, happy, stern, menace, feral), mixable.
+  - Painted features: brow thickness, lash line, lip fullness and width, hollow eyes.
+- **HAIR:** 16 presets (bald, horseshoe, buzz, short, fringe, kid's mop, curly, thinning, two bobs, shoulder, long, long with bangs, waist length, ponytail, pigtails), style details (hairline, length, tail length, bangs, hair tie), hair / brow / beard colours, stubble and beard.
+- **SKIN:** skin tones, blush, pallor, freckles, eye colours, lip colours.
+- **CLOTHES:**
+  - 12 outfits (jeans & tee, flannel, winter puffer, cardigan & slacks, office, long coat, sundress, church clothes, pyjamas, work overalls, scrubs, ragged) plus every cast outfit.
+  - Slots: top, trousers, jacket / coat, skirt / dress / coat tails, shoes, socks / tights. Each has types, fabric (cotton, denim, plaid, stripes, knit, puffer), colours and fit sliders (sleeves, hem, neckline, buttons, chest print, leg length, waist, belt, open front, collar, thickness, shoe height).
+  - Accessories: glasses, baseball cap, party hat.
+- **SEND:** notes for Claude, "Send to Claude" (stored in the artifact's database, collection `characters`), and the same character as copyable JSON.
+
+The view has full body / upper / face / back cameras, a turntable and a PS1 look (low resolution plus vertex snapping). It also has undo / redo.
+
+### How it's built
+- `tools/build_creator_data.py` packs the MakeHuman data into `tools/creator/creator_data.wasm` (7.4 MB of binary data; the `.wasm` name is only so artifacts serve it) and `creator_meta.json`:
+  - the mesh
+  - per-vertex regions for the clothing masks
+  - the 240 macro targets compressed to 56 PCA components (max error 1.5 cm)
+  - the 270 targets behind the sliders and expression units
+  - the cast as presets
+- The page's shaders port the skin, face, scalp and clothing painters from `hb_paint.py`, so patterns and garment edges match the game.
+
+### In the game
+- Read what was sent with ArtifactData (`list`, collection `characters`), save each document's JSON, then run `python3 tools/import_character.py <file.json>`.
+- It keeps characters in `data/characters/custom.json` and builds them with `tools/build_humans.py` like the cast (`assets/characters/<id>.glb`, all animations, in the manifest).
+- Then run Godot `--import`. A built character still has to be placed in a scene by hand.
+- Not in the creator: the cast's special painters (Louis's veins and burns, brands, dirt) and body mods (the Brute arm, the ribs). Loading Louis keeps his shape but not those.
+
+## Artifact list and playtest status (Dec 11, 2026)
+
+Page copies in `tools/` were loaded in headless Chromium, every tab and button in reach was clicked, and the console was checked. All four ran with no errors. The one fix: Item Modeler and Character Creator had no charset declaration, which showed "·" as "Â·"; both now declare UTF-8. The Character Creator needs to be served over HTTP (for example `python3 -m http.server` in `tools/`) because it fetches `creator_meta.json` and `creator_data.wasm`. All pages load three.js from a CDN, so they need internet.
+
+| Artifact | Local copy | Status |
+|---|---|---|
+| Crossed Combat Playground | `tools/combat_playground.html` | Passed |
+| Extrecated Map Designer | `tools/map_designer.html` | Passed |
+| Extrecated Item Modeler | `tools/item_modeler.html` | Passed (charset fixed) |
+| Extrecated Character Creator | `tools/creator/character_creator.html` | Passed over HTTP (charset fixed) |
+
+Other Crossed artifacts in the claude.ai account, with no local copy (not tested): Crossed playtest, Crossed backpack gameplay demo, Crossed Backpack Inventory Prototype, Crossed Sandbox, Crossed Sketchboard, Norah's Inventory, Norah Weapons, Norah Player Animations, Encounter Score, the previews (Reacher, Split-Head Reacher, Contortionist, Hob Animation, Tactician, One-Arm Brute, Two-Armed Brute, Club-Fist Brute, ACROSS Attack, Runner Animation), ACROSS Lineup, ACROSS Concept Sheet, Hollow Pillars Fight Reel, and the Docs (Chapter One design package and dialogue transcript, Prologue Build Spec, Combat Mechanics Roadmap, PS1 horror research).
