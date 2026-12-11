@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 .handle{position:absolute;left:118px;top:28px;width:84px;height:52px;border:10px solid #23261d;border-bottom:none;border-radius:42px 42px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.06)}
 .body{position:absolute;left:0;top:56px;width:320px;height:440px;border-radius:54px 54px 30px 30px;background:var(--tex,none),var(--noise),linear-gradient(165deg,#4c523f 0%,#373c2d 45%,#262a1f 100%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.4),inset 0 12px 24px rgba(255,255,255,.05),inset 0 -30px 40px rgba(0,0,0,.45),0 20px 30px rgba(0,0,0,.6)}
 .body::before{content:"";position:absolute;inset:9px;border-radius:46px 46px 22px 22px;border:2px dashed rgba(226,214,170,.14)}
-/* the row under the flap: date plate, health medallion, heartbeat window */
+/* the row under the flap: date plate, buckle catch, heartbeat window */
 .row3{position:absolute;left:22px;right:22px;top:282px;height:62px;z-index:2}
 .plate{position:absolute;top:4px;width:92px;height:54px;border-radius:7px;background:linear-gradient(160deg,#6f6a5c,#3b382f 60%,#2a2822);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 3px rgba(0,0,0,.6),0 3px 5px rgba(0,0,0,.6)}
 .plate::before{content:"";position:absolute;inset:5px;border-radius:4px;background:#0b0c0a;box-shadow:inset 0 2px 5px #000,inset 0 0 0 1px #000}
@@ -65,18 +65,7 @@ button{font:inherit;color:inherit}
 .ecg svg{width:100%;height:100%}
 .ecg polyline{fill:none;stroke:var(--cc,#e0a63a);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--cc,#e0a63a));stroke-dasharray:160;stroke-dashoffset:160;animation:ecg var(--rate,1.6s) linear infinite}
 .ecg b{position:absolute;right:1px;bottom:0;font:700 8px ui-monospace,monospace;color:var(--cc,#e0a63a);letter-spacing:.12em;opacity:.85}
-/* health medallion: a brass disc whose cover turns aside to show her condition */
-.medal{position:absolute;left:50%;top:-2px;width:66px;height:66px;margin-left:-33px;border-radius:50%;cursor:pointer;touch-action:none;perspective:300px;
-  background:radial-gradient(circle at 34% 28%,#fff3c4 0,#d9b860 18%,#8d6f2a 52%,#4a3912 78%,#2a2009 100%);box-shadow:0 4px 6px rgba(0,0,0,.75),inset 0 0 0 3px rgba(60,45,12,.8),inset 0 0 0 5px rgba(255,236,170,.35)}
-.medal::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--cc,#e0a63a) 0,color-mix(in srgb,var(--cc,#e0a63a) 55%,#000) 55%,#050505 100%);box-shadow:inset 0 3px 6px #000,0 0 0 2px #2b210a;animation:beat var(--rate,1.6s) ease-in-out infinite}
-.medal .mw{position:absolute;inset:0;display:grid;place-items:center;font:800 8px/1 ui-monospace,monospace;letter-spacing:.12em;color:#0b0b08;text-shadow:0 0 1px rgba(255,255,255,.4);z-index:1}
-.medal .cover{position:absolute;inset:8px;border-radius:50%;z-index:2;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:100% 50%;transition:transform .55s cubic-bezier(.3,1.5,.5,1);
-  background:radial-gradient(circle at 38% 30%,#f7e7a8,#bf9c48 40%,#7a5d1f 80%);box-shadow:inset 0 0 0 1px #5a4415,inset 0 -3px 5px rgba(0,0,0,.45)}
-.medal .cover::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(80,60,18,.7);box-shadow:0 0 0 1px rgba(255,240,190,.35)}
-.medal .cover::after{content:"✚";position:absolute;inset:0;display:grid;place-items:center;font-size:18px;color:rgba(70,52,14,.75);text-shadow:0 1px 0 rgba(255,240,190,.5)}
-.medal.open .cover{transform:rotateY(-155deg)}
-.medal:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@keyframes beat{0%,100%{filter:brightness(.8)}12%{filter:brightness(1.35)}24%{filter:brightness(.9)}36%{filter:brightness(1.15)}}
+.recv{position:absolute;left:50%;top:-6px;width:28px;height:26px;margin-left:-14px;border-radius:4px;background:linear-gradient(#6b5a2c,#3d3217);box-shadow:0 2px 3px rgba(0,0,0,.6)}
 /* flap thickness: real edges that show as a flap swings */
 .edge{position:absolute;background:linear-gradient(#2c3024,#15170f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
 .edge::after{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:1px dashed rgba(226,214,170,.22)}
@@ -409,7 +398,7 @@ button{font:inherit;color:inherit}
           <div class="cavity"></div>
           <div class="row3">
             <div class="plate l" id="datePlate" title="Date and weather (changes by chapter)"><i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i><div class="dw" id="dateWin"></div></div>
-            <div class="medal" id="medal" tabindex="0" role="button" aria-label="Health medallion: press to look at her condition"><span class="mw" id="medalTxt"></span><div class="cover"></div></div>
+            <div class="recv"></div>
             <div class="plate r" title="Heartbeat"><i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i><div class="ecg"><svg viewBox="0 0 72 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20 12,20 15,20 18,6 21,30 24,20 36,20 39,20 42,6 45,30 48,20 60,20 63,20 66,6 69,30 72,20"/></svg><b id="ecgTxt"></b></div></div>
           </div>
           <div class="lidwrap"><div class="lid" id="lid">
@@ -440,7 +429,7 @@ button{font:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <p class="packhint" id="packHint"><b>Drag</b> the buckle up, the zipper across, or the front pocket open. <b>Press</b> the medallion to check her health.</p>
+      <p class="packhint" id="packHint"><b>Drag</b> the buckle up, the zipper across, or the front pocket open.</p>
       <details class="bench">
         <summary>TEST BENCH · PICKUPS</summary>
         <div class="bgrid" id="bench"></div>
@@ -1029,7 +1018,7 @@ function setPocket(i, opts = {}) {
   closeInspect();
   state.pocket = i;
   Book.show(i);
-    if (i === null) { msg('Time does not stop here.', 'The backpack is closed.'); $('#packHint').innerHTML = '<b>Drag</b> the buckle up, the zipper across, or the front pocket open. <b>Press</b> the medallion to check her health.'; return; }
+    if (i === null) { msg('Time does not stop here.', 'The backpack is closed.'); $('#packHint').innerHTML = '<b>Drag</b> the buckle up, the zipper across, or the front pocket open.'; return; }
   const hints = ['Supplies: drag items to move them. Drop one on a matching stack to merge.', 'Crafting Kit: lay parts on the mat, then Combine.', 'Keepsakes: everything you find is kept here. There is no limit.'];
   msg(NAMES[i], hints[i]);
   $('#packHint').innerHTML = ['<b>Top flap</b> open.', '<b>Front pocket</b> unzipped.', '<b>Snap flap</b> open.'][i] + ' Close it the same way, or press Esc.';
@@ -1088,8 +1077,7 @@ function renderCond() {
   const c = CONFIG.condition, col = c.colors[state.cond], rate = (c.rates || [])[state.cond] || '1.6s';
   $('#condTxt').textContent = c.names[state.cond]; $('#cond').style.setProperty('--cc', col);
   const pk = $('#pack'); pk.style.setProperty('--cc', col); pk.style.setProperty('--rate', rate);
-  $('#medalTxt').textContent = c.names[state.cond]; $('#ecgTxt').textContent = c.names[state.cond];
-  $('#medal').setAttribute('aria-label', `Health medallion: ${c.names[state.cond].toLowerCase()}. Press to look.`);
+  $('#ecgTxt').textContent = c.names[state.cond];
 }
 const WX = {
   rain: '<svg viewBox="0 0 16 14"><path d="M4 7a3 3 0 0 1 .4-6 4 4 0 0 1 7.3 1.4A2.4 2.4 0 0 1 12 7z" fill="currentColor" opacity=".8"/><path d="M5 9l-1 3M8.5 9l-1 3M12 9l-1 3" stroke="currentColor" stroke-width="1.3"/></svg>',
@@ -1102,21 +1090,6 @@ function renderDate() {
   $('#dateWin').innerHTML = `<span class="ch">${esc(ch.name)}</span><span class="dd">${esc(ch.date)}</span><span class="wx">${WX[ch.weather] || ''}${esc(ch.wxText)}</span>`;
   $('#datePlate').title = `${ch.name}: ${ch.date}${ch.datePlaceholder ? ' (placeholder date)' : ''}, ${ch.wxText.toLowerCase()}`;
 }
-/* the medallion: press (or hold) to turn its cover aside; it also opens by itself for a moment when her condition changes */
-const Medal = (() => {
-  let t = null;
-  const el = () => $('#medal');
-  function show(ms) { el().classList.add('open'); clearTimeout(t); if (ms) t = setTimeout(hide, ms); }
-  function hide() { el().classList.remove('open'); }
-  function init() {
-    const m = el();
-    m.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); e.stopPropagation(); Sfx.ensure(); stopIdle(); Sfx.snap(); show(0); try { m.setPointerCapture(e.pointerId); } catch (_) {} });
-    const up = () => { if (m.classList.contains('open')) { clearTimeout(t); t = setTimeout(hide, 1600); } };
-    m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
-    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); Sfx.ensure(); Sfx.snap(); m.classList.contains('open') ? hide() : show(2600); } });
-  }
-  return { init, show, hide };
-})();
 /* a cloth texture made here, so the bag has its own worn look: nylon weave, scuffs, grime and fading */
 function bagTexture() {
   const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d');
@@ -1200,7 +1173,7 @@ function doAction(act, it) {
       if (!d.use) return;
       if (state.cond >= 2) { msg("She's fine.", `Save the ${d.name.toLowerCase()} for when it counts.`, true); Sfx.reject(); return; }
       state.cond = Math.min(2, state.cond + d.use.heal); takeFrom(state.items, it.id, 1); cleanRefs();
-      Sfx.use(); renderCond(); Medal.show(2200); renderGrid(); msg(d.use.msg, `Condition: ${CONFIG.condition.names[state.cond]}.`); return;
+      Sfx.use(); renderCond(); renderGrid(); msg(d.use.msg, `Condition: ${CONFIG.condition.names[state.cond]}.`); return;
     }
     case 'equip': {
       const slot = d.equip; state.eq[slot] = state.eq[slot] === it.uid ? null : it.uid;
@@ -1549,7 +1522,7 @@ function buildBench() {
         return;
       }
       case 'chap': state.chapter = (state.chapter + 1) % CONFIG.chapters.length; renderDate(); Sfx.page(); msg(`${CONFIG.chapters[state.chapter].name}.`, 'The date plate on the bag changed.'); return;
-      case 'hit': state.cond = Math.max(0, state.cond - 1); renderCond(); Medal.show(2200); Sfx.thud(); msg('Shoved.', `Condition: ${CONFIG.condition.names[state.cond]}.`, state.cond < 2); return;
+      case 'hit': state.cond = Math.max(0, state.cond - 1); renderCond(); Sfx.thud(); msg('Shoved.', `Condition: ${CONFIG.condition.names[state.cond]}.`, state.cond < 2); return;
       case 'bag':
         if (!state.locked) { msg('The pack is already as big as it gets.', 'In this prototype.'); return; }
         state.locked = 0; Sfx.buckle(); renderGrid(); msg('Bigger pack.', `The BAG row is open: +${COLS} spaces.`); return;
@@ -1617,7 +1590,7 @@ new ResizeObserver(fit).observe(document.body);
 
 /* ===================================================================== start */
 $('#muteBtn').addEventListener('click', () => { Sfx.muted = !Sfx.muted; $('#muteBtn').textContent = 'Sound: ' + (Sfx.muted ? 'off' : 'on'); $('#muteBtn').setAttribute('aria-pressed', String(Sfx.muted)); if (!Sfx.muted) { Sfx.ensure(); Sfx.snap(); } });
-document.documentElement.style.setProperty('--tex', `url(${bagTexture()})`); resetState(); buildBench(); renderLoops(); renderCond(); renderDate(); Medal.init(); bindTilt(); renderGrid(); renderKit(); renderKeep(); Book.layout(); C.forEach(applyC); fit();
+document.documentElement.style.setProperty('--tex', `url(${bagTexture()})`); resetState(); buildBench(); renderLoops(); renderCond(); renderDate(); bindTilt(); renderGrid(); renderKit(); renderKeep(); Book.layout(); C.forEach(applyC); fit();
 setGridMsg(DEFAULT_GRID_MSG);
 })();
 </script>
