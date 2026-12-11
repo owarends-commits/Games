@@ -489,8 +489,8 @@ func _hud() -> void:
 	hud_cap_txt.visible = hud_cap.visible
 	if examining: hud_hint.text = "Drag to turn it any way · double-click or F flips it · Q / E turn · W / S tilt · Esc puts it back"
 	elif pocket < 0: hud_hint.text = "Drag the buckle flap up · the zipper across · the front pocket open to the right (or click them)"
-	elif page == 0: hud_hint.text = "Click an item to pick it up, click to put it down · R / right click / wheel turn it · drag Inspect to turn it · ← → or a page corner turns the page · Esc closes"
-	else: hud_hint.text = "← → or drag a page's bottom corner to turn the page · Esc closes the pack"
+	elif page == 0: hud_hint.text = "Click an item to pick it up, click to put it down · R / right click / wheel turn it · drag Inspect to turn it · Left / Right or a page corner turns the page · Esc closes"
+	else: hud_hint.text = "Left / Right or drag a page's bottom corner to turn the page · Esc closes the pack"
 
 func _msg(t: String) -> void:
 	hud_msg.text = t
@@ -676,9 +676,9 @@ func _render_keep() -> void:
 			t.custom_minimum_size = Vector2(250, 150)
 			var nav := HBoxContainer.new()
 			view.add_child(nav)
-			_btn(nav, "‹", func(): note_page -= 1; _render_keep(), note_page > 0)
+			_btn(nav, "<", func(): note_page -= 1; _render_keep(), note_page > 0)
 			_lbl(nav, "page %d / %d" % [note_page + 1, pg.size()], 11, Color("#b9ad98"))
-			_btn(nav, "›", func(): note_page += 1; _render_keep(), note_page < pg.size() - 1)
+			_btn(nav, ">", func(): note_page += 1; _render_keep(), note_page < pg.size() - 1)
 		"photo":
 			if photo_back:
 				var t := _para(view, a["back"], 13, Color("#3a3326"), 250)
