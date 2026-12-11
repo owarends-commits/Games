@@ -1,0 +1,1287 @@
+extends Node3D
+## The backpack inventory in 3D, built from the browser prototype (tools/inventory_prototype).
+##   The bag: drag the buckle flap up (Supplies), the zipper pull across (Crafting Kit) or the front pocket
+##   open to the right (Keepsakes). Let go part way and it snaps open or shut. Each pocket shows only a dark inside.
+##   The book: three pages, one per pocket. Turn them with the arrow keys or by dragging a page's bottom corner.
+##   Supplies: a 6 x 4 grid plus a locked BAG row. Click an item to pick it up, click to put it down
+##   (it stacks or swaps where it can), R / right click / mouse wheel turn it, Esc puts it back.
+##   Inspect (beside the grid) and Examine: drag to turn the model any way, double-click or F flips it,
+##   Q / E turn, W / S tilt.
+## Rules and data: InventoryModel and data/inventory/backpack_inventory.json. The bag: BackpackMesh.
+## debug_keys (the test scene turns it on): 1-9 add bench items, K keepsake, H hit, C chapter, U bigger pack, Backspace reset.
+
+@export var debug_keys := false
+
+const CELL := 0.046                 # metres per grid cell
+const PAGE := Vector2(0.56, 0.44)   # one page of the book
+const NAMES := ["1 · SUPPLIES", "2 · CRAFTING KIT", "3 · KEEPSAKES"]
+const ICON_LIGHT := Color("#e6dccb")
+
+var inv := InventoryModel.new()
+var cam: Camera3D
+var bag: Node3D
+var parts: Dictionary
+var book: Node3D
+var pages: Array = []          # page pivots (rotate Y about the spine)
+var page_panels: Array = []
+var page := 0                  # the page showing
+var pocket := -1               # the open pocket, -1 when the bag is shut
+var closures := []             # {v, target, vel, drag}
+var bag_home := Vector3(0, 0.22, 0)
+var bag_side := Vector3(-0.31, 0.19, 0)
+
+# supplies page
+var grid_root: Node3D
+var cell_nodes: Dictionary = {}
+var item_nodes: Dictionary = {}   # uid -> Node3D
+var hl_root: Node3D
+var sel := -1
+var carry: Dictionary = {}        # {it: item copy, from: {x,y,rot}, node: Node3D}
+var drop_arm := -1
+var pedestal: Node3D
+var ped_model: Node3D
+var ped_q := Quaternion.IDENTITY
+var ped_touched := false
+var kit_slots: Array = []
+var keep_ped: Node3D
+
+# examine
+var exam: Node3D
+var exam_model: Node3D
+var exam_q := Quaternion.IDENTITY
+var examining := false
+
+# pointer
+var drag_handle := ""
+var drag_start := Vector2.ZERO
+var drag_v0 := 0.0
+var drag_moved := false
+var drag_last_t := 0.0
+var turning := ""                 # "ped" | "exam" | "keep" while dragging a model
+var page_drag := {}               # {dir, x0}
+var turn_anim := {}               # {from, to, t}
+
+# 2D
+var ui: CanvasLayer
+var hud_title: Label
+var hud_cap: ProgressBar
+var hud_cap_txt: Label
+var hud_cond: Label
+var hud_msg: Label
+var hud_hint: Label
+var detail: VBoxContainer
+var kit_ui: Control
+var keep_ui: Control
+var exam_ui: Control
+var keep_sel := ""
+var note_page := 0
+var photo_back := false
+
+func _ready() -> void:
+	_world()
+	bag = BackpackMesh.build()
+	add_child(bag)
+	bag.position = bag_home
+	parts = bag.get_meta("parts")
+	for i in 3: closures.append({"v": 0.0, "target": 0.0, "vel": 0.0, "drag": false})
+	_book()
+	_exam()
+	_ui()
+	inv.changed.connect(_refresh)
+	_refresh()
+	_msg("Drag the buckle flap up, the zipper across, or the front pocket open.")
+	var args := OS.get_cmdline_user_args()
+	var i := args.find("--shots")
+	if i >= 0 and i + 1 < args.size(): _shots(args[i + 1])
+	if args.has("--selftest"): _selftest()
+
+# ================================================================== the room
+func _world() -> void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#0b0c0a")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#8a8574")
+	env.ambient_light_energy = 0.35
+	we.environment = env
+	add_child(we)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-38, -28, 0)
+	key.light_energy = 0.9
+	key.light_color = Color("#ffe6c4")
+	key.shadow_enabled = true
+	add_child(key)
+	var fill := OmniLight3D.new()
+	fill.position = Vector3(0.5, 0.3, 0.6)
+	fill.light_energy = 0.4
+	fill.omni_range = 3.0
+	fill.light_color = Color("#a8b8d0")
+	add_child(fill)
+	cam = Camera3D.new()
+	cam.fov = 40
+	cam.near = 0.02
+	cam.position = Vector3(0, 0, 0.95)
+	add_child(cam)
+
+# ================================================================== the book
+func _book() -> void:
+	book = Node3D.new()
+	book.name = "Book"
+	book.position = Vector3(0.17, 0.0, 0.0)
+	book.visible = false
+	add_child(book)
+	var cover := MeshInstance3D.new()
+	var cb := BoxMesh.new()
+	cb.size = Vector3(PAGE.x + 0.02, PAGE.y + 0.02, 0.012)
+	cover.mesh = cb
+	cover.material_override = BackpackMesh.cloth(Color("#2b2e23"), 4.0)
+	cover.position = Vector3(0, 0, -0.008)
+	book.add_child(cover)
+	for i in 3:
+		var pivot := Node3D.new()
+		pivot.name = "Page%d" % i
+		pivot.position = Vector3(-PAGE.x * 0.5, 0, 0.001 * (3 - i))
+		book.add_child(pivot)
+		var panel := Node3D.new()
+		panel.position = Vector3(PAGE.x * 0.5, 0, 0)
+		pivot.add_child(panel)
+		var q := QuadMesh.new()
+		q.size = PAGE
+		var paper := MeshInstance3D.new()
+		paper.mesh = q
+		var pm := StandardMaterial3D.new()
+		pm.albedo_color = Color("#16170f")
+		pm.albedo_texture = BackpackMesh.fabric_texture()
+		pm.uv1_scale = Vector3(3, 3, 1)
+		pm.roughness = 1.0
+		pm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		paper.material_override = pm
+		panel.add_child(paper)
+		var title := Label3D.new()
+		title.text = NAMES[i]
+		title.font_size = 40
+		title.pixel_size = 0.0003
+		title.modulate = Color("#cdbf8f")
+		title.position = Vector3(-PAGE.x * 0.5 + 0.02, PAGE.y * 0.5 - 0.022, 0.001)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		panel.add_child(title)
+		pages.append(pivot)
+		page_panels.append(panel)
+	_supplies_page(page_panels[0])
+	_kit_page(page_panels[1])
+	keep_ped = Node3D.new()
+	keep_ped.position = Vector3(0.13, -0.02, 0.04)
+	page_panels[2].add_child(keep_ped)
+	_show_pages()
+
+func _supplies_page(panel: Node3D) -> void:
+	grid_root = Node3D.new()
+	grid_root.position = Vector3(-PAGE.x * 0.5 + 0.03, PAGE.y * 0.5 - 0.05, 0.002)
+	panel.add_child(grid_root)
+	hl_root = Node3D.new()
+	grid_root.add_child(hl_root)
+	pedestal = Node3D.new()
+	pedestal.position = Vector3(0.17, 0.09, 0.04)
+	panel.add_child(pedestal)
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.045; tm.outer_radius = 0.048
+	ring.mesh = tm
+	ring.material_override = BackpackMesh.flat(Color("#3a4a2e"))
+	ring.position = Vector3(0.17, 0.045, 0.002)
+	ring.rotation.x = PI * 0.5
+	ring.scale = Vector3(1, 1, 0.35)
+	panel.add_child(ring)
+
+func _kit_page(panel: Node3D) -> void:
+	for i in int(inv.cfg["kitSlots"]):
+		var s := Node3D.new()
+		s.position = Vector3(0.03 + i * 0.09, 0.08, 0.004)
+		panel.add_child(s)
+		var q := QuadMesh.new()
+		q.size = Vector2(0.075, 0.075)
+		var m := MeshInstance3D.new()
+		m.mesh = q
+		m.material_override = BackpackMesh.flat(Color("#0e0f0b"))
+		s.add_child(m)
+		kit_slots.append(s)
+
+func _show_pages() -> void:
+	for i in 3:
+		var p: Node3D = pages[i]
+		if turn_anim.is_empty():
+			p.rotation.y = 0.0
+			p.visible = i == page
+			p.position.z = 0.002 if i == page else 0.0
+
+# ================================================================== examine
+func _exam() -> void:
+	exam = Node3D.new()
+	exam.position = Vector3(0, 0, -0.32)
+	exam.visible = false
+	cam.add_child(exam)
+	var q := QuadMesh.new()
+	q.size = Vector2(1.2, 1.0)
+	var dim := MeshInstance3D.new()
+	dim.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.01, 0.012, 0.008, 0.92)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dim.material_override = m
+	dim.position = Vector3(0, 0, -0.05)
+	exam.add_child(dim)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(0.05, 0.08, 0.12)
+	lamp.light_energy = 1.2
+	lamp.omni_range = 0.6
+	exam.add_child(lamp)
+
+# ================================================================== models
+## An item model laid flat (longest side across, thinnest side toward the camera), fitted into w x h metres.
+func _model(id: String, w: float, h: float, keep_pose := false) -> Node3D:
+	var holder := Node3D.new()
+	var d := inv.D(id)
+	var path: String = d.get("model", "")
+	var key := path.get_file().get_basename()
+	if key != "" and ItemModels.db2()["items"].has(key) and ResourceLoader.exists(path):
+		var m := ItemModels.build_v2(key)
+		for mat in m.get_meta("materials", []):
+			(mat as ShaderMaterial).set_shader_parameter("snap_resolution", Vector2(1920, 1440))
+		var size: Vector3 = m.get_meta("size", Vector3.ONE * 0.1)
+		var b := Basis.IDENTITY
+		if not keep_pose:
+			b = _lay_flat(size)
+		var fs := (b * size).abs()
+		var s := minf(w / maxf(fs.x, 0.001), h / maxf(fs.y, 0.001))
+		if keep_pose: s = minf(w, h) / maxf(size.length(), 0.001)
+		var inner := Node3D.new()
+		inner.basis = b
+		inner.add_child(m)
+		holder.add_child(inner)
+		holder.scale = Vector3.ONE * s
+		holder.set_meta("is3d", true)
+	else:
+		# no model for it (rag, rubbing alcohol, bandage, Rose's ring): its icon on a card
+		var sp := Sprite3D.new()
+		var img: String = d.get("img", "")
+		if img != "" and ResourceLoader.exists(img): sp.texture = load(img)
+		if sp.texture:
+			var ts := sp.texture.get_size()
+			sp.pixel_size = minf(w / ts.x, h / ts.y)
+		sp.shaded = false
+		sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		holder.add_child(sp)
+		holder.set_meta("is3d", false)
+	return holder
+
+func _lay_flat(s: Vector3) -> Basis:
+	var dims := [[s.x, 0], [s.y, 1], [s.z, 2]]
+	dims.sort_custom(func(a, b): return a[0] > b[0])
+	var cols := [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+	cols[dims[0][1]] = Vector3.RIGHT
+	cols[dims[1][1]] = Vector3.UP
+	cols[dims[2][1]] = Vector3.BACK
+	var b := Basis(cols[0], cols[1], cols[2])
+	if b.determinant() < 0: cols[dims[2][1]] = Vector3.FORWARD; b = Basis(cols[0], cols[1], cols[2])
+	return b
+
+# ================================================================== refresh
+func _refresh() -> void:
+	_build_grid()
+	_build_items()
+	_render_detail()
+	_render_kit()
+	_render_keep()
+	_render_bag_plates()
+	_hud()
+
+func _render_bag_plates() -> void:
+	var c: Dictionary = inv.cfg["condition"]
+	var col := Color(String(c["colors"][inv.cond]))
+	var rate := String(c["rates"][inv.cond]).trim_suffix("s").to_float()
+	(parts["ecg_mat"] as ShaderMaterial).set_shader_parameter("trace_color", col)
+	(parts["ecg_mat"] as ShaderMaterial).set_shader_parameter("beat_seconds", rate)
+	parts["ecg_label"].text = c["names"][inv.cond]
+	parts["ecg_label"].modulate = col
+	var ch: Dictionary = inv.cfg["chapters"][inv.chapter]
+	parts["date_label"].text = "%s\n%s\n%s" % [ch["name"], ch["date"], ch["wxText"]]
+	parts["lid_cap"].text = "%d/%d" % [inv.used_cells(), inv.total_cells()]
+	parts["front_new"].visible = not inv.fresh.is_empty() and pocket != 2
+
+func _build_grid() -> void:
+	for n in cell_nodes.values(): n.queue_free()
+	cell_nodes.clear()
+	var q := QuadMesh.new()
+	q.size = Vector2(CELL * 0.94, CELL * 0.94)
+	var m_free := BackpackMesh.flat(Color("#0d0e0b"))
+	var m_lock := BackpackMesh.flat(Color("#24231a"))
+	for y in inv.rows:
+		for x in inv.cols:
+			var mi := MeshInstance3D.new()
+			mi.mesh = q
+			mi.material_override = m_lock if y >= inv.usable_rows() else m_free
+			mi.position = Vector3((x + 0.5) * CELL, -(y + 0.5) * CELL, 0)
+			grid_root.add_child(mi)
+			cell_nodes[Vector2i(x, y)] = mi
+	if inv.locked > 0:
+		var l := Label3D.new()
+		l.text = "BAG · locked"
+		l.font_size = 28
+		l.pixel_size = 0.0003
+		l.modulate = Color("#77705a")
+		l.position = Vector3(inv.cols * CELL * 0.5, -(inv.rows - 0.5) * CELL, 0.002)
+		grid_root.add_child(l)
+		cell_nodes[Vector2i(-1, -1)] = l
+
+func _item_center(it: Dictionary, x: int, y: int, rot: int) -> Vector3:
+	var fp := inv.footprint(it["id"], rot)
+	return Vector3((x + fp.x * 0.5) * CELL, -(y + fp.y * 0.5) * CELL, 0.012)
+
+func _item_node(it: Dictionary) -> Node3D:
+	var n := Node3D.new()
+	var fp0 := inv.footprint(it["id"], 0)
+	var m := _model(it["id"], fp0.x * CELL * 0.86, fp0.y * CELL * 0.86)
+	n.add_child(m)
+	if it.get("qty", 1) > 1 or inv.cap(it["id"]) > 1:
+		var l := Label3D.new()
+		l.text = str(it["qty"])
+		l.font_size = 30
+		l.pixel_size = 0.00028
+		l.outline_size = 8
+		l.position = Vector3(fp0.x * CELL * 0.5 - 0.006, -fp0.y * CELL * 0.5 + 0.006, 0.02)
+		l.name = "Qty"
+		n.add_child(l)
+	return n
+
+func _build_items() -> void:
+	for n in item_nodes.values(): n.queue_free()
+	item_nodes.clear()
+	for it in inv.items:
+		var n := _item_node(it)
+		grid_root.add_child(n)
+		n.position = _item_center(it, it["x"], it["y"], it["rot"])
+		n.rotation.z = -it["rot"] * PI * 0.5
+		item_nodes[it["uid"]] = n
+		if it["uid"] in inv.eq.values():
+			var e := Label3D.new()
+			e.text = "E"
+			e.font_size = 26
+			e.pixel_size = 0.00028
+			e.modulate = Color("#f2cc6b")
+			var fp := inv.footprint(it["id"], 0)
+			e.position = Vector3(-fp.x * CELL * 0.5 + 0.006, fp.y * CELL * 0.5 - 0.007, 0.02)
+			n.add_child(e)
+	_highlight_sel()
+
+func _highlight_sel() -> void:
+	for c in hl_root.get_children(): c.queue_free()
+	if not carry.is_empty(): return
+	var it := inv.by_uid(sel)
+	if it.is_empty(): return
+	for c in inv.cells_of(it): _hl(c, Color(0.95, 0.8, 0.42, 0.35))
+
+func _hl(c: Vector2i, col: Color) -> void:
+	var q := QuadMesh.new()
+	q.size = Vector2(CELL * 0.94, CELL * 0.94)
+	var mi := MeshInstance3D.new()
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mi.material_override = m
+	mi.position = Vector3((c.x + 0.5) * CELL, -(c.y + 0.5) * CELL, 0.001)
+	hl_root.add_child(mi)
+
+# ================================================================== 2D layer
+func _ui() -> void:
+	ui = CanvasLayer.new()
+	add_child(ui)
+	var theme := Theme.new()
+	theme.default_font_size = 13
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = theme
+	ui.add_child(root)
+	hud_title = _lbl(root, "", 20, Color("#e9dcc2"))
+	hud_title.position = Vector2(20, 14)
+	hud_cond = _lbl(root, "", 14, Color("#e0a63a"))
+	hud_cond.position = Vector2(20, 44)
+	hud_cap = ProgressBar.new()
+	hud_cap.show_percentage = false
+	hud_cap.size = Vector2(160, 10)
+	hud_cap.position = Vector2(760, 22)
+	hud_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(hud_cap)
+	hud_cap_txt = _lbl(root, "", 12, Color("#b9ad98"))
+	hud_cap_txt.position = Vector2(760, 34)
+	hud_msg = _para(root, "", 14, Color("#e6dccb"), 920)
+	hud_msg.position = Vector2(20, 660)
+	hud_msg.size = Vector2(920, 24)
+	hud_hint = _para(root, "", 11, Color("#7d7464"), 920)
+	hud_hint.position = Vector2(20, 690)
+	hud_hint.size = Vector2(920, 20)
+	detail = VBoxContainer.new()
+	detail.size = Vector2(230, 300)
+	root.add_child(detail)
+	kit_ui = Control.new()
+	kit_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(kit_ui)
+	keep_ui = Control.new()
+	keep_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(keep_ui)
+	exam_ui = VBoxContainer.new()
+	exam_ui.position = Vector2(600, 250)
+	exam_ui.size = Vector2(320, 200)
+	exam_ui.visible = false
+	root.add_child(exam_ui)
+
+func _lbl(parent: Control, text: String, size: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+## A label that wraps at `width` pixels.
+func _para(parent: Control, text: String, size: int, col: Color, width := 230.0) -> Label:
+	var l := _lbl(parent, text, size, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = width
+	l.size.x = width
+	return l
+
+func _btn(parent: Control, text: String, cb: Callable, enabled := true) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.disabled = not enabled
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+func _clear(c: Control) -> void:
+	for ch in c.get_children():
+		c.remove_child(ch)
+		ch.queue_free()
+
+## Where a point on a page panel shows on screen.
+func _screen(panel: Node3D, local: Vector3) -> Vector2:
+	return cam.unproject_position(panel.global_transform * local)
+
+func _hud() -> void:
+	var c: Dictionary = inv.cfg["condition"]
+	hud_cond.text = "CONDITION: " + c["names"][inv.cond]
+	hud_cond.add_theme_color_override("font_color", Color(String(c["colors"][inv.cond])))
+	hud_title.text = NAMES[page] if pocket >= 0 else "BACKPACK"
+	var used := inv.used_cells()
+	var tot := inv.total_cells()
+	hud_cap.max_value = tot
+	hud_cap.value = used
+	hud_cap_txt.text = "SPACE %d / %d" % [used, tot]
+	hud_cap.visible = pocket >= 0 and page == 0
+	hud_cap_txt.visible = hud_cap.visible
+	if examining: hud_hint.text = "Drag to turn it any way · double-click or F flips it · Q / E turn · W / S tilt · Esc puts it back"
+	elif pocket < 0: hud_hint.text = "Drag the buckle flap up · the zipper across · the front pocket open to the right (or click them)"
+	elif page == 0: hud_hint.text = "Click an item to pick it up, click to put it down · R / right click / wheel turn it · drag Inspect to turn it · ← → or a page corner turns the page · Esc closes"
+	else: hud_hint.text = "← → or drag a page's bottom corner to turn the page · Esc closes the pack"
+
+func _msg(t: String) -> void:
+	hud_msg.text = t
+
+# ---------------------------------------------------------------- supplies detail (Inspect)
+func _render_detail() -> void:
+	_clear(detail)
+	for c in pedestal.get_children(): c.queue_free()
+	ped_model = null
+	var it := inv.by_uid(sel)
+	if it.is_empty() or not carry.is_empty():
+		_lbl(detail, "INSPECT", 12, Color("#7d7464"))
+		_lbl(detail, "Nothing selected.", 13, Color("#b9ad98"))
+		return
+	var d := inv.D(it["id"])
+	ped_model = _model(it["id"], 0.1, 0.1, true)
+	pedestal.add_child(ped_model)
+	var pose: Dictionary = {}
+	ped_q = Quaternion(Basis.from_euler(Vector3(deg_to_rad(18), deg_to_rad(-30), 0)))
+	ped_touched = false
+	_lbl(detail, "INSPECT", 12, Color("#7d7464"))
+	_lbl(detail, d.get("name", it["id"]), 17, Color("#e9dcc2"))
+	var meta: Array = [d.get("cat", "")]
+	if inv.cap(it["id"]) > 1: meta.append("stack %d / %d" % [it["qty"], inv.cap(it["id"])])
+	if it["id"] == "revolver": meta.append("loaded %d / %d" % [it.get("loaded", 0), inv.cfg["revolver"]["max"]])
+	if it.has("charge"): meta.append("battery %d%%" % it["charge"])
+	_lbl(detail, " · ".join(meta), 12, Color("#b9ad98"))
+	var desc := _para(detail, d.get("desc", ""), 12, Color("#cfc5b2"), 220)
+	desc.custom_minimum_size = Vector2(220, 0)
+	var row := HFlowContainer.new()
+	row.custom_minimum_size = Vector2(220, 0)
+	detail.add_child(row)
+	var slot: String = d.get("equip", "")
+	_btn(row, "Use", _act.bind("use"), d.has("use"))
+	if slot != "": _btn(row, "Unequip" if inv.eq[slot] == it["uid"] else "Equip", _act.bind("equip"))
+	if it["id"] == "revolver": _btn(row, "Load", _act.bind("load"))
+	_btn(row, "Combine", _act.bind("combine"), _is_ingredient(it["id"]))
+	_btn(row, "Examine", _act.bind("examine"))
+	if it["qty"] > 1: _btn(row, "Split", _act.bind("split"))
+	_btn(row, "Drop? again" if drop_arm == it["uid"] else "Drop", _act.bind("drop"), not d.get("noDrop", false))
+
+func _is_ingredient(id: String) -> bool:
+	for r in inv.cfg["recipes"]:
+		if r["in"].has(id): return true
+	return false
+
+func _act(a: String) -> void:
+	var it := inv.by_uid(sel)
+	if it.is_empty(): return
+	var d := inv.D(it["id"])
+	if a != "drop": drop_arm = -1
+	match a:
+		"use":
+			if inv.cond >= 2: _msg("She's fine. Save the %s for when it counts." % d["name"].to_lower()); return
+			inv.cond = mini(2, inv.cond + int(d["use"]["heal"]))
+			_msg(d["use"]["msg"])
+			inv.take(it["id"], 1)
+		"equip":
+			var slot: String = d["equip"]
+			inv.eq[slot] = -1 if inv.eq[slot] == it["uid"] else it["uid"]
+			inv.changed.emit()
+		"load":
+			var mx: int = inv.cfg["revolver"]["max"]
+			var need: int = mx - int(it.get("loaded", 0))
+			var have := inv.count("ammo")
+			if need <= 0: _msg("It's full."); return
+			if have <= 0: _msg("No .38 rounds."); return
+			var n := mini(need, have)
+			it["loaded"] = int(it.get("loaded", 0)) + n
+			inv.take("ammo", n)
+			_msg("Loaded %d. %d / %d." % [n, it["loaded"], mx])
+		"combine":
+			inv.mat.clear()
+			inv.mat[it["id"]] = 1
+			_goto_page(1)
+			_render_kit()
+		"examine":
+			_open_exam(it["id"])
+		"split":
+			var half: int = it["qty"] / 2
+			var spot := inv.find_spot(it["id"])
+			if spot.is_empty(): _msg("No room to split the stack."); return
+			it["qty"] -= half
+			inv.items.append({"uid": inv.next_uid, "id": it["id"], "qty": half, "x": spot["x"], "y": spot["y"], "rot": spot["rot"]})
+			inv.next_uid += 1
+			inv.changed.emit()
+		"drop":
+			if drop_arm != it["uid"]:
+				drop_arm = it["uid"]; _render_detail(); _msg("Press Drop again to leave it behind."); return
+			drop_arm = -1
+			inv.remove(it)
+			sel = -1
+			_msg("Dropped: %s." % d["name"])
+			inv.changed.emit()
+
+# ---------------------------------------------------------------- kit page
+func _render_kit() -> void:
+	_clear(kit_ui)
+	for s in kit_slots:
+		for c in s.get_children():
+			if c is Node3D and not c is MeshInstance3D: c.queue_free()
+	var keys: Array = inv.mat.keys()
+	for i in kit_slots.size():
+		if i < keys.size():
+			var m := _model(keys[i], 0.065, 0.065)
+			m.position.z = 0.012
+			kit_slots[i].add_child(m)
+	var col := VBoxContainer.new()
+	col.name = "Parts"
+	kit_ui.add_child(col)
+	_lbl(col, "PARTS IN SUPPLIES", 11, Color("#7d7464"))
+	var ids := {}
+	for r in inv.cfg["recipes"]:
+		for k in r["in"]: ids[k] = true
+	for id in ids:
+		var avail := inv.count(id) - int(inv.mat.get(id, 0))
+		_btn(col, "%s  ×%d" % [inv.item_name(id), maxi(avail, 0)], _kit_add.bind(id), avail > 0)
+	var res := VBoxContainer.new()
+	res.name = "Result"
+	kit_ui.add_child(res)
+	var r := inv.recipe_match()
+	if keys.is_empty():
+		_para(res, "The mat is empty. Lay parts from Supplies on it. Nothing is kept here.", 12, Color("#b9ad98"), 240)
+	elif r.is_empty():
+		var hint := ""
+		for rr in inv.cfg["recipes"]:
+			var ok := true
+			for k in keys:
+				if not rr["in"].has(k): ok = false
+			if ok:
+				var miss: Array = []
+				for k in rr["in"]:
+					if not inv.mat.has(k): miss.append(inv.item_name(k))
+				hint = "Missing: " + ", ".join(miss)
+				break
+		_lbl(res, hint if hint != "" else "Those don't go together.", 13, Color("#e0a63a"))
+	else:
+		var out: Dictionary = r["out"]
+		_lbl(res, "Makes: %s%s" % [inv.item_name(out["id"]), (" ×%d" % out["qty"]) if int(out["qty"]) > 1 else ""], 14, Color("#86b46f"))
+		if r.has("note"): _lbl(res, r["note"], 12, Color("#b9ad98"))
+		_btn(res, "Combine", _kit_craft)
+	if not keys.is_empty(): _btn(res, "Clear the mat", func(): inv.mat.clear(); _render_kit())
+
+func _kit_add(id: String) -> void:
+	if not inv.mat.has(id) and inv.mat.size() >= int(inv.cfg["kitSlots"]): _msg("The mat is full."); return
+	inv.mat[id] = int(inv.mat.get(id, 0)) + 1
+	_render_kit()
+
+func _kit_craft() -> void:
+	var r := inv.recipe_match()
+	var e := inv.craft()
+	_msg(e if e != "" else "Made: %s. It went into Supplies." % inv.item_name(r["out"]["id"]))
+
+# ---------------------------------------------------------------- keepsakes page
+func _render_keep() -> void:
+	_clear(keep_ui)
+	for c in keep_ped.get_children(): c.queue_free()
+	var list := VBoxContainer.new()
+	list.name = "List"
+	keep_ui.add_child(list)
+	var kinds: Dictionary = inv.cfg["archiveKinds"]
+	if keep_sel == "" and not inv.found.is_empty(): keep_sel = inv.found[0]
+	for kind in kinds:
+		var ids: Array = inv.found.filter(func(i): return inv.archive_entry(i).get("kind", "") == kind)
+		if ids.is_empty(): continue
+		_lbl(list, kinds[kind].to_upper(), 10, Color("#7d7464"))
+		for id in ids:
+			var a := inv.archive_entry(id)
+			var b := _btn(list, ("● " if inv.fresh.has(id) else "") + a["title"], _keep_pick.bind(id))
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			if id == keep_sel: b.add_theme_color_override("font_color", Color("#f2cc6b"))
+	var view := VBoxContainer.new()
+	view.name = "View"
+	keep_ui.add_child(view)
+	var a := inv.archive_entry(keep_sel)
+	if a.is_empty(): return
+	_lbl(view, a["title"], 16, Color("#e9dcc2"))
+	match a["kind"]:
+		"note":
+			var pg: Array = a["pages"]
+			note_page = clampi(note_page, 0, pg.size() - 1)
+			var t := _para(view, pg[note_page], 13, Color("#e9e1c8"), 250)
+			t.custom_minimum_size = Vector2(250, 150)
+			var nav := HBoxContainer.new()
+			view.add_child(nav)
+			_btn(nav, "‹", func(): note_page -= 1; _render_keep(), note_page > 0)
+			_lbl(nav, "page %d / %d" % [note_page + 1, pg.size()], 11, Color("#b9ad98"))
+			_btn(nav, "›", func(): note_page += 1; _render_keep(), note_page < pg.size() - 1)
+		"photo":
+			if photo_back:
+				var t := _para(view, a["back"], 13, Color("#3a3326"), 250)
+				t.custom_minimum_size = Vector2(250, 150)
+				var sb := StyleBoxFlat.new()
+				sb.bg_color = Color("#e9e1c8")
+				t.add_theme_stylebox_override("normal", sb)
+			else:
+				var tr := TextureRect.new()
+				if ResourceLoader.exists(a.get("img", "")): tr.texture = load(a["img"])
+				tr.custom_minimum_size = Vector2(240, 160)
+				tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				view.add_child(tr)
+			_btn(view, "Turn it over", func(): photo_back = not photo_back; _render_keep())
+		_:
+			if a.has("model"):
+				var dummy := {"model": a["model"]}
+				var key := String(a["model"]).get_file().get_basename()
+				if ItemModels.db2()["items"].has(key):
+					var m := ItemModels.build_v2(key)
+					var s := 0.12 / maxf(m.get_meta("size", Vector3.ONE).length(), 0.001)
+					m.scale = Vector3.ONE * s
+					keep_ped.add_child(m)
+					keep_ped.quaternion = Quaternion(Basis.from_euler(Vector3(0.3, -0.5, 0)))
+				var sp := Control.new()
+				sp.custom_minimum_size = Vector2(250, 130)
+				view.add_child(sp)
+			elif ResourceLoader.exists(a.get("img", "")):
+				var tr := TextureRect.new()
+				tr.texture = load(a["img"])
+				tr.custom_minimum_size = Vector2(240, 120)
+				tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				view.add_child(tr)
+			var t := _para(view, a.get("text", ""), 12, Color("#cfc5b2"), 250)
+			t.custom_minimum_size = Vector2(250, 0)
+			if a.has("value"): _lbl(view, "TREASURE · worth about $%d to the right buyer" % int(a["value"]), 11, Color("#f2cc6b"))
+
+func _keep_pick(id: String) -> void:
+	keep_sel = id
+	note_page = 0
+	photo_back = false
+	inv.fresh.erase(id)
+	_render_keep()
+	_render_bag_plates()
+
+# ================================================================== pockets and pages
+func _open_pocket(i: int) -> void:
+	if pocket == i: return
+	var was_open := pocket >= 0
+	pocket = i
+	for k in 3: closures[k]["target"] = 1.0 if k == i else 0.0
+	if was_open: _turn_to(i)
+	else:
+		page = i
+		_show_pages()
+		book.visible = true
+	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(bag, "position", bag_side, 0.45)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE * 0.72, 0.45)
+	book.scale = Vector3.ONE * 0.92
+	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(book, "scale", Vector3.ONE, 0.35)
+	if i == 2:
+		inv.fresh.clear()
+	_refresh()
+
+func _close_pocket() -> void:
+	if carry.size() > 0: _cancel_carry()
+	pocket = -1
+	for k in 3: closures[k]["target"] = 0.0
+	book.visible = false
+	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(bag, "position", bag_home, 0.4)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE, 0.4)
+	_refresh()
+
+func _goto_page(i: int) -> void:
+	if pocket < 0: _open_pocket(i); return
+	_turn_to(i)
+
+## Turns pages one at a time toward page `to`; the bag's pockets follow the page.
+func _turn_to(to: int) -> void:
+	to = clampi(to, 0, 2)
+	if to == page or not turn_anim.is_empty(): return
+	var dir := 1 if to > page else -1
+	turn_anim = {"from": page, "to": page + dir, "t": 0.0, "final": to}
+	_start_turn()
+
+func _start_turn() -> void:
+	var f: int = turn_anim["from"]
+	var t: int = turn_anim["to"]
+	for i in 3: pages[i].visible = i == f or i == t
+	if t > f:
+		pages[t].rotation.y = 0.0; pages[t].position.z = 0.0
+		pages[f].position.z = 0.003
+	else:
+		pages[t].rotation.y = -PI; pages[t].position.z = 0.003
+		pages[f].position.z = 0.0
+	kit_ui.visible = false; keep_ui.visible = false; detail.visible = false
+	pocket = t
+	for k in 3: closures[k]["target"] = 1.0 if k == t else 0.0
+
+func _step_turn(dt: float) -> void:
+	if turn_anim.is_empty(): return
+	if not turn_anim.get("held", false): turn_anim["t"] = minf(1.0, turn_anim["t"] + dt * 2.4)
+	var k := ease(turn_anim["t"], -2.0)
+	var f: int = turn_anim["from"]
+	var t: int = turn_anim["to"]
+	if t > f: pages[f].rotation.y = -PI * k
+	else: pages[t].rotation.y = -PI * (1.0 - k)
+	if turn_anim["t"] >= 1.0:
+		page = t
+		var fin: int = turn_anim["final"]
+		turn_anim = {}
+		_show_pages()
+		_refresh()
+		if fin != page: _turn_to(fin)
+
+# ================================================================== input
+func _ray(pos: Vector2) -> Dictionary:
+	var from := cam.project_ray_origin(pos)
+	var q := PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(pos) * 5.0)
+	q.collide_with_areas = true
+	q.collide_with_bodies = false
+	return get_world_3d().direct_space_state.intersect_ray(q)
+
+## Where the pointer meets a page panel, in the panel's own coordinates.
+func _on_panel(panel: Node3D, pos: Vector2) -> Vector3:
+	var pl := Plane(panel.global_basis.z.normalized(), panel.global_position)
+	var hit = pl.intersects_ray(cam.project_ray_origin(pos), cam.project_ray_normal(pos))
+	if hit == null: return Vector3(INF, INF, INF)
+	return panel.global_transform.affine_inverse() * hit
+
+func _grid_cell(pos: Vector2) -> Vector2i:
+	var l: Vector3 = grid_root.global_transform.affine_inverse() * (page_panels[0].global_transform * _on_panel(page_panels[0], pos))
+	return Vector2i(floori(l.x / CELL), floori(-l.y / CELL))
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and not ev.echo:
+		_key(ev)
+		return
+	if ev is InputEventMouseButton:
+		var mb := ev as InputEventMouseButton
+		if mb.pressed and (mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN or mb.button_index == MOUSE_BUTTON_RIGHT):
+			if not carry.is_empty(): _rotate_carry(1 if mb.button_index != MOUSE_BUTTON_WHEEL_UP else -1)
+			return
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed: _press(mb.position, mb.double_click)
+			else: _release(mb.position)
+	elif ev is InputEventMouseMotion:
+		_motion((ev as InputEventMouseMotion).position, (ev as InputEventMouseMotion).relative)
+
+func _key(ev: InputEventKey) -> void:
+	var k := ev.keycode
+	if examining:
+		match k:
+			KEY_ESCAPE: _close_exam()
+			KEY_F: exam_q = Quaternion(Vector3.RIGHT, PI) * exam_q
+			KEY_Q: exam_q = Quaternion(Vector3.UP, -PI / 8) * exam_q
+			KEY_E: exam_q = Quaternion(Vector3.UP, PI / 8) * exam_q
+			KEY_W: exam_q = Quaternion(Vector3.RIGHT, -PI / 8) * exam_q
+			KEY_S: exam_q = Quaternion(Vector3.RIGHT, PI / 8) * exam_q
+		return
+	if not carry.is_empty():
+		match k:
+			KEY_R: _rotate_carry(1)
+			KEY_ESCAPE: _cancel_carry()
+		return
+	match k:
+		KEY_ESCAPE:
+			if pocket >= 0: _close_pocket()
+		KEY_RIGHT:
+			if pocket >= 0: _turn_to(page + 1)
+		KEY_LEFT:
+			if pocket >= 0: _turn_to(page - 1)
+		KEY_ENTER, KEY_SPACE:
+			if pocket < 0: _open_pocket(0)
+		KEY_F:
+			if ped_model: ped_q = Quaternion(Vector3.RIGHT, PI) * ped_q; ped_touched = true
+		KEY_Q, KEY_E:
+			if ped_model: ped_q = Quaternion(Vector3.UP, (PI if k == KEY_E else -PI) / 8) * ped_q; ped_touched = true
+	if debug_keys: _debug_key(k)
+
+func _debug_key(k: Key) -> void:
+	var bench: Array = inv.cfg["bench"]
+	if k >= KEY_1 and k <= KEY_9:
+		var i := int(k - KEY_1)
+		if i < bench.size():
+			var b: Array = bench[i]
+			var left := inv.add(b[0], int(b[1]))
+			_msg("Picked up: %s%s" % [b[2], (". No room for %d." % left) if left > 0 else "."])
+		return
+	match k:
+		KEY_K:
+			var id := inv.find_next_keepsake()
+			_msg("Kept: %s." % inv.archive_entry(id)["title"] if id != "" else "Nothing left to find.")
+			_refresh()
+		KEY_H:
+			inv.cond = maxi(0, inv.cond - 1); _msg("Shoved."); _refresh()
+		KEY_C:
+			inv.chapter = (inv.chapter + 1) % inv.cfg["chapters"].size(); _refresh()
+			_msg("%s. The date plate on the bag changed." % inv.cfg["chapters"][inv.chapter]["name"])
+		KEY_U:
+			inv.locked = 0; _msg("Bigger pack: the BAG row is open."); _refresh()
+		KEY_BACKSPACE:
+			_cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
+
+func _press(pos: Vector2, dbl: bool) -> void:
+	if examining:
+		if dbl: exam_q = Quaternion(Vector3.RIGHT, PI) * exam_q
+		turning = "exam"
+		return
+	# the bag's handles
+	var hit := _ray(pos)
+	if hit and hit["collider"].has_meta("handle"):
+		drag_handle = hit["collider"].get_meta("handle")
+		drag_start = pos
+		drag_v0 = closures[_hidx(drag_handle)]["v"]
+		drag_moved = false
+		closures[_hidx(drag_handle)]["drag"] = true
+		drag_last_t = Time.get_ticks_msec() / 1000.0
+		return
+	if pocket < 0 or not turn_anim.is_empty(): return
+	var lp := _on_panel(page_panels[page], pos)
+	# page corners: drag to turn
+	if absf(lp.y + PAGE.y * 0.5) < 0.05 and absf(absf(lp.x) - PAGE.x * 0.5) < 0.07:
+		var dir := 1 if lp.x > 0 else -1
+		if (dir == 1 and page < 2) or (dir == -1 and page > 0):
+			page_drag = {"dir": dir, "x0": pos.x}
+			turn_anim = {"from": page, "to": page + dir, "t": 0.0, "final": page + dir, "held": true}
+			_start_turn()
+			return
+	if page == 0:
+		# the Inspect model
+		if pedestal.global_position.distance_to(page_panels[0].global_transform * lp) < 0.07 and ped_model:
+			if dbl: ped_q = Quaternion(Vector3.RIGHT, PI) * ped_q
+			turning = "ped"; ped_touched = true
+			return
+		var c := _grid_cell(pos)
+		if not carry.is_empty(): _drop_carry(c); return
+		var it := inv.occupant(c)
+		if it.is_empty():
+			if inv.in_bounds(c): sel = -1; _render_detail(); _highlight_sel()
+			return
+		if dbl and sel == it["uid"]:
+			_rotate_in_place(it); return
+		if sel != it["uid"]:
+			sel = it["uid"]; drop_arm = -1; _render_detail(); _highlight_sel(); return
+		_pick_up(it, c)
+	elif page == 2 and keep_ped.get_child_count() > 0 and keep_ped.global_position.distance_to(page_panels[2].global_transform * lp) < 0.08:
+		turning = "keep"
+
+func _release(pos: Vector2) -> void:
+	turning = ""
+	if not page_drag.is_empty():
+		var done: bool = turn_anim.get("t", 0.0) > 0.35
+		if done: turn_anim["held"] = false
+		else:
+			var f: int = turn_anim["from"]
+			turn_anim = {}
+			pocket = f
+			page = f
+			for k in 3: closures[k]["target"] = 1.0 if k == f else 0.0
+			_show_pages(); _refresh()
+		page_drag = {}
+		return
+	if drag_handle == "": return
+	var i := _hidx(drag_handle)
+	var c: Dictionary = closures[i]
+	c["drag"] = false
+	var open: bool
+	if not drag_moved: open = pocket != i
+	elif c["vel"] > 1.4: open = true
+	elif c["vel"] < -1.4: open = false
+	else: open = c["v"] > 0.42
+	drag_handle = ""
+	if open:
+		if pocket < 0: _open_pocket(i)
+		else: _goto_page(i)
+	elif pocket == i: _close_pocket()
+	else: c["target"] = 0.0
+
+func _hidx(h: String) -> int: return {"lid": 0, "zip": 1, "front": 2}[h]
+
+func _motion(pos: Vector2, rel: Vector2) -> void:
+	match turning:
+		"exam": exam_q = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * exam_q; return
+		"ped": ped_q = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * ped_q; return
+		"keep": keep_ped.quaternion = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * keep_ped.quaternion; return
+	if not page_drag.is_empty():
+		var w := cam.unproject_position(book.global_position + Vector3(PAGE.x * 0.5, 0, 0)).x - cam.unproject_position(book.global_position - Vector3(PAGE.x * 0.5, 0, 0)).x
+		turn_anim["t"] = clampf((page_drag["x0"] - pos.x) * page_drag["dir"] / maxf(w, 1.0), 0.0, 1.0)
+		return
+	if drag_handle != "":
+		var i := _hidx(drag_handle)
+		var c: Dictionary = closures[i]
+		var d := pos - drag_start
+		if d.length() > 4: drag_moved = true
+		var amount := 0.0
+		match drag_handle:
+			"lid": amount = -d.y / 150.0
+			"zip": amount = d.x / 230.0
+			"front": amount = d.x / 150.0
+		var nv := clampf(drag_v0 + amount, 0.0, 1.0)
+		var now := Time.get_ticks_msec() / 1000.0
+		var dts := maxf(0.008, now - drag_last_t)
+		drag_last_t = now
+		c["vel"] = c["vel"] * 0.4 + ((nv - c["v"]) / dts) * 0.6
+		c["v"] = nv
+		return
+	if not carry.is_empty() and page == 0: _move_carry(pos)
+
+# ---------------------------------------------------------------- carrying
+func _pick_up(it: Dictionary, grab: Vector2i) -> void:
+	inv.items.erase(it)
+	var node: Node3D = item_nodes[it["uid"]]
+	item_nodes.erase(it["uid"])
+	carry = {"it": it, "from": {"x": it["x"], "y": it["y"], "rot": it["rot"]}, "node": node, "off": grab - Vector2i(it["x"], it["y"])}
+	node.position.z = 0.05
+	_render_detail()
+	_highlight_sel()
+	_msg("Holding: %s. Click to put it down · R turns it · Esc puts it back." % inv.item_name(it["id"]))
+
+func _carry_origin(c: Vector2i) -> Vector2i:
+	var off: Vector2i = carry["off"]
+	var fp := inv.footprint(carry["it"]["id"], carry["it"]["rot"])
+	off = Vector2i(mini(off.x, fp.x - 1), mini(off.y, fp.y - 1))
+	return c - off
+
+func _move_carry(pos: Vector2) -> void:
+	var c := _grid_cell(pos)
+	var it: Dictionary = carry["it"]
+	var o := _carry_origin(c)
+	var node: Node3D = carry["node"]
+	var target := _item_center(it, o.x, o.y, it["rot"])
+	node.position = Vector3(target.x, target.y, 0.05)
+	for h in hl_root.get_children(): h.queue_free()
+	var ev := inv.evaluate(it, o.x, o.y, it["rot"])
+	var col: Color = {"place": Color(0.5, 0.85, 0.45, 0.65), "stack": Color(0.4, 0.6, 0.95, 0.65), "swap": Color(0.95, 0.8, 0.3, 0.65), "no": Color(0.9, 0.3, 0.25, 0.65)}[ev["kind"]]
+	for cc in inv.cells_of(it, o.x, o.y, it["rot"]):
+		if inv.in_bounds(cc): _hl(cc, col)
+
+func _rotate_carry(dir: int) -> void:
+	var it: Dictionary = carry["it"]
+	if inv.distinct_rots(it["id"]) <= 1: return
+	it["rot"] = posmod(it["rot"] + dir, 4)
+	var node: Node3D = carry["node"]
+	node.rotation.z = -it["rot"] * PI * 0.5
+	_move_carry(get_viewport().get_mouse_position())
+
+func _drop_carry(c: Vector2i) -> void:
+	var it: Dictionary = carry["it"]
+	var o := _carry_origin(c)
+	var ev := inv.evaluate(it, o.x, o.y, it["rot"])
+	match ev["kind"]:
+		"no":
+			_msg("It doesn't fit there.")
+			return
+		"place":
+			it["x"] = o.x; it["y"] = o.y
+			inv.items.append(it)
+			carry["node"].queue_free()
+			carry = {}
+			sel = it["uid"]
+			inv.changed.emit()
+		"stack":
+			var t: Dictionary = ev["target"]
+			var n := mini(it["qty"], inv.cap(t["id"]) - t["qty"])
+			t["qty"] += n
+			it["qty"] -= n
+			if it["qty"] <= 0:
+				carry["node"].queue_free(); carry = {}; sel = t["uid"]; inv.changed.emit()
+			else:
+				inv.changed.emit(); _msg("Stacked %d. Holding the rest." % n)
+		"swap":
+			var t: Dictionary = ev["target"]
+			it["x"] = o.x; it["y"] = o.y
+			inv.items.erase(t)
+			inv.items.append(it)
+			carry["node"].queue_free()
+			carry = {}
+			sel = it["uid"]
+			inv.changed.emit()
+			var tn: Node3D = item_nodes.get(t["uid"])
+			if tn == null:
+				tn = _item_node(t); grid_root.add_child(tn)
+			carry = {"it": t, "from": {"x": t["x"], "y": t["y"], "rot": t["rot"]}, "node": tn, "off": Vector2i.ZERO}
+			item_nodes.erase(t["uid"])
+			tn.rotation.z = -t["rot"] * PI * 0.5
+			_msg("Swapped. Holding: %s." % inv.item_name(t["id"]))
+			_move_carry(get_viewport().get_mouse_position())
+
+func _cancel_carry() -> void:
+	if carry.is_empty(): return
+	var it: Dictionary = carry["it"]
+	var f: Dictionary = carry["from"]
+	it["x"] = f["x"]; it["y"] = f["y"]; it["rot"] = f["rot"]
+	if inv.evaluate(it, it["x"], it["y"], it["rot"])["kind"] != "place":
+		var spot := inv.find_spot(it["id"], it["rot"])
+		if spot.is_empty():
+			_msg("No room to put it back. Find a space for it."); return
+		it["x"] = spot["x"]; it["y"] = spot["y"]; it["rot"] = spot["rot"]
+	inv.items.append(it)
+	carry["node"].queue_free()
+	carry = {}
+	inv.changed.emit()
+	_msg("Put it back.")
+
+func _rotate_in_place(it: Dictionary) -> void:
+	for dr in [1, 2, 3]:
+		var r: int = (it["rot"] + dr) % 4
+		if inv.evaluate(it, it["x"], it["y"], r)["kind"] == "place":
+			it["rot"] = r
+			inv.changed.emit()
+			return
+	_msg("No room to turn it here.")
+
+# ---------------------------------------------------------------- examine
+func _open_exam(id: String) -> void:
+	examining = true
+	exam.visible = true
+	if exam_model: exam_model.queue_free()
+	exam_model = _model(id, 0.075, 0.075, true)
+	exam_model.position = Vector3(-0.06, 0, 0.02)
+	exam.add_child(exam_model)
+	exam_q = Quaternion(Basis.from_euler(Vector3(deg_to_rad(18), deg_to_rad(-30), 0)))
+	_clear(exam_ui)
+	_lbl(exam_ui, inv.item_name(id), 20, Color("#e9dcc2"))
+	var t := _para(exam_ui, inv.D(id).get("desc", ""), 13, Color("#cfc5b2"), 300)
+	t.custom_minimum_size = Vector2(300, 0)
+	exam_ui.visible = true
+	_hud()
+
+func _close_exam() -> void:
+	examining = false
+	exam.visible = false
+	exam_ui.visible = false
+	_hud()
+
+# ================================================================== every frame
+func _process(dt: float) -> void:
+	# closures: a spring toward open or shut, with a little overshoot
+	for i in 3:
+		var c: Dictionary = closures[i]
+		if not c["drag"]:
+			var acc: float = (c["target"] - c["v"]) * 140.0 - c["vel"] * 16.0
+			c["vel"] += acc * dt
+			c["v"] = clampf(c["v"] + c["vel"] * dt, -0.05, 1.06)
+	var lid: Node3D = parts["lid_hinge"]
+	lid.rotation.x = -closures[0]["v"] * deg_to_rad(128)
+	var zx: Array = parts["zip_x"]
+	var zv: float = clampf(closures[1]["v"], 0.0, 1.0)
+	parts["zip_pull"].position.x = lerpf(zx[0], zx[1], zv)
+	var mouth: Node3D = parts["zip_mouth"]
+	mouth.scale.x = maxf(0.001, zv)
+	mouth.position.x = zx[0] - 0.006 + 0.132 * zv
+	parts["front_hinge"].rotation.y = closures[2]["v"] * deg_to_rad(110)
+	_step_turn(dt)
+	# models that turn
+	if ped_model:
+		if not ped_touched: ped_q = Quaternion(Vector3.UP, dt * 0.6) * ped_q
+		ped_model.quaternion = ped_model.quaternion.slerp(ped_q, 1.0 - exp(-dt * 12.0))
+	if exam_model and examining:
+		exam_model.quaternion = exam_model.quaternion.slerp(exam_q, 1.0 - exp(-dt * 12.0))
+	_place_overlays()
+
+## Keeps the 2D parts of each page over the 3D page as the book moves.
+func _place_overlays() -> void:
+	var idle := book.visible and turn_anim.is_empty() and not examining
+	detail.visible = idle and page == 0
+	kit_ui.visible = idle and page == 1
+	keep_ui.visible = idle and page == 2
+	if detail.visible:
+		detail.position = _screen(page_panels[0], Vector3(0.07, -0.0, 0.0))
+	if kit_ui.visible:
+		kit_ui.get_node("Parts").position = _screen(page_panels[1], Vector3(-0.26, 0.17, 0))
+		kit_ui.get_node("Result").position = _screen(page_panels[1], Vector3(-0.01, 0.02, 0))
+	if keep_ui.visible:
+		keep_ui.get_node("List").position = _screen(page_panels[2], Vector3(-0.26, 0.18, 0))
+		if keep_ui.has_node("View"): keep_ui.get_node("View").position = _screen(page_panels[2], Vector3(0.0, 0.19, 0))
+
+# ================================================================== preview renders
+func _shots(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	var snap := func(name: String) -> void:
+		await get_tree().create_timer(0.9).timeout
+		get_viewport().get_texture().get_image().save_png(dir.path_join(name + ".png"))
+	await snap.call("01_closed")
+	closures[0]["v"] = 0.5
+	closures[0]["drag"] = true
+	await snap.call("02_lid_half_open")
+	closures[0]["drag"] = false
+	_open_pocket(0)
+	sel = inv.items[0]["uid"]
+	_refresh()
+	await snap.call("03_supplies")
+	var it: Dictionary = inv.items[1]
+	_pick_up(it, Vector2i(it["x"], it["y"]))
+	_move_carry(cam.unproject_position(grid_root.global_transform * Vector3(3.5 * CELL, -3.5 * CELL, 0)))
+	await snap.call("04_carrying")
+	_cancel_carry()
+	_goto_page(1)
+	await get_tree().create_timer(0.6).timeout
+	inv.mat = {"dish_rag": 1, "alcohol": 1}
+	_render_kit()
+	await snap.call("05_crafting_kit")
+	_goto_page(2)
+	await get_tree().create_timer(0.6).timeout
+	_keep_pick("journal")
+	await snap.call("06_keepsakes")
+	_goto_page(0)
+	await get_tree().create_timer(1.2).timeout
+	_open_exam("revolver")
+	exam_q = Quaternion(Vector3.RIGHT, PI * 0.8) * exam_q
+	await snap.call("07_examine")
+	get_tree().quit()
+
+# ================================================================== a check with real clicks (--selftest)
+func _click(pos: Vector2, dbl := false) -> void:
+	var d := InputEventMouseButton.new()
+	d.button_index = MOUSE_BUTTON_LEFT; d.pressed = true; d.position = pos; d.double_click = dbl
+	Input.parse_input_event(d)
+	await get_tree().process_frame
+	var u := InputEventMouseButton.new()
+	u.button_index = MOUSE_BUTTON_LEFT; u.pressed = false; u.position = pos
+	Input.parse_input_event(u)
+	await get_tree().create_timer(0.1).timeout
+
+func _drag(a: Vector2, b: Vector2, steps := 8) -> void:
+	var d := InputEventMouseButton.new()
+	d.button_index = MOUSE_BUTTON_LEFT; d.pressed = true; d.position = a
+	Input.parse_input_event(d)
+	for k in steps:
+		var m := InputEventMouseMotion.new()
+		m.position = a.lerp(b, (k + 1) / float(steps)); m.relative = (b - a) / float(steps)
+		Input.parse_input_event(m)
+		await get_tree().process_frame
+	var u := InputEventMouseButton.new()
+	u.button_index = MOUSE_BUTTON_LEFT; u.pressed = false; u.position = b
+	Input.parse_input_event(u)
+	await get_tree().create_timer(0.1).timeout
+
+func _keypress(k: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = k; e.pressed = true
+	Input.parse_input_event(e)
+	await get_tree().create_timer(0.1).timeout
+
+func _cell_px(c: Vector2i) -> Vector2:
+	return cam.unproject_position(grid_root.global_transform * Vector3((c.x + 0.5) * CELL, -(c.y + 0.5) * CELL, 0))
+
+func _selftest() -> void:
+	var ok := func(name: String, cond: bool) -> void: print(("PASS " if cond else "FAIL ") + name)
+	await get_tree().create_timer(0.5).timeout
+	var lid_px := cam.unproject_position(parts["handles"]["lid"].global_position)
+	await _drag(lid_px, lid_px + Vector2(0, -50), 60)
+	for k in 10: await get_tree().process_frame
+	await get_tree().create_timer(0.6).timeout
+	ok.call("drag the lid a little and let go slowly: it settles shut", pocket == -1 and closures[0]["v"] < 0.1)
+	await _drag(lid_px, lid_px + Vector2(0, -170))
+	await get_tree().create_timer(0.8).timeout
+	ok.call("drag the lid up opens Supplies", pocket == 0 and page == 0)
+	var it: Dictionary = inv.items[0]
+	await _click(_cell_px(Vector2i(it["x"], it["y"])))
+	ok.call("click selects an item", sel == it["uid"])
+	await _click(_cell_px(Vector2i(it["x"], it["y"])))
+	ok.call("click again picks it up", not carry.is_empty())
+	var before: int = carry["it"]["rot"]
+	await _keypress(KEY_R)
+	ok.call("R turns the held item", carry["it"]["rot"] != before or inv.distinct_rots(carry["it"]["id"]) == 1)
+	await _keypress(KEY_R); await _keypress(KEY_R); await _keypress(KEY_R)
+	await _click(_cell_px(Vector2i(2, 3)))
+	ok.call("click an empty space puts it down", carry.is_empty() and inv.by_uid(it["uid"]).get("y", -1) == 3)
+	var ammo_n := inv.count("ammo")
+	inv.add("ammo", 1)
+	ok.call("ammo stacks", inv.count("ammo") == ammo_n + 1)
+	await _keypress(KEY_RIGHT)
+	await get_tree().create_timer(0.8).timeout
+	ok.call("right arrow turns to the Crafting Kit and opens the zipper", page == 1 and closures[1]["target"] == 1.0)
+	inv.mat = {"dish_rag": 1, "alcohol": 1}
+	var e := inv.craft()
+	ok.call("rag + alcohol makes a bandage", e == "" and inv.count("bandage") == 1)
+	var corner := _screen(page_panels[page], Vector3(PAGE.x * 0.5 - 0.02, -PAGE.y * 0.5 + 0.02, 0))
+	await _drag(corner, corner + Vector2(-400, 0))
+	await get_tree().create_timer(0.8).timeout
+	ok.call("dragging the page corner turns to Keepsakes", page == 2)
+	await _keypress(KEY_ESCAPE)
+	await get_tree().create_timer(0.5).timeout
+	ok.call("Esc closes the pack", pocket == -1 and not book.visible)
+	var front_px := cam.unproject_position(parts["handles"]["front"].global_position)
+	await _click(front_px)
+	await get_tree().create_timer(0.8).timeout
+	ok.call("clicking the front pocket opens Keepsakes", pocket == 2 and page == 2)
+	await _keypress(KEY_ESCAPE)
+	await get_tree().create_timer(0.5).timeout
+	var zip_px := cam.unproject_position(parts["zip_pull"].global_position)
+	await _drag(zip_px, zip_px + Vector2(260, 0))
+	await get_tree().create_timer(0.8).timeout
+	ok.call("dragging the zipper across opens the Crafting Kit", pocket == 1 and page == 1)
+	_open_exam("revolver")
+	var q0 := exam_q
+	await _keypress(KEY_F)
+	ok.call("F flips the examined item", not exam_q.is_equal_approx(q0))
+	await _keypress(KEY_ESCAPE)
+	ok.call("Esc puts it back", not examining)
+	get_tree().quit()

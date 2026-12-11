@@ -1,0 +1,596 @@
+{
+ "grid": {
+  "cols": 6,
+  "rows": 5,
+  "lockedRows": 1
+ },
+ "kitSlots": 3,
+ "condition": {
+  "names": [
+   "DANGER",
+   "CAUTION",
+   "FINE"
+  ],
+  "colors": [
+   "#cf4b3c",
+   "#e0a63a",
+   "#86b46f"
+  ],
+  "start": 1,
+  "rates": [
+   ".7s",
+   "1.1s",
+   "1.6s"
+  ]
+ },
+ "chapters": [
+  {
+   "id": "prologue",
+   "name": "PROLOGUE",
+   "date": "??·??·9?",
+   "datePlaceholder": true,
+   "weather": "rain",
+   "wxText": "RAIN"
+  },
+  {
+   "id": "ch1",
+   "name": "CHAPTER ONE",
+   "date": "??·??·9?",
+   "datePlaceholder": true,
+   "weather": "fog",
+   "wxText": "NIGHT FOG"
+  }
+ ],
+ "startChapter": 1,
+ "revolver": {
+  "max": 5
+ },
+ "items": {
+  "revolver": {
+   "name": "Old Revolver",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/revolver.glb",
+   "img": "res://assets/textures/docs/item_revolver.png",
+   "equip": "weapon",
+   "noDrop": true,
+   "desc": "Five shots. It has never been fired outside the store."
+  },
+  "ammo": {
+   "name": ".38 Rounds",
+   "cat": "ammo",
+   "cap": 18,
+   "model": "res://assets/meshes/items_v2/ammo.glb",
+   "img": "res://assets/textures/docs/item_ammo.png",
+   "desc": "Loose .38 cartridges."
+  },
+  "flashlight_dead": {
+   "name": "Flashlight (no batteries)",
+   "cat": "tool",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/flashlight_dead.glb",
+   "img": "res://assets/textures/docs/item_flashlight.png",
+   "dim": true,
+   "desc": "A heavy metal flashlight. Clicks. Nothing."
+  },
+  "flashlight": {
+   "name": "Flashlight",
+   "cat": "tool",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/flashlight.glb",
+   "img": "res://assets/textures/docs/item_flashlight.png",
+   "equip": "light",
+   "desc": "A heavy metal flashlight. The beam is yellow and doesn't reach far."
+  },
+  "batteries": {
+   "name": "D Batteries",
+   "cat": "component",
+   "model": "res://assets/meshes/items_v2/batteries.glb",
+   "img": "res://assets/textures/docs/item_batteries.png",
+   "desc": "Two D batteries. A full charge for the flashlight."
+  },
+  "battery_half": {
+   "name": "Battery (half charge)",
+   "cat": "component",
+   "model": "res://assets/meshes/items_v2/battery_half.glb",
+   "img": "res://assets/textures/docs/item_battery.png",
+   "desc": "From Louis's coat pocket. Half a charge, maybe."
+  },
+  "medicine": {
+   "name": "Pills",
+   "cat": "health",
+   "cap": 3,
+   "model": "res://assets/meshes/items_v2/medicine.glb",
+   "img": "res://assets/textures/docs/item_medicine.png",
+   "use": {
+    "heal": 1,
+    "msg": "She dry-swallows two of the pills."
+   },
+   "desc": "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)"
+  },
+  "dish_rag": {
+   "name": "Dish Rag",
+   "cat": "component",
+   "cap": 3,
+   "desc": "A dish rag from the kitchen.",
+   "img": "res://assets/textures/inventory/rag.svg"
+  },
+  "alcohol": {
+   "name": "Rubbing Alcohol",
+   "cat": "component",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "desc": "Half a bottle. Stings like hell. Combine with a rag to make a bandage.",
+   "img": "res://assets/textures/inventory/alcohol.svg"
+  },
+  "bandage": {
+   "name": "Bandage",
+   "cat": "health",
+   "cap": 3,
+   "use": {
+    "heal": 2,
+    "msg": "She ties the bandage off tight."
+   },
+   "desc": "A rag soaked in rubbing alcohol. Moves Caution back to Fine.",
+   "img": "res://assets/textures/inventory/bandage.svg"
+  },
+  "house_keys": {
+   "name": "House keys",
+   "cat": "key",
+   "model": "res://assets/meshes/items_v2/house_keys.glb",
+   "img": "res://assets/textures/docs/item_house_keys.png",
+   "noDrop": true,
+   "desc": "Front door and back door. The brass one sticks."
+  },
+  "truck_keys": {
+   "name": "Truck keys",
+   "cat": "key",
+   "model": "res://assets/meshes/items_v2/truck_keys.glb",
+   "img": "res://assets/textures/docs/item_truck_keys.png",
+   "noDrop": true,
+   "desc": "A ring of keys on a red fob, from Louis's safe."
+  },
+  "lockbox_code": {
+   "name": "Lockbox code: 6-1-2",
+   "cat": "puzzle",
+   "model": "res://assets/meshes/items_v2/note_folded.glb",
+   "img": "res://assets/textures/docs/item_lockbox_code.png",
+   "noDrop": true,
+   "desc": "Addie's birthday, June 12: circled on the kitchen calendar in her crayon."
+  },
+  "safe_code": {
+   "name": "Louis's safe: 3-1-6",
+   "cat": "puzzle",
+   "model": "res://assets/meshes/items_v2/note_torn.glb",
+   "img": "res://assets/textures/docs/item_safe_code.png",
+   "noDrop": true,
+   "desc": "John 3:16. \"Rose's verse keeps them.\" (Louis's journal, third page.)"
+  },
+  "kitchen_knife": {
+   "name": "Kitchen Knife",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/kitchen_knife.glb",
+   "equip": "weapon",
+   "desc": "An eight-inch kitchen knife. Better than nothing."
+  },
+  "hatchet": {
+   "name": "Hatchet",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/hatchet.glb",
+   "equip": "weapon",
+   "desc": "A camp hatchet from the woodpile."
+  },
+  "crowbar": {
+   "name": "Crowbar",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/crowbar.glb",
+   "equip": "weapon",
+   "desc": "A two-foot wrecking bar. The red paint is mostly gone."
+  },
+  "pump_shotgun": {
+   "name": "Pump Shotgun",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/pump_shotgun.glb",
+   "equip": "weapon",
+   "desc": "A 12-gauge pump. Worn walnut and blued steel."
+  },
+  "flare_gun": {
+   "name": "Flare Gun",
+   "cat": "weapon",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "model": "res://assets/meshes/items_v2/flare_gun.glb",
+   "equip": "weapon",
+   "desc": "An orange signal pistol and one red flare."
+  }
+ },
+ "start": [
+  [
+   "revolver",
+   1,
+   {
+    "loaded": 3
+   }
+  ],
+  [
+   "ammo",
+   9
+  ],
+  [
+   "flashlight_dead",
+   1
+  ],
+  [
+   "battery_half",
+   1
+  ],
+  [
+   "medicine",
+   2
+  ],
+  [
+   "dish_rag",
+   2
+  ],
+  [
+   "alcohol",
+   1
+  ],
+  [
+   "house_keys",
+   1
+  ]
+ ],
+ "recipes": [
+  {
+   "in": {
+    "dish_rag": 1,
+    "alcohol": 1
+   },
+   "out": {
+    "id": "bandage",
+    "qty": 1
+   }
+  },
+  {
+   "in": {
+    "flashlight_dead": 1,
+    "batteries": 1
+   },
+   "out": {
+    "id": "flashlight",
+    "qty": 1,
+    "charge": 100
+   },
+   "note": "Full charge."
+  },
+  {
+   "in": {
+    "flashlight_dead": 1,
+    "battery_half": 1
+   },
+   "out": {
+    "id": "flashlight",
+    "qty": 1,
+    "charge": 50
+   },
+   "note": "Half a charge, maybe."
+  }
+ ],
+ "archiveKinds": {
+  "note": "Notebooks & passages",
+  "photo": "Photographs",
+  "artifact": "Artifacts",
+  "treasure": "Treasures"
+ },
+ "archive": [
+  {
+   "id": "journal",
+   "kind": "note",
+   "title": "Norah's journal: Oct 14",
+   "img": "res://assets/textures/docs/doc_journal.png",
+   "pages": [
+    "Oct 14. Addie's week starts Monday. I bought the cereal with the marshmallows even though I swore I wouldn't.",
+    "She's decided the cat on her backpack is called \"Pickle.\" I've been informed this is final.",
+    "Work was the usual. Sergeant Dale lost his reading glasses on his own head again. Somebody called in a cow on the county road. Twice.",
+    "Louis finished the porch step. Addie \"helped.\" She has her own hammer now, God help us. He wouldn't take money, so he went home with the rest of the lasagna.",
+    "He says the tulips go in next month, and Addie's in charge of the bulbs.",
+    "Note to self: the lockbox code is still Addie's birthday. Change it. (I won't.)"
+   ]
+  },
+  {
+   "id": "calendar",
+   "kind": "note",
+   "title": "Kitchen calendar",
+   "pages": [
+    "Addie's week circled in red. Next Monday.",
+    "Flipped back to June: the 12th circled in pink, in Addie's own crayon. \"MY BIRTHDAY!!\""
+   ]
+  },
+  {
+   "id": "broadcast",
+   "kind": "note",
+   "style": "tv",
+   "title": "Emergency broadcast",
+   "pages": [
+    "THIS IS AN EMERGENCY ALERT FOR THE CITY OF KENNEDY AND SURROUNDING AREAS.\n\nAT APPROXIMATELY 7:40 P.M. A WIDESPREAD EVENT OF UNKNOWN ORIGIN WAS REPORTED WITHIN THE CITY OF KENNEDY.",
+    "RESIDENTS ARE ADVISED TO REMAIN INDOORS. LOCK ALL DOORS AND WINDOWS.\n\nDO NOT APPROACH PERSONS WHO APPEAR INJURED OR DISORIENTED.",
+    "DO NOT ATTEMPT TO TRAVEL. ROADS INTO KENNEDY ARE CLOSED.\n\nFURTHER INFORMATION WILL BE PROVIDED AS IT BECOMES AVAILABLE."
+   ]
+  },
+  {
+   "id": "photo_birthday",
+   "kind": "photo",
+   "title": "Photo: Addie's birthday",
+   "img": "res://assets/textures/docs/photo_birthday.png",
+   "back": "Addie's birthday. She blew the candles out twice, because the first time \"didn't count.\""
+  },
+  {
+   "id": "photo_school",
+   "kind": "photo",
+   "title": "Photo: first day of kindergarten",
+   "img": "res://assets/textures/docs/photo_school.png",
+   "back": "Her first day of kindergarten. Kenneth took it. She made me promise not to cry at the door. I lied."
+  },
+  {
+   "id": "photo_lake",
+   "kind": "photo",
+   "title": "Photo: the lake",
+   "img": "res://assets/textures/docs/photo_lake.png",
+   "back": "Kenneth and Addie at Lake Ruth, both squinting into the sun like the same person, forty years apart."
+  },
+  {
+   "id": "fridge",
+   "kind": "photo",
+   "title": "Addie's drawing: PICKLE",
+   "img": "res://assets/textures/fridge_pickle.png",
+   "pixel": true,
+   "back": "Addie's drawing. A purple cat with a very long tail: \"PICKLE.\""
+  },
+  {
+   "id": "photo_christmas",
+   "kind": "photo",
+   "title": "Photo: Christmas morning",
+   "img": "res://assets/textures/docs/photo_christmas.png",
+   "back": "Christmas morning. Addie was up at five, which meant I was up at five."
+  },
+  {
+   "id": "bible_journal",
+   "kind": "note",
+   "title": "Louis's journal",
+   "img": "res://assets/textures/docs/doc_bible_journal.png",
+   "pages": [
+    "For Rose. Eleven years tomorrow. Some mornings I still set out two cups before I remember.",
+    "Lord, keep the girls next door. The little one asks me a hundred questions about the saints and remembers every answer. Her mother works too hard and won't sit down.",
+    "Father Abel asked about the truck again. I told him I'll drive it once more, to the chapel for Christmas Eve. The keys stay in the safe until then. Rose's verse keeps them: John 3:16.",
+    "Oct 21. My back burns. There is a mark there I can't see in the mirror. I hear something under my own voice. I've locked the doors.",
+    "If I am not myself, Lord, let them be far away."
+   ]
+  },
+  {
+   "id": "rose_photo",
+   "kind": "photo",
+   "title": "Photo: Louis & Rose",
+   "img": "res://assets/textures/docs/photo_louis_rose.png",
+   "back": "Louis and Rose outside the chapel. He kept it by the door, so she'd be the first thing he saw coming home.\n\nI only met her twice. She called me \"the new girl\" for three years."
+  },
+  {
+   "id": "storm_photo",
+   "kind": "photo",
+   "title": "Photo: after the storm",
+   "img": "res://assets/textures/docs/photo_storm.png",
+   "back": "Me and Louis fixing up his porch after that storm, all those years back. A branch took out the post and half the rail.\n\nHe wouldn't let me pay for the lumber, so I paid him in coffee. He still says I owe him."
+  },
+  {
+   "id": "step_photo",
+   "kind": "photo",
+   "title": "Photo: \"Step fixed!\"",
+   "img": "res://assets/textures/docs/photo_louis_addie.png",
+   "back": "Louis and Addie, the day they fixed my porch step. She wouldn't put that hammer down for a week.\n\nOn the border, in his handwriting: \"Step fixed! Head carpenter: Addie.\""
+  },
+  {
+   "id": "rosary",
+   "kind": "artifact",
+   "title": "Louis's Rosary",
+   "img": "res://assets/textures/docs/item_rosary.png",
+   "model": "res://assets/meshes/items_v2/rosary.glb",
+   "text": "Worn smooth. A paper tag: \"Rose's. For keeping.\"\n\nTucked behind the toilet tank like it was hidden in a hurry."
+  },
+  {
+   "id": "roses_ring",
+   "kind": "treasure",
+   "title": "Rose's Wedding Band",
+   "img": "res://assets/textures/docs/item_roses_ring.png",
+   "value": 1800,
+   "text": "Gold, worn thin, a small garnet. Inside: \"L. & R. Forever.\" On the chain Louis wore it on, snapped."
+  }
+ ],
+ "archiveStart": [
+  "journal",
+  "calendar",
+  "broadcast",
+  "photo_birthday",
+  "photo_school",
+  "photo_lake",
+  "fridge"
+ ],
+ "bench": [
+  [
+   "ammo",
+   6,
+   ".38 Rounds ×6"
+  ],
+  [
+   "medicine",
+   1,
+   "Pills"
+  ],
+  [
+   "dish_rag",
+   1,
+   "Dish Rag"
+  ],
+  [
+   "alcohol",
+   1,
+   "Rubbing Alcohol"
+  ],
+  [
+   "batteries",
+   1,
+   "D Batteries"
+  ],
+  [
+   "kitchen_knife",
+   1,
+   "Kitchen Knife"
+  ],
+  [
+   "hatchet",
+   1,
+   "Hatchet"
+  ],
+  [
+   "crowbar",
+   1,
+   "Crowbar"
+  ],
+  [
+   "pump_shotgun",
+   1,
+   "Pump Shotgun"
+  ],
+  [
+   "flare_gun",
+   1,
+   "Flare Gun"
+  ],
+  [
+   "truck_keys",
+   1,
+   "Truck keys"
+  ],
+  [
+   "lockbox_code",
+   1,
+   "Lockbox code"
+  ],
+  [
+   "safe_code",
+   1,
+   "Safe code"
+  ]
+ ],
+ "about": "Backpack inventory data, exported from tools/inventory_prototype/template.html (CONFIG). Shapes are [x,y] cells at rotation 0; cap is the stack limit. Chapter dates are placeholders."
+}
