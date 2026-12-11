@@ -79,6 +79,7 @@ var photo_back := false
 
 func _ready() -> void:
 	_world()
+	_cursors()
 	bag = BackpackMesh.build()
 	add_child(bag)
 	bag.position = bag_home
@@ -94,6 +95,40 @@ func _ready() -> void:
 	var i := args.find("--shots")
 	if i >= 0 and i + 1 < args.size(): _shots(args[i + 1])
 	if args.has("--selftest"): _selftest()
+
+# ================================================================== the hand cursor
+## A small pale hand (tools/build_hand_cursor.py, skinned from Norah's hand texture): it points, opens over
+## something you can take hold of, and closes while you drag.
+const CURSORS := {
+	Input.CURSOR_ARROW: ["res://assets/textures/inventory/cursor_point.png", Vector2(10, 1)],
+	Input.CURSOR_POINTING_HAND: ["res://assets/textures/inventory/cursor_open.png", Vector2(10, 3)],
+	Input.CURSOR_DRAG: ["res://assets/textures/inventory/cursor_grab.png", Vector2(17, 12)],
+}
+
+func _cursors() -> void:
+	for shape in CURSORS:
+		var c: Array = CURSORS[shape]
+		if ResourceLoader.exists(c[0]): Input.set_custom_mouse_cursor(load(c[0]), shape, c[1])
+
+func _hand(pos: Vector2) -> void:
+	var shape := Input.CURSOR_ARROW
+	if drag_handle != "" or turning != "" or not page_drag.is_empty() or not carry.is_empty():
+		shape = Input.CURSOR_DRAG
+	elif _hoverable(pos):
+		shape = Input.CURSOR_POINTING_HAND
+	Input.set_default_cursor_shape(shape)
+
+func _hoverable(pos: Vector2) -> bool:
+	if examining: return true
+	var hit := _ray(pos)
+	if hit and hit["collider"].has_meta("handle"): return true
+	if pocket < 0 or not turn_anim.is_empty(): return false
+	var lp := _on_panel(page_panels[page], pos)
+	if absf(lp.y + PAGE.y * 0.5) < 0.05 and absf(absf(lp.x) - PAGE.x * 0.5) < 0.07: return true
+	if page == 0:
+		if ped_model and pedestal.global_position.distance_to(page_panels[0].global_transform * lp) < 0.07: return true
+		return not inv.occupant(_grid_cell(pos)).is_empty()
+	return page == 2 and keep_ped.get_child_count() > 0 and keep_ped.global_position.distance_to(page_panels[2].global_transform * lp) < 0.08
 
 # ================================================================== the room
 func _world() -> void:
@@ -462,6 +497,7 @@ func _btn(parent: Control, text: String, cb: Callable, enabled := true) -> Butto
 	b.text = text
 	b.disabled = not enabled
 	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
@@ -965,6 +1001,7 @@ func _release(pos: Vector2) -> void:
 func _hidx(h: String) -> int: return {"lid": 0, "zip": 1, "front": 2}[h]
 
 func _motion(pos: Vector2, rel: Vector2) -> void:
+	_hand(pos)
 	match turning:
 		"exam": exam_q = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * exam_q; return
 		"ped": ped_q = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * ped_q; return
@@ -1128,15 +1165,7 @@ func _process(dt: float) -> void:
 			var acc: float = (c["target"] - c["v"]) * 140.0 - c["vel"] * 16.0
 			c["vel"] += acc * dt
 			c["v"] = clampf(c["v"] + c["vel"] * dt, -0.05, 1.06)
-	var lid: Node3D = parts["lid_hinge"]
-	lid.rotation.x = -closures[0]["v"] * deg_to_rad(128)
-	var zx: Array = parts["zip_x"]
-	var zv: float = clampf(closures[1]["v"], 0.0, 1.0)
-	parts["zip_pull"].position.x = lerpf(zx[0], zx[1], zv)
-	var mouth: Node3D = parts["zip_mouth"]
-	mouth.scale.x = maxf(0.001, zv)
-	mouth.position.x = zx[0] - 0.006 + 0.132 * zv
-	parts["front_hinge"].rotation.y = closures[2]["v"] * deg_to_rad(110)
+	BackpackMesh.pose(parts, closures[0]["v"], closures[1]["v"], closures[2]["v"])
 	_step_turn(dt)
 	# models that turn
 	if ped_model:
@@ -1168,6 +1197,21 @@ func _shots(dir: String) -> void:
 		await get_tree().create_timer(0.9).timeout
 		get_viewport().get_texture().get_image().save_png(dir.path_join(name + ".png"))
 	await snap.call("01_closed")
+	# close-ups: the buckle half undone, then the zipper half open
+	var home := cam.transform
+	cam.position = bag.global_position + Vector3(0, -0.2, 0.42)
+	closures[0]["v"] = BackpackMesh.UNBUCKLE * 0.55
+	closures[0]["drag"] = true
+	await snap.call("01b_unbuckling")
+	closures[0]["v"] = 0.0
+	closures[1]["v"] = 0.55
+	closures[1]["drag"] = true
+	cam.position = bag.global_position + Vector3(-0.02, -0.31, 0.36)
+	await snap.call("01c_zipper_half_open")
+	closures[1]["v"] = 0.0
+	closures[1]["drag"] = false
+	closures[0]["drag"] = false
+	cam.transform = home
 	closures[0]["v"] = 0.5
 	closures[0]["drag"] = true
 	await snap.call("02_lid_half_open")

@@ -11,11 +11,22 @@ extends RefCounted
 ## Sizes: the bag is 0.32 x 0.44 m, as the prototype's 320 x 440 px body.
 
 const PX := 0.001          # one prototype pixel
-const BODY_DEPTH := 0.12
-const FLAP_T := 0.007      # flap thickness
+## Thicknesses, in metres, as a real pack's materials would be:
+const BODY_DEPTH := 0.14          # the main compartment, front to back, at its seams
+const BODY_PUFF := 0.018          # how much fuller the body is in the middle than at its piping
+const LID_T := 0.016              # the top flap: two layers of cordura with foam between
+const LID_PUFF := 0.006
+const ZIP_STRIP_T := 0.012        # the padded band the zipper is sewn into
+const ZIP_TAPE_T := 0.0025        # zipper tape
+const ZIP_TEETH := 48             # teeth per row
+const FRONT_POCKET_DEPTH := 0.04  # the stuffed front pocket
+const FRONT_FLAP_T := 0.006       # its front panel: cordura and lining, no foam
+const LEATHER_T := 0.004          # leather strap and snap tab
+const UNBUCKLE := 0.35            # share of the lid's travel spent undoing the buckle
 
 static var _fabric: ImageTexture
 static var _teeth: ImageTexture
+static var _fabric_n: ImageTexture
 
 ## ------------------------------------------------------------------ textures
 static func fabric_texture() -> ImageTexture:
@@ -45,6 +56,11 @@ static func fabric_texture() -> ImageTexture:
 			var c := Vector2i(posmod(int(p.x), S), posmod(int(p.y), S))
 			var o := img.get_pixelv(c)
 			img.set_pixelv(c, o.lightened(0.18))
+	var nimg := img.duplicate()
+	nimg.convert(Image.FORMAT_RGBA8)
+	nimg.bump_map_to_normal_map(3.0)
+	nimg.generate_mipmaps()
+	_fabric_n = ImageTexture.create_from_image(nimg)
 	img.generate_mipmaps()
 	_fabric = ImageTexture.create_from_image(img)
 	return _fabric
@@ -65,6 +81,9 @@ static func cloth(color: Color, uv_scale := 6.0) -> StandardMaterial3D:
 	m.albedo_texture = fabric_texture()
 	m.uv1_scale = Vector3(uv_scale, uv_scale, 1)
 	m.roughness = 0.95
+	m.normal_enabled = true
+	m.normal_texture = _fabric_n
+	m.normal_scale = 0.6
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	return m
 
@@ -180,76 +199,244 @@ static func _patch(parent: Node3D, text: String, pos: Vector3, size := 34) -> La
 	parent.add_child(l)
 	return l
 
-static func _buckle(parent: Node3D, pos: Vector3) -> void:
-	var gold := flat(Color("#b8994a"), 0.8, 0.35)
-	var w := 0.05
-	var h := 0.036
-	var t := 0.006
-	_box(parent, Vector3(w, t, 0.006), gold, pos + Vector3(0, h * 0.5, 0))
-	_box(parent, Vector3(w, t, 0.006), gold, pos + Vector3(0, -h * 0.5, 0))
-	_box(parent, Vector3(t, h, 0.006), gold, pos + Vector3(-w * 0.5, 0, 0))
-	_box(parent, Vector3(t, h, 0.006), gold, pos + Vector3(w * 0.5, 0, 0))
-	_box(parent, Vector3(0.006, h, 0.007), flat(Color("#e6cd82"), 0.9, 0.3), pos)
+## ------------------------------------------------------------------ shapes for a padded bag
+## The outline of a rounded rectangle, centred (radii: tl, tr, br, bl), counter-clockwise from the right.
+static func outline(w: float, h: float, radii: Array, seg := 6) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	var hy := h * 0.5
+	var corners := [
+		[Vector2(w * 0.5 - radii[1], hy - radii[1]), radii[1], 0.0],
+		[Vector2(-w * 0.5 + radii[0], hy - radii[0]), radii[0], PI * 0.5],
+		[Vector2(-w * 0.5 + radii[3], -hy + radii[3]), radii[3], PI],
+		[Vector2(w * 0.5 - radii[2], -hy + radii[2]), radii[2], PI * 1.5],
+	]
+	for c in corners:
+		var r: float = c[1]
+		for i in seg + 1:
+			var a: float = c[2] + PI * 0.5 * i / seg
+			pts.append(c[0] + Vector2(cos(a), sin(a)) * maxf(r, 0.0001))
+	return pts
+
+## A padded panel: a slab `edge` thick with a stuffed front that rises `puff` higher toward the middle
+## (over `bevel` metres in from the edge), so a pocket reads as filled, not flat. Centred, front at +Z.
+static func pillow(w: float, h: float, r: float, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16) -> ArrayMesh:
+	var mesh := slab(w, h, edge, [r, r, r, r])
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var grid := []
+	var hw := w * 0.5 - 0.0004
+	var hh := h * 0.5 - 0.0004
+	for j in ny + 1:
+		var row := []
+		for i in nx + 1:
+			var p := Vector2(lerpf(-hw, hw, float(i) / nx), lerpf(hh, -hh, float(j) / ny))
+			# pull the grid into the rounded corners
+			var c := Vector2(signf(p.x) * (hw - r), signf(p.y) * (hh - r))
+			if absf(p.x) > hw - r and absf(p.y) > hh - r:
+				var q := p - c
+				if q.length() > r: p = c + q.normalized() * r
+			# distance in from the edge of the rounded rectangle
+			var dq := Vector2(absf(p.x) - (hw - r), absf(p.y) - (hh - r))
+			var sd := Vector2(maxf(dq.x, 0), maxf(dq.y, 0)).length() + minf(maxf(dq.x, dq.y), 0.0) - r
+			var t := clampf(-sd / bevel, 0.0, 1.0)
+			var z := edge * 0.5 + puff * (1.0 - (1.0 - t) * (1.0 - t))
+			row.append(Vector3(p.x, p.y, z))
+		grid.append(row)
+	for j in ny:
+		for i in nx:
+			var a: Vector3 = grid[j][i]
+			var b: Vector3 = grid[j][i + 1]
+			var c2: Vector3 = grid[j + 1][i + 1]
+			var d: Vector3 = grid[j + 1][i]
+			for v in [a, c2, b, a, d, c2]:
+				st.set_uv(Vector2(v.x / 0.32 + 0.5, -v.y / 0.32))
+				st.add_vertex(v)
+	st.generate_normals()
+	return st.commit(mesh)
+
+## A round cord swept along a closed outline: the piping that binds a bag's edges.
+static func piping(pts: PackedVector2Array, z: float, radius := 0.0028, sides := 6) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := pts.size()
+	var rings := []
+	for i in n:
+		var p := pts[i]
+		var t := (pts[(i + 1) % n] - pts[(i - 1 + n) % n]).normalized()
+		var out := Vector2(t.y, -t.x)
+		var ring := []
+		for k in sides:
+			var a := TAU * k / sides
+			ring.append(Vector3(p.x + out.x * cos(a) * radius, p.y + out.y * cos(a) * radius, z + sin(a) * radius))
+		rings.append(ring)
+	for i in n:
+		var r0: Array = rings[i]
+		var r1: Array = rings[(i + 1) % n]
+		for k in sides:
+			var k1 := (k + 1) % sides
+			for v in [r0[k], r1[k], r1[k1], r0[k], r1[k1], r0[k1]]:
+				st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
+
+## Stitches: short dashes along an outline, inset from it, as one MultiMesh.
+static func stitches(parent: Node3D, pts: PackedVector2Array, z: float, inset := 0.007, every := 0.006) -> void:
+	var path := Geometry2D.offset_polygon(pts, -inset)
+	if path.is_empty(): return
+	var line: PackedVector2Array = path[0]
+	var xfs := []
+	var n := line.size()
+	for i in n:
+		var a := line[i]
+		var b := line[(i + 1) % n]
+		var l := a.distance_to(b)
+		var k := 0.0
+		while k < l:
+			var p := a.lerp(b, k / l)
+			var ang := (b - a).angle()
+			xfs.append(Transform3D(Basis(Vector3.BACK, ang), Vector3(p.x, p.y, z)))
+			k += every
+	var box := BoxMesh.new()
+	box.size = Vector3(every * 0.55, 0.0009, 0.0008)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = box
+	mm.instance_count = xfs.size()
+	for i in xfs.size(): mm.set_instance_transform(i, xfs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = flat(Color("#c9bc94"), 0.0, 0.9)
+	mi.name = "Stitches"
+	parent.add_child(mi)
+
+## A padded panel with its piping and a stitched line, added to `parent` at `pos`.
+static func panel(parent: Node3D, name: String, w: float, h: float, r: float, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03) -> MeshInstance3D:
+	var m := _mi(parent, pillow(w, h, r, edge, puff, bevel), mat, pos, name)
+	var pts := outline(w, h, [r, r, r, r])
+	_mi(m, piping(pts, edge * 0.5), pipe_mat)
+	stitches(m, pts, edge * 0.5 + puff * 0.45, minf(0.008, bevel * 0.3))
+	return m
+
+## ------------------------------------------------------------------ the buckle and the zipper
+## A roller buckle: the frame stays on the bag; its prong (a Node3D hinged at the bottom bar) flips out to free the strap.
+static func _buckle_frame(parent: Node3D, pos: Vector3) -> Node3D:
+	var gold := flat(Color("#b8994a"), 0.85, 0.32)
+	var w := 0.046
+	var h := 0.032
+	var t := 0.005
+	_box(parent, Vector3(w, t, LEATHER_T * 1.6), gold, pos + Vector3(0, h * 0.5, 0))
+	_box(parent, Vector3(w, t, LEATHER_T * 1.6), gold, pos + Vector3(0, -h * 0.5, 0))
+	_box(parent, Vector3(t, h, LEATHER_T * 1.6), gold, pos + Vector3(-w * 0.5, 0, 0))
+	_box(parent, Vector3(t, h, LEATHER_T * 1.6), gold, pos + Vector3(w * 0.5, 0, 0))
+	var prong := Node3D.new()
+	prong.name = "Prong"
+	prong.position = pos + Vector3(0, -h * 0.5, 0.0035)
+	parent.add_child(prong)
+	_box(prong, Vector3(0.004, h * 1.05, 0.004), flat(Color("#e6cd82"), 0.9, 0.28), Vector3(0, h * 0.52, 0))
+	return prong
+
+## One link of the zipper: a scrap of tape and its metal tooth. Instanced along both rows.
+static func _zip_link() -> ArrayMesh:
+	var tape := BoxMesh.new()
+	tape.size = Vector3(0.0046, 0.007, ZIP_TAPE_T)
+	var tooth := BoxMesh.new()
+	tooth.size = Vector3(0.0028, 0.0034, 0.0026)
+	var st := SurfaceTool.new()
+	var mesh := ArrayMesh.new()
+	st.create_from(tape, 0)
+	st.set_material(cloth(Color("#1d1f18"), 1.0))
+	var tape_arrays := st.commit_to_arrays()
+	for i in tape_arrays[Mesh.ARRAY_VERTEX].size(): tape_arrays[Mesh.ARRAY_VERTEX][i] += Vector3(0, 0.0042, 0)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tape_arrays)
+	mesh.surface_set_material(0, cloth(Color("#1d1f18"), 1.0))
+	st.create_from(tooth, 0)
+	var tooth_arrays := st.commit_to_arrays()
+	for i in tooth_arrays[Mesh.ARRAY_VERTEX].size(): tooth_arrays[Mesh.ARRAY_VERTEX][i] += Vector3(0, 0.0008, 0.0006)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tooth_arrays)
+	mesh.surface_set_material(1, flat(Color("#b9b4a2"), 0.85, 0.3))
+	return mesh
 
 ## ------------------------------------------------------------------ the bag
-## Returns the root Node3D; moving parts and handles are in root.get_meta("parts").
+## Returns the root Node3D; moving parts and handles are in root.get_meta("parts"). Move them with pose().
 static func build() -> Node3D:
 	var root := Node3D.new()
 	root.name = "Backpack"
 	var parts := {}
+	parts["handles"] = {}
 	var olive := cloth(Color("#4c523f"))
-	var olive_lt := cloth(Color("#5d644e"))
+	var olive_lt := cloth(Color("#5a6149"))
+	var pipe := cloth(Color("#262a1e"), 12.0)
 	var dark := cloth(Color("#1b1e15"), 4.0)
 	var leather := cloth(Color("#5a412a"), 3.0)
-	var inside := flat(Color("#050604"), 0.0, 1.0)
-	# prototype px -> metres: x from the bag's centre, y down from the top of the body (body top = 0)
+	var inside := flat(Color("#040503"), 0.0, 1.0)
 	var P := func(x: float, y: float, z: float) -> Vector3: return Vector3((x - 160.0) * PX, -(y - 56.0) * PX, z)
-	var fz := BODY_DEPTH * 0.5   # front face of the body
+	var body_front := BODY_DEPTH * 0.5 + BODY_PUFF   # the front of the body at its fullest
 
-	# body, back panel, straps and the carry handle
-	_mi(root, slab(0.32, 0.44, BODY_DEPTH, [0.054, 0.054, 0.03, 0.03], true), olive, Vector3.ZERO, "Body")
+	# body: a stuffed pack, its back panel, straps and the carry handle
+	panel(root, "Body", 0.32, 0.44, 0.045, BODY_DEPTH, BODY_PUFF, olive, pipe, Vector3(0, -0.22, 0), 0.06)
+	_mi(root, slab(0.3, 0.42, 0.02, [0.04, 0.04, 0.03, 0.03]), dark, Vector3(0, -0.22, -BODY_DEPTH * 0.5 - 0.01), "BackPanel")
 	var strap := cloth(Color("#22251b"), 3.0)
 	for sx in [-1.0, 1.0]:
-		var s := _box(root, Vector3(0.032, 0.35, 0.012), strap, Vector3(sx * 0.15, -0.23, -fz - 0.012), "ShoulderStrap")
-		s.rotation.z = sx * -0.07
+		var s := _box(root, Vector3(0.034, 0.36, 0.012), strap, Vector3(sx * 0.13, -0.23, -BODY_DEPTH * 0.5 - 0.026), "ShoulderStrap")
+		s.rotation.z = sx * -0.06
 	var th := TorusMesh.new()
-	th.inner_radius = 0.032
-	th.outer_radius = 0.042
+	th.inner_radius = 0.03
+	th.outer_radius = 0.041
 	th.rings = 16
 	th.ring_segments = 8
-	var hmi := _mi(root, th, flat(Color("#23261d"), 0.0, 0.9), Vector3(0, 0.0, -0.01), "Handle")
+	var hmi := _mi(root, th, cloth(Color("#23261d"), 2.0), Vector3(0, 0.004, -0.01), "Handle")
 	hmi.rotation.x = PI * 0.5
 
-	# pocket 1: the cavity under the lid, and the lid on its hinge
-	_mi(root, slab(0.284, 0.15, 0.01, [0.042, 0.042, 0.012, 0.012], true), inside, P.call(160, 78, fz + 0.001), "Cavity")
+	# pocket 1 (Supplies): the dark opening, then the padded lid on its hinge
+	_mi(root, slab(0.27, 0.15, 0.004, [0.04, 0.04, 0.012, 0.012], true), inside, P.call(160, 80, body_front + 0.001), "Cavity")
 	var lid_hinge := Node3D.new()
 	lid_hinge.name = "LidHinge"
-	lid_hinge.position = P.call(160, 68, fz + 0.004)
+	lid_hinge.position = P.call(160, 66, body_front + 0.002)
 	root.add_child(lid_hinge)
-	var lid := _mi(lid_hinge, slab(0.304, 0.172, FLAP_T, [0.048, 0.048, 0.02, 0.02], true), olive_lt, Vector3(0, 0, FLAP_T * 0.5 + 0.002), "Lid")
-	var lid_in := _mi(lid_hinge, slab(0.296, 0.164, 0.001, [0.044, 0.044, 0.016, 0.016], true), dark, Vector3(0, -0.004, 0.0015), "LidLining")
-	_patch(lid, "1 · SUPPLIES", Vector3(-0.07, -0.035, FLAP_T * 0.5 + 0.001))
-	var cap := _patch(lid, "", Vector3(0.1, -0.035, FLAP_T * 0.5 + 0.001), 30)
-	parts["lid_cap"] = cap
-	var lstrap := _box(lid, Vector3(0.032, 0.098, 0.006), leather, Vector3(0, -0.153, FLAP_T * 0.5 + 0.003), "Strap")
-	_buckle(lid, Vector3(0, -0.2, FLAP_T * 0.5 + 0.007))
+	var lid_front := LID_T * 0.5 + LID_PUFF
+	var lid := panel(lid_hinge, "Lid", 0.304, 0.176, 0.045, LID_T, LID_PUFF, olive_lt, pipe, Vector3(0, -0.088, LID_T * 0.5 + 0.001), 0.035)
+	_mi(lid, slab(0.29, 0.162, 0.001, [0.04, 0.04, 0.016, 0.016]), dark, Vector3(0, 0, -LID_T * 0.5 - 0.0006), "LidLining")
+	_patch(lid, "1 · SUPPLIES", Vector3(-0.072, 0.05, lid_front + 0.002))
+	parts["lid_cap"] = _patch(lid, "", Vector3(0.1, 0.05, lid_front + 0.002), 30)
+	# the strap rides on the lid and slides up out of the buckle when it is undone
+	var strap_slide := Node3D.new()
+	strap_slide.name = "StrapSlide"
+	lid.add_child(strap_slide)
+	var sl := _box(strap_slide, Vector3(0.03, 0.12, LEATHER_T), leather, Vector3(0, -0.06, lid_front + LEATHER_T * 0.5), "Strap")
+	var tip := CylinderMesh.new()
+	tip.top_radius = 0.015; tip.bottom_radius = 0.015; tip.height = LEATHER_T
+	var tmi := _mi(strap_slide, tip, leather, Vector3(0, -0.12, lid_front + LEATHER_T * 0.5))
+	tmi.rotation.x = PI * 0.5
+	for k in 3:   # holes for the prong
+		var hole := CylinderMesh.new()
+		hole.top_radius = 0.0022; hole.bottom_radius = 0.0022; hole.height = 0.001
+		var hm := _mi(strap_slide, hole, inside, Vector3(0, -0.1 + k * 0.014, lid_front + LEATHER_T + 0.0003))
+		hm.rotation.x = PI * 0.5
+	parts["strap_slide"] = strap_slide
+	parts["handles"]["lid"] = _handle(lid, "lid", Vector3(0.3, 0.2, 0.04), Vector3(0, -0.02, 0.01))
 	parts["lid_hinge"] = lid_hinge
-	parts["handles"] = {}
-	parts["handles"]["lid"] = _handle(lid, "lid", Vector3(0.3, 0.2, 0.03), Vector3(0, -0.1, 0.01))
+	# the buckle on its leather tab, sewn to the body under the lid's edge
+	var bk: Vector3 = P.call(160, 263, body_front + LEATHER_T * 0.5)
+	_box(root, Vector3(0.032, 0.05, LEATHER_T), leather, bk + Vector3(0, 0.006, 0), "BuckleTab")
+	# the frame stands off the tab on its bar so it sits in front of the strap, which runs through it
+	var over := LID_T + LID_PUFF + LEATHER_T * 2.5
+	_box(root, Vector3(0.006, 0.01, over), flat(Color("#8f7633"), 0.85, 0.35), bk + Vector3(0, 0.014, over * 0.5))
+	parts["prong"] = _buckle_frame(root, bk + Vector3(0, 0, over + LEATHER_T))
+	parts["handles"]["buckle"] = _handle(root, "lid", Vector3(0.06, 0.05, 0.04), bk + Vector3(0, 0, 0.01))
 
-	# the row under the flap: date plate, buckle catch, heartbeat window
+	# the row under the lid: date plate, heartbeat window
 	var plate_mat := flat(Color("#4c483d"), 0.7, 0.45)
 	var glass := flat(Color("#0b0c0a"), 0.0, 0.25)
 	for side in [-1, 1]:
-		var pc: Vector3 = P.call(160 + side * 92, 313, fz + 0.004)
+		var pc: Vector3 = P.call(160 + side * 92, 313, body_front + 0.002)
 		_box(root, Vector3(0.092, 0.054, 0.006), plate_mat, pc)
-		var scr := _box(root, Vector3(0.082, 0.044, 0.002), glass, pc + Vector3(0, 0, 0.0035))
+		_box(root, Vector3(0.082, 0.044, 0.002), glass, pc + Vector3(0, 0, 0.0035))
 		if side == 1:
 			var q := QuadMesh.new()
 			q.size = Vector2(0.078, 0.04)
 			var sm := ShaderMaterial.new()
 			sm.shader = load("res://shaders/inventory_ecg.gdshader")
-			var e := _mi(root, q, sm, pc + Vector3(0, 0, 0.0048), "Heartbeat")
+			_mi(root, q, sm, pc + Vector3(0, 0, 0.0048), "Heartbeat")
 			parts["ecg_mat"] = sm
 			parts["ecg_label"] = _label(root, "", pc + Vector3(0.024, -0.016, 0.0052), 20, Color("#e0a63a"))
 		else:
@@ -262,50 +449,100 @@ static func build() -> Node3D:
 				var rv := SphereMesh.new()
 				rv.radius = 0.002; rv.height = 0.004
 				_mi(root, rv, flat(Color("#cfc8b0"), 0.8, 0.4), pc + Vector3(rx * 0.042, ry * 0.023, 0.003))
-	_box(root, Vector3(0.028, 0.026, 0.008), flat(Color("#6b5a2c"), 0.7, 0.4), P.call(160, 289, fz + 0.004), "BuckleCatch")
 
-	# pocket 2: the long zipper strip (Crafting Kit)
-	var zc: Vector3 = P.call(160, 371, fz + 0.006)
-	_mi(root, slab(0.292, 0.042, 0.012, [0.01, 0.01, 0.01, 0.01]), olive_lt, zc, "ZipStrip")
-	var tm := flat(Color.WHITE, 0.3, 0.6)
-	tm.albedo_texture = teeth_texture()
-	tm.uv1_scale = Vector3(18, 1, 1)
-	tm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_box(root, Vector3(0.264, 0.01, 0.002), tm, zc + Vector3(0, 0.004, 0.007), "ZipTeeth")
-	var mouth := _box(root, Vector3(0.264, 0.024, 0.003), inside, zc + Vector3(-0.132, 0.002, 0.0075), "ZipMouth")
-	mouth.scale = Vector3(0.001, 1, 1)
+	# pocket 2 (Crafting Kit): a long zipper, tooth by tooth, on a padded strip
+	var zc: Vector3 = P.call(160, 371, body_front + ZIP_STRIP_T * 0.5)
+	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T, 0.004, olive_lt, pipe, zc, 0.012)
+	var zf := zc.z + ZIP_STRIP_T * 0.5 + 0.004 + ZIP_TAPE_T * 0.5
+	var link := _zip_link()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = link
+	mm.instance_count = ZIP_TEETH * 2
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "ZipTeeth"
+	mmi.multimesh = mm
+	mmi.position = Vector3(zc.x, zc.y + 0.003, zf)
+	root.add_child(mmi)
+	parts["zip_mm"] = mm
+	parts["zip_len"] = 0.262
+	var mouth := _box(root, Vector3(1.0, 1.0, 0.002), inside, Vector3(zc.x, zc.y + 0.003, zf - 0.001), "ZipMouth")
 	parts["zip_mouth"] = mouth
+	parts["zip_mouth_y"] = zc.y + 0.003
 	var pull := Node3D.new()
 	pull.name = "ZipPull"
-	pull.position = zc + Vector3(-0.126, 0.004, 0.01)
+	pull.position = Vector3(zc.x - 0.131, zc.y + 0.003, zf + 0.003)
 	root.add_child(pull)
 	var steel := flat(Color("#cfc9b6"), 0.85, 0.3)
-	_box(pull, Vector3(0.026, 0.014, 0.008), steel, Vector3.ZERO)
-	_box(pull, Vector3(0.012, 0.024, 0.004), steel, Vector3(0, -0.017, 0.004))
+	_box(pull, Vector3(0.012, 0.016, 0.006), steel, Vector3.ZERO)
+	var tab := _box(pull, Vector3(0.01, 0.026, 0.0025), steel, Vector3(0.0, -0.018, 0.004))
+	tab.rotation.x = -0.25
 	parts["zip_pull"] = pull
-	parts["zip_x"] = [zc.x - 0.126, zc.x + 0.124]
-	_patch(root, "2 · KIT", zc + Vector3(0.11, -0.013, 0.0065), 26)
-	parts["handles"]["zip"] = _handle(root, "zip", Vector3(0.292, 0.042, 0.03), zc + Vector3(0, 0, 0.01))
+	parts["zip_x"] = [zc.x - 0.131, zc.x + 0.131]
+	_patch(root, "2 · KIT", zc + Vector3(0.11, -0.014, ZIP_STRIP_T * 0.5 + 0.006), 26)
+	parts["handles"]["zip"] = _handle(root, "zip", Vector3(0.292, 0.044, 0.04), zc + Vector3(0, 0, 0.01))
 
-	# pocket 3: the front pocket, hinged on its right edge, snap tab on the left (Keepsakes)
-	var fc: Vector3 = P.call(160, 441, fz + 0.002)
-	_mi(root, slab(0.28, 0.086, 0.006, [0.012, 0.012, 0.016, 0.016]), inside, fc, "FrontSlot")
+	# pocket 3 (Keepsakes): a stuffed front pocket whose front panel swings open from a snap on the left
+	var fc: Vector3 = P.call(160, 442, body_front)
+	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH, 0.006, olive, pipe, fc + Vector3(0, 0, FRONT_POCKET_DEPTH * 0.5), 0.02)
+	var ff := fc.z + FRONT_POCKET_DEPTH + 0.006
+	_mi(root, slab(0.262, 0.072, 0.002, [0.01, 0.01, 0.012, 0.012]), inside, Vector3(fc.x, fc.y, ff + 0.0005), "FrontSlot")
 	var fh := Node3D.new()
 	fh.name = "FrontHinge"
-	fh.position = fc + Vector3(0.14, 0, 0.006)
+	fh.position = Vector3(fc.x + 0.142, fc.y, ff + 0.001)
 	root.add_child(fh)
-	var flap := _mi(fh, slab(0.286, 0.092, FLAP_T, [0.012, 0.012, 0.016, 0.016]), olive_lt, Vector3(-0.143, 0, FLAP_T * 0.5 + 0.001), "FrontFlap")
-	_patch(flap, "3 · KEEPSAKES", Vector3(0.05, 0, FLAP_T * 0.5 + 0.001))
-	var tab := _box(flap, Vector3(0.07, 0.05, 0.006), leather, Vector3(-0.118, 0, FLAP_T * 0.5 + 0.003), "SnapTab")
+	var flap := panel(fh, "FrontFlap", 0.284, 0.09, 0.016, FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(-0.142, 0, FRONT_FLAP_T * 0.5), 0.012)
+	var flap_front := FRONT_FLAP_T * 0.5 + 0.003
+	_patch(flap, "3 · KEEPSAKES", Vector3(0.05, 0, flap_front + 0.002))
+	var stab := _mi(flap, slab(0.07, 0.05, LEATHER_T, [0.024, 0.006, 0.006, 0.024]), leather, Vector3(-0.118, 0, flap_front + LEATHER_T * 0.5), "SnapTab")
 	var snap := CylinderMesh.new()
-	snap.top_radius = 0.016; snap.bottom_radius = 0.016; snap.height = 0.006
-	var sn := _mi(tab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(-0.012, 0, 0.005))
+	snap.top_radius = 0.0135; snap.bottom_radius = 0.016; snap.height = 0.005
+	var sn := _mi(stab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(-0.012, 0, LEATHER_T * 0.5 + 0.0025))
 	sn.rotation.x = PI * 0.5
 	parts["front_hinge"] = fh
-	parts["handles"]["front"] = _handle(flap, "front", Vector3(0.29, 0.096, 0.03), Vector3(0, 0, 0.01))
-	parts["front_new"] = _label(flap, "NEW", Vector3(-0.14, 0.03, FLAP_T * 0.5 + 0.008), 26, Color("#ff6a55"))
+	parts["handles"]["front"] = _handle(flap, "front", Vector3(0.29, 0.096, 0.04), Vector3(0, 0, 0.01))
+	parts["front_new"] = _label(flap, "NEW", Vector3(-0.14, 0.03, flap_front + 0.008), 26, Color("#ff6a55"))
 	root.set_meta("parts", parts)
+	pose(parts, 0.0, 0.0, 0.0)
 	return root
+
+## Moves everything that moves. lid, zip and front run from 0 (shut) to 1 (open).
+##   lid:   0 - 0.35 undoes the buckle (the prong flips out, the strap slides up out of the frame), then the lid lifts.
+##   zip:   the pull slides left to right; behind it each pair of teeth parts and the tape opens into the dark.
+##   front: the front panel swings out on its right edge.
+static func pose(parts: Dictionary, lid: float, zip: float, front: float) -> void:
+	var u := clampf(lid / UNBUCKLE, 0.0, 1.0)            # the unbuckle
+	var lift := clampf((lid - UNBUCKLE) / (1.0 - UNBUCKLE), 0.0, 1.0)
+	# prong: out while the strap is drawn back, home again once it is free
+	var prong_out := sin(clampf(u / 0.75, 0.0, 1.0) * PI)
+	(parts["prong"] as Node3D).rotation.x = prong_out * deg_to_rad(65)
+	# strap: first a small tug down off the prong, then up and out through the frame
+	var tug := -0.004 * sin(clampf(u / 0.3, 0.0, 1.0) * PI)
+	var slide := 0.046 * smoothstep(0.25, 1.0, u)
+	(parts["strap_slide"] as Node3D).position.y = tug + slide
+	(parts["lid_hinge"] as Node3D).rotation.x = -ease(lift, -1.6) * deg_to_rad(128)
+	# zipper
+	var mm: MultiMesh = parts["zip_mm"]
+	var L: float = parts["zip_len"]
+	var zx: Array = parts["zip_x"]
+	var z := clampf(zip, 0.0, 1.0)
+	var px := lerpf(-L * 0.5 - 0.004, L * 0.5 + 0.004, z)       # pull, in the strip's frame
+	(parts["zip_pull"] as Node3D).position.x = lerpf(zx[0], zx[1], z)
+	var widest := 0.0
+	for i in ZIP_TEETH:
+		var x := -L * 0.5 + L * (i + 0.5) / ZIP_TEETH
+		var behind := clampf((px - x) / 0.03, 0.0, 1.0)       # how far behind the pull this tooth is
+		var gap := 0.0105 * smoothstep(0.0, 1.0, behind) * minf(1.0, z * 6.0)
+		widest = maxf(widest, gap)
+		# the two rows sit half a tooth apart so they mesh when closed
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(x, 0.0018 + gap, 0)))
+		mm.set_instance_transform(ZIP_TEETH + i, Transform3D(Basis(Vector3.BACK, PI), Vector3(x + L / ZIP_TEETH * 0.5, -0.0018 - gap, 0)))
+	var mouth: MeshInstance3D = parts["zip_mouth"]
+	var open_len := maxf(0.0001, px + L * 0.5 - 0.02)
+	mouth.visible = z > 0.01
+	mouth.scale = Vector3(open_len, maxf(0.0001, widest * 2.0 + 0.002), 1.0)
+	mouth.position.x = zx[0] - 0.002 + open_len * 0.5 + 0.004
+	(parts["front_hinge"] as Node3D).rotation.y = ease(clampf(front, -0.05, 1.06), -1.4) * deg_to_rad(110)
 
 static func _label(parent: Node3D, text: String, pos: Vector3, size: int, col: Color) -> Label3D:
 	var l := Label3D.new()

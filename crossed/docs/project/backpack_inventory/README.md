@@ -18,3 +18,10 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
   - **Debug keys (test scene):** 1-9 add the bench items, K finds a keepsake, H takes a hit, C goes to the next chapter, U opens the BAG row, Backspace resets.
 - **Checks:** `-- --selftest` drives the scene with real mouse and key events (15 checks). `-- --shots <folder>` renders the images in this folder.
 - **Placeholders:** chapter dates (`??·??·9?`). The kitchen knife, hatchet, crowbar, pump shotgun and flare gun lines come from the model catalogue and aren't placed in the game yet.
+
+## Bag build pass 2 (padded bag, zipper, buckle, hand cursor)
+- Thicknesses (metres, `backpack_mesh.gd`): body 0.14 deep + 0.018 padding; buckle lid 0.016 + 0.006 puff; zip strip 0.012, tape 0.0025; front pocket 0.04 deep, front flap 0.006; leather strap 0.004.
+- Zipper: 2 x 48 teeth in one MultiMesh. Teeth behind the pull part, ahead of it stay meshed; closing meshes them again.
+- Supplies lid: the first 35% of the drag (`UNBUCKLE`) is the unbuckle — strap tugs, prong swings free, strap slides out of the frame — then the lid hinges up. Closing plays it backwards. A click plays it through.
+- Cursor: small pale hand drawn by `tools/build_hand_cursor.py` from the back-of-hand skin in `assets/characters/norah.png` (read only). Poses: point, open (over something clickable), grab (dragging).
+- Close-ups: `01b_unbuckling.png`, `01c_zipper_half_open.png`.

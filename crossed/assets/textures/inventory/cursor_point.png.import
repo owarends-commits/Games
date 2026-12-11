@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbq4utcvkcecs"
-path="res://.godot/imported/02_lid_half_open.png-eb1fd3ae86f8c4d5d7fcc40cbe284dbc.ctex"
+uid="uid://bqoyo7c1q27ce"
+path="res://.godot/imported/cursor_point.png-7b70e3e66030d7e1507fc674c23371d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/project/backpack_inventory/02_lid_half_open.png"
-dest_files=["res://.godot/imported/02_lid_half_open.png-eb1fd3ae86f8c4d5d7fcc40cbe284dbc.ctex"]
+source_file="res://assets/textures/inventory/cursor_point.png"
+dest_files=["res://.godot/imported/cursor_point.png-7b70e3e66030d7e1507fc674c23371d3.ctex"]
 
 [params]
 

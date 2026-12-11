@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do0farcs1dfjw"
-path="res://.godot/imported/04_carrying.png-7b008cab8b5c2d3050faca6e2995cd7a.ctex"
+uid="uid://dfhbur8bo1axn"
+path="res://.godot/imported/cursor_open.png-c72e8e389bcaa5dc4c5c62a12f3424ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/project/backpack_inventory/04_carrying.png"
-dest_files=["res://.godot/imported/04_carrying.png-7b008cab8b5c2d3050faca6e2995cd7a.ctex"]
+source_file="res://assets/textures/inventory/cursor_open.png"
+dest_files=["res://.godot/imported/cursor_open.png-c72e8e389bcaa5dc4c5c62a12f3424ee.ctex"]
 
 [params]
 

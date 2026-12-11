@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hurjt1v6vd82"
-path="res://.godot/imported/06_keepsakes.png-d9f3bbbc23cdef5db705f1aac10dc51b.ctex"
+uid="uid://j45afqke2a7r"
+path="res://.godot/imported/cursor_grab.png-d0d3d0c4d556d5a42b88dacad57a7b36.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/project/backpack_inventory/06_keepsakes.png"
-dest_files=["res://.godot/imported/06_keepsakes.png-d9f3bbbc23cdef5db705f1aac10dc51b.ctex"]
+source_file="res://assets/textures/inventory/cursor_grab.png"
+dest_files=["res://.godot/imported/cursor_grab.png-d0d3d0c4d556d5a42b88dacad57a7b36.ctex"]
 
 [params]
 
