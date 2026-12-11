@@ -23,42 +23,71 @@ const FRONT_POCKET_DEPTH := 0.04  # the stuffed front pocket
 const FRONT_FLAP_T := 0.006       # its front panel: cordura and lining, no foam
 const LEATHER_T := 0.004          # leather strap and snap tab
 const UNBUCKLE := 0.35            # share of the lid's travel spent undoing the buckle
+const LID_SEGS := 3                # rows the lid folds along as it lifts
+const FRONT_SEGS := 3              # columns the front flap folds along
+const LID_FOLD := [100.0, 18.0, 10.0]     # degrees each lid joint ends at, fully open (sums to the old 128)
+const LID_LAG := [0.0, 0.12, 0.25]        # how much later each joint starts, as a share of the lift
+const LID_CURL := [0.0, 24.0, 28.0]       # how far a joint trails (bends back) mid-swing, degrees
+const FRONT_FOLD := [80.0, 18.0, 12.0]
+const FRONT_LAG := [0.0, 0.12, 0.25]
+const FRONT_CURL := [0.0, 20.0, 26.0]
 
 static var _fabric: ImageTexture
 static var _teeth: ImageTexture
 static var _fabric_n: ImageTexture
 
 ## ------------------------------------------------------------------ textures
+## Cotton duck canvas: a plain weave of 8-texel threads, over-under, each thread a slightly
+## different thickness and shade (slubs), with broad grime and a few scuffs. Its normal map comes from the same image.
 static func fabric_texture() -> ImageTexture:
 	if _fabric: return _fabric
 	var S := 256
+	var C := 8                                   # texels per thread
+	var N := S / C
 	var img := Image.create(S, S, false, Image.FORMAT_RGB8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7331
-	var noise := FastNoiseLite.new()
-	noise.seed = 11
-	noise.frequency = 0.02
-	noise.fractal_octaves = 3
+	var warp := []                               # per-thread shade and thickness
+	var weft := []
+	for k in N:
+		warp.append(Vector2(rng.randf_range(-0.05, 0.05), rng.randf_range(0.72, 0.95)))
+		weft.append(Vector2(rng.randf_range(-0.05, 0.05), rng.randf_range(0.72, 0.95)))
+	var grime := FastNoiseLite.new()
+	grime.seed = 11
+	grime.frequency = 0.012
+	grime.fractal_octaves = 4
+	var fibre := FastNoiseLite.new()
+	fibre.seed = 5
+	fibre.frequency = 0.35
 	for y in S:
 		for x in S:
-			var v := 0.72
-			if y % 2 == 0: v -= 0.07          # the weave: weft rows
-			if x % 2 == 0: v += 0.03          # and warp columns
-			v += rng.randf_range(-0.05, 0.05)
-			var n := noise.get_noise_2d(x, y)  # grime and fading
-			v += n * 0.1
-			img.set_pixel(x, y, Color(v, v, v))
-	# scuffs: short light scratches
-	for i in 10:
+			var cx := x / C
+			var cy := y / C
+			var fx := (float(x % C) + 0.5) / C       # across the cell, 0..1
+			var fy := (float(y % C) + 0.5) / C
+			var v := 0.0
+			if (cx + cy) % 2 == 0:                    # warp thread on top: runs up and down, rounded across x
+				var t: Vector2 = warp[cx]
+				var r := absf(fx - 0.5) * 2.0 / t.y
+				v = 0.74 + t.x + (0.07 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.08)
+				v -= 0.03 * absf(fy - 0.5)            # dips where it goes under
+			else:                                     # weft on top: runs across, rounded across y
+				var t: Vector2 = weft[cy]
+				var r := absf(fy - 0.5) * 2.0 / t.y
+				v = 0.7 + t.x + (0.07 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.08)
+				v -= 0.03 * absf(fx - 0.5)
+			v += fibre.get_noise_2d(x, y) * 0.035
+			v += grime.get_noise_2d(x, y) * 0.14      # grime and fading
+			img.set_pixel(x, y, Color(v * 1.02, v, v * 0.95))
+	for i in 8:                                  # scuffs: short pale rubs
 		var p := Vector2(rng.randf() * S, rng.randf() * S)
-		for k in 30:
-			p += Vector2(rng.randf_range(-1.2, 1.6), rng.randf_range(-0.5, 0.5))
+		for k in 40:
+			p += Vector2(rng.randf_range(-1.0, 1.8), rng.randf_range(-0.6, 0.6))
 			var c := Vector2i(posmod(int(p.x), S), posmod(int(p.y), S))
-			var o := img.get_pixelv(c)
-			img.set_pixelv(c, o.lightened(0.18))
+			img.set_pixelv(c, img.get_pixelv(c).lightened(0.12))
 	var nimg := img.duplicate()
 	nimg.convert(Image.FORMAT_RGBA8)
-	nimg.bump_map_to_normal_map(3.0)
+	nimg.bump_map_to_normal_map(4.0)
 	nimg.generate_mipmaps()
 	_fabric_n = ImageTexture.create_from_image(nimg)
 	img.generate_mipmaps()
@@ -75,7 +104,7 @@ static func teeth_texture() -> ImageTexture:
 	_teeth = ImageTexture.create_from_image(img)
 	return _teeth
 
-static func cloth(color: Color, uv_scale := 6.0) -> StandardMaterial3D:
+static func cloth(color: Color, uv_scale := 3.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
 	m.albedo_texture = fabric_texture()
@@ -83,8 +112,8 @@ static func cloth(color: Color, uv_scale := 6.0) -> StandardMaterial3D:
 	m.roughness = 0.95
 	m.normal_enabled = true
 	m.normal_texture = _fabric_n
-	m.normal_scale = 0.6
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	m.normal_scale = 0.8
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	return m
 
 static func flat(color: Color, metal := 0.0, rough := 0.8) -> StandardMaterial3D:
@@ -219,8 +248,9 @@ static func outline(w: float, h: float, radii: Array, seg := 6) -> PackedVector2
 
 ## A padded panel: a slab `edge` thick with a stuffed front that rises `puff` higher toward the middle
 ## (over `bevel` metres in from the edge), so a pocket reads as filled, not flat. Centred, front at +Z.
-static func pillow(w: float, h: float, r: float, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16) -> ArrayMesh:
-	var mesh := slab(w, h, edge, [r, r, r, r])
+static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16) -> ArrayMesh:
+	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
+	var mesh := slab(w, h, edge, radii)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var grid := []
@@ -230,6 +260,7 @@ static func pillow(w: float, h: float, r: float, edge: float, puff: float, bevel
 		var row := []
 		for i in nx + 1:
 			var p := Vector2(lerpf(-hw, hw, float(i) / nx), lerpf(hh, -hh, float(j) / ny))
+			var r: float = radii[(0 if p.x < 0 else 1) if p.y >= 0 else (3 if p.x < 0 else 2)]
 			# pull the grid into the rounded corners
 			var c := Vector2(signf(p.x) * (hw - r), signf(p.y) * (hh - r))
 			if absf(p.x) > hw - r and absf(p.y) > hh - r:
@@ -310,9 +341,10 @@ static func stitches(parent: Node3D, pts: PackedVector2Array, z: float, inset :=
 	parent.add_child(mi)
 
 ## A padded panel with its piping and a stitched line, added to `parent` at `pos`.
-static func panel(parent: Node3D, name: String, w: float, h: float, r: float, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03) -> MeshInstance3D:
-	var m := _mi(parent, pillow(w, h, r, edge, puff, bevel), mat, pos, name)
-	var pts := outline(w, h, [r, r, r, r])
+static func panel(parent: Node3D, name: String, w: float, h: float, rr: Variant, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03) -> MeshInstance3D:
+	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
+	var m := _mi(parent, pillow(w, h, radii, edge, puff, bevel), mat, pos, name)
+	var pts := outline(w, h, radii)
 	_mi(m, piping(pts, edge * 0.5), pipe_mat)
 	stitches(m, pts, edge * 0.5 + puff * 0.45, minf(0.008, bevel * 0.3))
 	return m
@@ -394,31 +426,66 @@ static func build() -> Node3D:
 	lid_hinge.position = P.call(160, 66, body_front + 0.002)
 	root.add_child(lid_hinge)
 	var lid_front := LID_T * 0.5 + LID_PUFF
-	var lid := panel(lid_hinge, "Lid", 0.304, 0.176, 0.045, LID_T, LID_PUFF, olive_lt, pipe, Vector3(0, -0.088, LID_T * 0.5 + 0.001), 0.035)
-	_mi(lid, slab(0.29, 0.162, 0.001, [0.04, 0.04, 0.016, 0.016]), dark, Vector3(0, 0, -LID_T * 0.5 - 0.0006), "LidLining")
-	_patch(lid, "1 · SUPPLIES", Vector3(-0.072, 0.05, lid_front + 0.002))
-	parts["lid_cap"] = _patch(lid, "", Vector3(0.1, 0.05, lid_front + 0.002), 30)
-	# the strap rides on the lid and slides up out of the buckle when it is undone
+	# the lid is LID_SEGS rows of padded canvas sewn edge to edge; each seam is a joint, so it rolls back as it lifts
+	var LW := 0.304
+	var LH := 0.176
+	var sh := LH / LID_SEGS
+	var lid_joints := []
+	var lid_segs := []
+	var at: Node3D = lid_hinge
+	for k in LID_SEGS:
+		var j := Node3D.new()
+		j.name = "LidJoint%d" % k
+		if k > 0: j.position = Vector3(0, -sh, 0)
+		at.add_child(j)
+		var rt := 0.045 if k == 0 else 0.006
+		var rb := 0.045 if k == LID_SEGS - 1 else 0.006
+		var seg := panel(j, "LidSeg%d" % k, LW, sh, [rt, rt, rb, rb], LID_T, LID_PUFF, olive_lt, pipe, Vector3(0, -sh * 0.5, LID_T * 0.5 + 0.001), 0.02)
+		_mi(seg, slab(LW - 0.014, sh - 0.008, 0.001, [maxf(rt - 0.006, 0.002), maxf(rt - 0.006, 0.002), maxf(rb - 0.006, 0.002), maxf(rb - 0.006, 0.002)]), dark, Vector3(0, 0, -LID_T * 0.5 - 0.0006), "Lining")
+		var hd := _handle(seg, "lid", Vector3(LW, sh + 0.01, 0.04), Vector3(0, 0, 0.01))
+		if k == 1: parts["handles"]["lid"] = hd
+		lid_joints.append(j)
+		lid_segs.append(seg)
+		at = j
+	parts["lid_joints"] = lid_joints
+	var seg0: Node3D = lid_segs[0]
+	var segN: Node3D = lid_segs[LID_SEGS - 1]
+	_patch(seg0, "1 · SUPPLIES", Vector3(-0.072, -0.005, lid_front + 0.002))
+	parts["lid_cap"] = _patch(seg0, "", Vector3(0.1, -0.005, lid_front + 0.002), 30)
+	# the strap: sewn down every row of the lid but the last, whose free end (the tongue) runs through the buckle
+	var sz := lid_front + LEATHER_T * 0.5
+	for k in range(1, LID_SEGS):
+		var top := sh * 0.5 if k > 1 else 0.0
+		_box(lid_segs[k], Vector3(0.03, top + sh * 0.5, LEATHER_T), leather, Vector3(0, (top - sh * 0.5) * 0.5, sz), "StrapSewn")
+	# the tongue sits on the last row and slides; its far end hangs past the lid's edge into the buckle
 	var strap_slide := Node3D.new()
 	strap_slide.name = "StrapSlide"
-	lid.add_child(strap_slide)
-	var sl := _box(strap_slide, Vector3(0.03, 0.12, LEATHER_T), leather, Vector3(0, -0.06, lid_front + LEATHER_T * 0.5), "Strap")
+	strap_slide.position = Vector3(0, -sh * 0.5, 0)
+	segN.add_child(strap_slide)
+	var tongue_len := 0.032
+	_box(strap_slide, Vector3(0.03, tongue_len, LEATHER_T), leather, Vector3(0, -tongue_len * 0.5, sz + 0.0004), "Tongue")
 	var tip := CylinderMesh.new()
 	tip.top_radius = 0.015; tip.bottom_radius = 0.015; tip.height = LEATHER_T
-	var tmi := _mi(strap_slide, tip, leather, Vector3(0, -0.12, lid_front + LEATHER_T * 0.5))
+	var tmi := _mi(strap_slide, tip, leather, Vector3(0, -tongue_len, sz + 0.0004))
 	tmi.rotation.x = PI * 0.5
 	for k in 3:   # holes for the prong
 		var hole := CylinderMesh.new()
 		hole.top_radius = 0.0022; hole.bottom_radius = 0.0022; hole.height = 0.001
-		var hm := _mi(strap_slide, hole, inside, Vector3(0, -0.1 + k * 0.014, lid_front + LEATHER_T + 0.0003))
+		var hm := _mi(strap_slide, hole, inside, Vector3(0, -tongue_len + 0.012 + k * 0.014, sz + LEATHER_T * 0.5 + 0.0008))
 		hm.rotation.x = PI * 0.5
 	parts["strap_slide"] = strap_slide
-	parts["handles"]["lid"] = _handle(lid, "lid", Vector3(0.3, 0.2, 0.04), Vector3(0, -0.02, 0.01))
 	parts["lid_hinge"] = lid_hinge
-	# the buckle on its leather tab, sewn to the body under the lid's edge
+	# the other half of the strap stays sewn to the bag: a billet running down from the buckle, with a keeper loop
 	var bk: Vector3 = P.call(160, 263, body_front + LEATHER_T * 0.5)
-	_box(root, Vector3(0.032, 0.05, LEATHER_T), leather, bk + Vector3(0, 0.006, 0), "BuckleTab")
-	# the frame stands off the tab on its bar so it sits in front of the strap, which runs through it
+	var billet := _box(root, Vector3(0.032, 0.085, LEATHER_T), leather, bk + Vector3(0, -0.03, 0), "BuckleBillet")
+	stitches(billet, outline(0.032, 0.085, [0.002, 0.002, 0.002, 0.002], 1), LEATHER_T * 0.5 + 0.0004, 0.004, 0.004)
+	for ry in [-0.064, -0.05]:
+		for rx in [-0.009, 0.009]:
+			var rv := SphereMesh.new()
+			rv.radius = 0.0022; rv.height = 0.0044
+			_mi(root, rv, flat(Color("#b8994a"), 0.85, 0.35), bk + Vector3(rx, ry, LEATHER_T * 0.5))
+	_box(root, Vector3(0.04, 0.009, LEATHER_T * 3.0), leather, bk + Vector3(0, -0.032, LEATHER_T * 1.2), "Keeper")
+	# the frame stands off the billet on its bar so it sits in front of the tongue, which runs through it
 	var over := LID_T + LID_PUFF + LEATHER_T * 2.5
 	_box(root, Vector3(0.006, 0.01, over), flat(Color("#8f7633"), 0.85, 0.35), bk + Vector3(0, 0.014, over * 0.5))
 	parts["prong"] = _buckle_frame(root, bk + Vector3(0, 0, over + LEATHER_T))
@@ -491,17 +558,35 @@ static func build() -> Node3D:
 	fh.name = "FrontHinge"
 	fh.position = Vector3(fc.x + 0.142, fc.y, ff + 0.001)
 	root.add_child(fh)
-	var flap := panel(fh, "FrontFlap", 0.284, 0.09, 0.016, FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(-0.142, 0, FRONT_FLAP_T * 0.5), 0.012)
+	var FW := 0.284
+	var cw := FW / FRONT_SEGS
 	var flap_front := FRONT_FLAP_T * 0.5 + 0.003
-	_patch(flap, "3 · KEEPSAKES", Vector3(0.05, 0, flap_front + 0.002))
-	var stab := _mi(flap, slab(0.07, 0.05, LEATHER_T, [0.024, 0.006, 0.006, 0.024]), leather, Vector3(-0.118, 0, flap_front + LEATHER_T * 0.5), "SnapTab")
+	var fjoints := []
+	var fsegs := []
+	var fat: Node3D = fh
+	for k in FRONT_SEGS:       # k = 0 by the hinge (right) out to the snap (left)
+		var j := Node3D.new()
+		j.name = "FrontJoint%d" % k
+		if k > 0: j.position = Vector3(-cw, 0, 0)
+		fat.add_child(j)
+		var rr := 0.016 if k == 0 else 0.004
+		var rl := 0.016 if k == FRONT_SEGS - 1 else 0.004
+		var seg := panel(j, "FrontSeg%d" % k, cw, 0.09, [rl, rr, rr, rl], FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(-cw * 0.5, 0, FRONT_FLAP_T * 0.5), 0.012)
+		var hd := _handle(seg, "front", Vector3(cw, 0.096, 0.04), Vector3(0, 0, 0.01))
+		if k == 1: parts["handles"]["front"] = hd
+		fjoints.append(j)
+		fsegs.append(seg)
+		fat = j
+	parts["front_joints"] = fjoints
+	_patch(fsegs[1], "3 · KEEPSAKES", Vector3(0.0, 0, flap_front + 0.002), 30)
+	var outer: Node3D = fsegs[FRONT_SEGS - 1]
+	var stab := _mi(outer, slab(0.07, 0.05, LEATHER_T, [0.024, 0.006, 0.006, 0.024]), leather, Vector3(-0.0233, 0, flap_front + LEATHER_T * 0.5), "SnapTab")
 	var snap := CylinderMesh.new()
 	snap.top_radius = 0.0135; snap.bottom_radius = 0.016; snap.height = 0.005
 	var sn := _mi(stab, snap, flat(Color("#c9a64e"), 0.85, 0.3), Vector3(-0.012, 0, LEATHER_T * 0.5 + 0.0025))
 	sn.rotation.x = PI * 0.5
 	parts["front_hinge"] = fh
-	parts["handles"]["front"] = _handle(flap, "front", Vector3(0.29, 0.096, 0.04), Vector3(0, 0, 0.01))
-	parts["front_new"] = _label(flap, "NEW", Vector3(-0.14, 0.03, flap_front + 0.008), 26, Color("#ff6a55"))
+	parts["front_new"] = _label(outer, "NEW", Vector3(0.0, 0.03, flap_front + 0.008), 26, Color("#ff6a55"))
 	root.set_meta("parts", parts)
 	pose(parts, 0.0, 0.0, 0.0)
 	return root
@@ -519,8 +604,14 @@ static func pose(parts: Dictionary, lid: float, zip: float, front: float) -> voi
 	# strap: first a small tug down off the prong, then up and out through the frame
 	var tug := -0.004 * sin(clampf(u / 0.3, 0.0, 1.0) * PI)
 	var slide := 0.046 * smoothstep(0.25, 1.0, u)
-	(parts["strap_slide"] as Node3D).position.y = tug + slide
-	(parts["lid_hinge"] as Node3D).rotation.x = -ease(lift, -1.6) * deg_to_rad(128)
+	var ss: Node3D = parts["strap_slide"]
+	ss.position.y = -0.176 / LID_SEGS * 0.5 + tug + slide
+	# the lid rolls back: the row by the hinge lifts first, the outer rows trail and curl, then settle
+	var lj: Array = parts["lid_joints"]
+	for k in lj.size():
+		var p := clampf((lift - LID_LAG[k]) / (1.0 - LID_LAG[k]), 0.0, 1.0)
+		var a: float = LID_FOLD[k] * ease(p, -1.6) - LID_CURL[k] * sin(PI * lift)
+		(lj[k] as Node3D).rotation.x = -deg_to_rad(a)
 	# zipper
 	var mm: MultiMesh = parts["zip_mm"]
 	var L: float = parts["zip_len"]
@@ -542,7 +633,12 @@ static func pose(parts: Dictionary, lid: float, zip: float, front: float) -> voi
 	mouth.visible = z > 0.01
 	mouth.scale = Vector3(open_len, maxf(0.0001, widest * 2.0 + 0.002), 1.0)
 	mouth.position.x = zx[0] - 0.002 + open_len * 0.5 + 0.004
-	(parts["front_hinge"] as Node3D).rotation.y = ease(clampf(front, -0.05, 1.06), -1.4) * deg_to_rad(110)
+	var fj: Array = parts["front_joints"]
+	var f := clampf(front, -0.05, 1.06)
+	for k in fj.size():
+		var p := clampf((f - FRONT_LAG[k]) / (1.0 - FRONT_LAG[k]), -0.05, 1.06)
+		var a: float = FRONT_FOLD[k] * ease(maxf(p, 0.0), -1.4) - FRONT_CURL[k] * sin(PI * clampf(f, 0.0, 1.0))
+		(fj[k] as Node3D).rotation.y = deg_to_rad(a)
 
 static func _label(parent: Node3D, text: String, pos: Vector3, size: int, col: Color) -> Label3D:
 	var l := Label3D.new()

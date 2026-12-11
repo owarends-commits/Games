@@ -42,7 +42,13 @@ var pedestal: Node3D
 var ped_model: Node3D
 var ped_q := Quaternion.IDENTITY
 var ped_touched := false
-var kit_slots: Array = []
+const KC := 0.064                 # a crafting-grid cell, metres
+const KIT_OUT := Vector3(0.2, 0.024, 0.004)
+var kit_grid: Array = ["", "", "", "", "", "", "", "", ""]   # what lies in each of the 3 x 3 cells
+var kit_models: Node3D
+var kit_ghost: Node3D
+var kit_drag := {}                # {id, from (-1 = the parts tray, -2 = the output, else a grid cell), node, p0, moved}
+var _ghost_shader: Shader
 var keep_ped: Node3D
 
 # examine
@@ -229,18 +235,57 @@ func _supplies_page(panel: Node3D) -> void:
 	ring.scale = Vector3(1, 1, 0.35)
 	panel.add_child(ring)
 
+## The Crafting Kit: a tray of parts on the left (what Supplies holds), a 3 x 3 grid to lay them on,
+## and the output square, where the result shows faintly while the grid holds a recipe.
 func _kit_page(panel: Node3D) -> void:
-	for i in int(inv.cfg["kitSlots"]):
-		var s := Node3D.new()
-		s.position = Vector3(0.03 + i * 0.09, 0.08, 0.004)
-		panel.add_child(s)
+	var cell_mat := BackpackMesh.flat(Color("#0e0f0b"))
+	var tray_mat := BackpackMesh.flat(Color("#1d1e16"))
+	var line_mat := BackpackMesh.flat(Color("#4a4636"), 0.3, 0.6)
+	var sq := func(pos: Vector3, size: float, m: Material) -> void:
 		var q := QuadMesh.new()
-		q.size = Vector2(0.075, 0.075)
-		var m := MeshInstance3D.new()
-		m.mesh = q
-		m.material_override = BackpackMesh.flat(Color("#0e0f0b"))
-		s.add_child(m)
-		kit_slots.append(s)
+		q.size = Vector2(size, size)
+		var mi := MeshInstance3D.new()
+		mi.mesh = q
+		mi.material_override = m
+		mi.position = pos
+		panel.add_child(mi)
+	for i in 9: sq.call(_kit_cell_pos(i) - Vector3(0, 0, 0.002), KC - 0.006, cell_mat)
+	for i in 6: sq.call(_tray_pos(i) - Vector3(0, 0, 0.002), KC - 0.006, tray_mat)
+	sq.call(KIT_OUT - Vector3(0, 0, 0.003), 0.094, line_mat)
+	sq.call(KIT_OUT - Vector3(0, 0, 0.002), 0.084, cell_mat)
+	var bar := MeshInstance3D.new()          # the arrow: a bar and a head
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.03, 0.008, 0.002)
+	bar.mesh = bm
+	bar.material_override = line_mat
+	bar.position = Vector3(0.123, KIT_OUT.y, 0.002)
+	panel.add_child(bar)
+	for sgn in [-1.0, 1.0]:                  # the head: a chevron
+		var arm := MeshInstance3D.new()
+		var am := BoxMesh.new()
+		am.size = Vector3(0.018, 0.007, 0.002)
+		arm.mesh = am
+		arm.material_override = line_mat
+		arm.position = Vector3(0.136, KIT_OUT.y + sgn * 0.0055, 0.002)
+		arm.rotation.z = -sgn * PI * 0.25
+		panel.add_child(arm)
+	kit_models = Node3D.new()
+	kit_models.name = "KitModels"
+	panel.add_child(kit_models)
+
+func _kit_cell_pos(i: int) -> Vector3:
+	return Vector3(-0.09 + KC * (i % 3 + 0.5), 0.12 - KC * (i / 3 + 0.5), 0.004)
+
+func _tray_pos(i: int) -> Vector3:
+	return Vector3(-0.255 + KC * (i % 2 + 0.5), 0.15 - KC * (i / 2 + 0.5), 0.004)
+
+## Every part any recipe uses, in the order the recipes name them: the tray's slots.
+func _tray_ids() -> Array:
+	var ids: Array = []
+	for r in inv.cfg["recipes"]:
+		for k in r["in"]:
+			if not ids.has(k): ids.append(k)
+	return ids.slice(0, 6)
 
 func _show_pages() -> void:
 	for i in 3:
@@ -625,38 +670,54 @@ func _act(a: String) -> void:
 # ---------------------------------------------------------------- kit page
 func _render_kit() -> void:
 	_clear(kit_ui)
-	for s in kit_slots:
-		for c in s.get_children():
-			if c is Node3D and not c is MeshInstance3D: c.queue_free()
-	var keys: Array = inv.mat.keys()
-	for i in kit_slots.size():
-		if i < keys.size():
-			var m := _model(keys[i], 0.065, 0.065)
-			m.position.z = 0.012
-			kit_slots[i].add_child(m)
+	_sync_grid()
+	for c in kit_models.get_children():
+		if not kit_drag.is_empty() and c == kit_drag.get("node"): continue
+		kit_models.remove_child(c); c.queue_free()
+	kit_ghost = null
+	var placed := _grid_counts()
+	var tray := _tray_ids()
+	for i in tray.size():
+		var id: String = tray[i]
+		var avail := inv.count(id) - int(placed.get(id, 0))
+		if kit_drag.get("from", 99) == -1 and kit_drag.get("id", "") == id: avail -= 1
+		var pos := _tray_pos(i)
+		kit_models.add_child(_kit_label(inv.item_name(id), pos + Vector3(0, -KC * 0.5 + 0.008, 0.006), 26, Color("#a89d85")))
+		if avail <= 0: continue
+		var m := _model(id, KC * 0.7, KC * 0.55)
+		m.position = pos + Vector3(0, 0.004, 0.01)
+		kit_models.add_child(m)
+		kit_models.add_child(_kit_label("×%d" % avail, pos + Vector3(KC * 0.32, KC * 0.33, 0.008), 34, Color("#e6dccb")))
+	for i in 9:
+		if kit_grid[i] == "" or kit_drag.get("from", -9) == i: continue
+		var m := _model(kit_grid[i], KC * 0.75, KC * 0.75)
+		m.position = _kit_cell_pos(i) + Vector3(0, 0, 0.01)
+		kit_models.add_child(m)
+	var r := inv.recipe_match()
+	if not r.is_empty():
+		kit_ghost = _model(r["out"]["id"], 0.07, 0.07)
+		_ghostify(kit_ghost)
+		kit_ghost.position = KIT_OUT + Vector3(0, 0, 0.02)
+		kit_models.add_child(kit_ghost)
+		if int(r["out"].get("qty", 1)) > 1:
+			kit_models.add_child(_kit_label("×%d" % r["out"]["qty"], KIT_OUT + Vector3(0.03, -0.03, 0.03), 22, Color("#e6dccb")))
 	var col := VBoxContainer.new()
 	col.name = "Parts"
 	kit_ui.add_child(col)
 	_lbl(col, "PARTS IN SUPPLIES", 11, Color("#7d7464"))
-	var ids := {}
-	for r in inv.cfg["recipes"]:
-		for k in r["in"]: ids[k] = true
-	for id in ids:
-		var avail := inv.count(id) - int(inv.mat.get(id, 0))
-		_btn(col, "%s  ×%d" % [inv.item_name(id), maxi(avail, 0)], _kit_add.bind(id), avail > 0)
 	var res := VBoxContainer.new()
 	res.name = "Result"
 	kit_ui.add_child(res)
-	var r := inv.recipe_match()
+	var keys: Array = inv.mat.keys()
 	if keys.is_empty():
-		_para(res, "The mat is empty. Lay parts from Supplies on it. Nothing is kept here.", 12, Color("#b9ad98"), 240)
+		_para(res, "Drag parts onto the grid. Nothing is kept here: what you craft goes into Supplies.", 12, Color("#b9ad98"), 300)
 	elif r.is_empty():
 		var hint := ""
 		for rr in inv.cfg["recipes"]:
-			var ok := true
+			var fits := true
 			for k in keys:
-				if not rr["in"].has(k): ok = false
-			if ok:
+				if not rr["in"].has(k): fits = false
+			if fits:
 				var miss: Array = []
 				for k in rr["in"]:
 					if not inv.mat.has(k): miss.append(inv.item_name(k))
@@ -667,17 +728,132 @@ func _render_kit() -> void:
 		var out: Dictionary = r["out"]
 		_lbl(res, "Makes: %s%s" % [inv.item_name(out["id"]), (" ×%d" % out["qty"]) if int(out["qty"]) > 1 else ""], 14, Color("#86b46f"))
 		if r.has("note"): _lbl(res, r["note"], 12, Color("#b9ad98"))
-		_btn(res, "Combine", _kit_craft)
-	if not keys.is_empty(): _btn(res, "Clear the mat", func(): inv.mat.clear(); _render_kit())
+		_lbl(res, "Click or drag the faded one to make it.", 12, Color("#b9ad98"))
+	if not keys.is_empty(): _btn(res, "Clear the grid", _kit_clear)
 
-func _kit_add(id: String) -> void:
-	if not inv.mat.has(id) and inv.mat.size() >= int(inv.cfg["kitSlots"]): _msg("The mat is full."); return
-	inv.mat[id] = int(inv.mat.get(id, 0)) + 1
+func _kit_label(t: String, pos: Vector3, size: int, col: Color) -> Label3D:
+	var l := Label3D.new()
+	l.text = t
+	l.font_size = size
+	l.pixel_size = 0.0002
+	l.modulate = col
+	l.outline_size = 6
+	l.outline_modulate = Color("#0b0b08")
+	l.shaded = false
+	l.position = pos
+	return l
+
+func _grid_counts() -> Dictionary:
+	var n := {}
+	for id in kit_grid:
+		if id != "": n[id] = int(n.get(id, 0)) + 1
+	return n
+
+## The model keeps `inv.mat` (id -> count, shapeless). The grid is where those parts lie; when something
+## else sets the mat (Combine in Supplies, a finished craft) the grid is laid out again from it.
+func _sync_grid() -> void:
+	if _grid_counts() == inv.mat: return
+	kit_grid = ["", "", "", "", "", "", "", "", ""]
+	var i := 0
+	for id in inv.mat:
+		for k in int(inv.mat[id]):
+			if i < 9:
+				kit_grid[i] = id
+				i += 1
+
+func _grid_to_mat() -> void:
+	inv.mat = _grid_counts()
+
+func _kit_clear() -> void:
+	kit_grid = ["", "", "", "", "", "", "", "", ""]
+	_grid_to_mat()
+	_render_kit()
+
+## A see-through copy of a model: the item shader with alpha and a faint green cast.
+func _ghostify(n: Node3D) -> void:
+	if not _ghost_shader:
+		var src: String = (load("res://shaders/ps1_item.gdshader") as Shader).code
+		src = src.replace("render_mode cull_disabled,", "render_mode cull_disabled, depth_draw_always, blend_mix,")
+		src = src.replace("EMISSION = ALBEDO * glow;", "EMISSION = ALBEDO * glow + vec3(0.04, 0.07, 0.03);\n\tALPHA = 0.42;")
+		_ghost_shader = Shader.new()
+		_ghost_shader.code = src
+	for c in n.find_children("*", "", true, false):
+		if c.has_meta("materials"):
+			for m in c.get_meta("materials"): (m as ShaderMaterial).shader = _ghost_shader
+		if c is Sprite3D:
+			(c as Sprite3D).modulate.a = 0.42
+			(c as Sprite3D).alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+
+## Where on the kit page a screen point falls: {"tray": i} / {"cell": i} / {"out": true} / {}.
+func _kit_hit(pos: Vector2) -> Dictionary:
+	var lp := _on_panel(page_panels[1], pos)
+	for i in 9:
+		var c := _kit_cell_pos(i)
+		if absf(lp.x - c.x) < KC * 0.5 and absf(lp.y - c.y) < KC * 0.5: return {"cell": i}
+	for i in _tray_ids().size():
+		var c := _tray_pos(i)
+		if absf(lp.x - c.x) < KC * 0.5 and absf(lp.y - c.y) < KC * 0.5: return {"tray": i}
+	if absf(lp.x - KIT_OUT.x) < 0.047 and absf(lp.y - KIT_OUT.y) < 0.047: return {"out": true}
+	return {}
+
+func _kit_press(pos: Vector2) -> void:
+	var h := _kit_hit(pos)
+	if h.has("out"):
+		if kit_ghost: kit_drag = {"id": "", "from": -2, "p0": pos, "moved": false}
+		return
+	var id := ""
+	var from := -1
+	if h.has("tray"):
+		id = _tray_ids()[h["tray"]]
+		if inv.count(id) - int(_grid_counts().get(id, 0)) <= 0: return
+	elif h.has("cell"):
+		from = h["cell"]
+		id = kit_grid[from]
+	if id == "": return
+	var node := _model(id, KC * 0.8, KC * 0.8)
+	node.position = _on_panel(page_panels[1], pos) + Vector3(0, 0, 0.05)
+	kit_models.add_child(node)
+	kit_drag = {"id": id, "from": from, "node": node, "p0": pos, "moved": false}
+	_render_kit()
+
+func _kit_motion(pos: Vector2) -> void:
+	if pos.distance_to(kit_drag["p0"]) > 5: kit_drag["moved"] = true
+	if kit_drag.has("node") and is_instance_valid(kit_drag["node"]):
+		(kit_drag["node"] as Node3D).position = _on_panel(page_panels[1], pos) + Vector3(0, 0, 0.05)
+
+func _kit_release(pos: Vector2) -> void:
+	var d := kit_drag
+	kit_drag = {}
+	if d.has("node") and is_instance_valid(d["node"]):
+		kit_models.remove_child(d["node"]); d["node"].queue_free()
+	var h := _kit_hit(pos)
+	if d["from"] == -2:                                 # the output square: make it
+		if h.has("out") or d["moved"]: _kit_craft()
+		else: _render_kit()
+		return
+	var from: int = d["from"]
+	if not d["moved"]:
+		# a click: a part from the tray goes in the first empty cell, a part on the grid goes back
+		if from == -1:
+			var empty := kit_grid.find("")
+			if empty < 0: _msg("The grid is full.")
+			else: kit_grid[empty] = d["id"]
+		else: kit_grid[from] = ""
+	elif h.has("cell"):
+		var to: int = h["cell"]
+		if from >= 0: kit_grid[from] = kit_grid[to]     # swap, or move into an empty cell
+		kit_grid[to] = d["id"]
+	elif from >= 0:
+		kit_grid[from] = ""                             # dragged off the grid: back to Supplies
+	_grid_to_mat()
 	_render_kit()
 
 func _kit_craft() -> void:
 	var r := inv.recipe_match()
+	if r.is_empty(): return
 	var e := inv.craft()
+	if e == "": kit_grid = ["", "", "", "", "", "", "", "", ""]
+	_render_kit()
 	_msg(e if e != "" else "Made: %s. It went into Supplies." % inv.item_name(r["out"]["id"]))
 
 # ---------------------------------------------------------------- keepsakes page
@@ -965,11 +1141,16 @@ func _press(pos: Vector2, dbl: bool) -> void:
 		if sel != it["uid"]:
 			sel = it["uid"]; drop_arm = -1; _render_detail(); _highlight_sel(); return
 		_pick_up(it, c)
+	elif page == 1:
+		_kit_press(pos)
 	elif page == 2 and keep_ped.get_child_count() > 0 and keep_ped.global_position.distance_to(page_panels[2].global_transform * lp) < 0.08:
 		turning = "keep"
 
 func _release(pos: Vector2) -> void:
 	turning = ""
+	if not kit_drag.is_empty():
+		_kit_release(pos)
+		return
 	if not page_drag.is_empty():
 		var done: bool = turn_anim.get("t", 0.0) > 0.35
 		if done: turn_anim["held"] = false
@@ -1026,6 +1207,9 @@ func _motion(pos: Vector2, rel: Vector2) -> void:
 		drag_last_t = now
 		c["vel"] = c["vel"] * 0.4 + ((nv - c["v"]) / dts) * 0.6
 		c["v"] = nv
+		return
+	if not kit_drag.is_empty():
+		_kit_motion(pos)
 		return
 	if not carry.is_empty() and page == 0: _move_carry(pos)
 
@@ -1171,6 +1355,9 @@ func _process(dt: float) -> void:
 	if ped_model:
 		if not ped_touched: ped_q = Quaternion(Vector3.UP, dt * 0.6) * ped_q
 		ped_model.quaternion = ped_model.quaternion.slerp(ped_q, 1.0 - exp(-dt * 12.0))
+	if kit_ghost and is_instance_valid(kit_ghost):
+		kit_ghost.rotate_y(dt * 0.8)
+		kit_ghost.position.y = KIT_OUT.y + sin(Time.get_ticks_msec() * 0.002) * 0.003
 	if exam_model and examining:
 		exam_model.quaternion = exam_model.quaternion.slerp(exam_q, 1.0 - exp(-dt * 12.0))
 	_place_overlays()
@@ -1184,8 +1371,8 @@ func _place_overlays() -> void:
 	if detail.visible:
 		detail.position = _screen(page_panels[0], Vector3(0.07, -0.0, 0.0))
 	if kit_ui.visible:
-		kit_ui.get_node("Parts").position = _screen(page_panels[1], Vector3(-0.26, 0.17, 0))
-		kit_ui.get_node("Result").position = _screen(page_panels[1], Vector3(-0.01, 0.02, 0))
+		kit_ui.get_node("Parts").position = _screen(page_panels[1], Vector3(-0.255, 0.178, 0))
+		kit_ui.get_node("Result").position = _screen(page_panels[1], Vector3(-0.09, -0.09, 0))
 	if keep_ui.visible:
 		keep_ui.get_node("List").position = _screen(page_panels[2], Vector3(-0.26, 0.18, 0))
 		if keep_ui.has_node("View"): keep_ui.get_node("View").position = _screen(page_panels[2], Vector3(0.0, 0.19, 0))
@@ -1215,6 +1402,16 @@ func _shots(dir: String) -> void:
 	closures[0]["v"] = 0.5
 	closures[0]["drag"] = true
 	await snap.call("02_lid_half_open")
+	# from the side, so the lid's rows can be seen rolling back, and the front flap folding
+	cam.position = bag.global_position + Vector3(0.42, -0.05, 0.42)
+	cam.look_at(bag.global_position + Vector3(0, -0.12, 0.05))
+	closures[0]["v"] = 0.68
+	closures[2]["v"] = 0.45
+	closures[2]["drag"] = true
+	await snap.call("02b_flaps_folding")
+	closures[2]["v"] = 0.0
+	closures[2]["drag"] = false
+	cam.transform = home
 	closures[0]["drag"] = false
 	_open_pocket(0)
 	sel = inv.items[0]["uid"]
@@ -1227,7 +1424,8 @@ func _shots(dir: String) -> void:
 	_cancel_carry()
 	_goto_page(1)
 	await get_tree().create_timer(0.6).timeout
-	inv.mat = {"dish_rag": 1, "alcohol": 1}
+	kit_grid = ["", "dish_rag", "", "", "alcohol", "", "", "", ""]
+	_grid_to_mat()
 	_render_kit()
 	await snap.call("05_crafting_kit")
 	_goto_page(2)
@@ -1303,9 +1501,18 @@ func _selftest() -> void:
 	await _keypress(KEY_RIGHT)
 	await get_tree().create_timer(0.8).timeout
 	ok.call("right arrow turns to the Crafting Kit and opens the zipper", page == 1 and closures[1]["target"] == 1.0)
-	inv.mat = {"dish_rag": 1, "alcohol": 1}
-	var e := inv.craft()
-	ok.call("rag + alcohol makes a bandage", e == "" and inv.count("bandage") == 1)
+	var tp := func(id: String) -> Vector2: return _screen(page_panels[1], _tray_pos(_tray_ids().find(id)))
+	var cp := func(i: int) -> Vector2: return _screen(page_panels[1], _kit_cell_pos(i))
+	await _drag(tp.call("dish_rag"), cp.call(4), 12)
+	ok.call("drag a part from the tray onto the grid", kit_grid[4] == "dish_rag" and inv.mat.get("dish_rag", 0) == 1)
+	ok.call("one part alone shows no preview", kit_ghost == null)
+	await _drag(cp.call(4), cp.call(0), 12)
+	ok.call("drag a part from cell to cell", kit_grid[0] == "dish_rag" and kit_grid[4] == "")
+	await _drag(tp.call("alcohol"), cp.call(8), 12)
+	ok.call("a full recipe shows the faded result", kit_ghost != null and is_instance_valid(kit_ghost))
+	await _click(_screen(page_panels[1], KIT_OUT))
+	await get_tree().create_timer(0.3).timeout
+	ok.call("clicking the faded result makes a bandage", inv.count("bandage") == 1 and kit_grid.count("") == 9)
 	var corner := _screen(page_panels[page], Vector3(PAGE.x * 0.5 - 0.02, -PAGE.y * 0.5 + 0.02, 0))
 	await _drag(corner, corner + Vector2(-400, 0))
 	await get_tree().create_timer(0.8).timeout

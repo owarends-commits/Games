@@ -25,3 +25,10 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Supplies lid: the first 35% of the drag (`UNBUCKLE`) is the unbuckle — strap tugs, prong swings free, strap slides out of the frame — then the lid hinges up. Closing plays it backwards. A click plays it through.
 - Cursor: small pale hand drawn by `tools/build_hand_cursor.py` from the back-of-hand skin in `assets/characters/norah.png` (read only). Poses: point, open (over something clickable), grab (dragging).
 - Close-ups: `01b_unbuckling.png`, `01c_zipper_half_open.png`.
+
+## Pass 3 (canvas, split strap, folding flaps, crafting grid)
+- Canvas: `BackpackMesh.fabric_texture()` draws a plain cotton-duck weave (8-texel over-under threads with slubs), grime and scuffs, with a matching normal map; nearest filtering with mipmaps.
+- Buckle: the strap is two halves. The billet (with rivets, stitching and a keeper loop) and the buckle frame stay on the bag; only the tongue on the lid pulls free.
+- Folding: the lid is `LID_SEGS` (3) padded rows and the front flap `FRONT_SEGS` (3) columns, each joined at a hinge. The row by the hinge leads; the others start later (`*_LAG`), trail mid-swing (`*_CURL`) and settle at `*_FOLD` degrees. This is a fixed curve, not a physics simulation, so shots and tests are repeatable.
+- Crafting Kit: a parts tray (what Supplies holds), a 3 x 3 grid and an output square. Drag parts from the tray onto the grid, between cells, or off the grid to put them back; a click is the fallback. While the grid holds a recipe, the result turns faintly in the output square; click or drag it to craft. Recipes stay shapeless and the recipe data is unchanged.
+- New shots: `02b_flaps_folding.png` (both flaps mid-fold, from the side), `05_crafting_kit.png` (grid with the faded bandage).
