@@ -58,3 +58,10 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Keys and puzzle items (`noDrop`) can't be left.
 - For now "left behind" means removed: there is no world to put it down in yet. When there is, leave it where the player stands.
 - In code: `_pickup(id, qty)` in `scripts/inventory/backpack_inventory.gd`; the test-bench keys 1–0 go through it.
+
+## Pass 5 (turned bag, connected straps and pockets)
+- The bag is turned `BAG_YAW` (26°) with its front toward the right, shut and beside the book, so its left side, depth and that side's long arm show.
+- Side straps are sewn to the side panels: a canvas sleeve near the bottom and two leather straps, each with stitched anchor patches on the panel, legs out to the item (`SIDE_LOOP`, 66 mm) and a buckled band across it. Long arms lie flat along the panel (`SIDE_TURN` 90°).
+- The zip strip and front pocket reach back under the body's padding to its edge line, and a canvas gusset fills the gap under the lid's hinge, so nothing floats when seen from the side.
+- The Crafting Kit no longer shows any text under the squares (no "Makes", "Missing" or Clear button); drag a part off the kit to take it back.
+- New shot: `04e_side_strap_closeup.png`.

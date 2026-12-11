@@ -23,8 +23,9 @@ const FRONT_POCKET_DEPTH := 0.04  # the stuffed front pocket
 const FRONT_FLAP_T := 0.006       # its front panel: cordura and lining, no foam
 const LEATHER_T := 0.004          # leather strap and snap tab
 const UNBUCKLE := 0.35            # share of the lid's travel spent undoing the buckle
-const SIDE_STANDOFF := 0.012     # how far the side straps stand off the bag's side seam
-const SIDE_TURN := 65.0           # degrees the side items face away from the front, toward the side
+const SIDE_STANDOFF := 0.001     # the side straps' backing sits on the side panel
+const SIDE_TURN := 90.0           # long arms lie flat along the side panel
+const SIDE_LOOP := 0.066          # how far a side strap's loop stands out from the panel: room for the thickest long arm
 const LID_SEGS := 3                # rows the lid folds along as it lifts
 const FRONT_SEGS := 3              # columns the front flap folds along
 const LID_FOLD := [100.0, 18.0, 10.0]     # degrees each lid joint ends at, fully open (sums to the old 128)
@@ -423,6 +424,7 @@ static func build() -> Node3D:
 
 	# pocket 1 (Supplies): the dark opening, then the padded lid on its hinge
 	_mi(root, slab(0.27, 0.15, 0.004, [0.04, 0.04, 0.012, 0.012], true), inside, P.call(160, 80, body_front + 0.001), "Cavity")
+	_box(root, Vector3(0.3, 0.026, BODY_PUFF + 0.006), olive, P.call(160, 62, BODY_DEPTH * 0.5 + (BODY_PUFF + 0.006) * 0.5 - 0.002), "LidGusset")
 	var lid_hinge := Node3D.new()
 	lid_hinge.name = "LidHinge"
 	lid_hinge.position = P.call(160, 66, body_front + 0.002)
@@ -519,7 +521,8 @@ static func build() -> Node3D:
 
 	# pocket 2 (Crafting Kit): a long zipper, tooth by tooth, on a padded strip
 	var zc: Vector3 = P.call(160, 371, body_front + ZIP_STRIP_T * 0.5)
-	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T, 0.004, olive_lt, pipe, zc, 0.012)
+	# the strip is sewn to the body: its back reaches the body's edge line, under the body's padding
+	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T + BODY_PUFF, 0.004, olive_lt, pipe, zc - Vector3(0, 0, BODY_PUFF * 0.5), 0.012)
 	var zf := zc.z + ZIP_STRIP_T * 0.5 + 0.004 + ZIP_TAPE_T * 0.5
 	var link := _zip_link()
 	var mm := MultiMesh.new()
@@ -550,7 +553,7 @@ static func build() -> Node3D:
 
 	# pocket 3 (Keepsakes): a stuffed front pocket whose front panel swings open from a snap on the left
 	var fc: Vector3 = P.call(160, 442, body_front)
-	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH, 0.006, olive, pipe, fc + Vector3(0, 0, FRONT_POCKET_DEPTH * 0.5), 0.02)
+	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF) * 0.5), 0.02)
 	var ff := fc.z + FRONT_POCKET_DEPTH + 0.006
 	_mi(root, slab(0.262, 0.072, 0.002, [0.01, 0.01, 0.012, 0.012]), inside, Vector3(fc.x, fc.y, ff + 0.0005), "FrontSlot")
 	var fh := Node3D.new()
@@ -594,13 +597,18 @@ static func build() -> Node3D:
 		mnt.position = Vector3(sx * (0.16 + SIDE_STANDOFF), -0.2, 0.0)
 		mnt.rotation.y = sx * deg_to_rad(SIDE_TURN)
 		root.add_child(mnt)
-		panel(mnt, "SideBoot", 0.07, 0.1, [0.01, 0.01, 0.02, 0.02], 0.022, 0.004, olive, pipe, Vector3(0, -0.2, 0.018), 0.012)
-		for sy in [0.12, -0.04]:
-			_box(mnt, Vector3(0.074, 0.016, LEATHER_T), leather, Vector3(0, sy, 0.024), "SideStrap")
-			var bkl := _box(mnt, Vector3(0.016, 0.02, 0.004), flat(Color("#b8994a"), 0.85, 0.32), Vector3(0.022, sy, 0.027), "SideBuckle")
-		# where the straps are sewn to the bag's side seam
-		_box(root, Vector3(0.02, 0.09, 0.03), olive, Vector3(sx * 0.158, -0.16, 0.0), "SideAnchor")
-		var ha := _handle(mnt, "side", Vector3(0.09, 0.62, 0.08), Vector3(0, -0.02, 0.01))
+		# mount frame: x runs front-to-back along the side panel, z points out from it
+		# a canvas sleeve sewn to the panel near the bottom, open top and bottom, that the item passes through
+		panel(mnt, "SideBoot", 0.1, 0.09, [0.008, 0.008, 0.012, 0.012], SIDE_LOOP + 0.006, 0.003, olive, pipe, Vector3(0, -0.19, (SIDE_LOOP + 0.006) * 0.5), 0.01)
+		var gold := flat(Color("#b8994a"), 0.85, 0.32)
+		for sy in [0.13, 0.0]:
+			# a stitched anchor patch on the panel at each end, two legs out to the item and a band across its face
+			for ex in [-0.05, 0.05]:
+				_box(mnt, Vector3(0.022, 0.026, 0.003), leather, Vector3(ex, sy, 0.0015), "StrapAnchor")
+				_box(mnt, Vector3(LEATHER_T, 0.016, SIDE_LOOP), leather, Vector3(ex, sy, SIDE_LOOP * 0.5), "StrapLeg")
+			_box(mnt, Vector3(0.104, 0.016, LEATHER_T), leather, Vector3(0, sy, SIDE_LOOP + LEATHER_T * 0.5), "SideStrap")
+			_box(mnt, Vector3(0.016, 0.02, 0.004), gold, Vector3(0.026, sy, SIDE_LOOP + LEATHER_T + 0.002), "SideBuckle")
+		var ha := _handle(mnt, "side", Vector3(0.12, 0.62, SIDE_LOOP + 0.02), Vector3(0, -0.02, SIDE_LOOP * 0.5))
 		ha.set_meta("side", k)
 		ha.remove_meta("handle")
 		mounts.append(mnt)

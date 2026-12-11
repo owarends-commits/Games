@@ -33,6 +33,7 @@ var bag_home := Vector3(0, 0.22, 0)
 var bag_side := Vector3(-0.265, 0.19, 0)
 var bag_home_s := 1.0             # the bag's scale shut / beside the book; both shrink to fit a long arm on a strap
 var bag_side_s := 0.72
+const BAG_YAW := 26.0             # degrees the bag is turned, front toward the right, to show its side and depth
 const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
 const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
 const FIT_HOME := 0.62            # metres of screen height the bag and its long arms may fill when shut
@@ -104,6 +105,7 @@ func _ready() -> void:
 	bag = BackpackMesh.build()
 	add_child(bag)
 	bag.position = bag_home
+	bag.rotation.y = deg_to_rad(BAG_YAW)
 	parts = bag.get_meta("parts")
 	for i in 3: closures.append({"v": 0.0, "target": 0.0, "vel": 0.0, "drag": false})
 	_book()
@@ -489,7 +491,7 @@ func _build_sides() -> void:
 			var w := _model(it["id"], L / 1.25, L)
 			w.set_meta("carried", true)
 			# hung muzzle / head down: the top end just above the bag, the rest down past the boot (the mount sits 0.2 down)
-			w.position = Vector3(0, HANG_TOP + 0.2 - L * 0.5, 0.01)
+			w.position = Vector3(0, HANG_TOP + 0.2 - L * 0.5, BackpackMesh.SIDE_LOOP * 0.5)
 			if inv.D(it["id"]).get("strapFlip", false): w.rotation.z = PI   # models whose heavy end is up turn over
 			mnt.add_child(w)
 	_fit_bag()
@@ -511,7 +513,7 @@ func _fit_bag() -> void:
 	bag_home_s = minf(1.0, FIT_HOME / span)
 	bag_side_s = minf(0.72, FIT_SIDE / span)
 	bag_home = Vector3(0, -mid * bag_home_s, 0)
-	bag_side = Vector3(-0.265, 0.0 - mid * bag_side_s, 0)
+	bag_side = Vector3(-0.265, -0.035 - mid * bag_side_s, 0)
 	if not bag: return
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var to_s := bag_home_s if pocket < 0 else bag_side_s
@@ -856,28 +858,6 @@ func _render_kit() -> void:
 	var res := VBoxContainer.new()
 	res.name = "Result"
 	kit_ui.add_child(res)
-	var keys: Array = inv.mat.keys()
-	if keys.is_empty():
-		pass
-	elif r.is_empty():
-		var hint := ""
-		for rr in inv.cfg["recipes"]:
-			var fits := true
-			for k in keys:
-				if not rr["in"].has(k): fits = false
-			if fits:
-				var miss: Array = []
-				for k in rr["in"]:
-					if not inv.mat.has(k): miss.append(inv.item_name(k))
-				hint = "Missing: " + ", ".join(miss)
-				break
-		_lbl(res, hint if hint != "" else "Those don't go together.", 13, Color("#e0a63a"))
-	else:
-		var out: Dictionary = r["out"]
-		_lbl(res, "Makes: %s%s" % [inv.item_name(out["id"]), (" ×%d" % out["qty"]) if int(out["qty"]) > 1 else ""], 14, Color("#86b46f"))
-		if r.has("note"): _lbl(res, r["note"], 12, Color("#b9ad98"))
-		_lbl(res, "Click or drag the faded one to make it.", 12, Color("#b9ad98"))
-	if not keys.is_empty(): _btn(res, "Clear the kit", _kit_clear)
 
 func _kit_label(t: String, pos: Vector3, size: int, col: Color) -> Label3D:
 	var l := Label3D.new()
@@ -1686,6 +1666,10 @@ func _shots(dir: String) -> void:
 	cam.position = bag.global_position + Vector3(0.62, 0.12, 0.62)
 	cam.look_at(bag.global_position + Vector3(0, 0.02, 0))
 	await snap.call("04d_bag_side_view")
+	var m0: Vector3 = (parts["side_mounts"][0] as Node3D).global_position
+	cam.position = m0 + Vector3(-0.42, 0.05, 0.42) * bag.scale.x
+	cam.look_at(m0 + Vector3(0, -0.02, 0) * bag.scale.x)
+	await snap.call("04e_side_strap_closeup")
 	cam.transform = home2
 	_open_pocket(1)
 	await get_tree().create_timer(0.8).timeout
