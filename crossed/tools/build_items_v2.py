@@ -854,6 +854,147 @@ def flares(T):
                "pins": [("Flare 1", (0.0, 0.011, -0.013), (0, 1, 0), "examine", "They burn bright red for a few seconds.")],
                "note": "Ammo for the flare gun. Not placed in the game yet."}
 
+# ------------------------------------------------------------------ supplies and a keepsake: dish rag, rubbing alcohol, bandage, Rose's ring
+def _font(size):
+    from PIL import ImageFont
+    try: return ImageFont.load_default(size=size)
+    except TypeError: return ImageFont.load_default()
+
+def supply_textures(T):
+    yy, xx = np.mgrid[0:64, 0:64]
+    a = np.zeros((64, 64, 3)); a[:] = (231, 225, 207)
+    a *= (1 - 0.07 * ((xx + yy) % 2))[..., None]                 # woven check
+    a[::4] *= 0.965
+    for y0 in (6, 55):                                             # two worn blue stripes
+        a[y0:y0 + 3] = a[y0:y0 + 3] * 0.3 + np.array((62, 98, 150)) * 0.7
+        a[y0 + 4] = a[y0 + 4] * 0.8 + np.array((62, 98, 150)) * 0.2
+    d = np.hypot(yy - 34, xx - 22)                                 # a damp stain with a darker rim
+    a[d < 9] *= np.array((.95, .92, .86)); a[(d >= 9) & (d < 10.5)] *= np.array((.86, .81, .72))
+    T["rag"] = _save("rag", _noise(a, 7, 61))
+    c = np.zeros((32, 32, 3)); c[:] = (226, 219, 198)
+    yy, xx = np.mgrid[0:32, 0:32]
+    c *= (1 - 0.08 * ((xx + yy) % 2))[..., None]
+    c[::3] *= 0.95; c[:, ::5] *= 0.96
+    c *= np.array((.98, .96, .93))                                 # damp: a shade darker and warmer
+    T["cloth"] = _save("cloth", _noise(c, 7, 62))
+    from PIL import ImageDraw
+    im = Image.new("RGB", (256, 96), (238, 241, 243)); dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 256, 30], fill=(34, 76, 152)); dr.rectangle([0, 86, 256, 96], fill=(170, 40, 36))
+    def centred(y, t, size, col):
+        f = _font(size); w = dr.textlength(t, font=f); dr.text((128 - w / 2, y), t, fill=col, font=f)
+    centred(8, "RUBBING", 14, (240, 244, 248)); centred(38, "ALCOHOL", 14, (34, 76, 152))
+    centred(60, "ISOPROPYL 70%", 9, (40, 40, 44)); centred(74, "EXTERNAL USE", 8, (170, 40, 36))
+    T["alcohol_label"] = _save("alcohol_label", _noise(np.asarray(im, float), 5, 63))
+    return T
+
+def dish_rag(T):
+    cloth = Mat("Cloth", "#ffffff", T["rag"], "matte")
+    fray = Mat("Threads", "#e4dcc4", None, "matte")
+    P = []
+    def wrinkle(w, h, amp, ph):
+        return lambda x, y: amp * math.cos(math.pi * x / w) * math.cos(math.pi * y / h) + 0.0011 * math.sin(x * 95 + y * 40 + ph)
+    # folded in thirds: three layers, the middle one a little short, so the side shows the folds
+    for k, (ww, hh, dx, y0, ph) in enumerate([(0.220, 0.096, 0.0, 0.0020, 0.0), (0.212, 0.094, 0.004, 0.0056, 1.7), (0.220, 0.096, -0.002, 0.0092, 3.1)]):
+        nm = "Rag top" if k == 2 else "Rag layer %d" % (k + 1)
+        P.append(card(nm, ww, hh, cloth, 9, 4, thick=0.0036, bend=wrinkle(ww, hh, 0.0012 + 0.0006 * k, ph)).at((0, 0, 0), (-90, 0, 0)).at((dx, y0, 0)))
+    # one corner lifted off the pile
+    flap = card("Lifted corner", 0.070, 0.058, cloth, 4, 3, thick=0.0024,
+                bend=lambda x, y: 0.020 * max(0.0, (x + 0.035) / 0.07) ** 2 * max(0.0, (y + 0.029) / 0.058) ** 1.5)
+    P.append(flap.at((0, 0, 0), (-90, 0, 0)).at((0.070, 0.0126, 0.020), (0, -14, 0)))
+    # frayed threads along one cut edge
+    r = _rng(64)
+    for k in range(9):
+        z = -0.040 + 0.010 * k + r.uniform(-.002, .002)
+        L = 0.006 + r.uniform(0, .006); c = r.uniform(-.003, .003)
+        P.append(sweep("Thread %d" % (k + 1), [(0.1085, 0.0050, z), (0.1085 + L * .5, 0.0046, z + c), (0.1085 + L, 0.0030, z + 2 * c)], 0.00028, fray, 3, cap=False))
+    return P, {"name": "Dish Rag", "cat": "item", "desc": "A dish rag from the kitchen.",
+               "pose": {"yaw": -18, "pitch": 52, "zoom": 1},
+               "pins": [("Rag top", (-0.045, 0.0114, 0.010), (0, 1, 0), "examine", "Soft cotton, washed thin, with two blue stripes. It's damp."),
+                        ("Lifted corner", (0.090, 0.022, 0.026), (0, 1, 0), "examine", "A corner is frayed where it was cut.")]}
+
+def alcohol(T):
+    plastic = Mat("Bottle", "#e6eef1", None, "glass")
+    liquid = Mat("Rubbing alcohol", "#c4dfe8", None, "glass")
+    capm = Mat("Cap", "#f1f4f6", None, "matte")
+    label = Mat("Label", "#ffffff", T["alcohol_label"], "matte")
+    P = []
+    P.append(lathe("Bottle", [(0.0, 0), (0.026, 0.0), (0.0305, 0.004), (0.0315, 0.012), (0.0315, 0.112), (0.030, 0.128), (0.022, 0.142), (0.0135, 0.150), (0.0135, 0.158)], 14, plastic, 'y'))
+    P.append(lathe("Liquid", [(0.0, 0.002), (0.0245, 0.002), (0.0290, 0.006), (0.0298, 0.012), (0.0298, 0.066), (0.0, 0.066)], 14, liquid, 'y'))
+    P.append(lathe("Cap", [(0.0, 0.156), (0.0158, 0.156), (0.0158, 0.166), (0.0122, 0.170), (0.0056, 0.172), (0.0050, 0.181), (0.0, 0.181)], 12, capm, 'y'))
+    lab = lathe("Label", [(0.0321, 0), (0.0321, 0.082)], 14, label, 'y', cap=False, uvs=1.0)
+    wrap01(lab, 0.0321, 0.082)
+    P.append(lab.at((0, 0.022, 0), (0, 120, 0)))
+    return P, {"name": "Rubbing Alcohol", "cat": "item", "desc": "Half a bottle. Stings like hell. Combine with a rag to make a bandage.",
+               "pose": {"yaw": -20, "pitch": 12, "zoom": 1},
+               "pins": [("Label", (0.0, 0.063, 0.0322), (0, 0, 1), "examine", "ISOPROPYL ALCOHOL 70%. FOR EXTERNAL USE ONLY."),
+                        ("Liquid", (0.0, 0.040, 0.0299), (0, 0, 1), "examine", "About half left.")]}
+
+def bandage(T):
+    cloth = Mat("Cloth", "#ffffff", T["cloth"], "matte")
+    tie = Mat("Tie strip", "#d9cfb0", T["cloth"], "matte")
+    P = []
+    left = [(0.0, -0.031), (0.0125, -0.031), (0.0125, -0.0295), (0.0150, -0.0295), (0.0150, -0.028), (0.0178, -0.028),
+            (0.0178, -0.0265), (0.0205, -0.0265), (0.0205, -0.0250), (0.0222, -0.0250)]
+    prof = left + [(rr, -xx) for rr, xx in reversed(left)]            # the ends step in, like the turns of a rolled strip
+    P.append(lathe("Roll", prof, 14, cloth, 'x', uvs=0.03).at((0, 0.0234, 0)))
+    P.append(lathe("Tie band", [(0.0214, -0.0075), (0.0234, -0.0058), (0.0234, 0.0058), (0.0214, 0.0075)], 14, tie, 'x', cap=False, uvs=0.03).at((0.003, 0.0234, 0)))
+    knot = lathe("Knot", [(0, -0.0045), (0.0048, -0.0030), (0.0052, 0.0020), (0.0030, 0.0045), (0, 0.0050)], 7, tie, 'y', uvs=0.03)
+    P.append(knot.at((0.003, 0.0468, 0.0)))
+    P.append(sweep("Tie end 1", [(0.003, 0.0470, 0.0), (0.011, 0.0488, 0.004), (0.021, 0.0420, 0.012), (0.027, 0.0350, 0.016)], 0.0022, tie, 4, uvs=0.03))
+    P.append(sweep("Tie end 2", [(0.003, 0.0470, 0.0), (-0.006, 0.0490, -0.004), (-0.014, 0.0430, -0.011), (-0.017, 0.0370, -0.019)], 0.0022, tie, 4, uvs=0.03))
+    # the loose end of the strip lying out in front of the roll, curling at its tip
+    strip = card("Loose end", 0.034, 0.104, cloth, 3, 9, thick=0.0012,
+                 bend=lambda x, y: 0.0020 * math.sin(y * 62) * 0.6 + 0.0028 * (x / 0.017) ** 2 + 0.012 * max(0.0, (y - 0.030) / 0.022) ** 2)
+    P.append(strip.at((0, 0, 0), (-90, 0, 0)).at((-0.004, 0.0012, 0.058), (0, -8, 0)))
+    return P, {"name": "Bandage", "cat": "item", "desc": "A rag soaked in rubbing alcohol. Moves Caution back to Fine.",
+               "pose": {"yaw": -22, "pitch": 38, "zoom": 1},
+               "pins": [("Roll", (0.0, 0.040, 0.020), (0, 0, 1), "examine", "Rolled tight and knotted. It smells of rubbing alcohol."),
+                        ("Loose end", (-0.004, 0.0050, 0.078), (0, 1, 0), "examine", "The loose end is still damp.")]}
+
+def roses_ring(T):
+    gold = Mat("Gold", "#d9a93c", None, "metal")
+    chainm = Mat("Chain", "#b48a2e", None, "metal")
+    garnet = Mat("Garnet", "#8c1224", None, "glossy")
+    Rin, Rout, hw = 0.0092, 0.0104, 0.0024          # worn thin: 1.2 mm of gold, 5 mm wide
+    P = []
+    loop = [(Rin, -hw), (Rin, hw), (Rin + 0.0006, hw + 0.0004), (Rout - 0.0004, hw + 0.0003), (Rout, 0.0010), (Rout, -0.0010),
+            (Rout - 0.0004, -hw - 0.0003), (Rin + 0.0006, -hw - 0.0004), (Rin, -hw)]
+    band = lathe("Band", loop, 16, gold, 'y', cap=False, uvs=0.02).fix_winding()
+    collar = lathe("Setting", [(0.0, 0.0100), (0.0042, 0.0100), (0.0044, 0.0114), (0.0038, 0.0120), (0.0, 0.0120)], 8, gold, 'x')
+    gem = lathe("Garnet", [(0.0, 0.0114), (0.0031, 0.0117), (0.0037, 0.0124), (0.0029, 0.0138), (0.0, 0.0141)], 7, garnet, 'x', smooth=False)
+    ring = [band, collar, gem]
+    for q in ring:
+        q.at((0, 0, 0), (90, 0, 0)).at((0, 0, 0), (0, 0, -90))            # axis along Z, the stone on top
+        q.at((0, Rout + 0.0003, 0))
+        P.append(q)
+    # the chain it hung on: lies on the floor, passes through the ring, one link snapped open
+    pts = np.array([(-0.020, -0.028), (-0.010, -0.022), (-0.003, -0.010), (0, 0), (0.002, 0.012), (0.008, 0.028), (0.020, 0.038), (0.034, 0.036), (0.042, 0.024), (0.044, 0.012)])
+    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); cum = np.concatenate([[0], np.cumsum(seg)])
+    pitch = 0.0036; n = int(cum[-1] / pitch)
+    def at_len(L):
+        i = min(np.searchsorted(cum, L, side="right") - 1, len(seg) - 1); f = (L - cum[i]) / seg[i]
+        xz = pts[i] + (pts[i + 1] - pts[i]) * f; tg = (pts[i + 1] - pts[i]) / seg[i]
+        return xz, tg
+    links = []
+    for k in range(n):
+        xz, tg = at_len(k * pitch + 0.002)
+        c = np.array([xz[0], 0.0022 + (0.0010 if abs(xz[1]) < 0.012 and abs(xz[0]) < 0.008 else 0.0), xz[1]])
+        T_ = np.array([tg[0], 0.0, tg[1]]); up = np.array([0.0, 1.0, 0.0]); side = np.cross(T_, up)
+        N_ = up if k % 2 == 0 else side
+        last = k == n - 1
+        ts = np.linspace(0, 2 * math.pi * (0.82 if last else 1.0), 7)
+        path = [c + T_ * 0.0027 * math.cos(t) + N_ * 0.0016 * math.sin(t) for t in ts]
+        if last: path = [pp + T_ * 0.0006 + up * 0.0004 * i / 6 for i, pp in enumerate(path)]      # the open, bent end
+        links.append(sweep("l%d" % k, path, 0.00042, chainm, 3, cap=last))
+    P.append(merge("Chain", links, chainm))
+    return P, {"name": "Rose's Wedding Band", "replaces": "roses_ring", "cat": "treasure",
+               "desc": "Gold, worn thin, a small garnet. Inside: \"L. & R. Forever.\" On the chain Louis wore it on, snapped.",
+               "pose": {"yaw": -32, "pitch": 34, "zoom": 1},
+               "pins": [("Band", (0.0, Rout + 0.0003 + Rin - 0.0004, 0.0), (0, -1, 0), "examine", "Engraved inside: \"L. & R. Forever.\""),
+                        ("Garnet", (0.0, Rout + 0.0003 + 0.0140, 0.0), (0, 1, 0), "examine", "A small garnet, deep red."),
+                        ("Chain", (0.044, 0.0035, 0.012), (0, 1, 0), "examine", "The chain Louis wore it on. One link is snapped open.")]}
+
+
 GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
          "tire_iron": (0.15, 0, 0), "lead_pipe": (0.13, 0, 0), "crowbar": (0.22, 0, 0), "baseball_bat": (0.33, 0, 0),
          "pump_shotgun": (0.13, -0.03, 0), "rifle_22": (0.07, -0.02, 0), "flare_gun": (0.047, -0.028, 0)}
@@ -863,15 +1004,16 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
                       ("rifle_22", rifle_22), ("crowbar", crowbar), ("hatchet", hatchet), ("flare_gun", flare_gun), ("lead_pipe", lead_pipe)],
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
                          ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys),
-                         ("shells", shells), ("rounds_22", rounds_22), ("flares", flares)],
+                         ("shells", shells), ("rounds_22", rounds_22), ("flares", flares),
+                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
-                    ("photo", photo), ("rosary", rosary)]}
+                    ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)]}
 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = more_weapon_textures(story_textures(essential_textures(make_textures())))
+    T = supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures()))))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

@@ -2263,7 +2263,7 @@ func _inv_loop() -> void:
 var _photo_tex := {}
 func _model_for(tab: String, id: String) -> Array:
 	match tab:
-		"ITEMS", "KEYS":
+		"ITEMS", "KEYS", "VALUABLES":
 			if ItemModels.has(id): return [id, {}]
 		"FILES":
 			if id == "journal" or id == "rosary": return [id, {}] if ItemModels.has(id) else []

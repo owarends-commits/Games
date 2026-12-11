@@ -175,6 +175,9 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `shells` | 12-Gauge Shells | (new) | 512 | 8 | 8 x 2.2 x 6.7 | not placed yet |
 | `rounds_22` | .22 Rounds | (new) | 208 | 7 | 5.7 x 2.2 x 5.3 | not placed yet |
 | `flares` | Flares | (new) | 240 | 4 | 9.1 x 2.4 x 5 | not placed yet |
+| `dish_rag` | Dish Rag | (new) | 772 | 13 | 23.2 x 3.5 x 10.5 | not placed yet |
+| `alcohol` | Rubbing Alcohol | (new) | 550 | 4 | 6.3 x 18.1 x 6.4 | not placed yet |
+| `bandage` | Bandage | (new) | 892 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -292,6 +295,39 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Examine (Flare 1):** They burn bright red for a few seconds.
 - **Note:** Ammo for the flare gun. Not placed in the game yet.
 
+### Dish Rag (`dish_rag`)
+
+![](dish_rag.png)
+
+- **Model:** `assets/meshes/items_v2/dish_rag.glb`
+- **Description:** A dish rag from the kitchen.
+- **Materials:** Cloth, Threads
+- **Textures:** `assets/textures/items_v2/v2_rag.png`
+- **Examine (Rag top):** Soft cotton, washed thin, with two blue stripes. It's damp.
+- **Examine (Lifted corner):** A corner is frayed where it was cut.
+
+### Rubbing Alcohol (`alcohol`)
+
+![](alcohol.png)
+
+- **Model:** `assets/meshes/items_v2/alcohol.glb`
+- **Description:** Half a bottle. Stings like hell. Combine with a rag to make a bandage.
+- **Materials:** Bottle, Cap, Label, Rubbing alcohol
+- **Textures:** `assets/textures/items_v2/v2_alcohol_label.png`
+- **Examine (Label):** ISOPROPYL ALCOHOL 70%. FOR EXTERNAL USE ONLY.
+- **Examine (Liquid):** About half left.
+
+### Bandage (`bandage`)
+
+![](bandage.png)
+
+- **Model:** `assets/meshes/items_v2/bandage.glb`
+- **Description:** A rag soaked in rubbing alcohol. Moves Caution back to Fine.
+- **Materials:** Cloth, Tie strip
+- **Textures:** `assets/textures/items_v2/v2_cloth.png`
+- **Examine (Roll):** Rolled tight and knotted. It smells of rubbing alcohol.
+- **Examine (Loose end):** The loose end is still damp.
+
 ## Story items
 
 ![Story items](sheet_story.png)
@@ -307,6 +343,7 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `note_folded` | Folded Note | (new) | 480 | 1 | 11 x 1.9 x 14 | not placed yet |
 | `photo` | Photo | `photo` | 80 | 2 | 8.8 x 0.5 x 10.7 | in the game |
 | `rosary` | Louis's Rosary | `rosary` | 2214 | 64 | 10.2 x 1.1 x 11.7 | in the game |
+| `roses_ring` | Rose's Wedding Band | `roses_ring` | 1570 | 4 | 6.6 x 2.4 x 6.8 | in the game |
 
 ### Picture Frame (`picture_frame`)
 
@@ -403,3 +440,14 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Materials:** Bead, Chain, Our Father bead, Paper tag, String
 - **Textures:** `assets/textures/items_v2/v2_rosary_tag.png`
 - **Examine (Paper tag):** A paper tag on the cross, in Louis's hand: "Rose's. For keeping."
+
+### Rose's Wedding Band (`roses_ring`)
+
+![](roses_ring.png)
+
+- **Model:** `assets/meshes/items_v2/roses_ring.glb`
+- **Description:** Gold, worn thin, a small garnet. Inside: "L. & R. Forever." On the chain Louis wore it on, snapped.
+- **Materials:** Chain, Garnet, Gold
+- **Examine (Band):** Engraved inside: "L. & R. Forever."
+- **Examine (Garnet):** A small garnet, deep red.
+- **Examine (Chain):** The chain Louis wore it on. One link is snapped open.

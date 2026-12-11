@@ -19,6 +19,9 @@ class FakeDirector:
 		"medicine": ["Pills", "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)", "item_medicine"],
 		"rosary": ["Louis's Rosary", "Worn smooth. A paper tag: \"Rose's. For keeping.\"", "item_rosary"],
 		"roses_ring": ["Rose's Wedding Band", "Gold, worn thin, a small garnet.", "item_roses_ring"],
+		"dish_rag": ["Dish Rag", "A dish rag from the kitchen.", "item_rag"],
+		"alcohol": ["Rubbing Alcohol", "Half a bottle. Stings like hell.", "item_alcohol"],
+		"bandage": ["Bandage", "A rag soaked in rubbing alcohol.", "item_bandage"],
 	}
 	const TREASURE_DB := {"roses_ring": 1800}
 	var KEY_DB := {
@@ -30,7 +33,7 @@ class FakeDirector:
 		"journal": {"title": "Norah's journal: Oct 14", "image": "docs/doc_journal"},
 		"photo_lake": {"title": "Photo: the lake", "image": "docs/photo_lake"},
 	}
-	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1}
+	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1, "dish_rag": 1, "alcohol": 1, "bandage": 1}
 	var keys_found: Array[String] = ["house_keys", "lockbox_code", "truck_keys"]
 	var files_found: Array[String] = ["journal", "photo_lake"]
 	var loaded := 3
@@ -89,4 +92,12 @@ func _run() -> void:
 	await _shot("files")
 	s._switch(1)
 	await _shot("valuables")
+	s._switch(1)
+	for k in ["dish_rag", "alcohol", "bandage"]:
+		var r: Array = s.rows()
+		for i in r.size():
+			if r[i][0] == k: s.cursor = i
+		s._refresh()
+		for i in 70: await get_tree().process_frame     # the icon renders a moment after the screen opens
+		await _shot("items_" + k)
 	get_tree().quit()

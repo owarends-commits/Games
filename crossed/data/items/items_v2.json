@@ -1762,6 +1762,259 @@
    "textures": [
     "res://assets/textures/items/b_brass.png"
    ]
+  },
+  "dish_rag": {
+   "name": "Dish Rag",
+   "cat": "item",
+   "desc": "A dish rag from the kitchen.",
+   "pose": {
+    "yaw": -18,
+    "pitch": 52,
+    "zoom": 1
+   },
+   "key": "dish_rag",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/dish_rag.glb",
+   "pins": [
+    {
+     "part": "Rag top",
+     "pos": [
+      -0.0489,
+      -0.0051,
+      0.0057
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Soft cotton, washed thin, with two blue stripes. It's damp."
+    },
+    {
+     "part": "Lifted corner",
+     "pos": [
+      0.0861,
+      0.0055,
+      0.0217
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A corner is frayed where it was cut."
+    }
+   ],
+   "size_cm": [
+    23.2,
+    3.5,
+    10.5
+   ],
+   "tris": 772,
+   "parts": 13,
+   "materials": [
+    "Cloth",
+    "Threads"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_rag.png"
+   ]
+  },
+  "alcohol": {
+   "name": "Rubbing Alcohol",
+   "cat": "item",
+   "desc": "Half a bottle. Stings like hell. Combine with a rag to make a bandage.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 12,
+    "zoom": 1
+   },
+   "key": "alcohol",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/alcohol.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.0275,
+      0.0322
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "ISOPROPYL ALCOHOL 70%. FOR EXTERNAL USE ONLY."
+    },
+    {
+     "part": "Liquid",
+     "pos": [
+      0.0,
+      -0.0505,
+      0.0299
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "About half left."
+    }
+   ],
+   "size_cm": [
+    6.3,
+    18.1,
+    6.4
+   ],
+   "tris": 550,
+   "parts": 4,
+   "materials": [
+    "Bottle",
+    "Cap",
+    "Label",
+    "Rubbing alcohol"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_alcohol_label.png"
+   ]
+  },
+  "bandage": {
+   "name": "Bandage",
+   "cat": "item",
+   "desc": "A rag soaked in rubbing alcohol. Moves Caution back to Fine.",
+   "pose": {
+    "yaw": -22,
+    "pitch": 38,
+    "zoom": 1
+   },
+   "key": "bandage",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/bandage.glb",
+   "pins": [
+    {
+     "part": "Roll",
+     "pos": [
+      0.0,
+      0.0142,
+      -0.0245
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Rolled tight and knotted. It smells of rubbing alcohol."
+    },
+    {
+     "part": "Loose end",
+     "pos": [
+      -0.004,
+      -0.0208,
+      0.0335
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The loose end is still damp."
+    }
+   ],
+   "size_cm": [
+    6.2,
+    5.2,
+    13.5
+   ],
+   "tris": 892,
+   "parts": 6,
+   "materials": [
+    "Cloth",
+    "Tie strip"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_cloth.png"
+   ]
+  },
+  "roses_ring": {
+   "name": "Rose's Wedding Band",
+   "replaces": "roses_ring",
+   "cat": "treasure",
+   "desc": "Gold, worn thin, a small garnet. Inside: \"L. & R. Forever.\" On the chain Louis wore it on, snapped.",
+   "pose": {
+    "yaw": -32,
+    "pitch": 34,
+    "zoom": 1
+   },
+   "key": "roses_ring",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/roses_ring.glb",
+   "pins": [
+    {
+     "part": "Band",
+     "pos": [
+      -0.0117,
+      0.007,
+      -0.0052
+     ],
+     "nrm": [
+      0,
+      -1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Engraved inside: \"L. & R. Forever.\""
+    },
+    {
+     "part": "Garnet",
+     "pos": [
+      -0.0117,
+      0.0122,
+      -0.0052
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A small garnet, deep red."
+    },
+    {
+     "part": "Chain",
+     "pos": [
+      0.0323,
+      -0.009,
+      0.0068
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The chain Louis wore it on. One link is snapped open."
+    }
+   ],
+   "size_cm": [
+    6.6,
+    2.4,
+    6.8
+   ],
+   "tris": 1570,
+   "parts": 4,
+   "materials": [
+    "Chain",
+    "Garnet",
+    "Gold"
+   ],
+   "textures": []
   }
  }
 }
