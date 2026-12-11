@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dekop6kxub6du"
+path="res://.godot/imported/kid10_m_lightbrown_0.png-812adb7ce0bd3b8be5891a8f1654cff4.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "97ac0f8fcf9d36de40b110ef81b6ee16"
+}
+
+[deps]
+
+source_file="res://assets/characters/lowpoly/kids/kid10_m_lightbrown_0.png"
+dest_files=["res://.godot/imported/kid10_m_lightbrown_0.png-812adb7ce0bd3b8be5891a8f1654cff4.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
