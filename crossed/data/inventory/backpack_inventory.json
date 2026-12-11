@@ -270,7 +270,8 @@
    "model": "res://assets/meshes/items_v2/crowbar.glb",
    "equip": "weapon",
    "desc": "A two-foot wrecking bar. The red paint is mostly gone.",
-   "side": true
+   "side": true,
+   "length": 0.598
   },
   "pump_shotgun": {
    "name": "Pump Shotgun",
@@ -300,7 +301,9 @@
    "model": "res://assets/meshes/items_v2/pump_shotgun.glb",
    "equip": "weapon",
    "desc": "A 12-gauge pump. Worn walnut and blued steel.",
-   "side": true
+   "side": true,
+   "length": 1.028,
+   "strapFlip": true
   },
   "flare_gun": {
    "name": "Flare Gun",
@@ -325,7 +328,8 @@
    "side": true,
    "model": "res://assets/meshes/items_v2/baseball_bat.glb",
    "equip": "weapon",
-   "desc": "A 33-inch wooden bat with friction tape on the handle."
+   "desc": "A 33-inch wooden bat with friction tape on the handle.",
+   "length": 0.838
   },
   "rifle_22": {
    "name": ".22 Rifle",
@@ -333,7 +337,9 @@
    "side": true,
    "model": "res://assets/meshes/items_v2/rifle_22.glb",
    "equip": "weapon",
-   "desc": "A bolt-action .22. A farm gun, light and quiet."
+   "desc": "A bolt-action .22. A farm gun, light and quiet.",
+   "length": 1.003,
+   "strapFlip": true
   }
  },
  "start": [

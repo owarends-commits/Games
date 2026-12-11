@@ -31,6 +31,11 @@ var pocket := -1               # the open pocket, -1 when the bag is shut
 var closures := []             # {v, target, vel, drag}
 var bag_home := Vector3(0, 0.22, 0)
 var bag_side := Vector3(-0.265, 0.19, 0)
+var bag_home_s := 1.0             # the bag's scale shut / beside the book; both shrink to fit a long arm on a strap
+var bag_side_s := 0.72
+const BOOT_BOTTOM := -0.45        # where a strapped item's end rests, in the bag's own frame (its body runs 0 to -0.44)
+const FIT_HOME := 0.62            # metres of screen height the bag and its long arms may fill when shut
+const FIT_SIDE := 0.6             # and beside the open book
 
 # supplies page
 var grid_root: Node3D
@@ -477,10 +482,35 @@ func _build_sides() -> void:
 			if c.has_meta("carried"):
 				mnt.remove_child(c); c.queue_free()
 		if not it.is_empty():
-			var w := _model(it["id"], 0.07, 0.6)
+			# true size: the models are in metres, so a 1 m shotgun stands well above a school bag
+			var L := _length(it["id"])
+			var w := _model(it["id"], L / 1.25, L)
 			w.set_meta("carried", true)
-			w.position = Vector3(0, -0.02, 0.01)
+			w.position = Vector3(0, BOOT_BOTTOM + 0.2 + L * 0.5, 0.01)   # its end in the boot (the mount sits 0.2 down)
+			if inv.D(it["id"]).get("strapFlip", false): w.rotation.z = PI   # long guns go butt-down in the boot
 			mnt.add_child(w)
+	_fit_bag()
+
+## A strapped item's real length, metres (`length` in the item data, from its model).
+func _length(id: String) -> float:
+	return float(inv.D(id).get("length", 0.6))
+
+## Shrinks and re-centres the bag so it and the tallest long arm on its straps stay on screen.
+func _fit_bag() -> void:
+	var hi := 0.045                                    # the carry handle
+	for it in inv.sides:
+		if not it.is_empty(): hi = maxf(hi, BOOT_BOTTOM + _length(it["id"]))
+	var span := hi - BOOT_BOTTOM
+	var mid := (hi + BOOT_BOTTOM) * 0.5
+	bag_home_s = minf(1.0, FIT_HOME / span)
+	bag_side_s = minf(0.72, FIT_SIDE / span)
+	bag_home = Vector3(0, -mid * bag_home_s, 0)
+	bag_side = Vector3(-0.265, 0.03 - mid * bag_side_s, 0)
+	if not bag: return
+	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var to_s := bag_home_s if pocket < 0 else bag_side_s
+	tw.tween_property(bag, "position", bag_home if pocket < 0 else bag_side, 0.35)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE * to_s, 0.35)
 
 ## Which side of the bag a screen point is over: the strap's own grab area, or just beside the bag's edge.
 func _side_on_bag(pos: Vector2) -> int:
@@ -1037,7 +1067,7 @@ func _open_pocket(i: int) -> void:
 		book.visible = true
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(bag, "position", bag_side, 0.45)
-	tw.parallel().tween_property(bag, "scale", Vector3.ONE * 0.72, 0.45)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_side_s, 0.45)
 	book.scale = Vector3.ONE * 0.92
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(book, "scale", Vector3.ONE, 0.35)
 	if i == 2:
@@ -1051,7 +1081,7 @@ func _close_pocket() -> void:
 	book.visible = false
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(bag, "position", bag_home, 0.4)
-	tw.parallel().tween_property(bag, "scale", Vector3.ONE, 0.4)
+	tw.parallel().tween_property(bag, "scale", Vector3.ONE * bag_home_s, 0.4)
 	_refresh()
 
 func _goto_page(i: int) -> void:
@@ -1572,8 +1602,8 @@ func _shots(dir: String) -> void:
 	_close_pocket()
 	await get_tree().create_timer(1.2).timeout
 	await snap.call("04c_bag_with_long_weapons")
-	cam.position = bag.global_position + Vector3(0.5, -0.05, 0.4)
-	cam.look_at(bag.global_position + Vector3(0, -0.15, 0))
+	cam.position = bag.global_position + Vector3(0.62, 0.12, 0.62)
+	cam.look_at(bag.global_position + Vector3(0, 0.02, 0))
 	await snap.call("04d_bag_side_view")
 	cam.transform = home2
 	_open_pocket(1)
