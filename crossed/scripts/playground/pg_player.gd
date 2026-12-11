@@ -157,6 +157,8 @@ func _physics_process(delta: float) -> void:
 	spread_bloom = max(0.0, spread_bloom - delta * 3.0)
 	stun_grace = max(0.0, stun_grace - delta)
 	_iframes = max(0.0, _iframes - delta)
+	if game._args.has("auto") and not dead:
+		_autopilot()
 	_place_camera(delta)
 	flash.visible = flashlight_on and not bool(PGData.WEAPONS[weapon].get("two_hands", false)) and not dead
 	if flash.visible:
@@ -486,3 +488,28 @@ func give(item: String, qty: int) -> String:
 			heal(50.0)
 			return "a first-aid kit (+50)"
 	return item
+
+## For checks only (`-- auto=1`): turn to the nearest creature, aim at its chest, fire, reload, break free of grabs.
+func _autopilot() -> void:
+	if grabbed_by:
+		mash += 0.04
+		if mash >= 1.0:
+			_break_free()
+		return
+	var best: PGCreature = null
+	var bd := 1e9
+	for c in game.creatures:
+		if not c.dead and c.global_position.distance_to(global_position) < bd:
+			bd = c.global_position.distance_to(global_position)
+			best = c
+	if best == null:
+		return
+	var tgt := best.body_pos() + Vector3(0, 0.6, 0)
+	var to := tgt - (global_position + Vector3(0, 1.55, 0))
+	cam_yaw = atan2(to.x, to.z) + PI
+	cam_pitch = atan2(to.y, Vector2(to.x, to.z).length())
+	rotation.y = cam_yaw + PI
+	if int(mag.get(weapon, 0)) <= 0:
+		reload()
+	elif _fire_cool <= 0.0 and _reload_t <= 0.0:
+		fire()
