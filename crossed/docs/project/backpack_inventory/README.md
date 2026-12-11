@@ -32,3 +32,12 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Folding: the lid is `LID_SEGS` (3) padded rows and the front flap `FRONT_SEGS` (3) columns, each joined at a hinge. The row by the hinge leads; the others start later (`*_LAG`), trail mid-swing (`*_CURL`) and settle at `*_FOLD` degrees. This is a fixed curve, not a physics simulation, so shots and tests are repeatable.
 - Crafting Kit: a parts tray (what Supplies holds), a 3 x 3 grid and an output square. Drag parts from the tray onto the grid, between cells, or off the grid to put them back; a click is the fallback. While the grid holds a recipe, the result turns faintly in the output square; click or drag it to craft. Recipes stay shapeless and the recipe data is unchanged.
 - New shots: `02b_flaps_folding.png` (both flaps mid-fold, from the side), `05_crafting_kit.png` (grid with the faded bandage).
+
+## Pass 4 (side straps, three-square kit, clicks at a hand's pace)
+- Side straps: two straps on the bag's sides, each holding one long item. Items marked `"side": true` in `data/inventory/backpack_inventory.json` (pump shotgun, crowbar, baseball bat, .22 rifle) go only there, never in the pocket grid. The bat and rifle were added from the model catalogue; their lines are the catalogue's placeholders.
+  - On the Supplies page the two strap slots sit under the grid. Click to select (Inspect shows it), click again to lift it, click the other strap to move it; or drag from one strap to the other.
+  - On the bag each item stands in a canvas boot with two leather straps, turned `SIDE_TURN` (65°) toward the side.
+  - Test keys: 6 crowbar, 7 pump shotgun, 8 bat, 9 .22 rifle, 0 kitchen knife.
+- Crafting Kit: three input squares in a row, an arrow, and the output square.
+- A click on a pocket plays its opening at a hand's pace (`HAND_TIME`: 1.6 s lid, 1.0 s zip, 0.8 s snap), then the pocket opens. Dragging still works by hand.
+- New shots: `04b_side_straps.png`, `04c_bag_with_long_weapons.png`, `04d_bag_side_view.png`.

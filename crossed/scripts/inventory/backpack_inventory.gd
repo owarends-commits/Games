@@ -15,6 +15,8 @@ extends Node3D
 const CELL := 0.046                 # metres per grid cell
 const PAGE := Vector2(0.56, 0.44)   # one page of the book
 const NAMES := ["1 · SUPPLIES", "2 · CRAFTING KIT", "3 · KEEPSAKES"]
+## Seconds a click takes to work each closure, as a hand would: unbuckle and lift, run the zip, pop the snap.
+const HAND_TIME := [1.6, 1.0, 0.8]
 const ICON_LIGHT := Color("#e6dccb")
 
 var inv := InventoryModel.new()
@@ -28,7 +30,7 @@ var page := 0                  # the page showing
 var pocket := -1               # the open pocket, -1 when the bag is shut
 var closures := []             # {v, target, vel, drag}
 var bag_home := Vector3(0, 0.22, 0)
-var bag_side := Vector3(-0.31, 0.19, 0)
+var bag_side := Vector3(-0.29, 0.19, 0)
 
 # supplies page
 var grid_root: Node3D
@@ -42,9 +44,14 @@ var pedestal: Node3D
 var ped_model: Node3D
 var ped_q := Quaternion.IDENTITY
 var ped_touched := false
+const KIT_N := 3                  # input squares on the crafting kit
 const KC := 0.064                 # a crafting-grid cell, metres
 const KIT_OUT := Vector3(0.2, 0.024, 0.004)
-var kit_grid: Array = ["", "", "", "", "", "", "", "", ""]   # what lies in each of the 3 x 3 cells
+const SIDE_SLOT := Vector2(0.132, 0.058)   # the two strap slots under the grid, metres
+var side_root: Node3D
+var side_press := -1              # the side slot a press started on
+var side_hold := -1               # a side item lifted to move to the other side
+var kit_grid: Array = ["", "", ""]   # what lies in each of the three input squares
 var kit_models: Node3D
 var kit_ghost: Node3D
 var kit_drag := {}                # {id, from (-1 = the parts tray, -2 = the output, else a grid cell), node, p0, moved}
@@ -222,6 +229,9 @@ func _supplies_page(panel: Node3D) -> void:
 	panel.add_child(grid_root)
 	hl_root = Node3D.new()
 	grid_root.add_child(hl_root)
+	side_root = Node3D.new()
+	side_root.name = "Sides"
+	panel.add_child(side_root)
 	pedestal = Node3D.new()
 	pedestal.position = Vector3(0.17, 0.09, 0.04)
 	panel.add_child(pedestal)
@@ -235,7 +245,7 @@ func _supplies_page(panel: Node3D) -> void:
 	ring.scale = Vector3(1, 1, 0.35)
 	panel.add_child(ring)
 
-## The Crafting Kit: a tray of parts on the left (what Supplies holds), a 3 x 3 grid to lay them on,
+## The Crafting Kit: a tray of parts on the left (what Supplies holds), three squares to lay them in,
 ## and the output square, where the result shows faintly while the grid holds a recipe.
 func _kit_page(panel: Node3D) -> void:
 	var cell_mat := BackpackMesh.flat(Color("#0e0f0b"))
@@ -249,7 +259,7 @@ func _kit_page(panel: Node3D) -> void:
 		mi.material_override = m
 		mi.position = pos
 		panel.add_child(mi)
-	for i in 9: sq.call(_kit_cell_pos(i) - Vector3(0, 0, 0.002), KC - 0.006, cell_mat)
+	for i in KIT_N: sq.call(_kit_cell_pos(i) - Vector3(0, 0, 0.002), KC - 0.006, cell_mat)
 	for i in 6: sq.call(_tray_pos(i) - Vector3(0, 0, 0.002), KC - 0.006, tray_mat)
 	sq.call(KIT_OUT - Vector3(0, 0, 0.003), 0.094, line_mat)
 	sq.call(KIT_OUT - Vector3(0, 0, 0.002), 0.084, cell_mat)
@@ -274,7 +284,7 @@ func _kit_page(panel: Node3D) -> void:
 	panel.add_child(kit_models)
 
 func _kit_cell_pos(i: int) -> Vector3:
-	return Vector3(-0.09 + KC * (i % 3 + 0.5), 0.12 - KC * (i / 3 + 0.5), 0.004)
+	return Vector3(-0.09 + KC * (i + 0.5), KIT_OUT.y, 0.004)
 
 func _tray_pos(i: int) -> Vector3:
 	return Vector3(-0.255 + KC * (i % 2 + 0.5), 0.15 - KC * (i / 2 + 0.5), 0.004)
@@ -372,6 +382,7 @@ func _lay_flat(s: Vector3) -> Basis:
 func _refresh() -> void:
 	_build_grid()
 	_build_items()
+	_build_sides()
 	_render_detail()
 	_render_kit()
 	_render_keep()
@@ -436,10 +447,75 @@ func _item_node(it: Dictionary) -> Node3D:
 		n.add_child(l)
 	return n
 
+func _side_pos(k: int) -> Vector3:
+	return Vector3(-0.25 + SIDE_SLOT.x * 0.5 + k * (SIDE_SLOT.x + 0.012), -0.115, 0.002)
+
+## The two side straps: a long slot each under the grid, and the item itself strapped to the bag.
+func _build_sides() -> void:
+	for c in side_root.get_children():
+		side_root.remove_child(c); c.queue_free()
+	var q := QuadMesh.new()
+	q.size = SIDE_SLOT
+	for k in 2:
+		var it: Dictionary = inv.sides[k]
+		var mi := MeshInstance3D.new()
+		mi.mesh = q
+		var lit: bool = side_hold == k or (not it.is_empty() and sel == it["uid"])
+		mi.material_override = BackpackMesh.flat(Color("#3b3420") if lit else Color("#12130e"))
+		mi.position = _side_pos(k)
+		side_root.add_child(mi)
+		var l := _kit_label("LEFT STRAP" if k == 0 else "RIGHT STRAP", _side_pos(k) + Vector3(0, -SIDE_SLOT.y * 0.5 - 0.008, 0.002), 26, Color("#77705a"))
+		side_root.add_child(l)
+		if not it.is_empty():
+			var m := _model(it["id"], SIDE_SLOT.x * 0.9, SIDE_SLOT.y * 0.8)
+			m.position = _side_pos(k) + Vector3(0, 0, 0.012 + (0.01 if side_hold == k else 0.0))
+			side_root.add_child(m)
+			if it["uid"] in inv.eq.values():
+				side_root.add_child(_kit_label("E", _side_pos(k) + Vector3(-SIDE_SLOT.x * 0.5 + 0.007, SIDE_SLOT.y * 0.5 - 0.008, 0.02), 26, Color("#f2cc6b")))
+		# on the bag
+		var mnt: Node3D = parts["side_mounts"][k]
+		for c in mnt.get_children():
+			if c.has_meta("carried"):
+				mnt.remove_child(c); c.queue_free()
+		if not it.is_empty():
+			var w := _model(it["id"], 0.07, 0.6)
+			w.set_meta("carried", true)
+			w.position = Vector3(0, -0.02, 0.01)
+			mnt.add_child(w)
+
+func _side_hit(pos: Vector2) -> int:
+	var lp := _on_panel(page_panels[0], pos)
+	for k in 2:
+		var c := _side_pos(k)
+		if absf(lp.x - c.x) < SIDE_SLOT.x * 0.5 and absf(lp.y - c.y) < SIDE_SLOT.y * 0.5: return k
+	return -1
+
+## A press on a strap slot: select what is there, press again to lift it, then press the other strap to move it.
+func _side_click(k: int) -> void:
+	var it: Dictionary = inv.sides[k]
+	if not carry.is_empty():
+		_msg("Only long things go on the straps: a long gun, a bat, a bar.")
+		return
+	if side_hold >= 0:
+		if side_hold != k:
+			inv.swap_sides()
+			_msg("Moved to the %s strap." % ("left" if k == 0 else "right"))
+		side_hold = -1
+		_build_sides(); _render_detail(); _highlight_sel()
+		return
+	if it.is_empty():
+		sel = -1
+	elif sel != it["uid"]:
+		sel = it["uid"]; drop_arm = -1
+	else:
+		side_hold = k
+	_build_sides(); _render_detail(); _highlight_sel()
+
 func _build_items() -> void:
 	for n in item_nodes.values(): n.queue_free()
 	item_nodes.clear()
 	for it in inv.items:
+		if inv.side_of(it) >= 0: continue
 		var n := _item_node(it)
 		grid_root.add_child(n)
 		n.position = _item_center(it, it["x"], it["y"], it["rot"])
@@ -460,7 +536,7 @@ func _highlight_sel() -> void:
 	for c in hl_root.get_children(): c.queue_free()
 	if not carry.is_empty(): return
 	var it := inv.by_uid(sel)
-	if it.is_empty(): return
+	if it.is_empty() or not it.has("x"): return
 	for c in inv.cells_of(it): _hl(c, Color(0.95, 0.8, 0.42, 0.35))
 
 func _hl(c: Vector2i, col: Color) -> void:
@@ -688,7 +764,7 @@ func _render_kit() -> void:
 		m.position = pos + Vector3(0, 0.004, 0.01)
 		kit_models.add_child(m)
 		kit_models.add_child(_kit_label("×%d" % avail, pos + Vector3(KC * 0.32, KC * 0.33, 0.008), 34, Color("#e6dccb")))
-	for i in 9:
+	for i in KIT_N:
 		if kit_grid[i] == "" or kit_drag.get("from", -9) == i: continue
 		var m := _model(kit_grid[i], KC * 0.75, KC * 0.75)
 		m.position = _kit_cell_pos(i) + Vector3(0, 0, 0.01)
@@ -710,7 +786,7 @@ func _render_kit() -> void:
 	kit_ui.add_child(res)
 	var keys: Array = inv.mat.keys()
 	if keys.is_empty():
-		_para(res, "Drag parts onto the grid. Nothing is kept here: what you craft goes into Supplies.", 12, Color("#b9ad98"), 300)
+		_para(res, "Drag parts into the squares. Nothing is kept here: what you craft goes into Supplies.", 12, Color("#b9ad98"), 300)
 	elif r.is_empty():
 		var hint := ""
 		for rr in inv.cfg["recipes"]:
@@ -729,7 +805,7 @@ func _render_kit() -> void:
 		_lbl(res, "Makes: %s%s" % [inv.item_name(out["id"]), (" ×%d" % out["qty"]) if int(out["qty"]) > 1 else ""], 14, Color("#86b46f"))
 		if r.has("note"): _lbl(res, r["note"], 12, Color("#b9ad98"))
 		_lbl(res, "Click or drag the faded one to make it.", 12, Color("#b9ad98"))
-	if not keys.is_empty(): _btn(res, "Clear the grid", _kit_clear)
+	if not keys.is_empty(): _btn(res, "Clear the kit", _kit_clear)
 
 func _kit_label(t: String, pos: Vector3, size: int, col: Color) -> Label3D:
 	var l := Label3D.new()
@@ -753,11 +829,11 @@ func _grid_counts() -> Dictionary:
 ## else sets the mat (Combine in Supplies, a finished craft) the grid is laid out again from it.
 func _sync_grid() -> void:
 	if _grid_counts() == inv.mat: return
-	kit_grid = ["", "", "", "", "", "", "", "", ""]
+	kit_grid = ["", "", ""]
 	var i := 0
 	for id in inv.mat:
 		for k in int(inv.mat[id]):
-			if i < 9:
+			if i < KIT_N:
 				kit_grid[i] = id
 				i += 1
 
@@ -765,7 +841,7 @@ func _grid_to_mat() -> void:
 	inv.mat = _grid_counts()
 
 func _kit_clear() -> void:
-	kit_grid = ["", "", "", "", "", "", "", "", ""]
+	kit_grid = ["", "", ""]
 	_grid_to_mat()
 	_render_kit()
 
@@ -787,7 +863,7 @@ func _ghostify(n: Node3D) -> void:
 ## Where on the kit page a screen point falls: {"tray": i} / {"cell": i} / {"out": true} / {}.
 func _kit_hit(pos: Vector2) -> Dictionary:
 	var lp := _on_panel(page_panels[1], pos)
-	for i in 9:
+	for i in KIT_N:
 		var c := _kit_cell_pos(i)
 		if absf(lp.x - c.x) < KC * 0.5 and absf(lp.y - c.y) < KC * 0.5: return {"cell": i}
 	for i in _tray_ids().size():
@@ -836,7 +912,7 @@ func _kit_release(pos: Vector2) -> void:
 		# a click: a part from the tray goes in the first empty cell, a part on the grid goes back
 		if from == -1:
 			var empty := kit_grid.find("")
-			if empty < 0: _msg("The grid is full.")
+			if empty < 0: _msg("The kit is full.")
 			else: kit_grid[empty] = d["id"]
 		else: kit_grid[from] = ""
 	elif h.has("cell"):
@@ -852,7 +928,7 @@ func _kit_craft() -> void:
 	var r := inv.recipe_match()
 	if r.is_empty(): return
 	var e := inv.craft()
-	if e == "": kit_grid = ["", "", "", "", "", "", "", "", ""]
+	if e == "": kit_grid = ["", "", ""]
 	_render_kit()
 	_msg(e if e != "" else "Made: %s. It went into Supplies." % inv.item_name(r["out"]["id"]))
 
@@ -1082,7 +1158,8 @@ func _debug_key(k: Key) -> void:
 		if i < bench.size():
 			var b: Array = bench[i]
 			var left := inv.add(b[0], int(b[1]))
-			_msg("Picked up: %s%s" % [b[2], (". No room for %d." % left) if left > 0 else "."])
+			if left > 0 and inv.is_side(b[0]): _msg("Both side straps are full. No room for the %s." % b[2])
+			else: _msg("Picked up: %s%s" % [b[2], (". No room for %d." % left) if left > 0 else (" (on a side strap)." if inv.is_side(b[0]) else ".")])
 		return
 	match k:
 		KEY_K:
@@ -1096,8 +1173,12 @@ func _debug_key(k: Key) -> void:
 			_msg("%s. The date plate on the bag changed." % inv.cfg["chapters"][inv.chapter]["name"])
 		KEY_U:
 			inv.locked = 0; _msg("Bigger pack: the BAG row is open."); _refresh()
+		KEY_0:
+			var b0: Array = inv.cfg["bench"][9]
+			var l0 := inv.add(b0[0], int(b0[1]))
+			_msg("Picked up: %s%s" % [b0[2], ". No room for it." if l0 > 0 else "."])
 		KEY_BACKSPACE:
-			_cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
+			side_hold = -1; _cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
 
 func _press(pos: Vector2, dbl: bool) -> void:
 	if examining:
@@ -1107,6 +1188,7 @@ func _press(pos: Vector2, dbl: bool) -> void:
 	# the bag's handles
 	var hit := _ray(pos)
 	if hit and hit["collider"].has_meta("handle"):
+		if not closures[_hidx(hit["collider"].get_meta("handle"))].get("auto", {}).is_empty(): return
 		drag_handle = hit["collider"].get_meta("handle")
 		drag_start = pos
 		drag_v0 = closures[_hidx(drag_handle)]["v"]
@@ -1130,6 +1212,13 @@ func _press(pos: Vector2, dbl: bool) -> void:
 			if dbl: ped_q = Quaternion(Vector3.RIGHT, PI) * ped_q
 			turning = "ped"; ped_touched = true
 			return
+		var sk := _side_hit(pos)
+		if sk >= 0:
+			side_press = sk
+			_side_click(sk)
+			return
+		if side_hold >= 0:
+			side_hold = -1; _build_sides()
 		var c := _grid_cell(pos)
 		if not carry.is_empty(): _drop_carry(c); return
 		var it := inv.occupant(c)
@@ -1148,6 +1237,18 @@ func _press(pos: Vector2, dbl: bool) -> void:
 
 func _release(pos: Vector2) -> void:
 	turning = ""
+	if side_press >= 0:
+		# dragged from one strap to the other: move it there in one go
+		var to := _side_hit(pos)
+		var from := side_press
+		side_press = -1
+		if to >= 0 and to != from and not inv.sides[from].is_empty():
+			inv.swap_sides()
+			side_hold = -1
+			sel = inv.sides[to]["uid"]
+			_msg("Moved to the %s strap." % ("left" if to == 0 else "right"))
+			_build_sides(); _render_detail()
+		return
 	if not kit_drag.is_empty():
 		_kit_release(pos)
 		return
@@ -1168,7 +1269,19 @@ func _release(pos: Vector2) -> void:
 	var c: Dictionary = closures[i]
 	c["drag"] = false
 	var open: bool
-	if not drag_moved: open = pocket != i
+	if not drag_moved:
+		# a click: work the closure at a hand's pace, then open (or shut) the pocket
+		drag_handle = ""
+		c["drag"] = false
+		var to := 1.0 if pocket != i else 0.0
+		var dur: float = HAND_TIME[i] * absf(to - c["v"])
+		var done := func() -> void:
+			if to > 0.5:
+				if pocket < 0: _open_pocket(i)
+				else: _goto_page(i)
+			elif pocket == i: _close_pocket()
+		c["auto"] = {"from": c["v"], "to": to, "t": 0.0, "dur": maxf(dur, 0.05), "done": done}
+		return
 	elif c["vel"] > 1.4: open = true
 	elif c["vel"] < -1.4: open = false
 	else: open = c["v"] > 0.42
@@ -1345,7 +1458,17 @@ func _process(dt: float) -> void:
 	# closures: a spring toward open or shut, with a little overshoot
 	for i in 3:
 		var c: Dictionary = closures[i]
-		if not c["drag"]:
+		var au: Dictionary = c.get("auto", {})
+		if not au.is_empty():
+			au["t"] = minf(1.0, au["t"] + dt / au["dur"])
+			var t: float = au["t"]
+			c["v"] = lerpf(au["from"], au["to"], t * t * (3.0 - 2.0 * t))
+			c["vel"] = 0.0
+			if t >= 1.0:
+				c["auto"] = {}
+				c["target"] = au["to"]
+				(au["done"] as Callable).call()
+		elif not c["drag"]:
 			var acc: float = (c["target"] - c["v"]) * 140.0 - c["vel"] * 16.0
 			c["vel"] += acc * dt
 			c["v"] = clampf(c["v"] + c["vel"] * dt, -0.05, 1.06)
@@ -1372,7 +1495,7 @@ func _place_overlays() -> void:
 		detail.position = _screen(page_panels[0], Vector3(0.07, -0.0, 0.0))
 	if kit_ui.visible:
 		kit_ui.get_node("Parts").position = _screen(page_panels[1], Vector3(-0.255, 0.178, 0))
-		kit_ui.get_node("Result").position = _screen(page_panels[1], Vector3(-0.09, -0.09, 0))
+		kit_ui.get_node("Result").position = _screen(page_panels[1], Vector3(-0.09, -0.03, 0))
 	if keep_ui.visible:
 		keep_ui.get_node("List").position = _screen(page_panels[2], Vector3(-0.26, 0.18, 0))
 		if keep_ui.has_node("View"): keep_ui.get_node("View").position = _screen(page_panels[2], Vector3(0.0, 0.19, 0))
@@ -1422,9 +1545,24 @@ func _shots(dir: String) -> void:
 	_move_carry(cam.unproject_position(grid_root.global_transform * Vector3(3.5 * CELL, -3.5 * CELL, 0)))
 	await snap.call("04_carrying")
 	_cancel_carry()
+	inv.add("pump_shotgun", 1)
+	inv.add("baseball_bat", 1)
+	sel = inv.sides[0]["uid"]
+	_refresh()
+	await snap.call("04b_side_straps")
+	var home2 := cam.transform
+	_close_pocket()
+	await get_tree().create_timer(1.2).timeout
+	await snap.call("04c_bag_with_long_weapons")
+	cam.position = bag.global_position + Vector3(0.5, -0.05, 0.4)
+	cam.look_at(bag.global_position + Vector3(0, -0.15, 0))
+	await snap.call("04d_bag_side_view")
+	cam.transform = home2
+	_open_pocket(1)
+	await get_tree().create_timer(0.8).timeout
 	_goto_page(1)
 	await get_tree().create_timer(0.6).timeout
-	kit_grid = ["", "dish_rag", "", "", "alcohol", "", "", "", ""]
+	kit_grid = ["dish_rag", "", "alcohol"]
 	_grid_to_mat()
 	_render_kit()
 	await snap.call("05_crafting_kit")
@@ -1495,6 +1633,16 @@ func _selftest() -> void:
 	await _keypress(KEY_R); await _keypress(KEY_R); await _keypress(KEY_R)
 	await _click(_cell_px(Vector2i(2, 3)))
 	ok.call("click an empty space puts it down", carry.is_empty() and inv.by_uid(it["uid"]).get("y", -1) == 3)
+	inv.add("pump_shotgun", 1)
+	inv.add("baseball_bat", 1)
+	ok.call("long weapons go on the side straps, not in the pocket", inv.sides[0].get("id", "") == "pump_shotgun" and inv.sides[1].get("id", "") == "baseball_bat" and inv.count("pump_shotgun") == 1)
+	ok.call("a third long weapon is refused when both straps are full", inv.add("crowbar", 1) == 1)
+	var s0 := _screen(page_panels[0], _side_pos(0))
+	var s1 := _screen(page_panels[0], _side_pos(1))
+	await _click(s0)
+	ok.call("click a strap selects what is on it", sel == inv.sides[0]["uid"])
+	await _drag(s0, s1, 10)
+	ok.call("drag from one strap to the other moves it", inv.sides[1].get("id", "") == "pump_shotgun" and inv.sides[0].get("id", "") == "baseball_bat")
 	var ammo_n := inv.count("ammo")
 	inv.add("ammo", 1)
 	ok.call("ammo stacks", inv.count("ammo") == ammo_n + 1)
@@ -1503,16 +1651,16 @@ func _selftest() -> void:
 	ok.call("right arrow turns to the Crafting Kit and opens the zipper", page == 1 and closures[1]["target"] == 1.0)
 	var tp := func(id: String) -> Vector2: return _screen(page_panels[1], _tray_pos(_tray_ids().find(id)))
 	var cp := func(i: int) -> Vector2: return _screen(page_panels[1], _kit_cell_pos(i))
-	await _drag(tp.call("dish_rag"), cp.call(4), 12)
-	ok.call("drag a part from the tray onto the grid", kit_grid[4] == "dish_rag" and inv.mat.get("dish_rag", 0) == 1)
+	await _drag(tp.call("dish_rag"), cp.call(1), 12)
+	ok.call("drag a part from the tray onto the kit", kit_grid[1] == "dish_rag" and inv.mat.get("dish_rag", 0) == 1)
 	ok.call("one part alone shows no preview", kit_ghost == null)
-	await _drag(cp.call(4), cp.call(0), 12)
-	ok.call("drag a part from cell to cell", kit_grid[0] == "dish_rag" and kit_grid[4] == "")
-	await _drag(tp.call("alcohol"), cp.call(8), 12)
+	await _drag(cp.call(1), cp.call(0), 12)
+	ok.call("drag a part from square to square", kit_grid[0] == "dish_rag" and kit_grid[1] == "")
+	await _drag(tp.call("alcohol"), cp.call(2), 12)
 	ok.call("a full recipe shows the faded result", kit_ghost != null and is_instance_valid(kit_ghost))
 	await _click(_screen(page_panels[1], KIT_OUT))
 	await get_tree().create_timer(0.3).timeout
-	ok.call("clicking the faded result makes a bandage", inv.count("bandage") == 1 and kit_grid.count("") == 9)
+	ok.call("clicking the faded result makes a bandage", inv.count("bandage") == 1 and kit_grid.count("") == KIT_N)
 	var corner := _screen(page_panels[page], Vector3(PAGE.x * 0.5 - 0.02, -PAGE.y * 0.5 + 0.02, 0))
 	await _drag(corner, corner + Vector2(-400, 0))
 	await get_tree().create_timer(0.8).timeout
@@ -1522,7 +1670,9 @@ func _selftest() -> void:
 	ok.call("Esc closes the pack", pocket == -1 and not book.visible)
 	var front_px := cam.unproject_position(parts["handles"]["front"].global_position)
 	await _click(front_px)
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.3).timeout
+	ok.call("a click on a pocket plays the opening at a hand's pace", closures[2]["v"] > 0.05 and closures[2]["v"] < 0.95)
+	await get_tree().create_timer(1.2).timeout
 	ok.call("clicking the front pocket opens Keepsakes", pocket == 2 and page == 2)
 	await _keypress(KEY_ESCAPE)
 	await get_tree().create_timer(0.5).timeout

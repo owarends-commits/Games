@@ -23,6 +23,8 @@ const FRONT_POCKET_DEPTH := 0.04  # the stuffed front pocket
 const FRONT_FLAP_T := 0.006       # its front panel: cordura and lining, no foam
 const LEATHER_T := 0.004          # leather strap and snap tab
 const UNBUCKLE := 0.35            # share of the lid's travel spent undoing the buckle
+const SIDE_STANDOFF := 0.012     # how far the side straps stand off the bag's side seam
+const SIDE_TURN := 65.0           # degrees the side items face away from the front, toward the side
 const LID_SEGS := 3                # rows the lid folds along as it lifts
 const FRONT_SEGS := 3              # columns the front flap folds along
 const LID_FOLD := [100.0, 18.0, 10.0]     # degrees each lid joint ends at, fully open (sums to the old 128)
@@ -587,6 +589,24 @@ static func build() -> Node3D:
 	sn.rotation.x = PI * 0.5
 	parts["front_hinge"] = fh
 	parts["front_new"] = _label(outer, "NEW", Vector3(0.0, 0.03, flap_front + 0.008), 26, Color("#ff6a55"))
+	# the side straps: a canvas boot at the bottom and two leather straps on each side, for one long item each.
+	# The item (set by the inventory) stands in the mount, turned mostly to face out from the side.
+	var mounts := []
+	for k in 2:
+		var sx := -1.0 if k == 0 else 1.0
+		var mnt := Node3D.new()
+		mnt.name = "SideMount%d" % k
+		mnt.position = Vector3(sx * (0.16 + SIDE_STANDOFF), -0.2, 0.0)
+		mnt.rotation.y = sx * deg_to_rad(SIDE_TURN)
+		root.add_child(mnt)
+		panel(mnt, "SideBoot", 0.07, 0.1, [0.01, 0.01, 0.02, 0.02], 0.022, 0.004, olive, pipe, Vector3(0, -0.2, 0.018), 0.012)
+		for sy in [0.12, -0.04]:
+			_box(mnt, Vector3(0.074, 0.016, LEATHER_T), leather, Vector3(0, sy, 0.024), "SideStrap")
+			var bkl := _box(mnt, Vector3(0.016, 0.02, 0.004), flat(Color("#b8994a"), 0.85, 0.32), Vector3(0.022, sy, 0.027), "SideBuckle")
+		# where the straps are sewn to the bag's side seam
+		_box(root, Vector3(0.02, 0.09, 0.03), olive, Vector3(sx * 0.158, -0.16, 0.0), "SideAnchor")
+		mounts.append(mnt)
+	parts["side_mounts"] = mounts
 	root.set_meta("parts", parts)
 	pose(parts, 0.0, 0.0, 0.0)
 	return root

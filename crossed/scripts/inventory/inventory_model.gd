@@ -18,6 +18,7 @@ var next_uid := 1
 var cond := 1
 var chapter := 1
 var eq := {"weapon": -1, "light": -1}
+var sides: Array = [{}, {}]       # the left and right side straps: one long item each, or {}
 var mat: Dictionary = {}          # id -> qty laid on the crafting mat
 var found: Array = []             # keepsake ids
 var fresh: Dictionary = {}        # keepsake ids not looked at yet
@@ -32,6 +33,7 @@ func _init() -> void:
 
 func reset() -> void:
 	items.clear()
+	sides = [{}, {}]
 	next_uid = 1
 	cond = int(cfg["condition"]["start"])
 	locked = int(cfg["grid"]["lockedRows"])
@@ -47,8 +49,15 @@ func reset() -> void:
 func D(id: String) -> Dictionary: return cfg["items"].get(id, {})
 func cap(id: String) -> int: return int(D(id).get("cap", 1))
 func item_name(id: String) -> String: return D(id).get("name", id)
+func is_side(id: String) -> bool: return bool(D(id).get("side", false))
+func side_of(it: Dictionary) -> int: return sides.find(it) if not it.is_empty() else -1
+func all_items() -> Array:
+	var a := items.duplicate()
+	for s in sides:
+		if not s.is_empty(): a.append(s)
+	return a
 func by_uid(uid: int) -> Dictionary:
-	for it in items:
+	for it in all_items():
 		if it["uid"] == uid: return it
 	return {}
 
@@ -125,6 +134,19 @@ func find_spot(id: String, prefer_rot := 0) -> Dictionary:
 
 ## Adds qty of id: tops up stacks first, then new stacks in free space. Returns how many didn't fit.
 func add(id: String, qty: int, extra: Dictionary = {}) -> int:
+	if is_side(id):
+		# too long for the pocket: strapped to a free side of the bag, one each
+		var left_s := qty
+		for k in sides.size():
+			if left_s <= 0: break
+			if sides[k].is_empty():
+				var it := {"uid": next_uid, "id": id, "qty": 1}
+				for e in extra: it[e] = extra[e]
+				next_uid += 1
+				sides[k] = it
+				left_s -= 1
+		changed.emit()
+		return left_s
 	var left := qty
 	for it in items:
 		if left <= 0: break
@@ -146,12 +168,12 @@ func add(id: String, qty: int, extra: Dictionary = {}) -> int:
 
 func count(id: String) -> int:
 	var n := 0
-	for it in items:
+	for it in all_items():
 		if it["id"] == id: n += it["qty"]
 	return n
 
 func take(id: String, n: int) -> void:
-	var stacks: Array = items.filter(func(i): return i["id"] == id)
+	var stacks: Array = all_items().filter(func(i): return i["id"] == id)
 	stacks.sort_custom(func(a, b): return a["qty"] < b["qty"])
 	for it in stacks:
 		if n <= 0: break
@@ -162,6 +184,8 @@ func take(id: String, n: int) -> void:
 	changed.emit()
 
 func remove(it: Dictionary) -> void:
+	var si := side_of(it)
+	if si >= 0: sides[si] = {}
 	items.erase(it)
 	for k in eq:
 		if eq[k] == it["uid"]: eq[k] = -1
@@ -185,11 +209,13 @@ func craft() -> String:
 	var oid: String = out["id"]
 	# the result needs room once the parts are gone: try it on a copy
 	var keep := items.duplicate(true)
+	var keep_s := sides.duplicate(true)
 	for k in r["in"]: take(k, int(r["in"][k]))
 	var extra := {}
 	if out.has("charge"): extra["charge"] = out["charge"]
 	if add(oid, int(out.get("qty", 1)), extra) > 0:
 		items = keep
+		sides = keep_s
 		changed.emit()
 		return "No room in Supplies for the %s. Nothing was used." % item_name(oid)
 	mat.clear()
@@ -210,3 +236,8 @@ func find_next_keepsake() -> String:
 			changed.emit()
 			return a["id"]
 	return ""
+
+## Swaps what is strapped on the two sides (either may be empty).
+func swap_sides() -> void:
+	sides = [sides[1], sides[0]]
+	changed.emit()
