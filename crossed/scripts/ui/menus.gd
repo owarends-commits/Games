@@ -74,6 +74,11 @@ func _build_items() -> void:
 	vp.add_child(light)
 	_holder = Node3D.new()
 	vp.add_child(_holder)
+	var use := Button.new()
+	use.name = "UseButton"
+	use.text = "Use (E)"
+	use.pressed.connect(use_selected)
+	right.add_child(use)
 	_desc = Label.new()
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc.custom_minimum_size = Vector2(0, 80)
@@ -134,6 +139,14 @@ func _on_select(i: int) -> void:
 	_holder.add_child(_spin)
 	_desc.text = "%s\n%s" % [Inventory.display_name(k), str(ItemModels.info(k).get("desc", ""))]
 
+func use_selected() -> String:
+	if _preview_key == "":
+		return ""
+	var msg := Inventory.use(_preview_key)
+	HUD.toast(msg)
+	open_items()     # refresh counts
+	return msg
+
 func _process(delta: float) -> void:
 	if _spin and is_instance_valid(_spin):
 		_spin.rotate_y(delta * 0.8)
@@ -142,6 +155,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("pause"):
 		if is_open(): close_all()
 		else: _open(_pause)
+		get_viewport().set_input_as_handled()
+	elif e.is_action_pressed("interact") and _items.visible:
+		use_selected()
 		get_viewport().set_input_as_handled()
 	elif e.is_action_pressed("inventory"):
 		if _items.visible: close_all()

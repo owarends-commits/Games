@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/map_walk.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/ps1_surface.gdshader" id="2"]
+[ext_resource type="Shader" path="res://shaders/ps1_post.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="mat_wall"]
+shader = ExtResource("2")
+shader_parameter/albedo = Color(0.55, 0.5, 0.45, 1)
+shader_parameter/world_uv = false
+
+[sub_resource type="ShaderMaterial" id="mat_floor"]
+shader = ExtResource("2")
+shader_parameter/albedo = Color(0.25, 0.27, 0.25, 1)
+shader_parameter/world_uv = false
+
+[sub_resource type="BoxMesh" id="box"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="floor"]
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="mat_post"]
+shader = ExtResource("3")
+
+[node name="MapWalk" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Screen" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_filter = 1
+stretch = true
+stretch_shrink = 3
+
+[node name="View" type="SubViewport" parent="Screen"]
+handle_input_locally = false
+size = Vector2i(320, 240)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Screen/View"]
+
+[node name="PostFX" type="CanvasLayer" parent="Screen/View"]
+
+[node name="Rect" type="ColorRect" parent="Screen/View/PostFX"]
+material = SubResource("mat_post")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

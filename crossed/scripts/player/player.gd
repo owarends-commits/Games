@@ -4,6 +4,11 @@ extends CharacterBody3D
 ## WASD move, Shift run, C crouch, E interact, F flashlight (once she has one), mouse look.
 
 signal interacted(target: Node)
+signal health_changed(value: float)
+
+@export var max_health := 100.0
+var health := 100.0
+var _step_dist := 0.0
 
 @export var walk_speed := 2.4
 @export var run_speed := 4.4
@@ -27,6 +32,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _capsule: CapsuleShape3D
 
 func _ready() -> void:
+	add_to_group("player")
+	health = max_health
 	collision_layer = 2
 	collision_mask = 1
 	_capsule = CapsuleShape3D.new()
@@ -91,6 +98,12 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 	velocity.y = velocity.y - _gravity * delta if not is_on_floor() else -0.1
 	move_and_slide()
+	if is_on_floor():
+		_step_dist += Vector2(velocity.x, velocity.z).length() * delta
+		var stride := 0.55 if crouching else (0.9 if Input.is_action_pressed("run") else 0.7)
+		if _step_dist >= stride:
+			_step_dist = 0.0
+			AudioDirector.play("step_soft" if crouching else "step", null, -8.0)
 	# interaction
 	ray.force_raycast_update()
 	target = _find_interactable(ray.get_collider())
@@ -101,6 +114,14 @@ func _physics_process(delta: float) -> void:
 			interacted.emit(target)
 		if Input.is_action_just_pressed("flashlight"):
 			toggle_flashlight()
+
+func heal(amount: float) -> void:
+	health = minf(max_health, health + amount)
+	health_changed.emit(health)
+
+func hurt(amount: float) -> void:
+	health = maxf(0.0, health - amount)
+	health_changed.emit(health)
 
 func toggle_flashlight() -> void:
 	if not has_flashlight():

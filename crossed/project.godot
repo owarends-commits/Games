@@ -14,6 +14,7 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 
 GameSettings="*res://scripts/systems/game_settings.gd"
 Inventory="*res://scripts/systems/inventory.gd"
+AudioDirector="*res://scripts/systems/audio_director.gd"
 HUD="*res://scripts/ui/hud.gd"
 Dialogue="*res://scripts/dialogue/dialogue_manager.gd"
 Menus="*res://scripts/ui/menus.gd"

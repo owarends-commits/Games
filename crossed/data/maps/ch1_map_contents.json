@@ -1,0 +1,81 @@
+{
+ "_note": "What each searchable prop in ch1_map.json holds, keyed by prop id. Derived 2026-12-11 from the user's Map Designer notes; edit freely. Values are item keys from data/items/items.json, with an optional :count.",
+ "contents": {
+  "p8owufa": {
+   "asset": "fridge",
+   "items": [],
+   "from_note": ""
+  },
+  "pt4szas": {
+   "asset": "counter",
+   "items": [
+    "flashlight"
+   ],
+   "from_note": "Searching this gives the flashlight"
+  },
+  "plqjp47": {
+   "asset": "counter",
+   "items": [
+    "batteries"
+   ],
+   "from_note": "Searching this gives batteries"
+  },
+  "pn40kxp": {
+   "asset": "wardrobe",
+   "items": [],
+   "from_note": "Searching this gives nothing"
+  },
+  "pej4gpd": {
+   "asset": "dresser",
+   "items": [
+    "ammo:2"
+   ],
+   "from_note": "Searching this gives 2 bullets"
+  },
+  "p3sv57s": {
+   "asset": "wardrobe",
+   "items": [
+    "ammo:5"
+   ],
+   "from_note": "Is pushed to barricade the door.  Afterward, searching gives 5 bullets"
+  },
+  "pec77y8": {
+   "asset": "dresser",
+   "items": [
+    "batteries"
+   ],
+   "from_note": "Searching finds batteries"
+  },
+  "pqdabj1": {
+   "asset": "desk",
+   "items": [
+    "journal"
+   ],
+   "from_note": "Can be searched to find Bible Journal, when player interacts with this journal in their inventory they can read through it to find the safe code."
+  },
+  "puh2kf2": {
+   "asset": "wardrobe",
+   "items": [
+    "battery_half"
+   ],
+   "from_note": "Can be searched to find 1/2 battery"
+  },
+  "pygjvp0": {
+   "asset": "dresser",
+   "items": [],
+   "from_note": ""
+  },
+  "papxnuj": {
+   "asset": "fridge",
+   "items": [
+    "medicine"
+   ],
+   "from_note": "Can be searched to medicine (Small orange container of pills that give small health back). Looks like classic orange prescription bottle."
+  },
+  "pq9r12g": {
+   "asset": "counter",
+   "items": [],
+   "from_note": ""
+  }
+ }
+}

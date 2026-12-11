@@ -43,12 +43,14 @@ func interact(player: Node3D) -> void:
 			HUD.toast("Unlocked with %s" % Inventory.display_name(key_item))
 		else:
 			HUD.toast("It's locked.")
+			AudioDirector.play("locked", global_position)
 			return
 	is_open = not is_open
 	# open away from the player: swing toward whichever side they are not on
 	var local := to_local(player.global_position)
 	var dir := 1.0 if local.z > 0.0 else -1.0     # +y rotation swings the slab toward -Z
 	var target := dir * open_degrees if is_open else 0.0
+	AudioDirector.play("door_open" if is_open else "door_close", global_position)
 	_tween = create_tween()
 	_tween.tween_property(self, "rotation_degrees:y", target, 0.6).set_trans(Tween.TRANS_SINE)
 	super.interact(player)

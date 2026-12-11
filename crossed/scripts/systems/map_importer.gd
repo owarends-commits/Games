@@ -12,12 +12,18 @@ const SURFACE := preload("res://shaders/ps1_surface.gdshader")
 const TEX_DIRS := ["md", "v11", "v12"]
 static var _mat_cache := {}
 static var _assets := {}
+static var _contents := {}
 
 static func build(path: String) -> Node3D:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if _assets.is_empty():
 		var ad: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/designer_assets.json"))
 		_assets = ad["assets"]
+	_contents = {}
+	var cpath := path.get_basename() + "_contents.json"     # optional: what each searchable holds
+	if ResourceLoader.exists(cpath) or FileAccess.file_exists(cpath):
+		var cd: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cpath))
+		_contents = cd.get("contents", {})
 	var root := Node3D.new()
 	root.name = data.get("name", "Map")
 	var elev := {}
@@ -127,6 +133,18 @@ static func _wall(o: Dictionary, y: float) -> Node3D:
 		if op.get("top", h) < h:
 			pieces.append([s, e, op["top"], h])
 		cursor = maxf(cursor, e)
+		if op.get("kind", "") == "door":
+			var door := Door.new()
+			door.name = "Door_" + str(op.get("id", ""))
+			door.width = e - s
+			door.height = op.get("top", 2.05)
+			door.texture = _material("b:wood_dark", Color(0.75, 0.7, 0.65))
+			if op.get("hinge", "start") == "end":
+				door.position = Vector3(e, 0, 0)
+				door.rotation_degrees.y = 180.0
+			else:
+				door.position = Vector3(s, 0, 0)
+			root.add_child(door)
 	if cursor < length:
 		pieces.append([cursor, length, 0.0, h])
 	for p in pieces:
@@ -176,8 +194,16 @@ static func _prop(o: Dictionary, y: float) -> Node3D:
 		var pb := AABB(Vector3(p[0] - d[0] * 0.5, p[1] - d[1] * 0.5, p[2] - d[2] * 0.5), Vector3(d[0], d[1], d[2]))
 		bounds = pb if not have_bounds else bounds.merge(pb)
 		have_bounds = true
-	if have_bounds and o.get("solid", asset.get("solid", false)):
-		var body := StaticBody3D.new()
+	var searchable: bool = asset.get("search", false)
+	if have_bounds and (searchable or o.get("solid", asset.get("solid", false))):
+		var body: StaticBody3D
+		if searchable:
+			var sb := Searchable.new()
+			var c: Dictionary = _contents.get(str(o["id"]), {})
+			sb.contents.assign(c.get("items", []))
+			body = sb
+		else:
+			body = StaticBody3D.new()
 		body.name = "Collision"
 		var cs := CollisionShape3D.new()
 		var sh := BoxShape3D.new()
@@ -194,10 +220,17 @@ static func _prop(o: Dictionary, y: float) -> Node3D:
 		l.light_energy = 0.8
 		l.omni_range = 4.0
 		root.add_child(l)
-	if asset.get("search", false):
+	if searchable:
 		root.set_meta("searchable", true)
 		root.add_to_group("searchables")
 	return root
+
+## Where the map's player figure stands (the figure marked "player"), or the origin.
+static func player_spawn(map: Node3D) -> Transform3D:
+	for m in map.get_node("Markers").get_children():
+		if m.has_meta("player") and m.get_meta("player"):
+			return (m as Node3D).transform
+	return Transform3D.IDENTITY
 
 static func _mesh_node(mesh: Mesh, mat: Material) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
