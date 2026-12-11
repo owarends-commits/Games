@@ -253,6 +253,7 @@ func _model(id: String, w: float, h: float, keep_pose := false) -> Node3D:
 		var b := Basis.IDENTITY
 		if not keep_pose:
 			b = _lay_flat(size)
+			if h > w * 1.2: b = Basis(Vector3.BACK, PI * 0.5) * b      # a tall slot (the bottle): the long side stands up
 		var fs := (b * size).abs()
 		var s := minf(w / maxf(fs.x, 0.001), h / maxf(fs.y, 0.001))
 		if keep_pose: s = minf(w, h) / maxf(size.length(), 0.001)

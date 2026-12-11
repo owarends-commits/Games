@@ -140,7 +140,8 @@
    "cat": "component",
    "cap": 3,
    "desc": "A dish rag from the kitchen.",
-   "img": "res://assets/textures/inventory/rag.svg"
+   "img": "res://assets/textures/inventory/rag.svg",
+   "model": "res://assets/meshes/items_v2/dish_rag.glb"
   },
   "alcohol": {
    "name": "Rubbing Alcohol",
@@ -156,7 +157,8 @@
     ]
    ],
    "desc": "Half a bottle. Stings like hell. Combine with a rag to make a bandage.",
-   "img": "res://assets/textures/inventory/alcohol.svg"
+   "img": "res://assets/textures/inventory/alcohol.svg",
+   "model": "res://assets/meshes/items_v2/alcohol.glb"
   },
   "bandage": {
    "name": "Bandage",
@@ -167,7 +169,8 @@
     "msg": "She ties the bandage off tight."
    },
    "desc": "A rag soaked in rubbing alcohol. Moves Caution back to Fine.",
-   "img": "res://assets/textures/inventory/bandage.svg"
+   "img": "res://assets/textures/inventory/bandage.svg",
+   "model": "res://assets/meshes/items_v2/bandage.glb"
   },
   "house_keys": {
    "name": "House keys",
@@ -512,6 +515,7 @@
    "kind": "treasure",
    "title": "Rose's Wedding Band",
    "img": "res://assets/textures/docs/item_roses_ring.png",
+   "model": "res://assets/meshes/items_v2/roses_ring.glb",
    "value": 1800,
    "text": "Gold, worn thin, a small garnet. Inside: \"L. & R. Forever.\" On the chain Louis wore it on, snapped."
   }
