@@ -1,0 +1,1767 @@
+{
+ "about": "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred.",
+ "items": {
+  "revolver": {
+   "name": "Old Revolver",
+   "cat": "weapon",
+   "replaces": "revolver",
+   "desc": "Five shots. It has never been fired outside the store.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "grip": [
+    0.0806,
+    -0.0148,
+    -0.0
+   ],
+   "key": "revolver",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/revolver.glb",
+   "pins": [
+    {
+     "part": "Muzzle wear",
+     "pos": [
+      -0.0954,
+      0.0427,
+      -0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A five-shot .38. The bluing is worn pale at the muzzle."
+    },
+    {
+     "part": "Cylinder",
+     "pos": [
+      0.0096,
+      0.0434,
+      -0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Five chambers. The cylinder turns with a dry little click."
+    },
+    {
+     "part": "Grip",
+     "pos": [
+      0.0806,
+      -0.0228,
+      0.0165
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Wood grips, old and dark. Worn smooth where a thumb sits."
+    }
+   ],
+   "size_cm": [
+    20.8,
+    12.0,
+    3.7
+   ],
+   "tris": 1168,
+   "parts": 28,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Walnut grip",
+    "Worn steel"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_blued_worn.png",
+    "res://assets/textures/items_v2/v2_polished.png",
+    "res://assets/textures/items_v2/v2_walnut_check.png"
+   ]
+  },
+  "kitchen_knife": {
+   "name": "Kitchen Knife",
+   "cat": "weapon",
+   "desc": "An eight-inch kitchen knife. Better than nothing.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1085,
+    0.0023,
+    0.0
+   ],
+   "key": "kitchen_knife",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/kitchen_knife.glb",
+   "pins": [
+    {
+     "part": "Edge",
+     "pos": [
+      -0.0815,
+      -0.0137,
+      0.0013
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The edge is nicked in two places but still sharp."
+    },
+    {
+     "part": "Handle",
+     "pos": [
+      0.1085,
+      0.0023,
+      0.009
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Three rivets through a black handle."
+    }
+   ],
+   "size_cm": [
+    33.3,
+    4.8,
+    1.9
+   ],
+   "tris": 512,
+   "parts": 11,
+   "materials": [
+    "Blade",
+    "Edge",
+    "Handle",
+    "Rivet"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_black_plastic.png",
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "claw_hammer": {
+   "name": "Claw Hammer",
+   "cat": "weapon",
+   "desc": "A framing hammer from a garage. Heavy at the head.",
+   "pose": {
+    "yaw": -35,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.132,
+    0.0189,
+    0.0
+   ],
+   "key": "claw_hammer",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/claw_hammer.glb",
+   "pins": [
+    {
+     "part": "Face",
+     "pos": [
+      -0.146,
+      0.0649,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The striking face is polished bright from use."
+    },
+    {
+     "part": "Grip",
+     "pos": [
+      0.122,
+      0.0189,
+      0.0125
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A cracked rubber grip, taped where it splits."
+    }
+   ],
+   "size_cm": [
+    32.6,
+    12.8,
+    2.8
+   ],
+   "tris": 880,
+   "parts": 8,
+   "materials": [
+    "Forged steel",
+    "Hickory",
+    "Polished face",
+    "Rubber grip"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items/b_wood.png",
+    "res://assets/textures/items_v2/v2_forged.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "tire_iron": {
+   "name": "Tire Iron",
+   "cat": "weapon",
+   "desc": "An L-shaped lug wrench. Flaked black paint over rust.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 26,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1203,
+    -0.0649,
+    0.0
+   ],
+   "key": "tire_iron",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/tire_iron.glb",
+   "pins": [
+    {
+     "part": "Socket",
+     "pos": [
+      -0.1947,
+      0.055,
+      0.0135
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A lug socket on the short end."
+    },
+    {
+     "part": "Pry end",
+     "pos": [
+      0.1953,
+      -0.0619,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The other end is flattened for prying off hubcaps."
+    }
+   ],
+   "size_cm": [
+    41.3,
+    14.7,
+    2.7
+   ],
+   "tris": 308,
+   "parts": 4,
+   "materials": [
+    "Rusted steel",
+    "Socket bore"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_rust_paint.png"
+   ]
+  },
+  "baseball_bat": {
+   "name": "Baseball Bat",
+   "cat": "weapon",
+   "desc": "A 33-inch wooden bat with friction tape on the handle.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 20,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.33,
+    -0.0,
+    0.0
+   ],
+   "key": "baseball_bat",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/baseball_bat.glb",
+   "pins": [
+    {
+     "part": "Bat",
+     "pos": [
+      -0.33,
+      0.033,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Dents and scuffs along the barrel."
+    },
+    {
+     "part": "Tape",
+     "pos": [
+      0.3,
+      -0.0,
+      0.0145
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Black friction tape, wound tight."
+    }
+   ],
+   "size_cm": [
+    83.8,
+    6.6,
+    6.3
+   ],
+   "tris": 300,
+   "parts": 2,
+   "materials": [
+    "Ash",
+    "Grip tape"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_ash.png",
+    "res://assets/textures/items_v2/v2_tape.png"
+   ]
+  },
+  "pump_shotgun": {
+   "name": "Pump Shotgun",
+   "cat": "weapon",
+   "desc": "A 12-gauge pump. Worn walnut and blued steel.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 16,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.2362,
+    0.0068,
+    0.0
+   ],
+   "key": "pump_shotgun",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/pump_shotgun.glb",
+   "pins": [
+    {
+     "part": "Forend",
+     "pos": [
+      -0.1138,
+      0.0408,
+      0.019
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Rack it to chamber a shell."
+    },
+    {
+     "part": "Stock",
+     "pos": [
+      0.3863,
+      0.0068,
+      0.021
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Oiled walnut, scratched along the comb."
+    }
+   ],
+   "size_cm": [
+    102.9,
+    14.4,
+    4.3
+   ],
+   "tris": 1014,
+   "parts": 15,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Brass bead",
+    "Forend",
+    "Recoil pad",
+    "Walnut stock"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_blued_worn.png",
+    "res://assets/textures/items_v2/v2_grooved.png",
+    "res://assets/textures/items_v2/v2_pad.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  },
+  "flashlight": {
+   "name": "Flashlight",
+   "replaces": "flashlight",
+   "desc": "A heavy metal flashlight. The beam is yellow and doesn't reach far.",
+   "cat": "item",
+   "pose": {
+    "yaw": -30,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "key": "flashlight",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flashlight.glb",
+   "pins": [
+    {
+     "part": "Switch boot",
+     "pos": [
+      -0.0338,
+      0.0205,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The switch clicks. Nothing, until there are batteries in it."
+    },
+    {
+     "part": "Lens",
+     "pos": [
+      -0.1228,
+      0.0,
+      0.0
+     ],
+     "nrm": [
+      -1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "A plain glass lens over a dented reflector."
+    }
+   ],
+   "size_cm": [
+    26.6,
+    4.7,
+    4.7
+   ],
+   "tris": 590,
+   "parts": 10,
+   "materials": [
+    "Bezel",
+    "Head",
+    "Knurled body",
+    "Lens glass",
+    "Reflector",
+    "Rubber"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items/b_knurled.png",
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "flashlight_dead": {
+   "name": "Flashlight (no batteries)",
+   "replaces": "flashlight_dead",
+   "desc": "A heavy metal flashlight. Clicks. Nothing.",
+   "cat": "item",
+   "pose": {
+    "yaw": -30,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "key": "flashlight_dead",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flashlight_dead.glb",
+   "pins": [
+    {
+     "part": "Switch boot",
+     "pos": [
+      -0.0338,
+      0.0205,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The switch clicks. Nothing, until there are batteries in it."
+    },
+    {
+     "part": "Lens",
+     "pos": [
+      -0.1228,
+      0.0,
+      0.0
+     ],
+     "nrm": [
+      -1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "A plain glass lens over a dented reflector."
+    }
+   ],
+   "size_cm": [
+    26.6,
+    4.7,
+    4.7
+   ],
+   "tris": 590,
+   "parts": 10,
+   "materials": [
+    "Bezel",
+    "Head",
+    "Knurled body",
+    "Lens dead glass",
+    "Reflector",
+    "Rubber"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items/b_knurled.png",
+    "res://assets/textures/items/b_rubber_grip.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "batteries": {
+   "name": "D Batteries",
+   "replaces": "batteries",
+   "cat": "item",
+   "desc": "Two D batteries. A full charge for the flashlight.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "key": "batteries",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/batteries.glb",
+   "pins": [
+    {
+     "part": "Cell 1",
+     "pos": [
+      0.0014,
+      0.0138,
+      0.0016
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Size D, 1.5 volts. Still sealed in their wrap."
+    }
+   ],
+   "size_cm": [
+    6.7,
+    9.2,
+    6.2
+   ],
+   "tris": 372,
+   "parts": 6,
+   "materials": [
+    "Cell wrap",
+    "Terminal"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_dcell.png"
+   ]
+  },
+  "battery_half": {
+   "name": "Battery (half charge)",
+   "replaces": "battery_half",
+   "cat": "item",
+   "desc": "From Louis's coat pocket. Half a charge, maybe.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "battery_half",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/battery_half.glb",
+   "pins": [
+    {
+     "part": "Cell",
+     "pos": [
+      0.0042,
+      0.0003,
+      0.0167
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The wrapper is scuffed and peeling at the seam."
+    }
+   ],
+   "size_cm": [
+    4.1,
+    6.5,
+    3.2
+   ],
+   "tris": 186,
+   "parts": 3,
+   "materials": [
+    "Terminal",
+    "Worn cell wrap"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_dcell_worn.png"
+   ]
+  },
+  "ammo": {
+   "name": ".38 Rounds",
+   "replaces": "ammo",
+   "cat": "item",
+   "desc": "Loose .38 cartridges.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 34,
+    "zoom": 1
+   },
+   "key": "ammo",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/ammo.glb",
+   "pins": [
+    {
+     "part": "Box label",
+     "pos": [
+      0.011,
+      -0.014,
+      0.0134
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": ".38 Special. A cardboard box, half empty."
+    },
+    {
+     "part": "Round 1",
+     "pos": [
+      -0.0115,
+      0.016,
+      -0.0201
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Round-nose lead bullets in brass cases."
+    }
+   ],
+   "size_cm": [
+    8.2,
+    7.9,
+    8.2
+   ],
+   "tris": 1934,
+   "parts": 50,
+   "materials": [
+    "Box label",
+    "Brass case",
+    "Cardboard",
+    "Lead",
+    "Primer",
+    "Tray"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items_v2/v2_ammo_label.png"
+   ]
+  },
+  "medicine": {
+   "name": "Pills",
+   "replaces": "medicine",
+   "cat": "item",
+   "desc": "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)",
+   "pose": {
+    "yaw": -20,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "medicine",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/medicine.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.0085,
+      0.0176
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "TAKE ONE AS NEEDED FOR PAIN. REFILLS: 0."
+    }
+   ],
+   "size_cm": [
+    3.8,
+    7.7,
+    3.8
+   ],
+   "tris": 648,
+   "parts": 6,
+   "materials": [
+    "Amber glass",
+    "Cap",
+    "Label",
+    "Pill"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_pill_label.png"
+   ]
+  },
+  "house_keys": {
+   "name": "House keys",
+   "replaces": "house_keys",
+   "cat": "key",
+   "desc": "Front door and back door. The brass one sticks.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 52,
+    "zoom": 1
+   },
+   "key": "house_keys",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/house_keys.glb",
+   "pins": [
+    {
+     "part": "Brass key blade",
+     "pos": [
+      0.0338,
+      0.0003,
+      0.0005
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The brass one is bent a little at the tip."
+    }
+   ],
+   "size_cm": [
+    8.7,
+    6.5,
+    0.6
+   ],
+   "tris": 768,
+   "parts": 9,
+   "materials": [
+    "Brass key",
+    "Hole",
+    "Key groove",
+    "Nickel key",
+    "Split ring"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items/b_brushed_metal.png"
+   ]
+  },
+  "truck_keys": {
+   "name": "Truck keys",
+   "replaces": "truck_keys",
+   "cat": "key",
+   "desc": "A ring of keys on a red fob, from Louis's safe.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 52,
+    "zoom": 1
+   },
+   "key": "truck_keys",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/truck_keys.glb",
+   "pins": [
+    {
+     "part": "Fob",
+     "pos": [
+      0.0026,
+      0.0058,
+      0.0005
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A red rubber fob, cracked with age. FERMIN in faded marker."
+    }
+   ],
+   "size_cm": [
+    7.2,
+    7.3,
+    0.9
+   ],
+   "tris": 914,
+   "parts": 11,
+   "materials": [
+    "Fob strap",
+    "Hole",
+    "Key groove",
+    "Nickel key",
+    "Red fob",
+    "Rubber head",
+    "Split ring"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brushed_metal.png",
+    "res://assets/textures/items_v2/v2_fob.png"
+   ]
+  },
+  "picture_frame": {
+   "name": "Picture Frame",
+   "desc": "A wooden 5 x 7 frame with a photo behind the glass.",
+   "cat": "story",
+   "pose": {
+    "yaw": -18,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "note": "Story prop. The print is a placeholder: override 'Print' with ItemModels.photo_print(...) per beat.",
+   "key": "picture_frame",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/picture_frame.glb",
+   "pins": [
+    {
+     "part": "Print",
+     "pos": [
+      0.0,
+      0.03,
+      0.068
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A photo behind the glass. (Swap the print per story beat.)"
+    }
+   ],
+   "size_cm": [
+    15.0,
+    20.0,
+    14.2
+   ],
+   "tris": 142,
+   "parts": 9,
+   "materials": [
+    "Backing",
+    "Frame glass",
+    "Frame wood",
+    "Mat board",
+    "Print"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items/b_paper.png",
+    "res://assets/textures/items/b_photo.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  },
+  "picture_frame_broken": {
+   "name": "Picture Frame (broken)",
+   "desc": "The glass is smashed out of the frame. The photo is still inside.",
+   "cat": "story",
+   "pose": {
+    "yaw": -18,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "note": "Story prop. The print is a placeholder: override 'Print' with ItemModels.photo_print(...) per beat.",
+   "key": "picture_frame_broken",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/picture_frame_broken.glb",
+   "pins": [
+    {
+     "part": "Glass shard 1",
+     "pos": [
+      0.018,
+      0.0333,
+      0.0462
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Cracked out from one point, like something struck it."
+    },
+    {
+     "part": "Print",
+     "pos": [
+      0.0,
+      -0.0267,
+      0.0432
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A photo behind the broken glass. (Swap the print per story beat.)"
+    }
+   ],
+   "size_cm": [
+    15.0,
+    20.7,
+    18.8
+   ],
+   "tris": 244,
+   "parts": 21,
+   "materials": [
+    "Backing",
+    "Frame glass",
+    "Frame wood",
+    "Mat board",
+    "Print"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items/b_paper.png",
+    "res://assets/textures/items/b_photo.png",
+    "res://assets/textures/items_v2/v2_walnut.png"
+   ]
+  },
+  "journal": {
+   "name": "Norah's journal",
+   "replaces": "journal",
+   "cat": "story",
+   "desc": "Addie's week, Pickle, work, Louis and the porch step.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 32,
+    "zoom": 1
+   },
+   "key": "journal",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/journal.glb",
+   "pins": [
+    {
+     "part": "Strap",
+     "pos": [
+      0.0483,
+      0.0095,
+      0.0108
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "An elastic strap holds it shut. The leather is soft at the corners."
+    }
+   ],
+   "size_cm": [
+    13.3,
+    1.8,
+    23.0
+   ],
+   "tris": 136,
+   "parts": 4,
+   "materials": [
+    "Cover",
+    "Page edges",
+    "Ribbon",
+    "Strap"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_leather.png",
+    "res://assets/textures/items_v2/v2_page_edges.png"
+   ]
+  },
+  "notebook": {
+   "name": "Notebook",
+   "cat": "story",
+   "desc": "A small spiral notebook, lying open.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "note": "Story prop. Pages show placeholder scribble: override 'Page' and 'Page right' with the real writing.",
+   "key": "notebook",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/notebook.glb",
+   "pins": [
+    {
+     "part": "Page",
+     "pos": [
+      -0.05,
+      0.0033,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Handwriting fills the page. (Placeholder: override 'Page' / 'Page right'.)"
+    }
+   ],
+   "size_cm": [
+    22.0,
+    0.8,
+    15.3
+   ],
+   "tris": 1042,
+   "parts": 22,
+   "materials": [
+    "Notebook cover",
+    "Page",
+    "Page edges",
+    "Page right",
+    "Spiral wire"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_cardboard.png",
+    "res://assets/textures/items_v2/v2_notebook_page.png",
+    "res://assets/textures/items_v2/v2_notebook_page2.png",
+    "res://assets/textures/items_v2/v2_page_edges.png"
+   ]
+  },
+  "note_torn": {
+   "name": "Torn Note",
+   "cat": "story",
+   "desc": "A scrap torn from a lined pad.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 60,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_torn",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_torn.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      0.0003,
+      0.0034,
+      -0.0003
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Hurried handwriting. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    10.4,
+    0.5,
+    8.4
+   ],
+   "tris": 284,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_torn.png"
+   ]
+  },
+  "note_crumpled": {
+   "name": "Crumpled Note",
+   "cat": "story",
+   "desc": "A page that was balled up and smoothed out again.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_crumpled",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_crumpled.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      -0.0002,
+      0.0053,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Creases run through the words. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    13.5,
+    0.6,
+    17.0
+   ],
+   "tris": 776,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_crumpled.png"
+   ]
+  },
+  "note_folded": {
+   "name": "Folded Note",
+   "cat": "story",
+   "desc": "A note folded in half, half open.",
+   "pose": {
+    "yaw": -15,
+    "pitch": 45,
+    "zoom": 1
+   },
+   "note": "Story prop. Writing is placeholder scribble: override 'Note'.",
+   "key": "note_folded",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/note_folded.glb",
+   "pins": [
+    {
+     "part": "Note",
+     "pos": [
+      0.02,
+      -0.0053,
+      0.0002
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Written in pencil. (Placeholder: override 'Note'.)"
+    }
+   ],
+   "size_cm": [
+    11.0,
+    1.9,
+    14.0
+   ],
+   "tris": 480,
+   "parts": 1,
+   "materials": [
+    "Note"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_note_folded.png"
+   ]
+  },
+  "photo": {
+   "name": "Photo",
+   "replaces": "photo",
+   "cat": "story",
+   "desc": "An instant photo, a little curled.",
+   "pose": {
+    "yaw": -10,
+    "pitch": 60,
+    "zoom": 1
+   },
+   "key": "photo",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/photo.glb",
+   "pins": [],
+   "size_cm": [
+    8.8,
+    0.5,
+    10.7
+   ],
+   "tris": 80,
+   "parts": 2,
+   "materials": [
+    "Print",
+    "Print back"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_photo.png"
+   ]
+  },
+  "rosary": {
+   "name": "Louis's Rosary",
+   "replaces": "rosary",
+   "cat": "story",
+   "desc": "Worn smooth. A paper tag: \"Rose's. For keeping.\"",
+   "pose": {
+    "yaw": -10,
+    "pitch": 58,
+    "zoom": 1
+   },
+   "key": "rosary",
+   "group": "story",
+   "glb": "res://assets/meshes/items_v2/rosary.glb",
+   "pins": [
+    {
+     "part": "Paper tag",
+     "pos": [
+      0.0237,
+      0.003,
+      0.0401
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A paper tag on the cross, in Louis's hand: \"Rose's. For keeping.\""
+    }
+   ],
+   "size_cm": [
+    10.2,
+    1.1,
+    11.7
+   ],
+   "tris": 2214,
+   "parts": 64,
+   "materials": [
+    "Bead",
+    "Chain",
+    "Our Father bead",
+    "Paper tag",
+    "String"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_rosary_tag.png"
+   ]
+  },
+  "rifle_22": {
+   "name": ".22 Rifle",
+   "cat": "weapon",
+   "desc": "A bolt-action .22. A farm gun, light and quiet.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 16,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1647,
+    0.0039,
+    -0.0106
+   ],
+   "key": "rifle_22",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/rifle_22.glb",
+   "pins": [
+    {
+     "part": "Bolt knob",
+     "pos": [
+      0.1426,
+      0.0399,
+      0.0304
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Work the bolt to chamber a round."
+    },
+    {
+     "part": "Magazine",
+     "pos": [
+      0.0866,
+      0.0199,
+      -0.0036
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A small box magazine."
+    }
+   ],
+   "size_cm": [
+    100.3,
+    13.4,
+    5.9
+   ],
+   "tris": 682,
+   "parts": 13,
+   "materials": [
+    "Blued steel",
+    "Bore",
+    "Butt plate",
+    "Stock"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_birch.png",
+    "res://assets/textures/items_v2/v2_blued_worn.png"
+   ]
+  },
+  "crowbar": {
+   "name": "Crowbar",
+   "cat": "weapon",
+   "desc": "A two-foot wrecking bar. The red paint is mostly gone.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 24,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.1883,
+    -0.0399,
+    0.0
+   ],
+   "key": "crowbar",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/crowbar.glb",
+   "pins": [
+    {
+     "part": "Claw",
+     "pos": [
+      -0.2617,
+      0.0401,
+      0.004
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A split claw for nails, curled into a hook."
+    },
+    {
+     "part": "Chisel end",
+     "pos": [
+      0.2883,
+      -0.0359,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The flat end is worn bright from prying."
+    }
+   ],
+   "size_cm": [
+    59.8,
+    9.6,
+    2.2
+   ],
+   "tris": 232,
+   "parts": 4,
+   "materials": [
+    "Painted steel",
+    "Slot"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_red_chipped.png"
+   ]
+  },
+  "hatchet": {
+   "name": "Hatchet",
+   "cat": "weapon",
+   "desc": "A camp hatchet from the woodpile.",
+   "pose": {
+    "yaw": -32,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.137,
+    0.0202,
+    0.0
+   ],
+   "key": "hatchet",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/hatchet.glb",
+   "pins": [
+    {
+     "part": "Edge",
+     "pos": [
+      -0.133,
+      -0.0498,
+      0.003
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Sharpened by hand. The edge is uneven."
+    },
+    {
+     "part": "Handle",
+     "pos": [
+      0.037,
+      0.0202,
+      0.009
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Smooth hickory, dark where it's been held."
+    }
+   ],
+   "size_cm": [
+    33.4,
+    10.8,
+    2.2
+   ],
+   "tris": 256,
+   "parts": 5,
+   "materials": [
+    "Edge",
+    "Forged steel",
+    "Handle"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_wood.png",
+    "res://assets/textures/items_v2/v2_forged.png",
+    "res://assets/textures/items_v2/v2_polished.png"
+   ]
+  },
+  "flare_gun": {
+   "name": "Flare Gun",
+   "cat": "weapon",
+   "desc": "An orange signal pistol and one red flare.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 20,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.0607,
+    -0.0245,
+    -0.0181
+   ],
+   "key": "flare_gun",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/flare_gun.glb",
+   "pins": [
+    {
+     "part": "Barrel",
+     "pos": [
+      -0.0463,
+      0.0455,
+      -0.0181
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "It breaks open at the hinge to load a flare."
+    },
+    {
+     "part": "Spare flare",
+     "pos": [
+      0.0437,
+      -0.0365,
+      0.0259
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "One 12-gauge flare. It will burn bright for a few seconds."
+    }
+   ],
+   "size_cm": [
+    19.6,
+    11.7,
+    6.6
+   ],
+   "tris": 596,
+   "parts": 12,
+   "materials": [
+    "Black plastic",
+    "Bore",
+    "Brass base",
+    "Flare shell",
+    "Orange plastic"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_black_plastic.png",
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_orange_plastic.png"
+   ]
+  },
+  "lead_pipe": {
+   "name": "Lead Pipe",
+   "cat": "weapon",
+   "desc": "A length of old plumbing pipe with a coupling on the end.",
+   "pose": {
+    "yaw": -28,
+    "pitch": 22,
+    "zoom": 1
+   },
+   "note": "New weapon. Not placed in the game yet; the name and lines are placeholders.",
+   "grip": [
+    0.129,
+    -0.0,
+    0.0
+   ],
+   "key": "lead_pipe",
+   "group": "weapons",
+   "glb": "res://assets/meshes/items_v2/lead_pipe.glb",
+   "pins": [
+    {
+     "part": "Coupling",
+     "pos": [
+      -0.191,
+      0.014,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The coupling makes the end heavy."
+    },
+    {
+     "part": "Threads",
+     "pos": [
+      0.199,
+      0.011,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Threaded at the other end, crusted with rust."
+    }
+   ],
+   "size_cm": [
+    41.4,
+    2.8,
+    2.8
+   ],
+   "tris": 352,
+   "parts": 6,
+   "materials": [
+    "Bore",
+    "Galvanised pipe"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_galvanised.png"
+   ]
+  },
+  "shells": {
+   "name": "12-Gauge Shells",
+   "cat": "item",
+   "desc": "Red plastic shotgun shells.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 40,
+    "zoom": 1
+   },
+   "note": "Ammo for the pump shotgun. Not placed in the game yet.",
+   "key": "shells",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/shells.glb",
+   "pins": [
+    {
+     "part": "Shell 1",
+     "pos": [
+      -0.0193,
+      0.011,
+      -0.0292
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "12-gauge buckshot."
+    }
+   ],
+   "size_cm": [
+    8.0,
+    2.2,
+    6.7
+   ],
+   "tris": 512,
+   "parts": 8,
+   "materials": [
+    "Brass base",
+    "Shell hull"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png"
+   ]
+  },
+  "rounds_22": {
+   "name": ".22 Rounds",
+   "cat": "item",
+   "desc": "A small box of .22 long rifle cartridges.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 32,
+    "zoom": 1
+   },
+   "note": "Ammo for the .22 rifle. Not placed in the game yet.",
+   "key": "rounds_22",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/rounds_22.glb",
+   "pins": [
+    {
+     "part": "Small box",
+     "pos": [
+      0.0045,
+      0.012,
+      -0.0104
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Fifty rounds when it was new."
+    }
+   ],
+   "size_cm": [
+    5.7,
+    2.2,
+    5.3
+   ],
+   "tris": 208,
+   "parts": 7,
+   "materials": [
+    "Brass case",
+    "Lead",
+    "Small box"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png",
+    "res://assets/textures/items_v2/v2_box22.png"
+   ]
+  },
+  "flares": {
+   "name": "Flares",
+   "cat": "item",
+   "desc": "12-gauge signal flares, for the flare gun.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "note": "Ammo for the flare gun. Not placed in the game yet.",
+   "key": "flares",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/flares.glb",
+   "pins": [
+    {
+     "part": "Flare 1",
+     "pos": [
+      -0.0045,
+      0.011,
+      -0.013
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "They burn bright red for a few seconds."
+    }
+   ],
+   "size_cm": [
+    9.1,
+    2.4,
+    5.0
+   ],
+   "tris": 240,
+   "parts": 4,
+   "materials": [
+    "Brass base",
+    "Flare shell"
+   ],
+   "textures": [
+    "res://assets/textures/items/b_brass.png"
+   ]
+  }
+ }
+}
