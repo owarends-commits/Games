@@ -57,7 +57,8 @@ const SIDE_SLOT := Vector2(0.132, 0.058)   # the two strap slots under the grid,
 var side_root: Node3D
 var side_press := -1              # the side slot a press started on
 var side_hold := -1
-var side_drag_px := Vector2.ZERO               # a side item lifted to move to the other side
+var side_drag_px := Vector2.ZERO
+var side_incoming: Dictionary = {}   # a long arm picked up while both straps were full               # a side item lifted to move to the other side
 var kit_grid: Array = ["", "", ""]   # what lies in each of the three input squares
 var kit_models: Node3D
 var kit_ghost: Node3D
@@ -538,6 +539,17 @@ func _side_hit(pos: Vector2) -> int:
 ## A press on a strap slot: select what is there, press again to lift it, then press the other strap to move it.
 func _side_click(k: int) -> void:
 	var it: Dictionary = inv.sides[k]
+	if not side_incoming.is_empty():
+		var old: Dictionary = inv.sides[k]
+		if not old.is_empty():
+			for e in inv.eq:
+				if inv.eq[e] == old["uid"]: inv.eq[e] = -1
+		inv.sides[k] = side_incoming
+		sel = side_incoming["uid"]
+		side_incoming = {}
+		_msg("Strapped the %s%s." % [inv.item_name(inv.sides[k]["id"]), (" and left the %s" % inv.item_name(old["id"])) if not old.is_empty() else ""])
+		inv.changed.emit()
+		return
 	if not carry.is_empty():
 		_msg("Only long things go on the straps: a long gun, a bat, a bar.")
 		return
@@ -702,8 +714,23 @@ func _render_detail() -> void:
 	_clear(detail)
 	for c in pedestal.get_children(): c.queue_free()
 	ped_model = null
+	if not carry.is_empty() or not side_incoming.is_empty():
+		var h: Dictionary = carry["it"] if not carry.is_empty() else side_incoming
+		ped_model = _model(h["id"], 0.1, 0.1, true)
+		pedestal.add_child(ped_model)
+		_lbl(detail, "HOLDING", 12, Color("#7d7464"))
+		_lbl(detail, inv.item_name(h["id"]) + ((" ×%d" % h["qty"]) if int(h.get("qty", 1)) > 1 else ""), 17, Color("#e9dcc2"))
+		if not side_incoming.is_empty():
+			_para(detail, "Both straps are full. Click a strap to swap, or leave it.", 12, Color("#e0a63a"), 220)
+		elif carry.get("new", false):
+			_para(detail, "No room. Make space, swap, or leave it.", 12, Color("#e0a63a"), 220)
+		var hr := HFlowContainer.new()
+		hr.custom_minimum_size = Vector2(220, 0)
+		detail.add_child(hr)
+		_btn(hr, "Leave it", _leave_held, not inv.D(h["id"]).get("noDrop", false))
+		return
 	var it := inv.by_uid(sel)
-	if it.is_empty() or not carry.is_empty():
+	if it.is_empty():
 		_lbl(detail, "INSPECT", 12, Color("#7d7464"))
 		_lbl(detail, "Nothing selected.", 13, Color("#b9ad98"))
 		return
@@ -1181,6 +1208,9 @@ func _key(ev: InputEventKey) -> void:
 			KEY_R: _rotate_carry(1)
 			KEY_ESCAPE: _cancel_carry()
 		return
+	if not side_incoming.is_empty() and k == KEY_ESCAPE:
+		_leave_held()
+		return
 	match k:
 		KEY_ESCAPE:
 			if pocket >= 0: _close_pocket()
@@ -1202,9 +1232,7 @@ func _debug_key(k: Key) -> void:
 		var i := int(k - KEY_1)
 		if i < bench.size():
 			var b: Array = bench[i]
-			var left := inv.add(b[0], int(b[1]))
-			if left > 0 and inv.is_side(b[0]): _msg("Both side straps are full. No room for the %s." % b[2])
-			else: _msg("Picked up: %s%s" % [b[2], (". No room for %d." % left) if left > 0 else (" (on a side strap)." if inv.is_side(b[0]) else ".")])
+			_pickup(b[0], int(b[1]))
 		return
 	match k:
 		KEY_K:
@@ -1220,10 +1248,9 @@ func _debug_key(k: Key) -> void:
 			inv.locked = 0; _msg("Bigger pack: the BAG row is open."); _refresh()
 		KEY_0:
 			var b0: Array = inv.cfg["bench"][9]
-			var l0 := inv.add(b0[0], int(b0[1]))
-			_msg("Picked up: %s%s" % [b0[2], ". No room for it." if l0 > 0 else "."])
+			_pickup(b0[0], int(b0[1]))
 		KEY_BACKSPACE:
-			side_hold = -1; _cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
+			side_hold = -1; side_incoming = {}; _cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
 
 func _press(pos: Vector2, dbl: bool) -> void:
 	if examining:
@@ -1390,6 +1417,48 @@ func _pick_up(it: Dictionary, grab: Vector2i) -> void:
 	_highlight_sel()
 	_msg("Holding: %s. Click to put it down · R turns it · Esc puts it back." % inv.item_name(it["id"]))
 
+## Picks something up: it goes where it fits (stacks, then free space, or a free strap for a long arm).
+## If it doesn't all fit, the pack opens on Supplies with what's left held, so the player can make room,
+## swap it for something already packed, or leave it.
+func _pickup(id: String, qty: int, extra: Dictionary = {}) -> void:
+	var left := inv.add(id, qty, extra)
+	if left <= 0:
+		_msg("Picked up: %s." % inv.item_name(id))
+		return
+	var it := {"uid": inv.next_uid, "id": id, "qty": left, "x": 0, "y": 0, "rot": 0}
+	for k in extra: it[k] = extra[k]
+	inv.next_uid += 1
+	_cancel_carry()
+	if pocket < 0: _open_pocket(0)
+	elif page != 0: _goto_page(0)
+	if inv.is_side(id):
+		it.erase("x"); it.erase("y"); it.erase("rot")
+		side_incoming = it
+		sel = -1
+		_build_sides(); _render_detail()
+		return
+	var node := _item_node(it)
+	grid_root.add_child(node)
+	carry = {"it": it, "from": {}, "node": node, "off": Vector2i.ZERO, "new": true}
+	node.position.z = 0.05
+	_render_detail(); _highlight_sel()
+	_move_carry(get_viewport().get_mouse_position())
+
+## Leaves the held item (or the long arm waiting for a strap) behind. With no world to put it in yet, it is gone.
+func _leave_held() -> void:
+	if not side_incoming.is_empty():
+		_msg("Left the %s." % inv.item_name(side_incoming["id"]))
+		side_incoming = {}
+	elif not carry.is_empty():
+		var it: Dictionary = carry["it"]
+		if inv.D(it["id"]).get("noDrop", false): return
+		for k in inv.eq:
+			if inv.eq[k] == it["uid"]: inv.eq[k] = -1
+		carry["node"].queue_free()
+		carry = {}
+		_msg("Left the %s." % inv.item_name(it["id"]))
+	inv.changed.emit()
+
 func _carry_origin(c: Vector2i) -> Vector2i:
 	var off: Vector2i = carry["off"]
 	var fp := inv.footprint(carry["it"]["id"], carry["it"]["rot"])
@@ -1453,14 +1522,21 @@ func _drop_carry(c: Vector2i) -> void:
 			var tn: Node3D = item_nodes.get(t["uid"])
 			if tn == null:
 				tn = _item_node(t); grid_root.add_child(tn)
-			carry = {"it": t, "from": {"x": t["x"], "y": t["y"], "rot": t["rot"]}, "node": tn, "off": Vector2i.ZERO}
+			carry = {"it": t, "from": {}, "node": tn, "off": Vector2i.ZERO, "new": true}
 			item_nodes.erase(t["uid"])
 			tn.rotation.z = -t["rot"] * PI * 0.5
 			_msg("Swapped. Holding: %s." % inv.item_name(t["id"]))
+			_render_detail()
 			_move_carry(get_viewport().get_mouse_position())
 
 func _cancel_carry() -> void:
 	if carry.is_empty(): return
+	if carry.get("new", false):
+		# it has no place in the pack to go back to: try for one, else leave it
+		var spot := inv.find_spot(carry["it"]["id"], carry["it"]["rot"])
+		if spot.is_empty():
+			_leave_held(); return
+		carry["from"] = spot
 	var it: Dictionary = carry["it"]
 	var f: Dictionary = carry["from"]
 	it["x"] = f["x"]; it["y"] = f["y"]; it["rot"] = f["rot"]
@@ -1628,6 +1704,17 @@ func _shots(dir: String) -> void:
 	_open_exam("revolver")
 	exam_q = Quaternion(Vector3.RIGHT, PI * 0.8) * exam_q
 	await snap.call("07_examine")
+	_close_exam()
+	inv.reset()
+	while inv.add("alcohol", 1) == 0: pass
+	_pickup("alcohol", 1)
+	await get_tree().create_timer(1.0).timeout
+	_move_carry(cam.unproject_position(grid_root.global_transform * Vector3(2.5 * CELL, -1.5 * CELL, 0)))
+	await snap.call("08_no_room_pocket")
+	_leave_held()
+	inv.add("pump_shotgun", 1); inv.add("baseball_bat", 1)
+	_pickup("rifle_22", 1)
+	await snap.call("09_no_room_straps")
 	get_tree().quit()
 
 # ================================================================== a check with real clicks (--selftest)
@@ -1742,4 +1829,32 @@ func _selftest() -> void:
 	ok.call("F flips the examined item", not exam_q.is_equal_approx(q0))
 	await _keypress(KEY_ESCAPE)
 	ok.call("Esc puts it back", not examining)
+	# no room: fill the pocket, then pick up more
+	inv.reset()
+	while inv.add("alcohol", 1) == 0: pass
+	var full_n := inv.count("alcohol")
+	_pickup("alcohol", 1)
+	await get_tree().create_timer(1.2).timeout
+	ok.call("a pickup with no room opens Supplies holding it", pocket == 0 and page == 0 and carry.get("new", false))
+	var first: Dictionary = inv.items.filter(func(i): return i["id"] == "alcohol")[0]
+	await _click(_cell_px(Vector2i(first["x"], first["y"])))
+	ok.call("dropping it onto a packed item swaps them", carry.get("new", false) and carry["it"]["uid"] == first["uid"] and inv.count("alcohol") == full_n)
+	await _keypress(KEY_ESCAPE)
+	ok.call("Esc leaves the swapped-out one behind (dropped to make room)", carry.is_empty() and inv.count("alcohol") == full_n)
+	_pickup("alcohol", 1)
+	await get_tree().create_timer(0.3).timeout
+	_leave_held()
+	ok.call("Leave it leaves the new item behind", carry.is_empty() and inv.count("alcohol") == full_n)
+	var gap: Dictionary = inv.items[3]
+	inv.remove(gap)
+	inv.changed.emit()
+	var bat_n := inv.count("batteries")
+	_pickup("batteries", 1)
+	ok.call("with a space big enough it just goes in", carry.is_empty() and inv.count("batteries") == bat_n + 1)
+	inv.add("pump_shotgun", 1); inv.add("baseball_bat", 1)
+	_pickup("rifle_22", 1)
+	await get_tree().create_timer(0.3).timeout
+	ok.call("a long arm with both straps full waits to be swapped", not side_incoming.is_empty())
+	await _click(_screen(page_panels[0], _side_pos(0)))
+	ok.call("clicking a strap swaps it in and leaves the old one", inv.sides[0].get("id", "") == "rifle_22" and side_incoming.is_empty() and inv.count("pump_shotgun") == 0)
 	get_tree().quit()

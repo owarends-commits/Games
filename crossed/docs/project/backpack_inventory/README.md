@@ -47,3 +47,14 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - There are two straps. When both hold something, you are full on long arms: the pickup is refused and the item stays where it was.
 - Strapped long arms hang muzzle / head down, at their real length (`length` in the item data, metres, taken from the models): the top end sits just above the bag (`HANG_TOP`) and the rest hangs past the bottom of the bag. A model whose heavy end points up can be turned over with `"strapFlip": true`.
 - The bag shrinks to keep the longest strapped item on screen (`FIT_HOME`, `FIT_SIDE`).
+
+## Picking things up: rules
+- A picked-up item goes into an open place: first onto stacks of the same item that have room, then into the first free space in the Supplies grid it fits (any turn). A long arm goes onto a free side strap.
+- If no place is open, or no free space is big enough, the pickup is not refused outright: the pack opens on Supplies with the new item held, and the player chooses:
+  - **Make space**: drop the held item onto a packed item to swap them (now holding that one), and keep shuffling until something fits.
+  - **Drop one to make room**: after a swap, press **Leave it** (or Esc) to leave the swapped-out item behind.
+  - **Leave the new item**: press **Leave it** (or Esc) while holding it.
+  - Long arms with both straps full: click a strap to strap the new one there and leave the old one, or **Leave it**.
+- Keys and puzzle items (`noDrop`) can't be left.
+- For now "left behind" means removed: there is no world to put it down in yet. When there is, leave it where the player stands.
+- In code: `_pickup(id, qty)` in `scripts/inventory/backpack_inventory.gd`; the test-bench keys 1–0 go through it.
