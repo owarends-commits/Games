@@ -33,7 +33,8 @@ var bag_home := Vector3(0, 0.22, 0)
 var bag_side := Vector3(-0.265, 0.19, 0)
 var bag_home_s := 1.0             # the bag's scale shut / beside the book; both shrink to fit a long arm on a strap
 var bag_side_s := 0.72
-const BOOT_BOTTOM := -0.45        # where a strapped item's end rests, in the bag's own frame (its body runs 0 to -0.44)
+const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
+const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
 const FIT_HOME := 0.62            # metres of screen height the bag and its long arms may fill when shut
 const FIT_SIDE := 0.6             # and beside the open book
 
@@ -486,8 +487,9 @@ func _build_sides() -> void:
 			var L := _length(it["id"])
 			var w := _model(it["id"], L / 1.25, L)
 			w.set_meta("carried", true)
-			w.position = Vector3(0, BOOT_BOTTOM + 0.2 + L * 0.5, 0.01)   # its end in the boot (the mount sits 0.2 down)
-			if inv.D(it["id"]).get("strapFlip", false): w.rotation.z = PI   # long guns go butt-down in the boot
+			# hung muzzle / head down: the top end just above the bag, the rest down past the boot (the mount sits 0.2 down)
+			w.position = Vector3(0, HANG_TOP + 0.2 - L * 0.5, 0.01)
+			if inv.D(it["id"]).get("strapFlip", false): w.rotation.z = PI   # models whose heavy end is up turn over
 			mnt.add_child(w)
 	_fit_bag()
 
@@ -498,14 +500,17 @@ func _length(id: String) -> float:
 ## Shrinks and re-centres the bag so it and the tallest long arm on its straps stay on screen.
 func _fit_bag() -> void:
 	var hi := 0.045                                    # the carry handle
+	var lo := BOOT_BOTTOM
 	for it in inv.sides:
-		if not it.is_empty(): hi = maxf(hi, BOOT_BOTTOM + _length(it["id"]))
-	var span := hi - BOOT_BOTTOM
-	var mid := (hi + BOOT_BOTTOM) * 0.5
+		if not it.is_empty():
+			hi = maxf(hi, HANG_TOP)
+			lo = minf(lo, HANG_TOP - _length(it["id"]))
+	var span := hi - lo
+	var mid := (hi + lo) * 0.5
 	bag_home_s = minf(1.0, FIT_HOME / span)
 	bag_side_s = minf(0.72, FIT_SIDE / span)
 	bag_home = Vector3(0, -mid * bag_home_s, 0)
-	bag_side = Vector3(-0.265, 0.03 - mid * bag_side_s, 0)
+	bag_side = Vector3(-0.265, 0.0 - mid * bag_side_s, 0)
 	if not bag: return
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var to_s := bag_home_s if pocket < 0 else bag_side_s

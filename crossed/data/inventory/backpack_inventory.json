@@ -302,8 +302,7 @@
    "equip": "weapon",
    "desc": "A 12-gauge pump. Worn walnut and blued steel.",
    "side": true,
-   "length": 1.028,
-   "strapFlip": true
+   "length": 1.028
   },
   "flare_gun": {
    "name": "Flare Gun",
@@ -338,8 +337,7 @@
    "model": "res://assets/meshes/items_v2/rifle_22.glb",
    "equip": "weapon",
    "desc": "A bolt-action .22. A farm gun, light and quiet.",
-   "length": 1.003,
-   "strapFlip": true
+   "length": 1.003
   }
  },
  "start": [

@@ -41,3 +41,9 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Crafting Kit: three input squares in a row, an arrow, and the output square.
 - A click on a pocket plays its opening at a hand's pace (`HAND_TIME`: 1.6 s lid, 1.0 s zip, 0.8 s snap), then the pocket opens. Dragging still works by hand.
 - New shots: `04b_side_straps.png`, `04c_bag_with_long_weapons.png`, `04d_bag_side_view.png`.
+
+## Long arms: rules
+- Picking up any long arm (an item marked `"side": true`: pump shotgun, .22 rifle, baseball bat, crowbar) puts it on a free side strap. Long arms never go in the Supplies grid.
+- There are two straps. When both hold something, you are full on long arms: the pickup is refused and the item stays where it was.
+- Strapped long arms hang muzzle / head down, at their real length (`length` in the item data, metres, taken from the models): the top end sits just above the bag (`HANG_TOP`) and the rest hangs past the bottom of the bag. A model whose heavy end points up can be turned over with `"strapFlip": true`.
+- The bag shrinks to keep the longest strapped item on screen (`FIT_HOME`, `FIT_SIDE`).
