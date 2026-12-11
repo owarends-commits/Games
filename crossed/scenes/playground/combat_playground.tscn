@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/playground/pg_main.gd" id="1_pg"]
+
+[node name="CombatPlayground" type="Node3D"]
+script = ExtResource("1_pg")
+editor_description = "The Combat Playground, in Godot. Everything is built at run time from data/playground/ and assets/playground/ (see scripts/playground/pg_main.gd)."
