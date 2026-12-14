@@ -275,7 +275,7 @@ def main():
     # --------------------------------------------------------------------------- variation blend shapes
     # each low body vertex is moved onto the deformed sculpt's surface; clothing follows the body beneath it
     from scipy.spatial import cKDTree as _KD
-    base = SC.build_body()
+    base = [dict(p) for p in SC.build_body()]      # a copy: the variant builders reuse the shared PRIMS list
     body = lows['body']
     bv = np.empty(len(body.data.vertices) * 3); body.data.vertices.foreach_get('co', bv); bv = bv.reshape(-1, 3)
     d0 = SC.sdf(bv, base)
