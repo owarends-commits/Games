@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pillbox_art
 from propkit import (Mat, extrude, lathe, sweep, box, card, merge, mirror_z, arc, centre, write_glb, render_preview, rot)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -995,6 +996,43 @@ def roses_ring(T):
                         ("Chain", (0.044, 0.0035, 0.012), (0, 1, 0), "examine", "The chain Louis wore it on. One link is snapped open.")]}
 
 
+# ------------------------------------------------------------------ the Beat-em'-ups strength tablets: an old tuck-end carton with retro cartoon art
+def beatemups_textures(T):
+    for k, im in pillbox_art.faces().items():
+        T["bu_" + k] = _save("bu_" + k, np.asarray(im, float))
+    return T
+
+def beatemups(T):
+    W, H, D = 0.064, 0.094, 0.024
+    face = lambda nm, key: Mat(nm, "#ffffff", T[key], "matte")
+    inner = Mat("Inside", "#3a2a1c", None, "matte")
+    caps = Mat("Tablet red", "#c8321e", None, "glossy"); capw = Mat("Tablet white", "#f2eee4", None, "glossy")
+    P = []
+    puff = lambda amp: (lambda x, y: amp * math.cos(math.pi * x / W) * math.cos(math.pi * y / H))
+    def crush(cx, cy, amp, rad):                      # a knocked-in corner
+        return lambda x, y: -amp * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / rad ** 2)
+    front_b = lambda x, y: puff(0.0009)(x, y) + crush(-W / 2, -H / 2, 0.0016, 0.012)(x, y)
+    P.append(box("Inside", W - 0.0016, H - 0.0016, D - 0.0016, inner, 0.0, 0.05))
+    P.append(card("Front", W, H, face("Front", "bu_front"), 8, 10, bend=front_b).at((0, 0, D / 2)))
+    P.append(card("Back", W, H, face("Back", "bu_back"), 8, 10, bend=puff(0.0007)).at((0, 0, 0), (0, 180, 0)).at((0, 0, -D / 2)))
+    P.append(card("Side L", D, H, face("Side L", "bu_side_l"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, -90, 0)).at((-W / 2, 0, 0)))
+    P.append(card("Side R", D, H, face("Side R", "bu_side_r"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, 90, 0)).at((W / 2, 0, 0)))
+    P.append(card("Bottom", W, D, face("Bottom", "bu_bottom"), 4, 2).at((0, 0, 0), (90, 0, 0)).at((0, -H / 2, 0)))
+    # the tuck flap, pushed up a little at the front edge, with two tablets poking out of the gap
+    top = card("Top", W, D, face("Top", "bu_top"), 4, 2).at((0, 0, 0), (-90, 0, 0)).at((0, 0, D / 2)).at((0, 0, 0), (-9, 0, 0)).at((0, H / 2, -D / 2))
+    P.append(top)
+    for k, (x, ang, lift) in enumerate([(-0.012, 18, 0.0), (0.010, -24, 0.003)]):
+        r, L = 0.0030, 0.0080
+        a = lathe("Tablet %d red" % (k + 1), [(0.0, -L), (r * .8, -L + .001), (r, -L + .003), (r, 0.0), (0, 0.0)], 6, caps, 'y')
+        b = lathe("Tablet %d white" % (k + 1), [(0.0, 0.0), (r, 0.0), (r, L - .003), (r * .8, L - .001), (0.0, L)], 6, capw, 'y')
+        for q in (a, b): P.append(q.at((0, 0, 0), (0, 0, ang)).at((x, H / 2 + 0.0040 + lift, D / 2 - 0.0070)))
+    return P, {"name": "Beat-em'-ups", "cat": "item", "stores_in": "medicine",
+               "desc": "A small, old-fashioned box of strength tablets. The box promises a lot.",
+               "pose": {"yaw": -22, "pitch": 12, "zoom": 1},
+               "pins": [("Front", (0.0, -0.030, D / 2 + 0.001), (0, 0, 1), "examine", "\"TURNS NOODLE ARMS INTO WRECKING BALLS!\""),
+                        ("Back", (0.0, -0.038, -D / 2 - 0.001), (0, 0, -1), "examine", "\"WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS.\"")]}
+
+
 GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
          "tire_iron": (0.15, 0, 0), "lead_pipe": (0.13, 0, 0), "crowbar": (0.22, 0, 0), "baseball_bat": (0.33, 0, 0),
          "pump_shotgun": (0.13, -0.03, 0), "rifle_22": (0.07, -0.02, 0), "flare_gun": (0.047, -0.028, 0)}
@@ -1005,7 +1043,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
                          ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys),
                          ("shells", shells), ("rounds_22", rounds_22), ("flares", flares),
-                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage)],
+                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage), ("beatemups", beatemups)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
                     ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)]}
@@ -1013,7 +1051,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures()))))
+    T = beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures())))))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

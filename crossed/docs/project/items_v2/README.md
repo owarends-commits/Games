@@ -178,6 +178,7 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `dish_rag` | Dish Rag | (new) | 772 | 13 | 23.2 x 3.5 x 10.5 | not placed yet |
 | `alcohol` | Rubbing Alcohol | (new) | 550 | 4 | 6.3 x 18.1 x 6.4 | not placed yet |
 | `bandage` | Bandage | (new) | 892 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
+| `beatemups` | Beat-em'-ups | (new) | 636 | 11 | 6.5 x 10.8 x 2.6 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -327,6 +328,17 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Textures:** `assets/textures/items_v2/v2_cloth.png`
 - **Examine (Roll):** Rolled tight and knotted. It smells of rubbing alcohol.
 - **Examine (Loose end):** The loose end is still damp.
+
+### Beat-em'-ups (`beatemups`)
+
+![](beatemups.png)
+
+- **Model:** `assets/meshes/items_v2/beatemups.glb`
+- **Description:** A small, old-fashioned box of strength tablets. The box promises a lot.
+- **Materials:** Back, Bottom, Front, Inside, Side L, Side R, Tablet red, Tablet white, Top
+- **Textures:** `assets/textures/items_v2/v2_bu_back.png`, `assets/textures/items_v2/v2_bu_bottom.png`, `assets/textures/items_v2/v2_bu_front.png`, `assets/textures/items_v2/v2_bu_side_l.png`, `assets/textures/items_v2/v2_bu_side_r.png`, `assets/textures/items_v2/v2_bu_top.png`
+- **Examine (Front):** "TURNS NOODLE ARMS INTO WRECKING BALLS!"
+- **Examine (Back):** "WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS."
 
 ## Story items
 

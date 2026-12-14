@@ -2015,6 +2015,78 @@
     "Gold"
    ],
    "textures": []
+  },
+  "beatemups": {
+   "name": "Beat-em'-ups",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "A small, old-fashioned box of strength tablets. The box promises a lot.",
+   "pose": {
+    "yaw": -22,
+    "pitch": 12,
+    "zoom": 1
+   },
+   "key": "beatemups",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/beatemups.glb",
+   "pins": [
+    {
+     "part": "Front",
+     "pos": [
+      0.0,
+      -0.0372,
+      0.0129
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "\"TURNS NOODLE ARMS INTO WRECKING BALLS!\""
+    },
+    {
+     "part": "Back",
+     "pos": [
+      0.0,
+      -0.0452,
+      -0.0131
+     ],
+     "nrm": [
+      0,
+      0,
+      -1
+     ],
+     "kind": "examine",
+     "text": "\"WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS.\""
+    }
+   ],
+   "size_cm": [
+    6.5,
+    10.8,
+    2.6
+   ],
+   "tris": 636,
+   "parts": 11,
+   "materials": [
+    "Back",
+    "Bottom",
+    "Front",
+    "Inside",
+    "Side L",
+    "Side R",
+    "Tablet red",
+    "Tablet white",
+    "Top"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_bu_back.png",
+    "res://assets/textures/items_v2/v2_bu_bottom.png",
+    "res://assets/textures/items_v2/v2_bu_front.png",
+    "res://assets/textures/items_v2/v2_bu_side_l.png",
+    "res://assets/textures/items_v2/v2_bu_side_r.png",
+    "res://assets/textures/items_v2/v2_bu_top.png"
+   ]
   }
  }
 }

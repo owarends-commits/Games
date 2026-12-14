@@ -22,6 +22,7 @@ class FakeDirector:
 		"dish_rag": ["Dish Rag", "A dish rag from the kitchen.", "item_rag"],
 		"alcohol": ["Rubbing Alcohol", "Half a bottle. Stings like hell.", "item_alcohol"],
 		"bandage": ["Bandage", "A rag soaked in rubbing alcohol.", "item_bandage"],
+		"beatemups": ["Beat-em'-ups", "A small, old-fashioned box of strength tablets. The box promises a lot.", "item_medicine"],
 	}
 	const TREASURE_DB := {"roses_ring": 1800}
 	var KEY_DB := {
@@ -33,7 +34,7 @@ class FakeDirector:
 		"journal": {"title": "Norah's journal: Oct 14", "image": "docs/doc_journal"},
 		"photo_lake": {"title": "Photo: the lake", "image": "docs/photo_lake"},
 	}
-	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1, "dish_rag": 1, "alcohol": 1, "bandage": 1}
+	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1, "dish_rag": 1, "alcohol": 1, "bandage": 1, "beatemups": 1}
 	var keys_found: Array[String] = ["house_keys", "lockbox_code", "truck_keys"]
 	var files_found: Array[String] = ["journal", "photo_lake"]
 	var loaded := 3
@@ -93,7 +94,7 @@ func _run() -> void:
 	s._switch(1)
 	await _shot("valuables")
 	s._switch(1)
-	for k in ["dish_rag", "alcohol", "bandage"]:
+	for k in ["dish_rag", "alcohol", "bandage", "beatemups"]:
 		var r: Array = s.rows()
 		for i in r.size():
 			if r[i][0] == k: s.cursor = i
