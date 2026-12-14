@@ -176,10 +176,10 @@ def build_body():
                 f = j / 8
                 phi = math.pi - (math.pi - end) * f                       # pi = spine, 0 = sternum
                 z = zs - drop * f + slant * f
-                x, y = torso_xy(phi, z, 0.008)
+                x, y = torso_xy(phi, z, 0.006)
                 pts.append((s * x, y, z))
-                rads.append(0.0085 - 0.002 * f)
-            chain(pts, rads, bone, 0.010, tag='bone')
+                rads.append(0.0085 - 0.0015 * f)
+            chain(pts, rads, bone, 0.016, tag='bone')
     # sternum, splitting in two at the bottom
     yf = torso_xy(0.0, 2.0, 0.010)[1]
     cone((0, yf, 2.100), (0, yf - 0.002, 1.920), 0.013, 0.011, 'chest', 0.012, tag='bone')

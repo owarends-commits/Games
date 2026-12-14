@@ -60,6 +60,7 @@ else:
         if keys and ob.type == 'MESH' and ob.name not in keys:
             bpy.data.objects.remove(ob); continue
         if ob.type == 'MESH' and ob.data.shape_keys:
+            ob.data.shape_keys.animation_data_clear()
             for kb in ob.data.shape_keys.key_blocks:
                 if kb.name in shp: kb.value = float(shp[kb.name])
 

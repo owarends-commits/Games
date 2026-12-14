@@ -24,7 +24,7 @@ NPZ = os.path.join(HERE, 'across_sculpt.npz')
 
 # game mesh budgets (triangles) and texture sizes
 PIECES = {   # key in the npz: (object name, triangles, texture size, has normal map)
-    'body': ('across_body', 12000, 2048),
+    'body': ('across_body', 14000, 2048),
     'trousers': ('clothes_trousers', 3000, 1024),
     'shirt': ('clothes_shirt', 3000, 1024),
     'ring': ('extra_ring', 160, 256),
@@ -370,7 +370,7 @@ def main():
     bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, 'across.glb'), export_format='GLB', use_selection=True,
                               export_yup=True, export_skins=True, export_animations=True,
                               export_animation_mode='ACTIONS', export_image_format='AUTO', export_apply=False,
-                              export_morph=True, export_morph_normal=True)
+                              export_morph=True, export_morph_normal=True, export_morph_animation=False)
     print('done in %.0fs' % (time.time() - t0))
 
 if __name__ == '__main__':
