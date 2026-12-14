@@ -1028,7 +1028,7 @@ def beatemups(T):
         for q in (a, b): P.append(q.at((0, 0, 0), (0, 0, ang)).at((x, H / 2 + 0.0040 + lift, D / 2 - 0.0070)))
     return P, {"name": "Beat-em'-ups", "cat": "item", "stores_in": "medicine",
                "desc": "A small, old-fashioned box of strength tablets. The box promises a lot.",
-               "note": "The face on the front is a stock photograph, shrunk to a 40 x 47 texture (tools/art_src/beatemups_face.png). Confirm its licence covers this use.",
+               "note": "The face on the front, back and right side is a stock photograph, cropped to a 56 x 53 texture (tools/art_src/beatemups_head.png) and put on a low-poly figure (tools/pillbox_figure.py). Confirm the stock licence covers this use.",
                "pose": {"yaw": -22, "pitch": 12, "zoom": 1},
                "pins": [("Front", (0.0, -0.030, D / 2 + 0.001), (0, 0, 1), "examine", "\"TURNS NOODLE ARMS INTO WRECKING BALLS!\""),
                         ("Back", (0.0, -0.038, -D / 2 - 0.001), (0, 0, -1), "examine", "\"WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS.\"")]}

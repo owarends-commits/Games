@@ -311,10 +311,10 @@ def centre(parts):
     return c, hi - lo
 
 # ------------------------------------------------------------------ preview
-def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 26), title=None):
+def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 26), title=None, ext=None):
     W, H = size
     R = rot(pitch, 0, 0) @ rot(0, yaw, 0)
-    allv = np.vstack([p.V for p in parts]); ext = np.abs(allv).max() * 2.1
+    allv = np.vstack([p.V for p in parts]); ext = ext or np.abs(allv).max() * 2.1
     img = np.zeros((H, W, 3)); img[:] = bg; zb = np.full((H, W), np.inf)
     L = np.array([-0.4, 0.75, 0.55]); L /= np.linalg.norm(L)
     sc = min(W, H) / ext
