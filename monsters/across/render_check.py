@@ -60,11 +60,15 @@ else:
         if keys and ob.type == 'MESH' and ob.name not in keys:
             bpy.data.objects.remove(ob); continue
         if ob.type == 'MESH' and ob.data.shape_keys:
-            ob.data.shape_keys.animation_data_clear()
-            if shp:      # Blender's glTF import skips shape keys under its armature modifier; the rest pose needs none
-                for m in [m for m in ob.modifiers if m.type == 'ARMATURE']: ob.modifiers.remove(m)
-            for kb in ob.data.shape_keys.key_blocks:
-                if kb.name in shp: kb.value = float(shp[kb.name])
+            # bake the chosen blend shapes into the vertices (a changed key value is not re-evaluated here)
+            kbs = ob.data.shape_keys.key_blocks
+            basis = np.array([v.co[:] for v in kbs[0].data])
+            co = basis.copy()
+            for kb in kbs[1:]:
+                if kb.name in shp:
+                    co += (np.array([v.co[:] for v in kb.data]) - basis) * float(shp[kb.name])
+            ob.shape_key_clear()
+            ob.data.vertices.foreach_set('co', co.astype(np.float32).ravel()); ob.data.update()
 
 def light(name, kind, loc, energy, size=1.0, color=(1, 1, 1)):
     ld = bpy.data.lights.new(name, kind); ld.energy = energy; ld.color = color

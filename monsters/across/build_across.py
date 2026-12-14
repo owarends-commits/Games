@@ -166,11 +166,16 @@ def main():
             used = np.unique(f[keep]); remap = -np.ones(len(v), int); remap[used] = np.arange(len(used))
             lo = mesh_obj(name, v[used], remap[f[keep]])
             print('  %s: outer wall %d of %d faces' % (key, keep.sum(), len(f)))
+        elif key == 'body':
+            # the game mesh comes from the sculpt's forms without the fine skin noise (veins, pores, ridges),
+            # which the decimator otherwise turns into flaps; that detail lives in the baked maps instead
+            bvl, bfl = SC.mesh_from([dict(p) for p in SC.build_body()], vox=0.003)
+            lo = mesh_obj(name, bvl, bfl)
         else:
             lo = mesh_obj(name, v, f)
         select_only(lo)
         dec = lo.modifiers.new('decimate', 'DECIMATE')
-        dec.ratio = min(1.0, tris / len(f))
+        dec.ratio = min(1.0, tris / len(lo.data.polygons))
         dec.use_symmetry = False          # v0.3 is asymmetric: a forced symmetric collapse tears thin features into flaps
         dec.symmetry_axis = 'X'
         bpy.ops.object.modifier_apply(modifier=dec.name)
@@ -217,8 +222,7 @@ def main():
         scene.cycles.samples = 32
         ao = bake('AO', 'Non-Color')[..., 0]
         rb.use_selected_to_active = True
-        if ao.mean() < 0.2:
-            print('  warning: AO bake empty, using none'); ao = np.ones_like(ao)
+        ao = np.ones_like(ao)   # the AO bake is unreliable here (empty, or half-dark on open cloth): shading comes from the normal map
         # pixels the bake rays missed come back black: fill them from the nearest good pixel
         from scipy.ndimage import distance_transform_edt
         miss = colour.sum(-1) < 0.02
