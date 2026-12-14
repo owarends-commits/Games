@@ -172,3 +172,12 @@ Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 to
 - **Poses:** a pose is a table of joint angles (`POSES`): `old_hunch`, `old_brace`, `old_pill`, `big_stand`, `big_flex`, `big_stop`, `big_throw`. One 'photograph' of each (a software render on a flat key colour, cut out) is in `docs/project/items_v2/beatemups_man/`, with a turnaround of the head.
 - **Box art:** `tools/pillbox_art.py` pastes those renders, dithered, onto the six faces of the box (256 x 376 front and back), with the car from `tools/pillbox_figure.py`. The box model is built by `tools/build_items_v2.py`. Older versions of the art are in `docs/project/items_v2/archive/`.
 - **Face photo:** a 56 x 53 crop of a stock photograph, `tools/art_src/beatemups_head.png`. Confirm its licence covers this use.
+
+## Quetiapine, Uncle Eli's Feel-Goods, and the second man
+
+- **Items** (all in `tools/build_items_v2.py`, group essentials; files in `assets/meshes/items_v2/`):
+  - `quetiapine`: a realistic amber pharmacy bottle with a ribbed white cap and a plain professional label. `quetiapine_tab`: two small flat round yellow tablets, one stamped 261. Meant to heal the player (amount not defined).
+  - `uncle_elis`: Uncle Eli's Feel-Goods, a stout olive-glass bottle with a cartoon back-alley label; `uncle_elis_capsule`: three small white capsules. Meant to dampen incoming damage and impair vision (amounts not defined). Each item's `effect` field in `data/items/items_v2.json` says so; none of this is wired into the game yet.
+  - All four are marked `stores_in: medicine`, like the Beat-em'-ups items.
+- **Labels:** `tools/pillbottle_art.py` draws them, wrapped once round the bottle (the middle of the picture is the front). The quetiapine label is placeholder text only (no real pharmacy, patient or prescriber). Uncle Eli's has the man with his arms crossed on the front, and on the back a sad face, a big yellow arrow and a smiley face, before and after, all from the same head.
+- **Second man:** `tools/pitchman_model.py` now builds a second character, Uncle Eli, from `tools/art_src/eli_head.png` (a 53 x 50 crop of a stock photograph, cropped so none of the stock site's text is in it; confirm the licence). Same head builder, a different build (average, khaki shirt, dark trousers), a pose `eli_crossed`, and expressions (`express`: the same face painted sad, with tears, or happy, with a grin). `python3 tools/pitchman_model.py` also writes `assets/characters/uncle_eli.glb`.

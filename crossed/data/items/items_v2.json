@@ -2145,6 +2145,193 @@
    "textures": [
     "res://assets/textures/items_v2/v2_pill_bolt.png"
    ]
+  },
+  "quetiapine": {
+   "name": "Quetiapine",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "A pharmacy bottle of quetiapine tablets. Prescription only.",
+   "note": "Heals the player (how much is not defined yet). The label text is placeholder: no real pharmacy, patient or prescriber.",
+   "effect": "heal",
+   "pose": {
+    "yaw": 0,
+    "pitch": 10,
+    "zoom": 1
+   },
+   "key": "quetiapine",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/quetiapine.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.005,
+      0.0191
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "QUETIAPINE 100 mg TABLETS. TAKE AS DIRECTED BY YOUR DOCTOR."
+    }
+   ],
+   "size_cm": [
+    4.1,
+    9.0,
+    4.0
+   ],
+   "tris": 578,
+   "parts": 3,
+   "materials": [
+    "Cap",
+    "Glass",
+    "Label"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_quet_label.png"
+   ]
+  },
+  "quetiapine_tab": {
+   "name": "Quetiapine Tablets",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "Small, flat, round yellow tablets, stamped 261.",
+   "note": "Heals the player (how much is not defined yet). Much smaller than the Beat-em'-up pill.",
+   "effect": "heal",
+   "pose": {
+    "yaw": 0,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "key": "quetiapine_tab",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/quetiapine_tab.glb",
+   "pins": [
+    {
+     "part": "Tablet A",
+     "pos": [
+      -0.006,
+      0.0017,
+      0.0032
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Stamped 261."
+    }
+   ],
+   "size_cm": [
+    2.1,
+    0.3,
+    1.5
+   ],
+   "tris": 320,
+   "parts": 2,
+   "materials": [
+    "Tablet",
+    "Tablet back"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_quet_tab.png"
+   ]
+  },
+  "uncle_elis": {
+   "name": "Uncle Eli's Feel-Goods",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "A bottle from Uncle Eli. A back-alley treatment for those unlucky enough to need it.",
+   "note": "Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet). The man on the label is a stock photograph on a 3D head (tools/pitchman_model.py); confirm its licence.",
+   "effect": "dampen incoming damage; impair vision",
+   "pose": {
+    "yaw": 0,
+    "pitch": 10,
+    "zoom": 1
+   },
+   "key": "uncle_elis",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/uncle_elis.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.009,
+      0.0261
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "\"UNCLE ELI'S FEEL-GOODS. BACK-ALLEY RELIEF.\" A man with his arms crossed, staring right at you."
+    },
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.009,
+      -0.0261
+     ],
+     "nrm": [
+      0,
+      0,
+      -1
+     ],
+     "kind": "examine",
+     "text": "On the back: a sad face, a big yellow arrow, a smiley face. Before and after."
+    }
+   ],
+   "size_cm": [
+    5.4,
+    9.8,
+    5.2
+   ],
+   "tris": 578,
+   "parts": 3,
+   "materials": [
+    "Cap",
+    "Glass",
+    "Label"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_elis_label.png"
+   ]
+  },
+  "uncle_elis_capsule": {
+   "name": "Uncle Eli's Capsules",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "Small white capsules, no markings.",
+   "note": "Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet).",
+   "effect": "dampen incoming damage; impair vision",
+   "pose": {
+    "yaw": -10,
+    "pitch": 55,
+    "zoom": 1
+   },
+   "key": "uncle_elis_capsule",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/uncle_elis_capsule.glb",
+   "pins": [],
+   "size_cm": [
+    2.8,
+    0.7,
+    2.4
+   ],
+   "tris": 432,
+   "parts": 6,
+   "materials": [
+    "Capsule",
+    "Capsule cap"
+   ],
+   "textures": []
   }
  }
 }

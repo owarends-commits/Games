@@ -180,6 +180,10 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `bandage` | Bandage | (new) | 892 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
 | `beatemups` | Beat-em'-ups | (new) | 444 | 7 | 6.5 x 9.8 x 2.6 | not placed yet |
 | `beatemups_pill` | Beat-em'-up Pill | (new) | 420 | 2 | 2.3 x 5.8 x 2.2 | not placed yet |
+| `quetiapine` | Quetiapine | (new) | 578 | 3 | 4.1 x 9 x 4 | not placed yet |
+| `quetiapine_tab` | Quetiapine Tablets | (new) | 320 | 2 | 2.1 x 0.3 x 1.5 | not placed yet |
+| `uncle_elis` | Uncle Eli's Feel-Goods | (new) | 578 | 3 | 5.4 x 9.8 x 5.2 | not placed yet |
+| `uncle_elis_capsule` | Uncle Eli's Capsules | (new) | 432 | 6 | 2.8 x 0.7 x 2.4 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -352,6 +356,49 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Textures:** `assets/textures/items_v2/v2_pill_bolt.png`
 - **Examine (Pill body):** A big yellow lightning bolt on the side. Subtle.
 - **Examine (Pill cap):** The two halves meet at a ridge in the middle.
+
+### Quetiapine (`quetiapine`)
+
+![](quetiapine.png)
+
+- **Model:** `assets/meshes/items_v2/quetiapine.glb`
+- **Description:** A pharmacy bottle of quetiapine tablets. Prescription only.
+- **Materials:** Cap, Glass, Label
+- **Textures:** `assets/textures/items_v2/v2_quet_label.png`
+- **Examine (Label):** QUETIAPINE 100 mg TABLETS. TAKE AS DIRECTED BY YOUR DOCTOR.
+- **Note:** Heals the player (how much is not defined yet). The label text is placeholder: no real pharmacy, patient or prescriber.
+
+### Quetiapine Tablets (`quetiapine_tab`)
+
+![](quetiapine_tab.png)
+
+- **Model:** `assets/meshes/items_v2/quetiapine_tab.glb`
+- **Description:** Small, flat, round yellow tablets, stamped 261.
+- **Materials:** Tablet, Tablet back
+- **Textures:** `assets/textures/items_v2/v2_quet_tab.png`
+- **Examine (Tablet A):** Stamped 261.
+- **Note:** Heals the player (how much is not defined yet). Much smaller than the Beat-em'-up pill.
+
+### Uncle Eli's Feel-Goods (`uncle_elis`)
+
+![](uncle_elis.png)
+
+- **Model:** `assets/meshes/items_v2/uncle_elis.glb`
+- **Description:** A bottle from Uncle Eli. A back-alley treatment for those unlucky enough to need it.
+- **Materials:** Cap, Glass, Label
+- **Textures:** `assets/textures/items_v2/v2_elis_label.png`
+- **Examine (Label):** "UNCLE ELI'S FEEL-GOODS. BACK-ALLEY RELIEF." A man with his arms crossed, staring right at you.
+- **Examine (Label):** On the back: a sad face, a big yellow arrow, a smiley face. Before and after.
+- **Note:** Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet). The man on the label is a stock photograph on a 3D head (tools/pitchman_model.py); confirm its licence.
+
+### Uncle Eli's Capsules (`uncle_elis_capsule`)
+
+![](uncle_elis_capsule.png)
+
+- **Model:** `assets/meshes/items_v2/uncle_elis_capsule.glb`
+- **Description:** Small white capsules, no markings.
+- **Materials:** Capsule, Capsule cap
+- **Note:** Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet).
 
 ## Story items
 

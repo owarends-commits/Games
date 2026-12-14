@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bxb0cu3qe4dg2"
+path="res://.godot/imported/uncle_eli_Skin.png-b4c85c54ee6c065a963d563123e2eaed.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "b0542a8ee6bc8f0d67b59bea107528d6"
+}
+
+[deps]
+
+source_file="res://assets/characters/uncle_eli_Skin.png"
+dest_files=["res://.godot/imported/uncle_eli_Skin.png-b4c85c54ee6c065a963d563123e2eaed.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

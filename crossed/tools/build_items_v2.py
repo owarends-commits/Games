@@ -20,6 +20,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pillbox_art
+import pillbottle_art
 from propkit import (Mat, extrude, lathe, sweep, box, card, merge, mirror_z, arc, centre, write_glb, render_preview, rot)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1085,6 +1086,94 @@ def pill_pill(T):
                                   ("Pill cap", (0.0, 0.0, 0.0), (0, 0, 1), "examine", "The two halves meet at a ridge in the middle.")]}
 
 
+# ------------------------------------------------------------------ the quetiapine bottle and tablets, Uncle Eli's bottle and capsules
+def bottle_textures(T):
+    T["quet_label"] = _save("quet_label", np.asarray(pillbottle_art.quet_label(), float))
+    T["elis_label"] = _save("elis_label", np.asarray(pillbottle_art.elis_label(), float))
+    T["quet_tab"] = _save("quet_tab", np.asarray(pillbottle_art.tablet_tex(), float))
+    return T
+
+def _rx_bottle(T, label_key, R, H, label_h, glass_hex, cap_hex, cap_r, cap_h, label_rot=90, label_y0=0.008):
+    """A pharmacy-style bottle standing on its base: glass body, a shoulder, a ribbed cap, and a label wrapped once round the body."""
+    glass = Mat("Glass", glass_hex, None, "glass"); capm = Mat("Cap", cap_hex, None, "matte")
+    label = Mat("Label", "#ffffff", T[label_key], "matte")
+    rn = R * 0.62
+    P = [lathe("Bottle", [(0.0, 0.0), (R * 0.92, 0.0), (R, 0.003), (R, H - 0.014), (R * 0.84, H - 0.008), (rn, H - 0.002), (rn, H + 0.006)], 14, glass, 'y')]
+    ribs = [(0.0, 0.0), (cap_r, 0.0)] + [(cap_r + (0.0007 if k % 2 else 0.0), 0.002 + k * (cap_h - 0.006) / 9) for k in range(10)] + [(cap_r - 0.0012, cap_h), (0.0, cap_h)]
+    P.append(lathe("Cap", ribs, 14, capm, 'y').at((0, H + 0.002, 0)))
+    lab = lathe("Label", [(R + 0.0004, 0), (R + 0.0004, label_h)], 16, label, 'y', cap=False, uvs=1.0)
+    wrap01(lab, R + 0.0004, label_h)
+    P.append(lab.at((0, label_y0, 0), (0, label_rot, 0)))
+    return P
+
+def quetiapine(T):
+    R, H = 0.0185, 0.068
+    P = _rx_bottle(T, "quet_label", R, H, 0.044, "#d8701c", "#f1f1ec", 0.0196, 0.020)
+    return P, {"name": "Quetiapine", "cat": "item", "stores_in": "medicine",
+               "desc": "A pharmacy bottle of quetiapine tablets. Prescription only.",
+               "note": "Heals the player (how much is not defined yet). The label text is placeholder: no real pharmacy, patient or prescriber.",
+               "effect": "heal",
+               "pose": {"yaw": 0, "pitch": 10, "zoom": 1},
+               "pins": [("Label", (0.0, 0.040, R + 0.0006), (0, 0, 1), "examine", "QUETIAPINE 100 mg TABLETS. TAKE AS DIRECTED BY YOUR DOCTOR.")]}
+
+def _tablet(name, mat, R, t, up=True):
+    bev = t * 0.38
+    pts = [(0.0, 0.0), (R - bev, 0.0), (R, bev), (R, t - bev), (R - bev, t), (0.0, t)]
+    p = lathe(name, pts, 16, mat, 'y', uvs=1.0)
+    n = len(pts)
+    for idx in range(len(p.V)):
+        x, y, z = p.V[idx]
+        if (idx < 17 * n and idx % n >= n - 2) or (idx >= 17 * n and y > t * 0.9):     # the top face: the stamp, planar
+            p.UV[idx] = (0.5 + x / (2 * R), 0.5 + z / (2 * R))
+        else:
+            p.UV[idx] = (0.03, 0.03)                                                # the edge and the underside: plain
+    return p
+
+def quetiapine_tab(T):
+    R, t = 0.0045, 0.0034
+    mat = Mat("Tablet", "#ffffff", T["quet_tab"], "matte"); plain = Mat("Tablet back", "#eed67c", None, "matte")
+    a = _tablet("Tablet A", mat, R, t).at((-0.0058, 0, 0.0030), (0, 25, 0))
+    b = _tablet("Tablet B", plain, R, t).at((0, 0, 0), (180, 0, 0)).at((0.0062, t, -0.0034), (0, -12, 0))
+    return [a, b], {"name": "Quetiapine Tablets", "cat": "item", "stores_in": "medicine",
+                    "desc": "Small, flat, round yellow tablets, stamped 261.",
+                    "note": "Heals the player (how much is not defined yet). Much smaller than the Beat-em'-up pill.",
+                    "effect": "heal",
+                    "pose": {"yaw": 0, "pitch": 55, "zoom": 1},
+                    "pins": [("Tablet A", (-0.0058, t, 0.0030), (0, 1, 0), "examine", "Stamped 261.")]}
+
+def uncle_elis(T):
+    R, H = 0.0255, 0.074
+    P = _rx_bottle(T, "elis_label", R, H, 0.058, "#4a5a2a", "#8a2a22", 0.0262, 0.022, label_y0=0.007)
+    return P, {"name": "Uncle Eli's Feel-Goods", "cat": "item", "stores_in": "medicine",
+               "desc": "A bottle from Uncle Eli. A back-alley treatment for those unlucky enough to need it.",
+               "note": "Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet). The man on the label is a stock photograph on a 3D head (tools/pitchman_model.py); confirm its licence.",
+               "effect": "dampen incoming damage; impair vision",
+               "pose": {"yaw": 0, "pitch": 10, "zoom": 1},
+               "pins": [("Label", (0.0, 0.040, R + 0.0006), (0, 0, 1), "examine", "\"UNCLE ELI'S FEEL-GOODS. BACK-ALLEY RELIEF.\" A man with his arms crossed, staring right at you."),
+                        ("Label", (0.0, 0.040, -R - 0.0006), (0, 0, -1), "examine", "On the back: a sad face, a big yellow arrow, a smiley face. Before and after.")]}
+
+def _capsule(name, L, r, mat_a, mat_b, split=0.5):
+    n = 8
+    ys = L * split
+    a_pts = [(0.0, 0.0)] + [(r * math.sin(math.radians(a)), r - r * math.cos(math.radians(a))) for a in (30, 60, 90)] + [(r, ys)]
+    b_pts = [(r * 1.03, ys - 0.0006), (r * 1.03, L - r)] + [(r * 1.03 * math.sin(math.radians(a)), L - r + r * 1.03 * math.cos(math.radians(a)) - 0.0) for a in (60, 30)] + [(0.0, L + r * 0.03)]
+    return [lathe(name + " a", a_pts, n, mat_a, 'y'), lathe(name + " b", b_pts, n, mat_b, 'y')]
+
+def uncle_elis_capsule(T):
+    L, r = 0.0150, 0.0034
+    wa = Mat("Capsule", "#f4f2ea", None, "glossy"); wb = Mat("Capsule cap", "#fbfaf4", None, "glossy")
+    P = []
+    for k, (x, z, ry, rz, y) in enumerate([(-0.010, 0.002, 20, 90, r), (0.004, -0.004, -35, 90, r), (0.0, 0.0072, 70, 90, r)]):
+        for q in _capsule("Capsule %d" % (k + 1), L, r, wa, wb):
+            P.append(q.at((0, -L / 2, 0)).at((0, 0, 0), (0, ry, rz)).at((x, y, z)))
+    return P, {"name": "Uncle Eli's Capsules", "cat": "item", "stores_in": "medicine",
+               "desc": "Small white capsules, no markings.",
+               "note": "Dampens incoming damage and impairs the player's vision (amounts and duration not defined yet).",
+               "effect": "dampen incoming damage; impair vision",
+               "pose": {"yaw": -10, "pitch": 55, "zoom": 1},
+               "pins": []}
+
+
 GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
          "tire_iron": (0.15, 0, 0), "lead_pipe": (0.13, 0, 0), "crowbar": (0.22, 0, 0), "baseball_bat": (0.33, 0, 0),
          "pump_shotgun": (0.13, -0.03, 0), "rifle_22": (0.07, -0.02, 0), "flare_gun": (0.047, -0.028, 0)}
@@ -1095,7 +1184,8 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
                          ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys),
                          ("shells", shells), ("rounds_22", rounds_22), ("flares", flares),
-                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage), ("beatemups", beatemups), ("beatemups_pill", pill_pill)],
+                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage), ("beatemups", beatemups), ("beatemups_pill", pill_pill),
+                         ("quetiapine", quetiapine), ("quetiapine_tab", quetiapine_tab), ("uncle_elis", uncle_elis), ("uncle_elis_capsule", uncle_elis_capsule)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
                     ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)]}
@@ -1103,7 +1193,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = pill_texture(beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures()))))))
+    T = bottle_textures(pill_texture(beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures())))))))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:

@@ -22,6 +22,10 @@ class FakeDirector:
 		"dish_rag": ["Dish Rag", "A dish rag from the kitchen.", "item_rag"],
 		"alcohol": ["Rubbing Alcohol", "Half a bottle. Stings like hell.", "item_alcohol"],
 		"bandage": ["Bandage", "A rag soaked in rubbing alcohol.", "item_bandage"],
+		"quetiapine": ["Quetiapine", "A pharmacy bottle of quetiapine tablets. Prescription only.", "item_medicine"],
+		"quetiapine_tab": ["Quetiapine Tablets", "Small, flat, round yellow tablets, stamped 261.", "item_medicine"],
+		"uncle_elis": ["Uncle Eli's Feel-Goods", "A bottle from Uncle Eli. A back-alley treatment for those unlucky enough to need it.", "item_medicine"],
+		"uncle_elis_capsule": ["Uncle Eli's Capsules", "Small white capsules, no markings.", "item_medicine"],
 		"beatemups_pill": ["Beat-em'-up Pill", "One huge red capsule with a lightning bolt on it. It looks like it came from a gas station.", "item_medicine"],
 		"beatemups": ["Beat-em'-ups", "A small, old-fashioned box of strength tablets. The box promises a lot.", "item_medicine"],
 	}
@@ -35,7 +39,7 @@ class FakeDirector:
 		"journal": {"title": "Norah's journal: Oct 14", "image": "docs/doc_journal"},
 		"photo_lake": {"title": "Photo: the lake", "image": "docs/photo_lake"},
 	}
-	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1, "dish_rag": 1, "alcohol": 1, "bandage": 1, "beatemups": 1, "beatemups_pill": 1}
+	var inv := {"revolver": 1, "ammo": 7, "flashlight": 1, "batteries": 1, "battery_half": 1, "medicine": 2, "rosary": 1, "roses_ring": 1, "dish_rag": 1, "alcohol": 1, "bandage": 1, "beatemups": 1, "beatemups_pill": 1, "quetiapine": 1, "quetiapine_tab": 1, "uncle_elis": 1, "uncle_elis_capsule": 1}
 	var keys_found: Array[String] = ["house_keys", "lockbox_code", "truck_keys"]
 	var files_found: Array[String] = ["journal", "photo_lake"]
 	var loaded := 3
@@ -95,7 +99,7 @@ func _run() -> void:
 	s._switch(1)
 	await _shot("valuables")
 	s._switch(1)
-	for k in ["dish_rag", "alcohol", "bandage", "beatemups", "beatemups_pill"]:
+	for k in ["dish_rag", "alcohol", "bandage", "beatemups", "beatemups_pill", "quetiapine", "quetiapine_tab", "uncle_elis", "uncle_elis_capsule"]:
 		var r: Array = s.rows()
 		for i in r.size():
 			if r[i][0] == k: s.cursor = i
