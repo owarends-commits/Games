@@ -58,13 +58,6 @@ def bubble(d, box, lines, tail, size=9, fill=WHITE):
         d.text(((x0 + x1) / 2, y), t, font=fit(d, t, x1 - x0 - 6, size), fill=INK, anchor="mm"); y += lh
 
 # ------------------------------------------------------------------ the props
-def pill(d, cx, cy, r=7, ang=30):
-    a = math.radians(ang); dx, dy = math.cos(a) * r, math.sin(a) * r
-    d.ellipse([cx - dx - r * .5, cy - dy - r * .5, cx - dx + r * .5, cy - dy + r * .5], fill=RED, outline=INK)
-    d.ellipse([cx + dx - r * .5, cy + dy - r * .5, cx + dx + r * .5, cy + dy + r * .5], fill=WHITE, outline=INK)
-    d.line([cx - dx, cy - dy, cx + dx, cy + dy], fill=INK, width=int(r))
-    d.line([cx - dx, cy - dy, cx + dx, cy + dy], fill=(236, 60, 44), width=max(1, int(r) - 2))
-
 # ------------------------------------------------------------------ the faces
 # ------------------------------------------------------------------ the man: a low-poly model rendered small and dithered
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
@@ -80,52 +73,124 @@ def ps1_look(im, box, levels=6, grain=9, seed=7):
     a[y0:y1, x0:x1] = q
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
-def man(kind, size):
-    """The model, rendered, posterised with an ordered dither and grain: an RGBA sprite."""
-    im = pillbox_figure.figure_image(kind, size)
-    lit = Image.fromarray(np.clip(np.asarray(im.convert("RGB"), float) * 1.16 + 6, 0, 255).astype(np.uint8))
-    rgb = ps1_look(lit, (0, 0, size[0], size[1]), 12, 6)
-    rgb.putalpha(im.getchannel("A")); return rgb
+def dith(sp, levels=12, grain=6):
+    """A rendered sprite, brightened a little, posterised with an ordered dither and grain; its cut-out kept."""
+    lit = Image.fromarray(np.clip(np.asarray(sp.convert("RGB"), float) * 1.16 + 6, 0, 255).astype(np.uint8))
+    rgb = ps1_look(lit, (0, 0, sp.width, sp.height), levels, grain)
+    rgb.putalpha(sp.getchannel("A")); return rgb
+
+def put(im, sp, x, y):
+    im.paste(sp.convert("RGB"), (int(x), int(y)), sp.getchannel("A"))
+
+def man(kind, pose, ppm, yaw=-12, pitch=3, hs=1.45):
+    return dith(pillbox_figure.man_sprite(kind, pose, ppm, yaw, pitch, hs))
+
+def car(ppm, yaw=-20, pitch=8, roll=0.0):
+    return dith(pillbox_figure.car_sprite(ppm, yaw, pitch, roll))
+
+def arrow(d, x0, x1, y, h=13):
+    """A fat red arrow, white-edged, pointing right."""
+    d.polygon([(x0, y - h // 3), (x1 - h, y - h // 3), (x1 - h, y - h // 2 - 3), (x1, y), (x1 - h, y + h // 2 + 3), (x1 - h, y + h // 3), (x0, y + h // 3)], fill=RED, outline=WHITE)
+    d.polygon([(x0 + 1, y - h // 3 + 1), (x1 - h, y - h // 3 + 1), (x1 - h, y - 1), (x0 + 1, y - 1)], fill=(232, 70, 50))
+
+def tag(d, cx, y, text, fill=INK, fg=YEL, size=7):
+    f = font(size); w = d.textlength(text, font=f) + 6
+    d.rectangle([cx - w / 2, y, cx + w / 2, y + size + 3], fill=fill, outline=WHITE)
+    d.text((cx, y + (size + 3) / 2 + 1), text, font=f, fill=fg, anchor="mm")
 
 def front():
     im = Image.new("RGB", (128, 188), YEL); d = ImageDraw.Draw(im)
     halftone(im, (240, 150, 40), 6, 1.5, 50)
-    for k in range(18):                                              # a sunburst behind him
+    for k in range(18):                                              # a sunburst behind them
         a0 = math.pi * 2 * k / 18; a1 = a0 + math.pi / 18
         d.polygon([(64, 112), (64 + 120 * math.cos(a0), 112 + 120 * math.sin(a0)), (64 + 120 * math.cos(a1), 112 + 120 * math.sin(a1))], fill=(252, 226, 90) if k % 2 else (244, 186, 40))
-    fig = man("flex", (128, 112))
-    im.paste(fig.convert("RGB"), (0, 50), fig.getchannel("A"))
+    after = man("big", "stand", 74, -8, 3, 1.6); before = man("old", "hunch", 74, -34, 3, 1.6)
+    ax, ay = 126 - after.width, 62
+    foot = ay + after.height                                          # the same ground line for both: they're the same man
+    put(im, after, ax, ay); put(im, before, 3, foot - before.height)
     d = ImageDraw.Draw(im)
+    arrow(d, 3 + before.width + 2, ax - 1, 118)
     d.rectangle([0, 0, 127, 49], fill=RED); d.rectangle([3, 3, 124, 46], outline=YEL, width=1)
     text_out(d, (64, 17), "BEAT-EM'-UPS", fit(d, "BEAT-EM'-UPS", 112, 20), YEL, INK, 1)
     d.rectangle([8, 31, 119, 43], fill=WHITE, outline=INK)
     d.text((64, 37), "STRENGTH TABLETS", font=fit(d, "STRENGTH TABLETS", 106, 9), fill=INK, anchor="mm")
-    starburst(d, 20, 74, 17, 11, 9, (255, 250, 120), INK, 0.2)
-    d.text((20, 69), "NEW!", font=font(8), fill=RED, anchor="mm"); d.text((20, 79), "2x POW", font=font(7), fill=INK, anchor="mm")
-    bubble(d, (86, 54, 125, 80), ["ONE PILL,", "ONE POW!"], (92, 98), 7)
+    tag(d, 3 + before.width // 2, foot - before.height - 12, "BEFORE")
+    tag(d, ax + after.width // 2, 54, "AFTER!", RED, WHITE)
     d.rectangle([0, 160, 127, 187], fill=DRED); d.line([0, 160, 127, 160], fill=YEL)
     d.text((64, 169), "TURNS NOODLE ARMS INTO", font=fit(d, "TURNS NOODLE ARMS INTO", 118, 8), fill=YEL, anchor="mm")
     text_out(d, (64, 180), "WRECKING BALLS!", fit(d, "WRECKING BALLS!", 112, 12), WHITE, INK, 1)
     return im
 
+# ------------------------------------------------------------------ the back: a four-panel comic, same man, same low-poly look
+PW, PH = 58, 70
+SKY = (176, 208, 232); ROAD = (66, 66, 74)
+
+def _panel(bg=SKY, road=True):
+    pn = Image.new("RGB", (PW, PH), bg); d = ImageDraw.Draw(pn)
+    if road:
+        d.rectangle([0, 55, PW, PH], fill=ROAD)
+        for x in range(2, PW, 12): d.rectangle([x, 62, x + 6, 63], fill=(220, 210, 120))
+    return pn
+
+def _speed(d, x0, x1, ys):
+    for y in ys: d.line([x0, y, x1, y], fill=INK)
+
+def panel1():
+    pn = _panel(); d = ImageDraw.Draw(pn)
+    put(pn, car(21, -20, 8), 2, 31)                                   # the car, nose toward him
+    put(pn, man("old", "scared", 40, -30), 36, 18)
+    pn_d = ImageDraw.Draw(pn)
+    _speed(pn_d, 0, 12, (40, 46, 52))
+    starburst(pn_d, 14, 17, 12, 7, 8, (255, 250, 120), INK, 0.2); pn_d.text((14, 17), "HONK!", font=font(6), fill=RED, anchor="mm")
+    bubble(pn_d, (22, 2, 57, 17), ["OH, COME ON."], (46, 24), 6)
+    return pn
+
+def panel2():
+    pn = _panel((246, 232, 190), False); d = ImageDraw.Draw(pn)
+    for k in range(10):                                               # a little sunburst for the moment of truth
+        a0 = math.pi * 2 * k / 10; a1 = a0 + math.pi / 10
+        d.polygon([(30, 38), (30 + 60 * math.cos(a0), 38 + 60 * math.sin(a0)), (30 + 60 * math.cos(a1), 38 + 60 * math.sin(a1))], fill=(252, 220, 120))
+    put(pn, man("old", "pill", 44, -28), 12, 14)
+    d = ImageDraw.Draw(pn)
+    starburst(d, 47, 15, 11, 7, 8, (255, 250, 120), INK, 0.1); d.text((47, 15), "GULP!", font=font(6), fill=RED, anchor="mm")
+    d.rectangle([0, 59, PW, PH], fill=INK); d.text((PW // 2, 64), "ONE TABLET. THAT'S IT.", font=fit(d, "ONE TABLET. THAT'S IT.", PW - 4, 6), fill=YEL, anchor="mm")
+    return pn
+
+def panel3():
+    pn = _panel(); d = ImageDraw.Draw(pn)
+    put(pn, car(17, 160, 8), 36, 36)                                  # the car, nose crumpled against his hand
+    put(pn, man("big", "stop", 38, -6), 1, 14)
+    d = ImageDraw.Draw(pn)
+    starburst(d, 42, 26, 13, 8, 9, (255, 250, 120), INK, 0.2); d.text((42, 26), "CRUNCH", font=font(6), fill=RED, anchor="mm")
+    for k, (px, py, r) in enumerate([(52, 56, 5), (47, 51, 4), (56, 49, 3)]): d.ellipse([px - r, py - r, px + r, py + r], fill=(210, 210, 214), outline=INK)
+    bubble(d, (12, 3, 48, 15), ["NOT TODAY."], (20, 24), 6)
+    return pn
+
+def panel4():
+    pn = Image.new("RGB", (PW, PH), (20, 26, 70)); d = ImageDraw.Draw(pn)
+    for y in range(PH):                                               # space at the top, the atmosphere below
+        t = y / PH; d.line([0, y, PW, y], fill=(int(20 + 120 * t * t), int(26 + 150 * t * t), int(70 + 150 * t)))
+    r = np.random.default_rng(3)
+    for _ in range(12): d.point((int(r.integers(0, PW)), int(r.integers(0, 28))), fill=(255, 255, 220))
+    d.arc([-30, 58, 90, 120], 190, 350, fill=(120, 180, 230))
+    put(pn, car(10, 160, 8, 40), 38, 4)
+    for k in range(3): d.line([40 + k * 3, 17 + k * 3, 30 - k * 2, 38 + k * 3], fill=(255, 255, 255))
+    put(pn, man("big", "throw", 27, -10), 4, 22)
+    d = ImageDraw.Draw(pn)
+    bubble(d, (22, 31, 56, 46), ["HA HA HA", "HA HA!"], (16, 50), 6)
+    d.text((46, 6), "WHEEE", font=font(6), fill=(255, 255, 255), anchor="mm")
+    return pn
+
 def back():
     im = Image.new("RGB", (128, 188), (244, 226, 150)); d = ImageDraw.Draw(im)
     halftone(im, (232, 196, 90), 6, 1.2)
-    d.rectangle([0, 0, 127, 24], fill=RED)
-    text_out(d, (64, 12), "HOW IT WORKS!", fit(d, "HOW IT WORKS!", 110, 14), YEL, INK, 1)
-    panels = [(28, "1. YOU", "SIGH."), (72, "2. GULP", "GULP!"), (116, "3. THE REST", "POW!")]
-    for k, (y, cap, say) in enumerate(panels):
-        d.rectangle([8, y - 2, 119, y + 39], fill=(255, 250, 226), outline=INK, width=1)
-        d.rectangle([8, y - 2, 40, y + 7], fill=INK); d.text((24, y + 2), cap, font=fit(d, cap, 30, 7), fill=YEL, anchor="mm")
-        if k == 0:
-            w = man("weak", (34, 38)); im.paste(w.convert("RGB"), (16, y + 1), w.getchannel("A")); bubble(d, (66, y + 6, 112, y + 22), [say], (52, y + 22), 8)
-        elif k == 1:
-            pill(d, 60, y + 24, 12, 25); starburst(d, 96, y + 22, 13, 8, 8, (255, 250, 120), INK, 0.1)
-            d.text((96, y + 22), say, font=font(8), fill=RED, anchor="mm")
-        else:
-            f = man("flex", (62, 38)); im.paste(f.convert("RGB"), (14, y + 1), f.getchannel("A"))
-            starburst(d, 92, y + 20, 15, 9, 8, (255, 250, 120), INK, 0.3)
-            d.text((92, y + 20), say, font=font(9), fill=RED, anchor="mm")
+    d.rectangle([0, 0, 127, 17], fill=RED)
+    text_out(d, (64, 9), "HOW IT WORKS!", fit(d, "HOW IT WORKS!", 108, 12), YEL, INK, 1)
+    for n, (fn, (x, y)) in enumerate([(panel1, (4, 21)), (panel2, (66, 21)), (panel3, (4, 94)), (panel4, (66, 94))]):
+        im.paste(fn(), (x, y)); d = ImageDraw.Draw(im)
+        d.rectangle([x - 1, y - 1, x + PW, y + PH], outline=INK, width=1)
+        d.rectangle([x, y, x + 8, y + 8], fill=INK); d.text((x + 4, y + 4), str(n + 1), font=font(7), fill=YEL, anchor="mm")
+    d.text((64, 169), "NOT COVERED BY INSURANCE.", font=fit(d, "NOT COVERED BY INSURANCE.", 120, 8), fill=RED, anchor="mm")
     d.text((64, 178), "WARNING: MAY CAUSE EXTREME", font=fit(d, "WARNING: MAY CAUSE EXTREME", 120, 7), fill=DRED, anchor="mm")
     d.text((64, 185), "HANDSHAKES. NOT FOR ROBOTS.", font=fit(d, "HANDSHAKES. NOT FOR ROBOTS.", 120, 7), fill=DRED, anchor="mm")
     return im
@@ -144,7 +209,7 @@ def side_right():
     im = Image.new("RGB", (48, 188), YEL); d = ImageDraw.Draw(im)
     halftone(im, (240, 150, 40), 6, 1.4)
     starburst(d, 24, 34, 21, 13, 9, RED, INK, 0.1); d.text((24, 34), "POW!", font=font(12), fill=YEL, anchor="mm")
-    f = man("flex", (46, 44)); im.paste(f.convert("RGB"), (1, 92), f.getchannel("A"))
+    m = man("big", "flex", 44, -10); put(im, m, 24 - m.width // 2, 140 - m.height)
     d.rectangle([4, 150, 43, 184], fill=WHITE, outline=INK)
     d.text((24, 158), "50", font=font(13), fill=RED, anchor="mm"); d.text((24, 171), "TABLETS", font=fit(d, "TABLETS", 36, 8), fill=INK, anchor="mm")
     return im
@@ -187,7 +252,7 @@ def age(im, seed, crease=None, stain=None, scuff=1.0):
 
 def faces():
     return {
-        "front": age(front(), 1, ("h", 150), (140, 114, 8)),
+        "front": age(front(), 1, ("h", 150), (66, 118, 7)),
         "back": age(back(), 2, ("v", 90)),
         "side_l": age(side_left(), 3, ("h", 120)),
         "side_r": age(side_right(), 4),
