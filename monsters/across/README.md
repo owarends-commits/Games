@@ -1,4 +1,4 @@
-# ACROSS: v0.2 (sculpted)
+# ACROSS: v0.3 (sculpted)
 
 The most common monster: a pale, stretched, 2.55 m human. The face stays relaxed and blank,
 the movement is slow, steady and calculated. Design brief and concept sheet: see the
@@ -18,6 +18,36 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 | `hitboxes.json` | Hitbox capsules (bone, zone, damage, ends, radius). |
 | `godot/across_hitboxes.gd` | Builds the hitboxes on a Godot instance from `hitboxes.json`. |
 | `godot/across_variant.gd` | Clothes, extras, skin undertone and height, set by hand or randomised. |
+
+## v0.3 changes
+
+- Torso: wide, shallow and boxy (squared from the front, thin from the side), set lower and closer to the pelvis.
+- Hips: wider hip bones and a fleshy, squared lower torso, so there is no thin stalk between ribs and pelvis.
+- Ribs: each tilts at its own uneven angle, and they stop well short of the front.
+- Arms: about 7% shorter (upper arm and forearm). Hands unchanged. Skeleton and hitboxes follow.
+- Small permanent deformities: a slight sideways S in the spine, the right shoulder blade higher, a healed
+  kink in the left collarbone, a knot beside the spine, uneven hip crests, a bowed right ulna, a bony lump
+  below the left knee.
+- Face unchanged.
+
+## Blend shapes (variation)
+
+On the body and both clothing pieces, each 0 to 1. `across_variant.gd` sets them, and `randomize_look(seed)`
+gives each ACROSS a torso width and two to four deformations.
+
+| Blend shape | What it does |
+| --- | --- |
+| `torso_wide` / `torso_narrow` | torso about 14% wider or narrower |
+| `deform_sunken_flank` | a deep hollow in the left side of the cage |
+| `deform_rib_shift` | a block of right ribs pushed out and down, out of line |
+| `deform_chest_mound` | something pressing up under the upper chest |
+| `deform_hip_bulge` | the right hip swollen |
+| `deform_back_plate` | the left shoulder blade forced out |
+| `deform_belly_twist` | the waist pulled to one side |
+| `deform_spine_curve` | the spine bent hard to one side |
+| `deform_shoulder_hitch` | the left shoulder hitched up |
+| `deform_knee_knob` | a knob on the inside of the right knee |
+| `deform_elbow_spur` | a bone spur at the back of the left elbow |
 
 ## Skeleton
 
