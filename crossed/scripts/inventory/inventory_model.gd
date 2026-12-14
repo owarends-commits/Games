@@ -46,7 +46,41 @@ func reset() -> void:
 	changed.emit()
 
 # ------------------------------------------------------------------ item data
-func D(id: String) -> Dictionary: return cfg["items"].get(id, {})
+func D(id: String) -> Dictionary: return cfg["items"].get(id, cfg.get("pills", {}).get(id, {}))
+
+# ------------------------------------------------------------------ the pill bottle
+## Loose pills never take grid space: they go into the pill bottle, up to cfg.bottleCap in all.
+func is_pill(id: String) -> bool: return cfg.get("pills", {}).has(id)
+
+func bottle() -> Dictionary:
+	for it in items:
+		if it["id"] == "medicine": return it
+	return {}
+
+func pill_total() -> int:
+	var b := bottle()
+	var n := 0
+	for k in b.get("pills", {}): n += int(b["pills"][k])
+	return n
+
+## Puts pills in the bottle; returns how many would not go in (no bottle, or it is full).
+func add_pills(id: String, qty: int) -> int:
+	var b := bottle()
+	if b.is_empty(): return qty
+	if not b.has("pills"): b["pills"] = {}
+	var n := mini(qty, int(cfg.get("bottleCap", 12)) - pill_total())
+	if n <= 0: return qty
+	b["pills"][id] = int(b["pills"].get(id, 0)) + n
+	changed.emit()
+	return qty - n
+
+func take_pill(id: String) -> bool:
+	var b := bottle()
+	if int(b.get("pills", {}).get(id, 0)) <= 0: return false
+	b["pills"][id] -= 1
+	if b["pills"][id] <= 0: b["pills"].erase(id)
+	changed.emit()
+	return true
 func cap(id: String) -> int: return int(D(id).get("cap", 1))
 func item_name(id: String) -> String: return D(id).get("name", id)
 func is_side(id: String) -> bool: return bool(D(id).get("side", false))
@@ -134,6 +168,7 @@ func find_spot(id: String, prefer_rot := 0) -> Dictionary:
 
 ## Adds qty of id: tops up stacks first, then new stacks in free space. Returns how many didn't fit.
 func add(id: String, qty: int, extra: Dictionary = {}) -> int:
+	if is_pill(id): return add_pills(id, qty)
 	if is_side(id):
 		# too long for the pocket: strapped to a free side of the bag, one each
 		var left_s := qty
@@ -159,7 +194,7 @@ func add(id: String, qty: int, extra: Dictionary = {}) -> int:
 		if spot.is_empty(): break
 		var n := mini(left, cap(id))
 		var it := {"uid": next_uid, "id": id, "qty": n, "x": spot["x"], "y": spot["y"], "rot": spot["rot"]}
-		for k in extra: it[k] = extra[k]
+		for k in extra: it[k] = extra[k].duplicate(true) if extra[k] is Dictionary else extra[k]
 		next_uid += 1
 		items.append(it)
 		left -= n
@@ -167,6 +202,7 @@ func add(id: String, qty: int, extra: Dictionary = {}) -> int:
 	return left
 
 func count(id: String) -> int:
+	if is_pill(id): return int(bottle().get("pills", {}).get(id, 0))
 	var n := 0
 	for it in all_items():
 		if it["id"] == id: n += it["qty"]

@@ -120,3 +120,17 @@ These timings come from a software renderer with no GPU, so the absolute numbers
 - A clicked pouch shows its page partway through opening: at `REVEAL_AT` (half way) on first open, and at once when switching, so the flip and the flaps run together.
 - Grabbing a flap while it is animating takes over from the animation.
 - New shot `06b_switching_pouches.png`: the front flap rolling shut as the zipper starts to open and the Crafting Kit page appears.
+
+## Pass 7 (pill bottle, bandages removed)
+- New pills, copied with their models from branch `claude/affectionate-noether-9qvngq`
+  (`assets/meshes/items_v2/quetiapine_tab.glb`, `uncle_elis_capsule.glb`, `beatemups_pill.glb`, their textures,
+  and their entries in `data/items/items_v2.json`): Quetiapine Tablets, Uncle Eli's Capsules, Beat-em'-up Pill.
+- Bandages are gone: the item, its recipe (rag + alcohol), its test-bench entry and its tests.
+- "Pills" is now the Pill Bottle. A picked-up pill goes into the bottle (cap `bottleCap` 12, placeholder), never the grid.
+- Use on the bottle: it rises out of its cell (`T_RISE` 0.35 s), the cap clicks open (`T_CAP` 0.6 s), the mouth turns
+  to the camera and fills most of the screen (`T_FACE` 0.55 s). Exit or Esc plays it backwards. All in `scripts/inventory/pill_view.gd`.
+- Inside, the pills lie in a loose pile, different each time. A pill longer than the bottle is wide (the Beat-em'-up
+  capsule, 5.8 cm) is drawn smaller (`MAX_PILL` 2.4 cm) and lying down.
+- Hover shows the name and one short line. Click takes the pill:
+  Quetiapine heals one step (refused at full health), Uncle Eli's sets a `dampened` flag (no game effect yet),
+  Beat-em'-up has no effect defined. All effect values are placeholders in `data/inventory/backpack_inventory.json` → `pills`.

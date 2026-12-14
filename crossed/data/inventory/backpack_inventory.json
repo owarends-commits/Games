@@ -124,16 +124,15 @@
    "desc": "From Louis's coat pocket. Half a charge, maybe."
   },
   "medicine": {
-   "name": "Pills",
+   "name": "Pill Bottle",
    "cat": "health",
-   "cap": 3,
+   "cap": 1,
    "model": "res://assets/meshes/items_v2/medicine.glb",
    "img": "res://assets/textures/docs/item_medicine.png",
    "use": {
-    "heal": 1,
-    "msg": "She dry-swallows two of the pills."
+    "pills": true
    },
-   "desc": "An orange prescription bottle, a few left. Takes the edge off. (Heals a little.)"
+   "desc": "An orange prescription bottle. Any pills she finds go in here."
   },
   "dish_rag": {
    "name": "Dish Rag",
@@ -156,21 +155,9 @@
      1
     ]
    ],
-   "desc": "Half a bottle. Stings like hell. Combine with a rag to make a bandage.",
+   "desc": "Half a bottle. Stings like hell.",
    "img": "res://assets/textures/inventory/alcohol.svg",
    "model": "res://assets/meshes/items_v2/alcohol.glb"
-  },
-  "bandage": {
-   "name": "Bandage",
-   "cat": "health",
-   "cap": 3,
-   "use": {
-    "heal": 2,
-    "msg": "She ties the bandage off tight."
-   },
-   "desc": "A rag soaked in rubbing alcohol. Moves Caution back to Fine.",
-   "img": "res://assets/textures/inventory/bandage.svg",
-   "model": "res://assets/meshes/items_v2/bandage.glb"
   },
   "house_keys": {
    "name": "House keys",
@@ -362,7 +349,14 @@
   ],
   [
    "medicine",
-   2
+   1,
+   {
+    "pills": {
+     "quetiapine_tab": 4,
+     "uncle_elis_capsule": 3,
+     "beatemups_pill": 1
+    }
+   }
   ],
   [
    "dish_rag",
@@ -378,16 +372,6 @@
   ]
  ],
  "recipes": [
-  {
-   "in": {
-    "dish_rag": 1,
-    "alcohol": 1
-   },
-   "out": {
-    "id": "bandage",
-    "qty": 1
-   }
-  },
   {
    "in": {
     "flashlight_dead": 1,
@@ -560,7 +544,7 @@
   [
    "medicine",
    1,
-   "Pills"
+   "Pill Bottle"
   ],
   [
    "dish_rag",
@@ -626,8 +610,53 @@
    "safe_code",
    1,
    "Safe code"
+  ],
+  [
+   "quetiapine_tab",
+   2,
+   "Quetiapine Tablets"
+  ],
+  [
+   "beatemups_pill",
+   1,
+   "Beat-em'-up Pill"
+  ],
+  [
+   "uncle_elis_capsule",
+   2,
+   "Uncle Eli's Capsules"
   ]
  ],
  "about": "Backpack inventory data, exported from tools/inventory_prototype/template.html (CONFIG). Shapes are [x,y] cells at rotation 0; cap is the stack limit. Chapter dates are placeholders.",
- "sideSlots": 2
+ "sideSlots": 2,
+ "bottleCap": 12,
+ "bottleCapNote": "placeholder: how many pills one bottle holds",
+ "pills": {
+  "quetiapine_tab": {
+   "name": "Quetiapine Tablet",
+   "hover": "Heals a little.",
+   "heal": 1,
+   "model": "res://assets/meshes/items_v2/quetiapine_tab.glb",
+   "part": "Tablet A",
+   "msg": "She dry-swallows a tablet.",
+   "note": "heal amount is a placeholder (not defined in items_v2.json)"
+  },
+  "beatemups_pill": {
+   "name": "Beat-em'-up Pill",
+   "hover": "Promises strength, says the box.",
+   "model": "res://assets/meshes/items_v2/beatemups_pill.glb",
+   "part": "",
+   "msg": "She forces the huge capsule down.",
+   "note": "placeholder: items_v2.json gives no effect yet, so taking it does nothing"
+  },
+  "uncle_elis_capsule": {
+   "name": "Uncle Eli's Capsule",
+   "hover": "Dulls the hurt, but blurs your sight.",
+   "status": "dampened",
+   "model": "res://assets/meshes/items_v2/uncle_elis_capsule.glb",
+   "part": "Capsule 1",
+   "msg": "She swallows a white capsule. The edges go soft.",
+   "note": "placeholder: amounts and duration not defined; sets a dampened status only"
+  }
+ }
 }

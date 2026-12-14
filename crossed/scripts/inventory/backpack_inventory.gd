@@ -80,6 +80,8 @@ var exam: Node3D
 var exam_model: Node3D
 var exam_q := Quaternion.IDENTITY
 var examining := false
+var pill_view: PillView
+var dampened := false              # Uncle Eli's: set when one is taken (placeholder: no amounts or duration yet)
 
 # pointer
 var drag_handle := ""
@@ -121,6 +123,14 @@ func _ready() -> void:
 	_book()
 	_exam()
 	_ui()
+	pill_view = PillView.new()
+	pill_view.name = "PillView"
+	cam.add_child(pill_view)
+	pill_view.setup(inv, cam, ui)
+	pill_view.taken.connect(_take_pill)
+	pill_view.closed.connect(func():
+		if ped_model: ped_model.visible = true
+		_hud())
 	inv.changed.connect(_refresh)
 	_refresh()
 	_prewarm()
@@ -411,7 +421,7 @@ func _model(id: String, w: float, h: float, keep_pose := false) -> Node3D:
 		holder.scale = Vector3.ONE * s
 		holder.set_meta("is3d", true)
 	else:
-		# no model for it (rag, rubbing alcohol, bandage, Rose's ring): its icon on a card
+		# no model for it: its icon on a card
 		var sp := Sprite3D.new()
 		var img: String = d.get("img", "")
 		if img != "" and ResourceLoader.exists(img): sp.texture = load(img)
@@ -810,6 +820,9 @@ func _act(a: String) -> void:
 	if a != "drop": drop_arm = -1
 	match a:
 		"use":
+			if d["use"].get("pills", false):
+				_open_bottle(it)
+				return
 			if inv.cond >= 2: _msg("She's fine. Save the %s for when it counts." % d["name"].to_lower()); return
 			inv.cond = mini(2, inv.cond + int(d["use"]["heal"]))
 			_msg(d["use"]["msg"])
@@ -1218,6 +1231,13 @@ func _grid_cell(pos: Vector2) -> Vector2i:
 	return Vector2i(floori(l.x / CELL), floori(-l.y / CELL))
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if pill_view and pill_view.active:
+		# the open bottle has the screen: nothing behind it reacts
+		if ev is InputEventKey and ev.pressed and (ev as InputEventKey).keycode == KEY_ESCAPE: pill_view.close()
+		elif ev is InputEventMouseMotion: pill_view.hover((ev as InputEventMouseMotion).position)
+		elif ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			pill_view.click((ev as InputEventMouseButton).position)
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo:
 		_key(ev)
 		return
@@ -1289,6 +1309,9 @@ func _debug_key(k: Key) -> void:
 		KEY_0:
 			var b0: Array = inv.cfg["bench"][9]
 			_pickup(b0[0], int(b0[1]))
+		KEY_P:
+			var ids: Array = inv.cfg["pills"].keys()
+			_pickup(ids[randi() % ids.size()], 1)
 		KEY_BACKSPACE:
 			side_hold = -1; side_incoming = {}; _cancel_carry(); sel = -1; inv.reset(); _msg("Reset.")
 
@@ -1475,6 +1498,12 @@ func _pick_up(it: Dictionary, grab: Vector2i) -> void:
 ## If it doesn't all fit, the pack opens on Supplies with what's left held, so the player can make room,
 ## swap it for something already packed, or leave it.
 func _pickup(id: String, qty: int, extra: Dictionary = {}) -> void:
+	if inv.is_pill(id):
+		# loose pills go into the pill bottle, never the grid
+		var rest := inv.add(id, qty)
+		if rest == qty: _msg("No pill bottle to put them in." if inv.bottle().is_empty() else "The pill bottle is full.")
+		else: _msg("Into the pill bottle: %s." % inv.item_name(id))
+		return
 	var left := inv.add(id, qty, extra)
 	if left <= 0:
 		_msg("Picked up: %s." % inv.item_name(id))
@@ -1615,6 +1644,30 @@ func _rotate_in_place(it: Dictionary) -> void:
 	_msg("No room to turn it here.")
 
 # ---------------------------------------------------------------- examine
+## Use on the pill bottle: the bottle comes up out of its cell and opens toward you.
+func _open_bottle(it: Dictionary) -> void:
+	var holder: Node3D = item_nodes.get(it["uid"])
+	if not holder: return
+	var m: Node3D = holder
+	if holder.get_meta("is3d", false) and holder.get_child_count() > 0 and holder.get_child(0).get_child_count() > 0:
+		m = holder.get_child(0).get_child(0)
+	detail.visible = false
+	if ped_model: ped_model.visible = false
+	pill_view.open(m)
+	_hud()
+
+## A pill chosen in the bottle: what it does (amounts are placeholders until the item data defines them).
+func _take_pill(id: String) -> void:
+	var p: Dictionary = inv.cfg["pills"][id]
+	if p.has("heal") and inv.cond >= 2:
+		pill_view.take_result(id, false, "She's fine. Save it.")
+		return
+	inv.take_pill(id)
+	if p.has("heal"): inv.cond = mini(2, inv.cond + int(p["heal"]))
+	if p.get("status", "") == "dampened": dampened = true
+	pill_view.take_result(id, true, p["msg"])
+	_refresh()
+
 func _open_exam(id: String) -> void:
 	examining = true
 	exam.visible = true
@@ -1677,7 +1730,7 @@ func _process(dt: float) -> void:
 
 ## Keeps the 2D parts of each page over the 3D page as the book moves.
 func _place_overlays() -> void:
-	var idle := book.visible and turn_anim.is_empty() and not examining
+	var idle: bool = book.visible and turn_anim.is_empty() and not examining and not (pill_view != null and pill_view.active)
 	detail.visible = idle and page == 0
 	kit_ui.visible = idle and page == 1
 	keep_ui.visible = idle and page == 2
@@ -1691,6 +1744,14 @@ func _place_overlays() -> void:
 		if keep_ui.has_node("View"): keep_ui.get_node("View").position = _screen(page_panels[2], Vector3(0.0, 0.19, 0))
 
 # ================================================================== preview renders
+## Opens the pack on Supplies with the pill bottle selected and presses Use.
+func _use_bottle() -> void:
+	if pocket != 0: _open_pocket(0)
+	await get_tree().create_timer(1.8).timeout
+	sel = inv.bottle()["uid"]
+	_render_detail()
+	_act("use")
+
 func _shots(dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var snap := func(name: String) -> void:
@@ -1772,7 +1833,7 @@ func _shots(dir: String) -> void:
 	await get_tree().create_timer(0.6).timeout
 	_goto_page(1)
 	await get_tree().create_timer(0.6).timeout
-	kit_grid = ["dish_rag", "", "alcohol"]
+	kit_grid = ["flashlight_dead", "", "battery_half"]
 	_grid_to_mat()
 	_render_kit()
 	await snap.call("05_crafting_kit")
@@ -1796,6 +1857,21 @@ func _shots(dir: String) -> void:
 	exam_q = Quaternion(Vector3.RIGHT, PI * 0.8) * exam_q
 	await snap.call("07_examine")
 	_close_exam()
+	# the pill bottle: out of its cell and the cap clicking open, then the open mouth, then going back
+	_use_bottle()
+	await get_tree().create_timer(1.8 + PillView.T_RISE + PillView.T_CAP * 0.6).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("10a_bottle_cap_opening.png"))
+	await get_tree().create_timer(1.2).timeout
+	var pv_pos := cam.unproject_position((pill_view.pills[pill_view.pills.size() - 1]["node"] as Node3D).global_position)
+	pill_view.hover(pv_pos)
+	get_viewport().warp_mouse(pv_pos)
+	await snap.call("10b_bottle_open_hover")
+	pill_view.close()
+	await get_tree().create_timer(PillView.T_FACE + PillView.T_CAP * 0.5).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("10c_bottle_closing.png"))
+	await get_tree().create_timer(1.6).timeout
 	inv.reset()
 	while inv.add("alcohol", 1) == 0: pass
 	_pickup("alcohol", 1)
@@ -1918,16 +1994,17 @@ func _selftest() -> void:
 	ok.call("right arrow turns to the Crafting Kit, opens the zipper, closes the lid", page == 1 and closures[1]["v"] > 0.9 and closures[0]["v"] < 0.1 and closures[2]["v"] < 0.1)
 	var tp := func(id: String) -> Vector2: return _screen(page_panels[1], _tray_pos(_tray_ids().find(id)))
 	var cp := func(i: int) -> Vector2: return _screen(page_panels[1], _kit_cell_pos(i))
-	await _drag(tp.call("dish_rag"), cp.call(1), 12)
-	ok.call("drag a part from the tray onto the kit", kit_grid[1] == "dish_rag" and inv.mat.get("dish_rag", 0) == 1)
+	ok.call("bandages are gone: no item and no recipe", not inv.cfg["items"].has("bandage") and inv.cfg["recipes"].all(func(r): return r["out"]["id"] != "bandage"))
+	await _drag(tp.call("flashlight_dead"), cp.call(1), 12)
+	ok.call("drag a part from the tray onto the kit", kit_grid[1] == "flashlight_dead" and inv.mat.get("flashlight_dead", 0) == 1)
 	ok.call("one part alone shows no preview", kit_ghost == null)
 	await _drag(cp.call(1), cp.call(0), 12)
-	ok.call("drag a part from square to square", kit_grid[0] == "dish_rag" and kit_grid[1] == "")
-	await _drag(tp.call("alcohol"), cp.call(2), 12)
+	ok.call("drag a part from square to square", kit_grid[0] == "flashlight_dead" and kit_grid[1] == "")
+	await _drag(tp.call("battery_half"), cp.call(2), 12)
 	ok.call("a full recipe shows the faded result", kit_ghost != null and is_instance_valid(kit_ghost))
 	await _click(_screen(page_panels[1], KIT_OUT))
 	await get_tree().create_timer(0.3).timeout
-	ok.call("clicking the faded result makes a bandage", inv.count("bandage") == 1 and kit_grid.count("") == KIT_N)
+	ok.call("clicking the faded result makes it (a flashlight)", inv.count("flashlight") == 1 and kit_grid.count("") == KIT_N)
 	var corner := _screen(page_panels[page], Vector3(PAGE.x * 0.5 - 0.02, -PAGE.y * 0.5 + 0.02, 0))
 	await _drag(corner, corner + Vector2(0, -320))
 	await get_tree().create_timer(0.8).timeout
@@ -1990,4 +2067,28 @@ func _selftest() -> void:
 	ok.call("a long arm with both straps full waits to be swapped", not side_incoming.is_empty())
 	await _click(_screen(page_panels[0], _side_pos(0)))
 	ok.call("clicking a strap swaps it in and leaves the old one", inv.sides[0].get("id", "") == "rifle_22" and side_incoming.is_empty() and inv.count("pump_shotgun") == 0)
+	# the pill bottle
+	inv.reset()
+	side_incoming = {}
+	var cells := inv.used_cells()
+	var n0 := inv.pill_total()
+	_pickup("quetiapine_tab", 1)
+	ok.call("a picked-up pill goes into the bottle, not the grid", inv.pill_total() == n0 + 1 and inv.used_cells() == cells and carry.is_empty())
+	_use_bottle()
+	await get_tree().create_timer(1.8 + PillView.T_RISE + PillView.T_CAP + PillView.T_FACE + 0.3).timeout
+	ok.call("Use on the bottle opens the close-up with its pills", pill_view.active and not pill_view.busy and pill_view.pills.size() == inv.pill_total() and pill_view.exit_btn.visible)
+	var top: Node3D = pill_view.pills[pill_view.pills.size() - 1]["node"]
+	var at := cam.unproject_position(top.global_position)
+	pill_view.hover(at)
+	ok.call("hovering a pill shows its name and a short line", pill_view.tip.visible and pill_view.tip_name.text != "" and pill_view.tip_text.text.split(" ").size() < 12)
+	inv.cond = 0
+	var pills_before := inv.pill_total()
+	await _click(at)
+	await get_tree().create_timer(0.4).timeout
+	ok.call("clicking a pill takes it", inv.pill_total() == pills_before - 1 and pill_view.pills.size() == pills_before - 1)
+	await _keypress(KEY_I)
+	ok.call("nothing behind the bottle reacts while it is open", pill_view.active)
+	pill_view.exit_btn.pressed.emit()
+	await get_tree().create_timer(PillView.T_RISE + PillView.T_CAP + PillView.T_FACE + 0.3).timeout
+	ok.call("Exit puts the cap on and the bottle back", not pill_view.active and (item_nodes[inv.bottle()["uid"]] as Node3D).get_child(0).get_child(0).visible)
 	get_tree().quit()
