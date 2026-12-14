@@ -339,6 +339,7 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 - **Textures:** `assets/textures/items_v2/v2_bu_back.png`, `assets/textures/items_v2/v2_bu_bottom.png`, `assets/textures/items_v2/v2_bu_front.png`, `assets/textures/items_v2/v2_bu_side_l.png`, `assets/textures/items_v2/v2_bu_side_r.png`, `assets/textures/items_v2/v2_bu_top.png`
 - **Examine (Front):** "TURNS NOODLE ARMS INTO WRECKING BALLS!"
 - **Examine (Back):** "WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS."
+- **Note:** The face on the front is a stock photograph, shrunk to a 40 x 47 texture (tools/art_src/beatemups_face.png). Confirm its licence covers this use.
 
 ## Story items
 

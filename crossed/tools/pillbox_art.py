@@ -7,9 +7,11 @@ Six faces, each its own texture so the art can be swapped face by face (the mode
 Every slogan and character here is an original placeholder for the product, not story content.
 """
 import math
+import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+FACE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "art_src", "beatemups_face.png")
 YEL = (250, 206, 40); RED = (206, 38, 30); DRED = (140, 22, 20); INK = (28, 20, 22); WHITE = (248, 244, 232)
 SKIN = (240, 188, 138); SKIN_D = (206, 142, 98); BLUE = (46, 84, 168); KRAFT = (196, 160, 104); ORANGE = (236, 120, 36)
 
@@ -98,17 +100,100 @@ def pill(d, cx, cy, r=7, ang=30):
     d.line([cx - dx, cy - dy, cx + dx, cy + dy], fill=(236, 60, 44), width=max(1, int(r) - 2))
 
 # ------------------------------------------------------------------ the faces
+# ------------------------------------------------------------------ the pitchman: an original flexing character, drawn low-poly and dithered
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+
+def ps1_look(im, box, levels=6, grain=9, seed=7):
+    """Posterise a region with an ordered dither and a little film grain: the chunky, grainy look of an early-3D capture."""
+    x0, y0, x1, y1 = box
+    a = np.asarray(im, float).copy(); reg = a[y0:y1, x0:x1]
+    h, w = reg.shape[:2]
+    th = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w][..., None]
+    reg += (np.random.default_rng(seed).random((h, w, 1)) - .5) * grain
+    q = np.floor(np.clip(reg, 0, 255) / 255 * (levels - 1) + th) / (levels - 1) * 255
+    a[y0:y1, x0:x1] = q
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def _blob(d, box, lit, dark, off=(-2, -2), outline=INK):
+    x0, y0, x1, y1 = box
+    d.ellipse(box, fill=dark, outline=outline)
+    d.ellipse([x0 + 2 + max(0, off[0] * -1) * 0, y0 + 1, x1 - 3, y1 - 3], fill=lit)
+
+def pitchman(d, cx, cy, skin=(228, 168, 112), head=True):
+    """A bald, moustached pitchman in a red tank top doing a double-biceps flex. cy is the centre of the head."""
+    TAN = tuple(skin); TAN_D = tuple(int(c * .74) for c in skin); TAN_L = tuple(min(255, int(c * 1.18)) for c in skin)
+    # legs / trunks (cut off by the banner)
+    d.polygon([(cx - 26, cy + 64), (cx + 26, cy + 64), (cx + 30, cy + 90), (cx - 30, cy + 90)], fill=BLUE, outline=INK)
+    # torso: a tank top over a barrel chest
+    d.polygon([(cx - 36, cy + 18), (cx + 36, cy + 18), (cx + 24, cy + 66), (cx - 24, cy + 66)], fill=RED, outline=INK)
+    d.polygon([(cx - 36, cy + 18), (cx - 10, cy + 18), (cx - 4, cy + 66), (cx - 24, cy + 66)], fill=(232, 70, 50))
+    d.polygon([(cx - 14, cy + 18), (cx + 14, cy + 18), (cx + 8, cy + 36), (cx - 8, cy + 36)], fill=TAN, outline=INK)     # the chest in the neckline
+    d.line([cx, cy + 18, cx, cy + 36], fill=TAN_D)
+    # both arms: upper arm out, forearm up, a big bicep
+    for sgn in (-1, 1):
+        sx = cx + sgn * 34
+        d.polygon([(sx, cy + 18), (sx + sgn * 20, cy + 24), (sx + sgn * 24, cy + 40), (sx, cy + 36)], fill=TAN, outline=INK)   # upper arm
+        _blob(d, [sx + sgn * 14 - 11, cy + 8, sx + sgn * 14 + 11, cy + 32], TAN_L, TAN)                                       # the bicep, huge
+        d.polygon([(sx + sgn * 18, cy + 36), (sx + sgn * 40, cy + 34), (sx + sgn * 40, cy + 6), (sx + sgn * 24, cy + 6)], fill=TAN, outline=INK)  # forearm
+        d.polygon([(sx + sgn * 40, cy + 34), (sx + sgn * 40, cy + 6), (sx + sgn * 34, cy + 6), (sx + sgn * 34, cy + 34)], fill=TAN_D)
+        fx = sx + sgn * 32
+        d.rounded_rectangle([fx - 8, cy - 8, fx + 8, cy + 8], radius=3, fill=TAN_L, outline=INK)                              # the fist
+        for k in (-4, 0, 4): d.line([fx + k, cy - 7, fx + k, cy - 1], fill=TAN_D)
+    # neck and head
+    if not head:
+        d.rectangle([cx - 10, cy + 8, cx + 10, cy + 22], fill=TAN_D, outline=INK)
+        return
+    d.rectangle([cx - 9, cy + 10, cx + 9, cy + 22], fill=TAN_D, outline=INK)
+    d.polygon([(cx - 18, cy - 2), (cx - 13, cy + 16), (cx + 13, cy + 16), (cx + 18, cy - 2)], fill=TAN, outline=None)       # the jaw
+    d.ellipse([cx - 19, cy - 26, cx + 19, cy + 12], fill=TAN, outline=INK)
+    d.ellipse([cx - 14, cy - 24, cx + 12, cy + 4], fill=TAN_L)                                                           # the shine on a bald head
+    d.polygon([(cx - 19, cy - 8), (cx - 16, cy + 8), (cx - 10, cy + 14), (cx - 10, cy - 2)], fill=TAN_D)                  # the shaded cheek
+    d.ellipse([cx - 22, cy - 6, cx - 17, cy + 4], fill=TAN_D, outline=INK); d.ellipse([cx + 17, cy - 6, cx + 22, cy + 4], fill=TAN_D, outline=INK)  # ears
+    # a heavy brow, small hard eyes
+    d.line([cx - 14, cy - 8, cx - 3, cy - 5], fill=INK, width=3); d.line([cx + 14, cy - 8, cx + 3, cy - 5], fill=INK, width=3)
+    d.ellipse([cx - 11, cy - 4, cx - 6, cy + 1], fill=WHITE, outline=INK); d.ellipse([cx + 6, cy - 4, cx + 11, cy + 1], fill=WHITE, outline=INK)
+    d.rectangle([cx - 9, cy - 3, cx - 7, cy], fill=INK); d.rectangle([cx + 7, cy - 3, cx + 9, cy], fill=INK)
+    d.line([cx, cy - 1, cx - 2, cy + 6], fill=TAN_D); d.line([cx - 2, cy + 6, cx + 2, cy + 6], fill=TAN_D)                  # the nose
+    # the moustache and the grin
+    d.polygon([(cx - 15, cy + 5), (cx - 2, cy + 3), (cx + 2, cy + 3), (cx + 15, cy + 5), (cx + 20, cy + 9), (cx + 10, cy + 9), (cx, cy + 7), (cx - 10, cy + 9), (cx - 20, cy + 9)], fill=(40, 26, 22), outline=INK)
+    d.rectangle([cx - 11, cy + 9, cx + 11, cy + 15], fill=WHITE, outline=INK)
+    for k in range(-8, 9, 4): d.line([cx + k, cy + 9, cx + k, cy + 15], fill=(190, 186, 170))
+    d.line([cx - 11, cy + 12, cx + 11, cy + 12], fill=(190, 186, 170))
+
 def front():
     im = Image.new("RGB", (128, 188), YEL); d = ImageDraw.Draw(im)
     halftone(im, (240, 150, 40), 6, 1.5, 50)
+    # a sunburst behind the pitchman
+    for k in range(18):
+        a0 = math.pi * 2 * k / 18; a1 = a0 + math.pi / 18
+        d.polygon([(64, 112), (64 + 120 * math.cos(a0), 112 + 120 * math.sin(a0)), (64 + 120 * math.cos(a1), 112 + 120 * math.sin(a1))], fill=(252, 226, 90) if k % 2 else (244, 186, 40))
+    fig = Image.new("RGB", (128, 188), (0, 0, 0))
+    if os.path.exists(FACE):                             # the photographed face, shrunk to a texture and set on a low-poly body
+        face = Image.open(FACE).convert("RGBA")
+        fa = np.asarray(face, float); sel = fa[16:34, 12:28]
+        skin = tuple(int(min(255, v * 1.3)) for v in np.median(sel[..., :3].reshape(-1, 3), 0))
+        big = Image.new("RGB", (200, 200), (0, 0, 0))
+        pitchman(ImageDraw.Draw(big), 100, 100, skin, head=False)
+        sc = 0.74; body = big.resize((int(200 * sc), int(200 * sc)), Image.NEAREST)
+        cy = 99
+        fig.paste(body, (64 - int(100 * sc), cy - int(100 * sc)), Image.fromarray(((np.asarray(body).sum(2) > 0) * 255).astype(np.uint8)))
+        hw, hh = int(face.width * 1.2), int(face.height * 1.2)
+        head = face.resize((hw, hh), Image.NEAREST)
+        chin = cy + int(14 * sc) + 2
+        fig.paste(head.convert("RGB"), (64 - hw // 2, chin - int(hh * 0.915)), head.getchannel("A"))
+    else:
+        pitchman(ImageDraw.Draw(fig), 64, 88)
+    m = np.asarray(fig).sum(2) > 0                       # everything the figure drew
+    fig = ps1_look(fig, (0, 52, 128, 160), 8, 8)
+    im.paste(fig, (0, 0), Image.fromarray((m * 255).astype(np.uint8)))
+    d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 127, 49], fill=RED); d.rectangle([3, 3, 124, 46], outline=YEL, width=1)
     text_out(d, (64, 17), "BEAT-EM'-UPS", fit(d, "BEAT-EM'-UPS", 112, 20), YEL, INK, 1)
     d.rectangle([8, 31, 119, 43], fill=WHITE, outline=INK)
     d.text((64, 37), "STRENGTH TABLETS", font=fit(d, "STRENGTH TABLETS", 106, 9), fill=INK, anchor="mm")
-    starburst(d, 108, 66, 17, 11, 9, (255, 250, 120), INK, 0.2)
-    d.text((108, 61), "NEW!", font=font(8), fill=RED, anchor="mm"); d.text((108, 71), "2x POW", font=font(7), fill=INK, anchor="mm")
-    brute(d, 46, 112, 1.05)
-    bubble(d, (60, 56, 100, 86), ["ONE PILL,", "ONE POW!"], (68, 96), 8)
+    starburst(d, 20, 70, 17, 11, 9, (255, 250, 120), INK, 0.2)
+    d.text((20, 65), "NEW!", font=font(8), fill=RED, anchor="mm"); d.text((20, 75), "2x POW", font=font(7), fill=INK, anchor="mm")
+    bubble(d, (88, 56, 125, 84), ["ONE PILL,", "ONE POW!"], (96, 100), 7)
     d.rectangle([0, 160, 127, 187], fill=DRED); d.line([0, 160, 127, 160], fill=YEL)
     d.text((64, 169), "TURNS NOODLE ARMS INTO", font=fit(d, "TURNS NOODLE ARMS INTO", 118, 8), fill=YEL, anchor="mm")
     text_out(d, (64, 180), "WRECKING BALLS!", fit(d, "WRECKING BALLS!", 112, 12), WHITE, INK, 1)

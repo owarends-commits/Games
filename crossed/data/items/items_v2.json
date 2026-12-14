@@ -2021,6 +2021,7 @@
    "cat": "item",
    "stores_in": "medicine",
    "desc": "A small, old-fashioned box of strength tablets. The box promises a lot.",
+   "note": "The face on the front is a stock photograph, shrunk to a 40 x 47 texture (tools/art_src/beatemups_face.png). Confirm its licence covers this use.",
    "pose": {
     "yaw": -22,
     "pitch": 12,
