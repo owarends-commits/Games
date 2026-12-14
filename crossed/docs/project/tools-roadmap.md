@@ -165,3 +165,10 @@ Real low-poly 3D meshes replace the Item Modeler's primitive stacks: `python3 to
 - **Unchanged:** all controls and actions (use, load, combine, inspect, read) and the mouse.
 - **Video:** `docs/project/items_v2/ui/items_screen_demo.mp4` (19 s), recorded from `tests/ui/items_screen_demo.tscn` with `--write-movie out.avi --fixed-fps 30`.
 - **Screenshots without a level:** `xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/ui/items_screen_shots.tscn -- out=<dir>`.
+
+## The Beat-em'-ups man (3D character) and its box art
+
+- **Character:** `tools/pitchman_model.py` builds the man as a jointed low-poly model: a real head (rounded skull, nose, brow, cheekbones, lips, chin, ears) with the face photo projected onto its front, hair around the sides and back, no hat; then a body of segments with joints, in two builds ("old": thin, in a vest; "big": muscular, in a tank top). `python3 tools/pitchman_model.py` writes `assets/characters/beatemups_man_old.glb` and `beatemups_man_big.glb` (rest pose, about 1,600 and 1,700 triangles, 1.78 m tall).
+- **Poses:** a pose is a table of joint angles (`POSES`): `old_hunch`, `old_brace`, `old_pill`, `big_stand`, `big_flex`, `big_stop`, `big_throw`. One 'photograph' of each (a software render on a flat key colour, cut out) is in `docs/project/items_v2/beatemups_man/`, with a turnaround of the head.
+- **Box art:** `tools/pillbox_art.py` pastes those renders, dithered, onto the six faces of the box (256 x 376 front and back), with the car from `tools/pillbox_figure.py`. The box model is built by `tools/build_items_v2.py`. Older versions of the art are in `docs/project/items_v2/archive/`.
+- **Face photo:** a 56 x 53 crop of a stock photograph, `tools/art_src/beatemups_head.png`. Confirm its licence covers this use.
