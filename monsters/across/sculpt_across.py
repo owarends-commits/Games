@@ -39,6 +39,33 @@ def ell(c, r, bone='hips', k=0.010, op='add', tag='skin', rot=None):
     R = np.eye(3) if rot is None else rot
     PRIMS.append(dict(kind='ell', c=c, r=r, R=R, op=op, k=k, bone=bone, tag=tag, bc=c, br=float(r.max())))
 
+def box(c, half, rr, bone='hips', k=0.010, op='add', tag='skin', rot=None):
+    """rounded box: half extents, corner radius rr"""
+    c = V(*c); h = V(*half)
+    R = np.eye(3) if rot is None else rot
+    PRIMS.append(dict(kind='box', c=c, h=h, rr=rr, R=R, op=op, k=k, bone=bone, tag=tag, bc=c, br=float(np.linalg.norm(h))))
+
+# the v0.3 torso: a wide, shallow, squared cage (centre, half width, half depth, half height; superellipse power)
+TC = (0.0, -0.006, 1.900)
+TX, TY, TZ, TN = 0.152, 0.076, 0.235, 4.0
+
+def torso_w(z):
+    zz = min(0.999, abs((z - TC[2]) / TZ))
+    return (1 - zz ** 4) ** 0.25
+
+def torso_xy(phi, z, pad=0.0):
+    """point on the cage's section at height z; phi = pi at the spine, 0 at the sternum"""
+    w = torso_w(z)
+    sn, cs = math.sin(phi), math.cos(phi)
+    x = (TX * w + pad) * math.copysign(abs(sn) ** (2 / TN), sn)
+    y = TC[1] - (TY * w + pad) * math.copysign(abs(cs) ** (2 / TN), cs)
+    return abs(x), y
+
+def torso_front(x, z):
+    w = torso_w(z)
+    ax = min(0.999, abs(x) / (TX * w + 1e-6))
+    return TC[1] - TY * w * (1 - ax ** TN) ** (1 / TN)
+
 def rot_z(deg):
     t = math.radians(deg); c, s = math.cos(t), math.sin(t)
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
@@ -81,6 +108,9 @@ def sd_ell(p, c, r, R):
 def sd_prim(P, pr):
     if pr['kind'] == 'cone':
         return sd_cone(P, pr['a'], pr['b'], pr['ra'], pr['rb'])
+    if pr['kind'] == 'box':
+        q = np.abs((P - pr['c']) @ pr['R']) - pr['h'] + pr['rr']
+        return np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0) - pr['rr']
     return sd_ell(P, pr['c'], pr['r'], pr['R'])
 
 def smin(a, b, k):
@@ -96,84 +126,78 @@ def ssub(base, cut, k):
 # ----------------------------------------------------------------------------------------------------------------
 def build_body():
     PRIMS.clear()
-    # ------------------------------------------------ torso: ribcage barrel, caved-in belly, pelvis
-    ell((0, -0.010, 1.925), (0.128, 0.098, 0.205), 'spine_mid', 0.03)
-    ell((0, -0.015, 2.060), (0.150, 0.082, 0.070), 'chest', 0.03)
-    cone((0, 0.030, 1.50), (0, 0.022, 1.78), 0.050, 0.056, 'spine', 0.05)             # the column the belly hangs on
-    ell((0, -0.004, 1.610), (0.058, 0.052, 0.085), 'spine', 0.05)
-    ell((0, -0.112, 1.660), (0.085, 0.058, 0.100), 'spine', 0.035, 'sub')               # hollowed stomach
-    ell((0, 0.000, 1.430), (0.100, 0.082, 0.085), 'hips', 0.05)
+    # ------------------------------------------------ torso (v0.3): a wide, shallow, boxy cage, set low and close
+    # to the pelvis so the figure reads compact. Squared from the front, thin from the side.
+    box((0, TC[1], TC[2]), (TX - 0.020, TY - 0.016, TZ - 0.030), 0.040, 'spine_mid', 0.03)
+    box((0, TC[1] - 0.004, 2.065), (TX + 0.012, TY - 0.008, 0.060), 0.035, 'chest', 0.03)       # squared upper chest
+    cone((0, 0.030, 1.50), (0, 0.026, 1.70), 0.048, 0.054, 'spine', 0.05)              # the column the belly hangs on
+    box((0, -0.004, 1.590), (0.070, 0.046, 0.070), 0.035, 'spine', 0.05)
+    ell((0, -0.098, 1.615), (0.080, 0.045, 0.060), 'spine', 0.030, 'sub')               # hollowed stomach
+    box((0, 0.000, 1.440), (0.098, 0.066, 0.070), 0.045, 'hips', 0.05)                 # squared pelvis
     ell((0, -0.030, 1.345), (0.058, 0.055, 0.050), 'hips', 0.025)                       # smooth, featureless groin
     for s in (-1, 1):
-        ell((s * 0.050, -0.012, 1.560), (0.024, 0.040, 0.110), 'spine', 0.030, tag='muscle', rot=rot_y(s * 10))   # obliques, pulled thin
-        cone((s * 0.020, -0.060, 1.750), (s * 0.024, -0.072, 1.440), 0.010, 0.012, 'spine', 0.014, tag='cord')   # rectus strands
+        ell((s * 0.060, -0.010, 1.560), (0.026, 0.036, 0.085), 'spine', 0.030, tag='muscle', rot=rot_y(s * 14))   # obliques, pulled thin
+        cone((s * 0.020, -0.052, 1.690), (s * 0.024, -0.064, 1.440), 0.010, 0.012, 'spine', 0.014, tag='cord')   # rectus strands
         for k in range(4):
-            z = 1.92 - k * 0.045
-            cone((s * 0.112, -0.050, z + 0.02), (s * 0.128, 0.000, z - 0.01), 0.008, 0.006, 'spine_mid', 0.010, tag='muscle')  # serratus
+            z = 1.95 - k * 0.050
+            cone((s * (TX - 0.020), -0.045, z + 0.02), (s * (TX + 0.004), 0.004, z - 0.01), 0.008, 0.006, 'spine_mid', 0.010, tag='muscle')  # serratus
     for s in (-1, 1):
-        ell((s * 0.052, 0.058, 1.385), (0.050, 0.040, 0.065), 'hips', 0.025)            # wasted buttocks
-        chain([(s * 0.074, -0.066, 1.462), (s * 0.090, -0.025, 1.495), (s * 0.080, 0.028, 1.505), (s * 0.042, 0.060, 1.490)],
+        ell((s * 0.052, 0.050, 1.385), (0.050, 0.036, 0.062), 'hips', 0.025)            # wasted buttocks
+        chain([(s * 0.080, -0.060, 1.475), (s * 0.098, -0.022, 1.505), (s * 0.088, 0.026, 1.512), (s * 0.046, 0.052, 1.498)],
               [0.006, 0.007, 0.007, 0.006], 'hips', 0.022, tag='bone')                  # iliac crest
-    # ribs: eleven pairs; the lower ones stop short of the front (the costal arch)
+    # ribs: eleven pairs following the boxy section; the lower ones stop short of the front (the costal arch)
     for i in range(11):
-        zs = 2.075 - i * 0.041
-        drop = 0.085 + 0.004 * i
+        zs = TC[2] + TZ - 0.035 - i * 0.040
+        drop = 0.070 + 0.003 * i
         end = 0.10 if i < 7 else 0.10 + (i - 6) * 0.22
-        bone = 'chest' if zs > 1.95 else ('spine_mid' if zs > 1.76 else 'spine')
+        bone = 'chest' if zs > 1.98 else ('spine_mid' if zs > 1.76 else 'spine')
         for s in (-1, 1):
             pts, rads = [], []
-            for j in range(8):
-                f = j / 7
+            for j in range(9):
+                f = j / 8
                 phi = math.pi - (math.pi - end) * f                       # pi = spine, 0 = sternum
-                z = zs - drop * f
-                zz = max(-0.999, min(0.999, (z - 1.925) / 0.215))
-                a = 0.128 * math.sqrt(1 - zz * zz) + 0.008
-                b = 0.098 * math.sqrt(1 - zz * zz) + 0.008
-                pts.append((s * a * math.sin(phi), -0.010 - b * math.cos(phi), z))
+                x, y = torso_xy(phi, zs - drop * f, 0.008)
+                pts.append((s * x, y, zs - drop * f))
                 rads.append(0.0085 - 0.002 * f)
             chain(pts, rads, bone, 0.010, tag='bone')
     # sternum, splitting in two at the bottom
-    cone((0, -0.108, 2.085), (0, -0.112, 1.900), 0.013, 0.011, 'chest', 0.012, tag='bone')
+    yf = torso_xy(0.0, 2.0, 0.010)[1]
+    cone((0, yf, 2.100), (0, yf - 0.002, 1.920), 0.013, 0.011, 'chest', 0.012, tag='bone')
     for s in (-1, 1):
-        cone((0, -0.112, 1.900), (s * 0.024, -0.110, 1.795), 0.010, 0.006, 'spine_mid', 0.010, tag='bone')
+        cone((0, yf - 0.002, 1.920), (s * 0.030, yf + 0.002, 1.810), 0.010, 0.006, 'spine_mid', 0.010, tag='bone')
     # knots pressing out between the ribs
-    for (x, z, r) in [(-0.045, 1.865, 0.011), (0.052, 1.840, 0.009), (-0.025, 1.790, 0.008), (0.068, 1.775, 0.007), (-0.070, 1.815, 0.008)]:
-        zz = (z - 1.925) / 0.215
-        y = -0.010 - 0.098 * math.sqrt(1 - zz * zz) * math.cos(math.asin(min(0.99, abs(x) / 0.13)))
-        ell((x, y - 0.004, z), (r, r * 0.8, r * 1.1), 'spine_mid', 0.008, tag='knot')
+    for (x, z, r) in [(-0.055, 1.875, 0.011), (0.062, 1.850, 0.009), (-0.030, 1.795, 0.008), (0.090, 1.785, 0.007), (-0.095, 1.830, 0.008)]:
+        ell((x, torso_front(x, z) - 0.004, z), (r, r * 0.8, r * 1.1), 'spine_mid', 0.008, tag='knot')
     # tendon cords lashing the torso together
     for s in (-1, 1):
         pts = []
         for f in np.linspace(0, 1, 7):
-            x = s * (0.125 - 0.22 * f)
-            z = 2.00 - 0.29 * f
-            zz = max(-0.99, min(0.99, (z - 1.925) / 0.215))
-            b = 0.098 * math.sqrt(1 - zz * zz) + 0.012
-            ax = min(0.99, abs(x) / (0.128 * math.sqrt(1 - zz * zz) + 0.02))
-            pts.append((x, -0.010 - b * math.sqrt(1 - ax * ax), z))
+            x = s * (TX - 0.010 - 0.26 * f)
+            z = 2.02 - 0.30 * f
+            pts.append((x, torso_front(x, z) - 0.004, z))
         chain(pts, [0.0038] * 7, 'spine_mid', 0.010, tag='cord')
     # spine: vertebrae pushed out down the back
     for i in range(22):
         z = 2.14 - i * 0.032
-        zz = max(-0.99, min(0.99, (z - 1.925) / 0.215))
-        y = (-0.010 + 0.098 * math.sqrt(1 - zz * zz) + 0.004) if z > 1.73 else 0.072 + 0.01 * math.sin((z - 1.5) * 9)
+        y = (torso_xy(math.pi, z, 0.004)[1]) if z > TC[2] - TZ + 0.04 else 0.066 + 0.01 * math.sin((z - 1.5) * 9)
         bone = 'chest' if z > 1.95 else ('spine_mid' if z > 1.76 else ('spine' if z > 1.55 else 'hips'))
         ell((0, y, z), (0.010, 0.011, 0.012), bone, 0.007, tag='bone')
-    # shoulder blades
+    # shoulder blades: flat plates on the squared back
+    yb = torso_xy(math.pi, 1.995, 0.0)[1]
     for s in (-1, 1):
-        ell((s * 0.082, 0.072, 1.995), (0.052, 0.014, 0.070), 'chest', 0.015, rot=rot_y(s * 12))
-        chain([(s * 0.045, 0.088, 2.035), (s * 0.120, 0.078, 2.065), (s * 0.170, 0.040, 2.090)], [0.007, 0.008, 0.010], 'chest', 0.008, tag='bone')
-        cone((s * 0.120, 0.080, 1.940), (s * 0.068, 0.084, 1.930), 0.006, 0.005, 'chest', 0.006, tag='bone')
+        box((s * 0.092, yb - 0.004, 1.995), (0.050, 0.008, 0.068), 0.008, 'chest', 0.015, rot=rot_y(s * 12))
+        chain([(s * 0.045, yb + 0.014, 2.035), (s * 0.125, yb + 0.006, 2.065), (s * 0.178, 0.030, 2.090)], [0.007, 0.008, 0.010], 'chest', 0.008, tag='bone')
+        cone((s * 0.130, yb + 0.008, 1.940), (s * 0.070, yb + 0.012, 1.930), 0.006, 0.005, 'chest', 0.006, tag='bone')
         # clavicles, with hollows above and below
-        chain([(s * 0.022, -0.104, 2.105), (s * 0.075, -0.112, 2.118), (s * 0.130, -0.090, 2.125), (s * 0.180, -0.040, 2.115)],
+        chain([(s * 0.022, yf - 0.006, 2.110), (s * 0.080, yf - 0.012, 2.122), (s * 0.140, yf + 0.004, 2.128), (s * 0.185, -0.040, 2.115)],
               [0.010, 0.009, 0.009, 0.011], 'chest', 0.009, tag='bone')
-        ell((s * 0.078, -0.080, 2.150), (0.040, 0.030, 0.022), 'chest', 0.012, 'sub')
-        ell((s * 0.090, -0.098, 2.075), (0.045, 0.012, 0.022), 'chest', 0.012, 'sub')
-        ell((s * 0.072, -0.080, 2.015), (0.055, 0.022, 0.045), 'chest', 0.03)          # wasted pectoral
-        ell((s * 0.085, 0.020, 2.125), (0.080, 0.040, 0.026), 'chest', 0.03, rot=rot_y(-s * 14))   # trapezius
-        ell((s * 0.185, -0.035, 2.105), (0.020, 0.022, 0.018), 'shoulder.' + ('L' if s > 0 else 'R'), 0.010, tag='bone')  # acromion
+        ell((s * 0.082, -0.070, 2.150), (0.040, 0.026, 0.022), 'chest', 0.012, 'sub')
+        ell((s * 0.095, yf + 0.004, 2.078), (0.048, 0.010, 0.020), 'chest', 0.012, 'sub')
+        box((s * 0.082, yf + 0.010, 2.015), (0.055, 0.012, 0.040), 0.012, 'chest', 0.03)          # wasted pectoral, a flat plate
+        ell((s * 0.085, 0.012, 2.145), (0.072, 0.034, 0.034), 'chest', 0.03, rot=rot_y(-s * 16))   # trapezius, hunched up the neck
+        ell((s * 0.190, -0.035, 2.105), (0.020, 0.022, 0.018), 'shoulder.' + ('L' if s > 0 else 'R'), 0.010, tag='bone')  # acromion
     # ------------------------------------------------ neck, pushed forward
-    cone((0, -0.030, 2.100), (0, -0.090, 2.340), 0.040, 0.034, 'neck', 0.02)
+    cone((0, -0.030, 2.100), (0, -0.090, 2.340), 0.046, 0.034, 'neck', 0.03)
     cone((0, -0.080, 2.120), (0, -0.120, 2.290), 0.012, 0.011, 'neck', 0.01, tag='cord')         # trachea
     for s in (-1, 1):
         cone((s * 0.050, -0.090, 2.385), (s * 0.016, -0.106, 2.110), 0.011, 0.009, 'neck', 0.008, tag='cord')   # SCM
@@ -316,8 +340,8 @@ def build_trousers():
 def build_shirt():
     """a shirt stretched until it split: rides up over the ribs, sleeves stop above the elbow"""
     PRIMS.clear()
-    ell((0, -0.012, 1.960), (0.146, 0.114, 0.180), 'spine_mid', 0.03)
-    ell((0, -0.018, 2.080), (0.178, 0.098, 0.070), 'chest', 0.03)
+    box((0, TC[1], 1.950), (TX + 0.004, TY + 0.012, 0.185), 0.050, 'spine_mid', 0.03)
+    box((0, TC[1] - 0.004, 2.075), (TX + 0.030, TY + 0.006, 0.065), 0.045, 'chest', 0.03)
     for s, S in ((1, 'L'), (-1, 'R')):
         cone((s * 0.150, -0.030, 2.080), (s * 0.232, -0.030, 1.700), 0.050, 0.036, 'upperarm.' + S, 0.03)
     cone((0, -0.050, 2.110), (0, -0.075, 2.170), 0.060, 0.054, 'neck', 0.02)                    # collar
@@ -345,6 +369,65 @@ def build_wristband():
 # ----------------------------------------------------------------------------------------------------------------
 # sampling
 # ----------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------
+# variation: unexplained deformations and torso width, each a blend shape on the game mesh (0..1)
+# ----------------------------------------------------------------------------------------------------------------
+TORSO_BONES = ('chest', 'spine_mid', 'spine', 'hips')
+
+def _scale_torso(prims, sx):
+    out = []
+    for pr in prims:
+        pr = dict(pr)
+        if pr['bone'] in TORSO_BONES or (pr['bone'].startswith('shoulder') and pr['tag'] == 'bone'):
+            S = np.array([sx, 1.0, 1.0])
+            for k in ('a', 'b', 'c', 'bc'):
+                if k in pr: pr[k] = pr[k] * S
+            if pr['kind'] == 'ell': pr['r'] = pr['r'] * np.array([sx if abs(pr['R'][0, 0]) > 0.7 else 1.0, 1, 1])
+            if pr['kind'] == 'box': pr['h'] = pr['h'] * np.array([sx, 1, 1])
+        out.append(pr)
+    return out
+
+def _deform(extra_fn):
+    def f(prims):
+        PRIMS.clear(); extra_fn()
+        return list(prims) + [dict(p) for p in PRIMS]
+    return f
+
+def _sunken_flank():                      # a deep, smooth hollow in the left side of the cage, as if something was taken out
+    ell((0.150, -0.030, 1.820), (0.050, 0.070, 0.080), 'spine_mid', 0.030, 'sub')
+
+def _rib_shift():                         # a block of right ribs pushed out and down, out of line with the rest
+    for i in range(3):
+        z = 1.930 - i * 0.040
+        chain([(-0.090, torso_front(-0.090, z) - 0.010, z), (-0.140, -0.050, z - 0.025), (-0.168, 0.000, z - 0.040)],
+              [0.009, 0.009, 0.008], 'spine_mid', 0.010, tag='bone')
+    ell((-0.135, -0.040, 1.975), (0.040, 0.050, 0.014), 'spine_mid', 0.010, 'sub')       # a crease where the block broke away
+
+def _chest_mound():                       # something pressing up under the skin of the upper chest, skin pulled tight over it
+    ell((-0.055, -0.090, 2.010), (0.045, 0.032, 0.052), 'chest', 0.020, tag='knot')
+    ell((-0.040, -0.108, 2.030), (0.016, 0.012, 0.018), 'chest', 0.010, tag='knot')
+
+def _hip_bulge():                         # the right hip swollen out of shape
+    ell((-0.112, -0.010, 1.470), (0.048, 0.052, 0.072), 'hips', 0.030)
+
+def _back_plate():                        # the left shoulder blade forced out from the back
+    box((0.098, 0.092, 1.985), (0.052, 0.012, 0.066), 0.010, 'chest', 0.020, rot=rot_y(16))
+
+def _belly_twist():                       # the waist pulled to one side, a deep fold above the hip
+    ell((0.062, -0.060, 1.600), (0.045, 0.030, 0.016), 'spine', 0.012, 'sub', rot=rot_x(-12))
+    ell((-0.050, -0.030, 1.590), (0.030, 0.040, 0.060), 'spine', 0.025)
+
+VARIANTS = {   # blend shape name: function(base prims) -> prims
+    'torso_wide': lambda P: _scale_torso(P, 1.14),
+    'torso_narrow': lambda P: _scale_torso(P, 0.86),
+    'deform_sunken_flank': _deform(_sunken_flank),
+    'deform_rib_shift': _deform(_rib_shift),
+    'deform_chest_mound': _deform(_chest_mound),
+    'deform_hip_bulge': _deform(_hip_bulge),
+    'deform_back_plate': _deform(_back_plate),
+    'deform_belly_twist': _deform(_belly_twist),
+}
+
 def sdf(P, prims, base=1.0):
     d = np.full(len(P), base, dtype=np.float64)
     for pr in prims:

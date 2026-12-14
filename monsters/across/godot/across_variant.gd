@@ -15,6 +15,22 @@ enum Clothes { BARE, TROUSERS, TROUSERS_AND_SHIRT }
 ## 0 = neutral pale, then grey-blue, sickly yellow and bruised violet undertones
 @export_range(0, 3) var undertone: int = 0:
 	set(v): undertone = v; _apply()
+## torso width: -1 narrow, 0 as built, +1 wide (blend shapes torso_narrow / torso_wide)
+@export_range(-1.0, 1.0, 0.05) var torso_width: float = 0.0:
+	set(v): torso_width = v; _apply()
+## unexplained deformations, each 0..1 (blend shapes deform_*). Several can mix.
+@export_range(0.0, 1.0, 0.05) var sunken_flank: float = 0.0:
+	set(v): sunken_flank = v; _apply()
+@export_range(0.0, 1.0, 0.05) var rib_shift: float = 0.0:
+	set(v): rib_shift = v; _apply()
+@export_range(0.0, 1.0, 0.05) var chest_mound: float = 0.0:
+	set(v): chest_mound = v; _apply()
+@export_range(0.0, 1.0, 0.05) var hip_bulge: float = 0.0:
+	set(v): hip_bulge = v; _apply()
+@export_range(0.0, 1.0, 0.05) var back_plate: float = 0.0:
+	set(v): back_plate = v; _apply()
+@export_range(0.0, 1.0, 0.05) var belly_twist: float = 0.0:
+	set(v): belly_twist = v; _apply()
 ## the model is built at 2.55 m
 @export_range(2.30, 2.80, 0.01) var height_m: float = 2.55:
 	set(v): height_m = v; _apply()
@@ -37,6 +53,14 @@ func randomize_look(seed_value: int = -1) -> void:
 	wristband = rng.randf() < 0.20
 	undertone = rng.randi_range(0, 3)
 	height_m = rng.randf_range(2.30, 2.80)
+	torso_width = rng.randf_range(-0.6, 1.0)
+	# each ACROSS gets one to three deformations, at different strengths
+	var names := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist"]
+	for n in names:
+		set(n, 0.0)
+	names.shuffle()
+	for i in rng.randi_range(1, 3):
+		set(names[i], rng.randf_range(0.4, 1.0))
 
 func _apply() -> void:
 	if not is_inside_tree():
@@ -55,6 +79,20 @@ func _apply() -> void:
 				m = mat.duplicate()
 				body.set_surface_override_material(0, m)
 			m.albedo_color = TONES[undertone]
+
+	var shapes := {
+		"torso_wide": max(torso_width, 0.0), "torso_narrow": max(-torso_width, 0.0),
+		"deform_sunken_flank": sunken_flank, "deform_rib_shift": rib_shift, "deform_chest_mound": chest_mound,
+		"deform_hip_bulge": hip_bulge, "deform_back_plate": back_plate, "deform_belly_twist": belly_twist,
+	}
+	for mesh_name in ["across_body", "clothes_trousers", "clothes_shirt"]:
+		var mi := find_child(mesh_name, true, false) as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		for shape_name in shapes:
+			var idx := mi.find_blend_shape_by_name(shape_name)
+			if idx >= 0:
+				mi.set_blend_shape_value(idx, shapes[shape_name])
 
 func _set_visible(node_name: String, on: bool) -> void:
 	var n := find_child(node_name, true, false) as Node3D

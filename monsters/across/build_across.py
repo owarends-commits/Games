@@ -37,9 +37,9 @@ def hitboxes():
     H = [
         ('head', 'head', 'head', 3.0, (0, -0.110, 2.335), (0, -0.118, 2.525), 0.088),
         ('neck', 'neck', 'neck', 1.5, (0, -0.040, 2.130), (0, -0.095, 2.320), 0.050),
-        ('chest', 'chest', 'torso', 1.0, (0, -0.015, 1.950), (0, -0.030, 2.090), 0.150),
-        ('ribs', 'spine_mid', 'torso', 1.0, (0, -0.010, 1.770), (0, -0.012, 1.900), 0.135),
-        ('belly', 'spine', 'torso', 1.0, (0, 0.000, 1.560), (0, 0.000, 1.720), 0.085),
+        ('chest', 'chest', 'torso', 1.0, (-0.085, -0.010, 2.030), (0.085, -0.010, 2.030), 0.100),
+        ('ribs', 'spine_mid', 'torso', 1.0, (-0.085, -0.006, 1.840), (0.085, -0.006, 1.840), 0.100),
+        ('belly', 'spine', 'torso', 1.0, (0, 0.000, 1.560), (0, 0.000, 1.700), 0.085),
         ('pelvis', 'hips', 'torso', 1.0, (0, 0.000, 1.360), (0, 0.000, 1.500), 0.115),
     ]
     for s, S in ((1, 'L'), (-1, 'R')):
@@ -272,6 +272,42 @@ def main():
     hi_coll.hide_viewport = True
     hi_coll.hide_render = True
 
+    # --------------------------------------------------------------------------- variation blend shapes
+    # each low body vertex is moved onto the deformed sculpt's surface; clothing follows the body beneath it
+    from scipy.spatial import cKDTree as _KD
+    base = SC.build_body()
+    body = lows['body']
+    bv = np.empty(len(body.data.vertices) * 3); body.data.vertices.foreach_get('co', bv); bv = bv.reshape(-1, 3)
+    d0 = SC.sdf(bv, base)
+    body.shape_key_add(name='Basis')
+    offsets = {}
+    for vname, fn in SC.VARIANTS.items():
+        prims = fn([dict(p) for p in base])
+        p = bv.copy()
+        for _ in range(4):
+            dv = SC.sdf(p, prims)
+            e = 0.0007
+            g = np.stack([(SC.sdf(p + np.array(o) * e, prims) - SC.sdf(p - np.array(o) * e, prims)) / (2 * e) for o in ((1, 0, 0), (0, 1, 0), (0, 0, 1))], -1)
+            g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+            step = np.clip(dv - d0, -0.03, 0.03)
+            p = p - g * step[:, None]
+        off = p - bv
+        off[np.linalg.norm(off, axis=1) < 0.0004] = 0
+        offsets[vname] = off
+        sk = body.shape_key_add(name=vname, from_mix=False)
+        sk.data.foreach_set('co', (bv + off).astype(np.float32).ravel())
+        print('  blend shape %s: %d vertices moved, max %.1f mm' % (vname, (np.abs(off).sum(1) > 0).sum(), 1000 * np.linalg.norm(off, axis=1).max()))
+    tree = _KD(bv)
+    for key in ('trousers', 'shirt'):
+        ob = lows[key]
+        cv = np.empty(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', cv); cv = cv.reshape(-1, 3)
+        dist, idx = tree.query(cv, k=6)
+        w = 1 / np.maximum(dist, 1e-4); w /= w.sum(1, keepdims=True)
+        ob.shape_key_add(name='Basis')
+        for vname, off in offsets.items():
+            co = cv + (off[idx] * w[..., None]).sum(1) * 1.05
+            ob.shape_key_add(name=vname, from_mix=False).data.foreach_set('co', co.astype(np.float32).ravel())
+
     # --------------------------------------------------------------------------- hitboxes
     hb_json = []
     hb_mat = bpy.data.materials.new('hitbox'); hb_mat.diffuse_color = (0.85, 0.25, 0.2, 0.35)
@@ -333,7 +369,8 @@ def main():
     select_only(arm, *lows.values(), active=arm)
     bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, 'across.glb'), export_format='GLB', use_selection=True,
                               export_yup=True, export_skins=True, export_animations=True,
-                              export_animation_mode='ACTIONS', export_image_format='AUTO', export_apply=False)
+                              export_animation_mode='ACTIONS', export_image_format='AUTO', export_apply=False,
+                              export_morph=True, export_morph_normal=True)
     print('done in %.0fs' % (time.time() - t0))
 
 if __name__ == '__main__':

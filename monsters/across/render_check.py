@@ -1,3 +1,4 @@
+import os
 """Clay renders of a mesh saved as .npz (v, f[, col]) or of a .glb, for checking the sculpt. Cycles, CPU.
 python render_check.py <mesh.npz|.glb> <out.png> [views=front,side,three,face,back] [size=520]"""
 import sys, math, os
@@ -53,6 +54,14 @@ if src.endswith('.npz'):
         objs.append(ob)
 else:
     bpy.ops.import_scene.gltf(filepath=src)
+    # optional blend shape values, e.g. SHAPES="torso_wide=1,deform_rib_shift=0.8"
+    shp = dict(kv.split('=') for kv in os.environ.get('SHAPES', '').split(',') if '=' in kv)
+    for ob in list(bpy.data.objects):
+        if keys and ob.type == 'MESH' and ob.name not in keys:
+            bpy.data.objects.remove(ob); continue
+        if ob.type == 'MESH' and ob.data.shape_keys:
+            for kb in ob.data.shape_keys.key_blocks:
+                if kb.name in shp: kb.value = float(shp[kb.name])
 
 def light(name, kind, loc, energy, size=1.0, color=(1, 1, 1)):
     ld = bpy.data.lights.new(name, kind); ld.energy = energy; ld.color = color
