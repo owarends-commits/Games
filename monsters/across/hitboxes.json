@@ -1,0 +1,311 @@
+{
+ "note": "Capsules in model rest space (metres, +Y up, model faces +Z). Each follows its bone. damage multiplies a hit on that zone.",
+ "hitboxes": [
+  {
+   "name": "head",
+   "bone": "head",
+   "zone": "head",
+   "damage": 3.0,
+   "radius": 0.088,
+   "a": [
+    0.0,
+    2.335,
+    0.11
+   ],
+   "b": [
+    0.0,
+    2.525,
+    0.118
+   ]
+  },
+  {
+   "name": "neck",
+   "bone": "neck",
+   "zone": "neck",
+   "damage": 1.5,
+   "radius": 0.05,
+   "a": [
+    0.0,
+    2.13,
+    0.04
+   ],
+   "b": [
+    0.0,
+    2.32,
+    0.095
+   ]
+  },
+  {
+   "name": "chest",
+   "bone": "chest",
+   "zone": "torso",
+   "damage": 1.0,
+   "radius": 0.15,
+   "a": [
+    0.0,
+    1.95,
+    0.015
+   ],
+   "b": [
+    0.0,
+    2.09,
+    0.03
+   ]
+  },
+  {
+   "name": "ribs",
+   "bone": "spine_mid",
+   "zone": "torso",
+   "damage": 1.0,
+   "radius": 0.135,
+   "a": [
+    0.0,
+    1.77,
+    0.01
+   ],
+   "b": [
+    0.0,
+    1.9,
+    0.012
+   ]
+  },
+  {
+   "name": "belly",
+   "bone": "spine",
+   "zone": "torso",
+   "damage": 1.0,
+   "radius": 0.085,
+   "a": [
+    0.0,
+    1.56,
+    -0.0
+   ],
+   "b": [
+    0.0,
+    1.72,
+    -0.0
+   ]
+  },
+  {
+   "name": "pelvis",
+   "bone": "hips",
+   "zone": "torso",
+   "damage": 1.0,
+   "radius": 0.115,
+   "a": [
+    0.0,
+    1.36,
+    -0.0
+   ],
+   "b": [
+    0.0,
+    1.5,
+    -0.0
+   ]
+  },
+  {
+   "name": "upperarm.L",
+   "bone": "upperarm.L",
+   "zone": "arm",
+   "damage": 0.6,
+   "radius": 0.046,
+   "a": [
+    0.205,
+    2.06,
+    0.045
+   ],
+   "b": [
+    0.24,
+    1.54,
+    0.03
+   ]
+  },
+  {
+   "name": "forearm.L",
+   "bone": "forearm.L",
+   "zone": "arm",
+   "damage": 0.6,
+   "radius": 0.04,
+   "a": [
+    0.24,
+    1.52,
+    0.03
+   ],
+   "b": [
+    0.236,
+    1.0,
+    0.048
+   ]
+  },
+  {
+   "name": "hand.L",
+   "bone": "hand.L",
+   "zone": "hand",
+   "damage": 0.4,
+   "radius": 0.048,
+   "a": [
+    0.234,
+    0.97,
+    0.05
+   ],
+   "b": [
+    0.215,
+    0.52,
+    0.05
+   ]
+  },
+  {
+   "name": "thigh.L",
+   "bone": "thigh.L",
+   "zone": "leg",
+   "damage": 0.7,
+   "radius": 0.072,
+   "a": [
+    0.075,
+    1.38,
+    -0.0
+   ],
+   "b": [
+    0.09,
+    0.78,
+    0.02
+   ]
+  },
+  {
+   "name": "shin.L",
+   "bone": "shin.L",
+   "zone": "leg",
+   "damage": 0.7,
+   "radius": 0.052,
+   "a": [
+    0.09,
+    0.74,
+    0.015
+   ],
+   "b": [
+    0.087,
+    0.11,
+    -0.01
+   ]
+  },
+  {
+   "name": "foot.L",
+   "bone": "foot.L",
+   "zone": "foot",
+   "damage": 0.4,
+   "radius": 0.048,
+   "a": [
+    0.086,
+    0.05,
+    -0.04
+   ],
+   "b": [
+    0.088,
+    0.03,
+    0.2
+   ]
+  },
+  {
+   "name": "upperarm.R",
+   "bone": "upperarm.R",
+   "zone": "arm",
+   "damage": 0.6,
+   "radius": 0.046,
+   "a": [
+    -0.205,
+    2.06,
+    0.045
+   ],
+   "b": [
+    -0.24,
+    1.54,
+    0.03
+   ]
+  },
+  {
+   "name": "forearm.R",
+   "bone": "forearm.R",
+   "zone": "arm",
+   "damage": 0.6,
+   "radius": 0.04,
+   "a": [
+    -0.24,
+    1.52,
+    0.03
+   ],
+   "b": [
+    -0.236,
+    1.0,
+    0.048
+   ]
+  },
+  {
+   "name": "hand.R",
+   "bone": "hand.R",
+   "zone": "hand",
+   "damage": 0.4,
+   "radius": 0.048,
+   "a": [
+    -0.234,
+    0.97,
+    0.05
+   ],
+   "b": [
+    -0.215,
+    0.52,
+    0.05
+   ]
+  },
+  {
+   "name": "thigh.R",
+   "bone": "thigh.R",
+   "zone": "leg",
+   "damage": 0.7,
+   "radius": 0.072,
+   "a": [
+    -0.075,
+    1.38,
+    -0.0
+   ],
+   "b": [
+    -0.09,
+    0.78,
+    0.02
+   ]
+  },
+  {
+   "name": "shin.R",
+   "bone": "shin.R",
+   "zone": "leg",
+   "damage": 0.7,
+   "radius": 0.052,
+   "a": [
+    -0.09,
+    0.74,
+    0.015
+   ],
+   "b": [
+    -0.087,
+    0.11,
+    -0.01
+   ]
+  },
+  {
+   "name": "foot.R",
+   "bone": "foot.R",
+   "zone": "foot",
+   "damage": 0.4,
+   "radius": 0.048,
+   "a": [
+    -0.086,
+    0.05,
+    -0.04
+   ],
+   "b": [
+    -0.088,
+    0.03,
+    0.2
+   ]
+  }
+ ]
+}

@@ -1,56 +1,71 @@
-# The ACROSS: 3D model v0.1 (rough draft)
+# ACROSS: v0.2 (sculpted)
 
-The common enemy for Crossed, built from the rough draft concept sheet. It's a first pass to judge the proportions and movement, not final art.
+The most common monster: a pale, stretched, 2.55 m human. The face stays relaxed and blank,
+the movement is slow, steady and calculated. Design brief and concept sheet: see the
+"ACROSS concept sheet" artifact. v0.1 (the first low-poly tube model) is kept in `v0.1/`.
 
-![Front, side, back and face](preview.png)
+## What's here
 
-## Files
 | File | What it is |
-|---|---|
-| `across.glb` | The model for Godot 4: mesh, skeleton, skin weights, texture and animations in one file |
-| `across.blend` | The same model as a Blender 5.3 file, to open and keep working on (texture packed in) |
-| `across_albedo.png` | The game texture: 256×256, lighting and ambient occlusion painted in |
-| `across_paint_1024.png` | The painted texture at 1024×1024, before lighting: the source to repaint from |
-| `build_across.py` | The script that builds all of the above |
+| --- | --- |
+| `sculpt_across.py` | The high-detail sculpt, built from anatomy shapes (ribs, sternum, tendons, muscle strands, skull, hands with the extra finger joint). It adds veins, skin ridges, pores, muscle fibres and colour, plus the clothing and extras. Writes `across_sculpt.npz` (about 1.6 M triangles for the body; not committed, rebuild it). |
+| `build_across.py` | Makes the game model: decimates the sculpt, bakes colour, normal and AO maps from it, skins it to the skeleton, adds hitboxes and animations, and exports `across.glb` and `across.blend`. |
+| `rig_across.py` | The shared 51-bone skeleton and the animations. |
+| `render_check.py` | Renders views of the sculpt or the glb, for checking. |
+| `across.glb` | The game model, for Godot. |
+| `across.blend` | The same in Blender, with the high-poly sculpt kept in the `sculpt_highpoly` collection and hitboxes in `hitboxes`. |
+| `textures/` | Baked maps: `*_albedo`, `*_normal` (and `*_ao`, not committed). |
+| `hitboxes.json` | Hitbox capsules (bone, zone, damage, ends, radius). |
+| `godot/across_hitboxes.gd` | Builds the hitboxes on a Godot instance from `hitboxes.json`. |
+| `godot/across_variant.gd` | Clothes, extras, skin undertone and height, set by hand or randomised. |
 
-## Build
-| | |
-|---|---|
-| Height | 2.55 m standing, with legs about 55% of the height and fingertips at mid-shin |
-| Triangles | 1,768 |
-| Skeleton | 51 bones, including a jaw bone and a mid-torso bone. Each finger has three bones and four visible segments; the last one hooks inward. |
-| Texture | One 256×256 texture with lighting baked in, meant to be drawn unlit or with the game's PS1 shader |
-| Facing | +Z in Godot (the glTF default) |
+## Skeleton
 
-## Animations
-| Clip | Length | What it does |
-|---|---|---|
-| `idle_still` | 6 s loop | Near-motionless: a slow rise of the torso, and something shifting under the skin |
-| `walk_pursuit` | 1.6 s loop | The steady, placed walk, in place. Arms still, head level. About 1.3 m/s when moved forward. |
-| `scan` | 6 s loop | Stands in a doorway; the head turns, holds, turns the other way |
-| `turn_staged` | 3 s | Head first, a pause, then the shoulders, then the hips |
-| `reach_grab` | 2 s | One exact reach, quick only over the last stretch; the fingers close |
-| `jaw_open` | 2 s | The jaw falls slack, far wider than a human's. The face stays relaxed. |
-| `hit_absorb` | 1.6 s | A pause and a steady reset; no flinch |
+51 bones: `hips`, `spine`, `spine_mid`, `chest`, `neck`, `head`, `jaw`; and on each side (`.L`, `.R`)
+`shoulder`, `upperarm`, `forearm`, `hand`, four fingers with three bones each (`finger0_1` to `finger3_3`),
+`thumb_1`, `thumb_2`, `thigh`, `shin`, `foot`, `toe`. `spine_mid` is there so the torso can shift
+underneath, and `jaw` drops the mouth slack without the rest of the face moving.
 
-## Using it in Godot
-Drop `across.glb` into the project. In the import settings, keep the animations, and set the looping clips (`idle_still`, `walk_pursuit`, `scan`) to loop. The texture already contains its lighting, so give the mesh an unshaded material or the PS1 shader.
+## Animations (30 fps)
+
+`idle_still`, `walk_pursuit`, `scan`, `turn_staged`, `reach_grab`, `jaw_open`, `hit_absorb`.
+Still to make: `duck_door`, `step_over`, `grab_tear`, `knockdown`, `rise_precise`, `death`.
+
+## Hitboxes
+
+Capsules a little larger than the thin limbs, so they can be hit at low resolution.
+
+| Zone | Parts | Damage |
+| --- | --- | --- |
+| head | head | ×3.0 |
+| neck | neck | ×1.5 |
+| torso | chest, ribs, belly, pelvis | ×1.0 |
+| leg | thighs, shins | ×0.7 |
+| arm | upper arms, forearms | ×0.6 |
+| hand, foot | hands, feet | ×0.4 |
+
+In Godot, add a `Node3D` with `across_hitboxes.gd` under the instanced `across.glb`. Hits land on
+`Area3D`s on collision layer 5; read `get_meta("zone")` and `get_meta("damage")`.
+
+## Variations
+
+All share one skeleton, so every animation works on every variant.
+
+- Clothes: bare, trousers (too short, torn), or trousers and shirt (split, ridden up over the ribs).
+- Extras: a wedding ring (right ring finger), a hospital wristband (left wrist).
+- Skin undertone: neutral pale, grey-blue, sickly yellow, bruised violet.
+- Height: 2.30 to 2.80 m.
+
+`across_variant.gd` has these as editor settings, and `randomize_look(seed)` picks a mix.
 
 ## Rebuilding
-The model is built by script, so changes to proportions, the texture or the animations are made in `build_across.py` and rebuilt:
+
+Needs Blender 5.x as the `bpy` Python module (Python 3.13) with numpy, scipy, scikit-image and pillow.
 
 ```bash
-pip install bpy numpy pillow
+python sculpt_across.py
 ```
 
 ```bash
 python build_across.py
 ```
-
-`bpy` is Blender as a Python module (Blender 5.3 needs Python 3.13). The script can also be run inside Blender: `blender -b -P build_across.py`.
-
-## Known rough edges in v0.1
-- The open jaw is a dark slot with no inner mouth, teeth or tongue.
-- The hands are simple, and closing them for the grab makes a rough fist.
-- No clothing variants yet: the bare body only.
-- The jaw and mid-torso layers are full-body clips, not additive layers yet.

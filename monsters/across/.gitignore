@@ -1,2 +1,6 @@
 *.blend1
 across_lit_1024.png
+across_sculpt.npz
+__pycache__/
+textures/*_ao.png
+across.blend
