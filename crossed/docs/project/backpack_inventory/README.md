@@ -134,3 +134,6 @@ These timings come from a software renderer with no GPU, so the absolute numbers
 - Hover shows the name and one short line. Click takes the pill:
   Quetiapine heals one step (refused at full health), Uncle Eli's sets a `dampened` flag (no game effect yet),
   Beat-em'-up has no effect defined. All effect values are placeholders in `data/inventory/backpack_inventory.json` → `pills`.
+- Pill rule: one of every kind in the bottle lies on top, evenly round a ring (`TOP_RING` 8.5 mm from the middle), lying
+  along it so none covers another; a click on the top layer always picks the pill nearest the pointer. The rest of the
+  pile spreads toward the glass (`SPREAD`). The Beat-em'-up capsule is drawn at 2.1 cm (`MAX_PILL`).

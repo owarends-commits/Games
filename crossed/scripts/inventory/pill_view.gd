@@ -16,7 +16,9 @@ const T_CAP := 0.6                # the cap clicking open (or shut): a medium pa
 const T_FACE := 0.55              # turning the mouth to the camera and coming up to fill the screen
 const OPEN_DIST := 0.2            # how far in front of the camera the open bottle sits
 const FILL := 0.62                # how much of the screen's height the open mouth fills
-const MAX_PILL := 0.024           # longest a pill is drawn inside the bottle (it is 3.1 cm across)
+const TOP_RING := 0.0085          # how far from the middle the top layer (one of each kind) lies
+const SPREAD := 0.55             # below 1 pushes the pile out toward the glass
+const MAX_PILL := 0.021           # longest a pill is drawn inside the bottle (it is 3.1 cm across)
 const CAP_OPEN_DEG := 118.0       # how far the hinged cap flips back
 
 var inv: InventoryModel
@@ -177,6 +179,14 @@ func _fill() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	list.shuffle()
+	# rule: one of every kind in the bottle lies on top of the pile, each in its own spot, so the player can reach it
+	var kinds: Array = []
+	for id in list:
+		if not kinds.has(id): kinds.append(id)
+	for id in kinds: list.erase(id)             # erase() drops one of that kind from the pile...
+	var below := list.size()
+	list.append_array(kinds)                      # ...and it goes on top instead
+	var ring0 := rng.randf() * TAU
 	var y := 0.0
 	for i in list.size():
 		var id: String = list[i]
@@ -196,12 +206,24 @@ func _fill() -> void:
 			size = Vector3(size.y, size.x, size.z)
 		var long := maxf(size.x, size.z)
 		var reach := maxf(0.0, 0.0148 - long * 0.5)
-		var a := rng.randf() * TAU
-		var r := sqrt(rng.randf()) * reach
-		holder.rotation = Vector3(deg_to_rad(rng.randf_range(-18, 18)), rng.randf() * TAU, deg_to_rad(rng.randf_range(-18, 18)))
-		holder.position = Vector3(cos(a) * r, y + size.y * 0.5, sin(a) * r)
-		y += size.y * rng.randf_range(0.35, 0.7)            # each pill settles a little above the last
-		pills.append({"node": holder, "id": id, "rest": holder.position, "r": long * 0.5})
+		if i < below:
+			# the pile underneath: spread out toward the glass (SPREAD), settling only a little higher each time
+			var a := rng.randf() * TAU
+			var r := pow(rng.randf(), SPREAD) * reach
+			holder.rotation = Vector3(deg_to_rad(rng.randf_range(-18, 18)), rng.randf() * TAU, deg_to_rad(rng.randf_range(-18, 18)))
+			holder.position = Vector3(cos(a) * r, y + size.y * 0.5, sin(a) * r)
+			y += size.y * rng.randf_range(0.2, 0.4)
+		else:
+			# the top layer: one of each kind, evenly round the bottle and lying nearly flat so none hides another
+			var k := i - below
+			var n_top := list.size() - below
+			var a := ring0 + TAU * k / n_top
+			var r := TOP_RING if n_top > 1 else 0.0
+			# lie along the ring (long side tangent to the glass), so even the big capsule leaves the middle clear
+			var along := -a + (0.0 if size.x >= size.z else PI * 0.5)
+			holder.rotation = Vector3(deg_to_rad(rng.randf_range(-6, 6)), along, deg_to_rad(rng.randf_range(-6, 6)))
+			holder.position = Vector3(cos(a) * r, y + 0.006 + size.y * 0.5, sin(a) * r)
+		pills.append({"node": holder, "id": id, "rest": holder.position, "r": long * 0.5, "top": i >= below})
 
 # ------------------------------------------------------------------ poses (camera space)
 func _risen() -> Transform3D:
@@ -286,7 +308,7 @@ func _place_ui() -> void:
 # ------------------------------------------------------------------ choosing a pill
 func _pick(pos: Vector2) -> int:
 	var best := -1
-	var best_y := -INF
+	var best_y := -INF   # a score: top-layer pills beat the pile, and among them the nearest centre wins
 	for i in pills.size():
 		var p: Dictionary = pills[i]
 		var node: Node3D = p["node"]
@@ -294,9 +316,12 @@ func _pick(pos: Vector2) -> int:
 		var c := cam.unproject_position(node.global_position)
 		var edge := cam.unproject_position(node.global_position + cam.global_transform.basis.x * (p["r"] as float) * bottle.global_transform.basis.get_scale().x)
 		var rad := maxf(10.0, c.distance_to(edge))
-		if c.distance_to(pos) <= rad and node.position.y > best_y:       # the one on top of the pile wins
+		var d := c.distance_to(pos)
+		if d > rad: continue
+		var score: float = (1000.0 - d) if p.get("top", false) else node.position.y
+		if score > best_y:
 			best = i
-			best_y = node.position.y
+			best_y = score
 	return best
 
 func hover(pos: Vector2) -> void:

@@ -2077,6 +2077,16 @@ func _selftest() -> void:
 	_use_bottle()
 	await get_tree().create_timer(1.8 + PillView.T_RISE + PillView.T_CAP + PillView.T_FACE + 0.3).timeout
 	ok.call("Use on the bottle opens the close-up with its pills", pill_view.active and not pill_view.busy and pill_view.pills.size() == inv.pill_total() and pill_view.exit_btn.visible)
+	var reach_all := true
+	var kinds_in: Array = (inv.bottle().get("pills", {}) as Dictionary).keys().filter(func(k): return int(inv.bottle()["pills"][k]) > 0)
+	for kid in kinds_in:
+		var found := false
+		for i in pill_view.pills.size():
+			var pd: Dictionary = pill_view.pills[i]
+			if pd["id"] == kid and pill_view._pick(cam.unproject_position((pd["node"] as Node3D).global_position)) == i:
+				found = true
+		reach_all = reach_all and found
+	ok.call("one of every kind of pill in the bottle can be clicked", reach_all and kinds_in.size() >= 3)
 	var top: Node3D = pill_view.pills[pill_view.pills.size() - 1]["node"]
 	var at := cam.unproject_position(top.global_position)
 	pill_view.hover(at)
