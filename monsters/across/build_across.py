@@ -51,7 +51,7 @@ def hitboxes():
             ('shin.' + S, 'shin.' + S, 'leg', 0.7, (s * 0.090, -0.015, 0.740), (s * 0.087, 0.010, 0.110), 0.052),
             ('foot.' + S, 'foot.' + S, 'foot', 0.4, (s * 0.086, 0.040, 0.050), (s * 0.088, -0.200, 0.030), 0.048),
         ]
-    return H
+    return [(n, b, z, m, tuple(SC.arm_xf(a, b)), tuple(SC.arm_xf(e, b)), r) for (n, b, z, m, a, e, r) in H]
 
 def to_gltf(p):
     """Blender (x, y, z) to glTF / Godot (x, z, -y)"""

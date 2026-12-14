@@ -10,8 +10,10 @@ from mathutils import Vector
 
 BONES = []   # (name, head, tail, parent)
 
+from sculpt_across import arm_xf    # v0.3: shortened arms, shared with the sculpt and the hitboxes
+
 def bone(name, head, tail, parent=None):
-    BONES.append((name, Vector(head), Vector(tail), parent))
+    BONES.append((name, Vector(tuple(arm_xf(head, name))), Vector(tuple(arm_xf(tail, name))), parent))
 
 bone('hips', (0, 0.00, 1.40), (0, 0.00, 1.55))
 bone('spine', (0, 0.00, 1.55), (0, 0.00, 1.74), 'hips')

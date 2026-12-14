@@ -31,6 +31,14 @@ enum Clothes { BARE, TROUSERS, TROUSERS_AND_SHIRT }
 	set(v): back_plate = v; _apply()
 @export_range(0.0, 1.0, 0.05) var belly_twist: float = 0.0:
 	set(v): belly_twist = v; _apply()
+@export_range(0.0, 1.0, 0.05) var spine_curve: float = 0.0:
+	set(v): spine_curve = v; _apply()
+@export_range(0.0, 1.0, 0.05) var shoulder_hitch: float = 0.0:
+	set(v): shoulder_hitch = v; _apply()
+@export_range(0.0, 1.0, 0.05) var knee_knob: float = 0.0:
+	set(v): knee_knob = v; _apply()
+@export_range(0.0, 1.0, 0.05) var elbow_spur: float = 0.0:
+	set(v): elbow_spur = v; _apply()
 ## the model is built at 2.55 m
 @export_range(2.30, 2.80, 0.01) var height_m: float = 2.55:
 	set(v): height_m = v; _apply()
@@ -54,12 +62,13 @@ func randomize_look(seed_value: int = -1) -> void:
 	undertone = rng.randi_range(0, 3)
 	height_m = rng.randf_range(2.30, 2.80)
 	torso_width = rng.randf_range(-0.6, 1.0)
-	# each ACROSS gets one to three deformations, at different strengths
-	var names := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist"]
+	# each ACROSS gets two to four deformations, at different strengths
+	var names := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist",
+		"spine_curve", "shoulder_hitch", "knee_knob", "elbow_spur"]
 	for n in names:
 		set(n, 0.0)
 	names.shuffle()
-	for i in rng.randi_range(1, 3):
+	for i in rng.randi_range(2, 4):
 		set(names[i], rng.randf_range(0.4, 1.0))
 
 func _apply() -> void:
@@ -84,6 +93,8 @@ func _apply() -> void:
 		"torso_wide": max(torso_width, 0.0), "torso_narrow": max(-torso_width, 0.0),
 		"deform_sunken_flank": sunken_flank, "deform_rib_shift": rib_shift, "deform_chest_mound": chest_mound,
 		"deform_hip_bulge": hip_bulge, "deform_back_plate": back_plate, "deform_belly_twist": belly_twist,
+		"deform_spine_curve": spine_curve, "deform_shoulder_hitch": shoulder_hitch, "deform_knee_knob": knee_knob,
+		"deform_elbow_spur": elbow_spur,
 	}
 	for mesh_name in ["across_body", "clothes_trousers", "clothes_shirt"]:
 		var mi := find_child(mesh_name, true, false) as MeshInstance3D
