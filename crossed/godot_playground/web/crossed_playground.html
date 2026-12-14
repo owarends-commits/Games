@@ -1,0 +1,115 @@
+<title>Crossed combat playground</title>
+<meta name="claude:search" content="Crossed combat playground Godot web build: fight the Hob, Brutes, Reachers, Contortionist, ACROSS and Louis in Norah's simulation rooms">
+<meta name="claude:viewport-fit-sides" content="true">
+<style>
+  :root { --bg:#0d0d0f; --panel:#16161a; --ink:#e9e2d0; --dim:#9a937f; --accent:#e8b65c; --bar:#2a2a30; }
+  html, body { height:100%; margin:0; background:var(--bg); color:var(--ink); overflow:hidden;
+    font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas#canvas { display:block; width:100%; height:100%; outline:none; background:#000; }
+  #gate { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:16px;
+    background:radial-gradient(ellipse at 50% 35%, #1f1c18 0%, var(--bg) 70%); }
+  .card { max-width:520px; width:100%; }
+  h1 { font-size:28px; letter-spacing:.04em; margin:0 0 4px; color:var(--accent); font-weight:700; }
+  .sub { color:var(--dim); margin:0 0 20px; }
+  button { font:inherit; font-weight:600; color:#15120c; background:var(--accent); border:0; border-radius:6px;
+    padding:12px 22px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .alt { background:transparent; color:var(--ink); border:1px solid #3a3a42; }
+  .bar { height:6px; background:var(--bar); border-radius:3px; margin:20px 0 8px; overflow:hidden; display:none; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  #status { color:var(--dim); font-size:13px; min-height:1.4em; }
+  .keys { margin-top:22px; color:var(--dim); font-size:13px; display:grid; grid-template-columns:auto 1fr; gap:2px 14px; }
+  .keys b { color:var(--ink); font-weight:600; }
+  .err { color:#ff8a7a; }
+</style>
+
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="gate">
+  <div class="card">
+    <h1>CROSSED · Combat playground</h1>
+    <p class="sub">The Godot build, running in your browser. Pick a room and creatures in the menu, or jump straight into a fight with the Hob.</p>
+    <div class="row">
+      <button id="go">Open the playground</button>
+      <button id="hob" class="alt">Fight the Hob</button>
+    </div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <div id="status">About 43 MB to download the first time. Needs a computer with a keyboard and mouse.</div>
+    <div class="keys">
+      <b>WASD</b><span>move · Shift run · Ctrl crouch</span>
+      <b>Mouse</b><span>look · right button aim · left button shoot</span>
+      <b>R / F / Q</b><span>reload · melee · shove</span>
+      <b>Space</b><span>dodge or vault · mash it to break free of a grab</span>
+      <b>Esc</b><span>release the mouse · back to the menu</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// The engine files are stored gzipped and split into parts under 15 MB.
+// Serve them back to Godot's loader as the single files it asks for.
+const PARTS = { 'index.wasm': ['wasm_0.wasm'], 'index.pck': ['pck_0.wasm', 'pck_1.wasm', 'pck_2.wasm'] };
+const TYPES = { 'index.wasm': 'application/wasm', 'index.pck': 'application/octet-stream' };
+const realFetch = window.fetch.bind(window);
+window.fetch = function (input, init) {
+  const url = typeof input === 'string' ? input : (input && input.url) || '';
+  const name = url.split('?')[0].split('/').pop();
+  if (!PARTS[name]) return realFetch(input, init);
+  const parts = PARTS[name];
+  const joined = new ReadableStream({
+    async start(ctrl) {
+      try {
+        for (const p of parts) {
+          const r = await realFetch(new URL(p, document.baseURI));
+          if (!r.ok) throw new Error(p + ': HTTP ' + r.status);
+          const rd = r.body.getReader();
+          for (;;) { const { done, value } = await rd.read(); if (done) break; ctrl.enqueue(value); }
+        }
+        ctrl.close();
+      } catch (e) { ctrl.error(e); }
+    }
+  });
+  const body = joined.pipeThrough(new DecompressionStream('gzip'));
+  return Promise.resolve(new Response(body, { status: 200, headers: { 'Content-Type': TYPES[name] } }));
+};
+
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":44222640,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+
+const $ = (id) => document.getElementById(id);
+function status(t, bad) { $('status').textContent = t; $('status').className = bad ? 'err' : ''; }
+
+function argsFromHash() {
+  // e.g. #sim=forest&kind=hob&count=1  → user args for the playground
+  const h = location.hash.replace(/^#/, '');
+  return h ? h.split('&').filter(Boolean).map(decodeURIComponent) : [];
+}
+
+function start(extra) {
+  $('go').disabled = $('hob').disabled = true;
+  $('bar').style.display = 'block';
+  status('Loading the engine…');
+  const user = extra.concat(argsFromHash());
+  const cfg = Object.assign({}, GODOT_CONFIG, { args: user.length ? ['--'].concat(user) : [] });
+  const s = document.createElement('script');
+  s.src = 'index.js';
+  s.onerror = () => status('Could not load index.js.', true);
+  s.onload = () => {
+    const engine = new Engine(cfg);
+    engine.startGame({
+      onProgress: (cur, total) => {
+        if (total > 0) {
+          $('fill').style.width = (100 * cur / total).toFixed(1) + '%';
+          status('Downloading ' + (cur / 1048576).toFixed(0) + ' / ' + (total / 1048576).toFixed(0) + ' MB');
+        }
+      }
+    }).then(() => {
+      $('gate').style.display = 'none';
+      $('canvas').focus();
+    }).catch((e) => status('The game could not start: ' + (e && e.message || e), true));
+  };
+  document.body.appendChild(s);
+}
+
+$('go').onclick = () => start([]);
+$('hob').onclick = () => start(['sim=forest', 'kind=hob', 'count=1', 'start=hunting']);
+</script>

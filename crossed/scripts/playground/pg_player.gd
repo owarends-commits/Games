@@ -43,6 +43,7 @@ var _dodge_t := 0.0
 var _dodge_dir := Vector3.ZERO
 var _iframes := 0.0
 var _push := Vector3.ZERO
+var _last_floor := Vector3.ZERO     ## where she last stood, if something drops her through the world
 var _act := ""                     ## a one-shot animation playing
 var _act_t := 0.0
 var _death_t := 0.0
@@ -243,8 +244,12 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move.z + _push.z
 	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * delta
 	move_and_slide()
-	if global_position.y < -40.0:
-		hurt(999.0, Vector3.ZERO, 0, 0, "the fall")
+	if is_on_floor():
+		_last_floor = global_position
+	if global_position.y < _last_floor.y - 30.0:   # nothing in the playground is that deep: she slipped through a floor
+		push_warning("player fell through the world at %s; back to %s" % [global_position, _last_floor])
+		global_position = _last_floor + Vector3.UP * 0.3
+		velocity = Vector3.ZERO
 
 func _facing() -> Vector3:
 	return Vector3(sin(rotation.y), 0, cos(rotation.y))
@@ -491,6 +496,22 @@ func unhold() -> void:
 	model.visible = true
 	swallowed = 0.0
 	_tint(0.0)
+	_to_floor()
+
+## Back on the floor under her after being carried: a clip can leave her a little below it, and she'd fall through.
+func _to_floor() -> void:
+	var ex: Array[RID] = [get_rid()]
+	for i in 4:                               # the first floor surface below, skipping creatures' bodies
+		var q := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.6, global_position + Vector3.DOWN * 3.0, collision_mask, ex)
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		if hit.is_empty():
+			return
+		if hit["collider"] is CharacterBody3D:
+			ex.append(hit["rid"])
+			continue
+		global_position.y = hit["position"].y
+		velocity = Vector3.ZERO
+		return
 
 func _break_free() -> void:
 	var c := grabbed_by

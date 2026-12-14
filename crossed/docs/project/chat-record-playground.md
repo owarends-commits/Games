@@ -124,9 +124,14 @@ Built in Blender from the rigged Hob by `tools/blender/hob_v2/`; the original `h
 ## 8. The Combat Playground in Godot (Dec 11)
 See `godot_playground/README.md` in the Godot project (`crossed/`) for what is in it, how to run it and what is still to port.
 
+## 9. The Hob in Godot, and the playground in the browser (Dec 14)
+- The reworked Hob is baked into the Godot playground: crawl, fast crawl, screech, the mouth-arm grab with the cheek-cross escape, the writhe, the swallow, and the throne grab. The rules are the ones agreed for it: two escapes, then (or below 25 health) it swallows her.
+- The Godot playground runs in the browser as a claude.ai artifact: https://claude.ai/artifact/N1s5c5xcTZiY4YPJ89aReC. How to rebuild it is in `godot_playground/README.md`.
+- Fixed on the way: after a throne bite she could be left under the floor and fall out of the world; the clip's scripted escape lines no longer show when she didn't escape.
+
 ## Still open
 - Confirm whether a Hob grab with no cross shots should be fatal.
-- The reworked Hob (mouth arm, palm and arm eyes, cheek-cross rules) is in the Hob preview only, not yet in the browser playground.
+- The reworked Hob is in the Hob preview and the Godot playground, not in the browser (HTML) playground.
 - Known Hob visual issues:
   - Norah is faint inside the gut at camera distance, and her pose there is stiff.
   - The arm sometimes humps sharply over the head while reeling.

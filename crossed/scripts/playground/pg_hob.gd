@@ -40,6 +40,7 @@ var eyes_hit := {}
 var _screeched := false
 var _caught_tried := false
 var _bitten := false
+var _quiet := false            ## bitten in the throne: the rest of the clip's escape lines aren't true
 var _phase := ""
 var _cool_mouth := 0.0
 var _cool_throne := 0.0
@@ -287,6 +288,7 @@ func _begin(c: String, _p: PGPlayer) -> void:
 	eyes_hit.clear()
 	_caught_tried = false
 	_bitten = false
+	_quiet = false
 	if c == "mouth":
 		_cool_mouth = 9.0
 	elif c == "throne":
@@ -370,6 +372,7 @@ func _hold_rules(p: PGPlayer) -> void:
 		"throne":
 			if ct >= float(times["throne_hit2"]) - 0.1 and not _bitten:
 				_bitten = true
+				_quiet = true
 				_let_go(p, BITE_DMG)
 		"digest":
 			var her: Array = clips["digest"]["her"]
@@ -410,9 +413,11 @@ func _phase_say(c: Dictionary) -> void:
 	for x in c.get("phases", []):
 		if float(x[0]) <= ct:
 			ph = String(x[1])
+	var rx := RegEx.create_from_string(" ?\\(\\d / 2\\)")   # the clip's own hit counter; the real count is said on each hit
+	ph = rx.sub(ph, "", true)
 	if ph != _phase:
 		_phase = ph
-		if ph != "" and not clip in ["crawl", "fast"]:
+		if ph != "" and not clip in ["crawl", "fast"] and not _quiet:
 			game.say("Hob · " + ph)
 
 # ---------------------------------------------------------------- shots

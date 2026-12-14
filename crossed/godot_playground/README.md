@@ -33,6 +33,18 @@ Press **Esc** to pause. From the pause menu you can spawn any creature in front 
 - `sim=<room> kind=<creature> count=<n> start=<hunting|wander|still>` starts a simulation.
 - `map=<key>` starts a map.
 - `shot=<file.png> after=<seconds>` saves a screenshot and quits. The checks use this.
+- `hobattack=mouth|throne` makes the Hob use that grab every time; `hp=<n>` starts Norah hurt.
+
+## In the browser
+The playground also runs as a web page: https://claude.ai/artifact/N1s5c5xcTZiY4YPJ89aReC (private to its owner until shared).
+- **Open the playground** starts at the menu; **Fight the Hob** goes straight into the forest clearing with the Hob hunting her.
+- The first load downloads about 43 MB. It needs WebGL 2 and a keyboard and mouse.
+- A link can carry the same options as the command line after `#`, for example `#sim=forest&kind=hob&count=1`.
+
+To rebuild it: `GODOT=<godot 4.4.1> godot_playground/web/make_web.sh` (it needs Godot's Web export templates). It exports
+the "Combat Playground (Web)" preset in `export_presets.cfg`, which leaves out the chapter scenes and the unused character
+models, and packs the result into `build/artifact/` for publishing. `web/crossed_playground.html` is the page: it joins and
+unzips the engine parts in the browser, because the artifact host serves files of at most 15 MB.
 
 ## How it's built
 **The creatures move exactly as approved.** Their clips aren't re-animated by hand. Each one is played in the browser playground, by that creature's own approved code, and recorded bone by bone:
@@ -70,6 +82,15 @@ Press **Esc** to pause. From the pause menu you can spawn any creature in front 
   - split: the eat grab;
   - armoured: the splinter burst.
 
+**The Hob** (baked from `tools/hob_preview/` with `tools/hob_preview/tools/godot_bake_hob.js`):
+- Its crawl, fast crawl and screech, with the body's breathing and the squirming insides (20 blend shapes).
+- **Mouth-arm grab:** the arm is coughed up with bile and foam, snakes toward her with the palm eye open, catches her and reels her to its mouth.
+  - Shoot the **cross on its lower right cheek** twice: it drops her, writhes on the floor, sucks the arm back in and comes after her again.
+  - She gets only **two escapes** a fight. A third catch, or any catch while she's under 25 health, ends with her **swallowed** (death).
+  - If she doesn't shoot in time, the bite does 40 damage and she's dropped.
+- **Throne grab:** it leaps and pins her in both hands. Two hits on the cross on its right arm, or one on each eye, make it let go; otherwise the bite does 40.
+- While held she can only aim, shoot and reload (no mashing). It can't be killed; shooting a cross while it crawls makes it screech.
+
 **Game-model stand-ins:** the ACROSS and Louis use the game's own models and animations (`assets/characters/across.glb` and `louis.glb`) until their browser code is baked.
 
 **Norah**
@@ -96,7 +117,6 @@ Press **Esc** to pause. From the pause menu you can spawn any creature in front 
 These are still in the browser playground only.
 - **Creatures:**
   - the split-head Reacher;
-  - the Hob (the reworked Hob is in `tools/hob_preview/`);
   - the Runner and the Tactician;
   - the ACROSS's own approved animations, and Louis's.
   - The way to add each is to bake it with `godot_bake.js`.
