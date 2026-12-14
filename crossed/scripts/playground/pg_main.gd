@@ -51,7 +51,10 @@ func _ready() -> void:
 		start_map(_args["map"])
 	else:
 		_show_menu()
-	if _args.has("shot"):
+	if _args.has("snaps"):                     # for checks: frames at moments of a creature's clips, "clip@t,clip@t" into dir "out"
+		for x in String(_args["snaps"]).split(","):
+			_snaps.append([x.get_slice("@", 0), float(x.get_slice("@", 1)), "%s/%s_%s.png" % [_args.get("out", "."), x.get_slice("@", 0), x.get_slice("@", 1)]])
+	elif _args.has("shot"):
 		_shot_t = float(_args.get("after", "3"))
 
 # ---------------------------------------------------------------- runs
@@ -89,6 +92,8 @@ func _begin(doc: Dictionary) -> void:
 	add_child(player)
 	player.setup(self)
 	player.place(map.spawn_pos, map.spawn_yaw)
+	if _args.has("hp"):                        # for checks: start her hurt
+		player.hp = float(_args["hp"])
 	player.died.connect(_on_player_died)
 	running = true
 	_menu.visible = false
@@ -143,7 +148,7 @@ func _free_spot(p: Vector3) -> Vector3:
 	return p
 
 func spawn(kind: String, pos: Vector3, yaw: float, mode := "hunting") -> PGCreature:
-	var c := PGCreature.new()
+	var c: PGCreature = PGHob.new() if kind == "hob" else PGCreature.new()
 	c.name = kind
 	c.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(c)
@@ -176,7 +181,22 @@ func _on_player_died() -> void:
 	_end_t = 4.5
 
 # ---------------------------------------------------------------- every frame
+var _snaps := []
+var _snapping := false
 func _process(delta: float) -> void:
+	if not _snaps.is_empty() and not _snapping:
+		for c in creatures:
+			var sn: Array = _snaps[0]
+			if c.clip == sn[0] and c.ct >= float(sn[1]):
+				_snapping = true
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(sn[2])
+				print("[snap] ", sn[2])
+				_snaps.pop_front()
+				_snapping = false
+				if _snaps.is_empty():
+					get_tree().quit()
+				break
 	if _shot_t >= 0.0:
 		_shot_t -= delta
 		if _shot_t < 0.0:
@@ -187,11 +207,13 @@ func _process(delta: float) -> void:
 		return
 	if _args.has("watch"):
 		_watch_cam()
+	if _args.has("debug") and Engine.get_process_frames() % 15 == 0 and player and (player.global_position.y < -0.5 or player.grabbed_by):
+		print("[dbgp] player %s vel %s floor=%s grabbed=%s" % [player.global_position.snapped(Vector3.ONE * 0.01), player.velocity.snapped(Vector3.ONE * 0.01), player.is_on_floor(), player.grabbed_by != null])
 	if _args.has("debug") and Engine.get_process_frames() % 60 == 0:
 		for c in creatures:
 			var meshes := []
 			for mi in c.find_children("*", "MeshInstance3D", true, false):
-				if mi.visible: meshes.append("%s(%s)" % [mi.name, (mi as MeshInstance3D).get_aabb().size.round()])
+				if mi.is_visible_in_tree(): meshes.append(String(mi.name))
 			var sk: Skeleton3D = c.skel
 			var ap: AnimationPlayer = c.anim
 			var tr := ""
@@ -199,7 +221,7 @@ func _process(delta: float) -> void:
 				var an := ap.get_animation(ap.current_animation)
 				tr = "tracks=%d first=%s pos=%.2f" % [an.get_track_count(), an.track_get_path(1) if an.get_track_count() > 1 else "", ap.current_animation_position]
 			print("[dbg2] rot=%.2f aware=%s stagger=%.2f skel_bones=%d bone1=%s %s" % [c.rotation.y, c.aware, c.stagger, sk.get_bone_count() if sk else -1, sk.get_bone_name(1) if sk and sk.get_bone_count() > 1 else "", tr])
-			print("[dbg] %s clip=%s t=%.2f node=%s body=%s holder_rot=%s player=%s meshes=%s" % [c.type, c.clip, c.ct, c.global_position.snapped(Vector3.ONE*0.01), c.body_pos().snapped(Vector3.ONE*0.01), c.holder.rotation_degrees.round(), player.global_position.snapped(Vector3.ONE*0.01), meshes])
+			print("[dbg] %s clip=%s t=%.2f node=%s body=%s holder_rot=%s player=%s shown=%d %s" % [c.type, c.clip, c.ct, c.global_position.snapped(Vector3.ONE*0.01), c.body_pos().snapped(Vector3.ONE*0.01), c.holder.rotation_degrees.round(), player.global_position.snapped(Vector3.ONE*0.01), meshes.size(), ",".join(meshes.slice(0, 12))])
 	if _end_t > 0.0 and not get_tree().paused:
 		_end_t -= delta
 		if _end_t <= 0.0:

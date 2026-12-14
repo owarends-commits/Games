@@ -24,6 +24,9 @@ const ZONE_MULT := {"head": 2.5, "neck": 1.4, "torso": 1.0, "arm": 0.6, "leg": 0
 ## grab: the event that catches her, hold damage, damage if she fails to break free. Distances are measured to where the clip's
 ## body is at that moment (its root motion), so a clip that lunges in reaches her.
 const CREATURES := {
+	# The Hob (pg_hob.gd runs it): it can't be killed; its grabs are escaped with shots to its crosses (hob-boss.md)
+	"hob": {"label": "The Hob", "hp": 9999.0, "sight": 28.0, "radius": 1.1, "cool": 2.5, "stop_at": 2.4,
+		"gaits": [["crawl", 1.0], ["fast", 0.0]], "attacks": []},
 	"contortionist": {"label": "Contortionist", "hp": 9.0, "sight": 20.0, "radius": 0.4, "cool": 2.2, "stop_at": 0.9,
 		"gaits": [["crawl", 0.45], ["bend", 0.25], ["walk", 0.3]], "rise": "fold",
 		"attacks": [
@@ -95,7 +98,7 @@ const SIMPLE := {
 		"attacks": [["brute_swing", 1.8, 30.0, 0.55], ["shoulder_charge", 5.0, 35.0, 0.6]]},
 }
 
-## The Simulations menu: [key, label]. One Hob or split-head at a time in the browser; neither is in the Godot version yet.
+## The Simulations menu: [key, label]. (The split-head isn't in the Godot version yet.)
 static func sim_kinds() -> Array:
 	var out := []
 	for k in SIMPLE:

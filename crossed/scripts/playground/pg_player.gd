@@ -47,6 +47,8 @@ var _act := ""                     ## a one-shot animation playing
 var _act_t := 0.0
 var _death_t := 0.0
 var _gravity := 9.8
+var swallowed := 0.0               ## inside the Hob (0..1 as she fades): the camera pulls out
+var _dark_mat: StandardMaterial3D
 
 func setup(g: Node) -> void:
 	game = g
@@ -106,11 +108,18 @@ func _unhandled_input(e: InputEvent) -> void:
 		cam_pitch = clamp(cam_pitch - e.relative.y * s, -1.1, 0.7)
 	if dead:
 		return
-	if grabbed_by:
+	if grabbed_by and grabbed_by.mashable:
 		if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_E]) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			mash += 0.11
 			if mash >= 1.0:
 				_break_free()
+		return
+	if grabbed_by:
+		# held by the Hob: no mashing out of it, but her gun hand is free: shoot the cross
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and PGData.WEAPONS[weapon]["kind"] == "gun":
+			fire()
+		elif e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_R:
+			reload()
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
@@ -167,6 +176,20 @@ func _physics_process(delta: float) -> void:
 		_death_t += delta
 		velocity = Vector3(0, velocity.y - _gravity * delta, 0)
 		move_and_slide()
+		return
+	if grabbed_by and not grabbed_by.mashable:
+		# the Hob carries her (hold_full); she aims and shoots
+		velocity = Vector3.ZERO
+		if _reload_t > 0.0:
+			_reload_t -= delta
+			if _reload_t <= 0.0:
+				_finish_reload()
+		if _act == "":
+			model.play("aim", 0.2)
+		else:
+			_act_t += delta
+			if model.anim and (not model.anim.is_playing() or model.anim.current_animation != _act):
+				_act = ""
 		return
 	if grabbed_by:
 		mash = max(0.0, mash - delta * 0.35)
@@ -231,9 +254,18 @@ func _place_camera(delta: float) -> void:
 	var shoulder := Vector3(0.42 if not dead else 0.0, 1.55 if not crouching else 1.1, 0).rotated(Vector3.UP, cam_yaw + PI)
 	if dead:
 		shoulder.y = 2.2
+	if swallowed > 0.0:
+		shoulder = Vector3(0, 1.3, 0)
 	pivot.global_position = pivot.global_position.lerp(global_position + shoulder, min(1.0, delta * 12.0))
-	pivot.rotation = Vector3(cam_pitch if not dead else -0.9, cam_yaw, 0)
-	spring.spring_length = lerp(spring.spring_length, 1.35 if aiming else (3.4 if dead else 2.3), min(1.0, delta * 8.0))
+	if swallowed > 0.0 and grabbed_by:
+		# inside its gut: look at the Hob's flank, where her shape shows through the skin
+		pivot.rotation = Vector3(-0.42, grabbed_by.global_rotation.y + PI * 0.5, 0)
+	else:
+		pivot.rotation = Vector3(cam_pitch if not dead else -0.9, cam_yaw, 0)
+	var want := 1.35 if aiming else (3.4 if dead else 2.3)
+	if swallowed > 0.0 or (grabbed_by and not grabbed_by.mashable and not aiming):
+		want = 7.0 if swallowed > 0.0 else 2.6
+	spring.spring_length = lerp(spring.spring_length, want, min(1.0, delta * 8.0))
 
 func _animate(move: Vector3, running: bool) -> void:
 	if _act != "":
@@ -263,7 +295,7 @@ func _one_shot(a: String, blend := 0.08) -> void:
 
 # ---------------------------------------------------------------- guns
 func fire() -> void:
-	if dead or grabbed_by or down_t > 0.0 or _fire_cool > 0.0 or _reload_t > 0.0:
+	if dead or (grabbed_by and grabbed_by.mashable) or down_t > 0.0 or _fire_cool > 0.0 or _reload_t > 0.0 or swallowed > 0.0:
 		return
 	var w: Dictionary = PGData.WEAPONS[weapon]
 	if int(mag.get(weapon, 0)) <= 0:
@@ -310,7 +342,7 @@ func _shoot_ray(origin: Vector3, d: Vector3, range_: float, dmg: float, hits: Di
 
 func reload() -> void:
 	var w: Dictionary = PGData.WEAPONS[weapon]
-	if w["kind"] != "gun" or _reload_t > 0.0 or grabbed_by or dead:
+	if w["kind"] != "gun" or _reload_t > 0.0 or (grabbed_by and grabbed_by.mashable) or dead:
 		return
 	var am := String(w["ammo"])
 	if int(mag.get(weapon, 0)) >= int(w["mag"]) or int(spare.get(am, 0)) <= 0:
@@ -419,12 +451,46 @@ func grabbed(c: PGCreature, dmg: float, label: String) -> void:
 	_act_t = 0.0
 	hp -= 0.0 if game.god else dmg
 	game.flash_hurt(dmg)
-	game.say("GRABBED by the %s · mash Space / E to break free" % label)
+	if c.mashable:
+		game.say("GRABBED by the %s · mash Space / E to break free" % label)
+	else:
+		game.say("GRABBED by the %s · shoot the cross!" % label)
 
 func hold_at(pos: Vector3, face: Vector3) -> void:
 	global_position = Vector3(pos.x, global_position.y, pos.z)
 	var to := face - global_position
 	rotation.y = atan2(to.x, to.z)
+
+## The Hob holds her: where she is (all three axes), which way she faces, how big she looks (shrinking away inside its gut),
+## how dark (0 = as she is, 1 = gone) and whether she's seen at all.
+func hold_full(pos: Vector3, facing: Basis, size: float, dark: float, seen: bool) -> void:
+	global_position = pos
+	var f := facing * Vector3(0, 0, 1)
+	f.y = 0.0
+	if f.length() > 0.05:
+		rotation.y = atan2(f.x, f.z)
+	# her body turned as the clip has it (lying in its gut, tipped head first into its mouth), the model facing her +z
+	model.global_transform = Transform3D((facing * Basis(Vector3.UP, PI)).scaled(Vector3.ONE * size), pos)
+	model.visible = seen
+	swallowed = dark if seen else (1.0 if dark > 0.0 else 0.0)
+	_tint(dark)
+
+func _tint(dark: float) -> void:
+	if _dark_mat == null:
+		_dark_mat = StandardMaterial3D.new()
+		_dark_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_dark_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_dark_mat.albedo_color = Color(0.32, 0.12, 0.08, 0.0)
+	_dark_mat.albedo_color.a = clamp(dark * 1.4, 0.0, 0.95)
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_overlay = _dark_mat if dark > 0.001 else null
+
+## Back to her own size and colour (let go, or a restart).
+func unhold() -> void:
+	model.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+	model.visible = true
+	swallowed = 0.0
+	_tint(0.0)
 
 func _break_free() -> void:
 	var c := grabbed_by
@@ -438,6 +504,7 @@ func _break_free() -> void:
 func release() -> void:
 	grabbed_by = null
 	mash = 0.0
+	unhold()
 
 func grab_failed(dmg: float, label: String) -> void:
 	grabbed_by = null
@@ -491,6 +558,17 @@ func give(item: String, qty: int) -> String:
 
 ## For checks only (`-- auto=1`): turn to the nearest creature, aim at its chest, fire, reload, break free of grabs.
 func _autopilot() -> void:
+	if grabbed_by and not grabbed_by.mashable:
+		var ap: Vector3 = grabbed_by.aim_point()
+		var to2 := ap - cam.global_position
+		cam_yaw = atan2(to2.x, to2.z) + PI
+		cam_pitch = atan2(to2.y, Vector2(to2.x, to2.z).length())
+		if int(mag.get(weapon, 0)) <= 0:
+			reload()
+		elif _fire_cool <= 0.0 and _reload_t <= 0.0 and _act_t > 0.6:
+			fire()
+		_act_t += get_physics_process_delta_time()
+		return
 	if grabbed_by:
 		mash += 0.04
 		if mash >= 1.0:

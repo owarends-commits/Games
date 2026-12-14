@@ -8,6 +8,7 @@ config_version=5
 config/name="The Extrecated"
 config/description="Survival horror, fixed cameras, PS1 look. Prologue blockout."
 run/main_scene="res://scenes/prologue/prologue.tscn"
+run/main_scene.playground="res://scenes/playground/combat_playground.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]

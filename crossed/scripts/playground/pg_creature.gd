@@ -47,6 +47,7 @@ var _simple_t := 0.0
 var _hit_done := false
 var _flash := 0.0
 var _blocked_t := 0.0
+var mashable := true          ## she can mash free of its grabs (the Hob's only open to shots)
 
 func setup(t: String, g: Node, mode: String) -> bool:
 	type = t
@@ -73,21 +74,7 @@ func setup(t: String, g: Node, mode: String) -> bool:
 		holder.add_child(m)
 		anim = m.find_child("AnimationPlayer", true, false)
 		skel = m.find_child("Skeleton3D", true, false)
-		# its clips carry the body metres from where the mesh rests: never cull it by its rest bounds
-		for mi in m.find_children("*", "MeshInstance3D", true, false):
-			(mi as MeshInstance3D).extra_cull_margin = 16.0
-			# the browser exporter marks its materials see-through: make them solid (cut-out where the texture is clear)
-			var mesh := (mi as MeshInstance3D).mesh
-			for si in mesh.get_surface_count():
-				var mat := mesh.surface_get_material(si)
-				if mat is BaseMaterial3D and (mat as BaseMaterial3D).albedo_color.a < 0.6:
-					(mi as MeshInstance3D).visible = false      # a helper (hit zones, a shadow blob) the browser drew faint or not at all
-				elif mat is BaseMaterial3D:
-					var bm: BaseMaterial3D = mat.duplicate()
-					bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-					bm.albedo_color.a = 1.0
-					bm.cull_mode = BaseMaterial3D.CULL_DISABLED
-					(mi as MeshInstance3D).set_surface_override_material(si, bm)
+		_fix_materials(m)
 		for n in clips:
 			if anim and anim.has_animation(n):
 				anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR if clips[n]["loop"] else Animation.LOOP_NONE
@@ -112,6 +99,24 @@ func setup(t: String, g: Node, mode: String) -> bool:
 	if not aware and start_mode == "still" and anim:
 		anim.speed_scale = 0.0
 	return true
+
+## The baked model's materials, as the browser exported them.
+func _fix_materials(m: Node3D) -> void:
+	# its clips carry the body metres from where the mesh rests: never cull it by its rest bounds
+	for mi in m.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).extra_cull_margin = 16.0
+		# the browser exporter marks its materials see-through: make them solid (cut-out where the texture is clear)
+		var mesh := (mi as MeshInstance3D).mesh
+		for si in mesh.get_surface_count():
+			var mat := mesh.surface_get_material(si)
+			if mat is BaseMaterial3D and (mat as BaseMaterial3D).albedo_color.a < 0.6:
+				(mi as MeshInstance3D).visible = false      # a helper (hit zones, a shadow blob) the browser drew faint or not at all
+			elif mat is BaseMaterial3D:
+				var bm: BaseMaterial3D = mat.duplicate()
+				bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+				bm.albedo_color.a = 1.0
+				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+				(mi as MeshInstance3D).set_surface_override_material(si, bm)
 
 func _pick_gait() -> String:
 	var gs: Array = spec["gaits"]
@@ -167,6 +172,8 @@ func _make_zones() -> void:
 			zone = "weak"
 		if low.contains("finger") or low.contains("toe"):
 			continue
+		if not _zone_bone_ok(bn):
+			continue
 		var ba := BoneAttachment3D.new()
 		ba.bone_name = bn
 		skel.add_child(ba)
@@ -183,6 +190,10 @@ func _make_zones() -> void:
 		a.add_child(cs)
 		ba.add_child(a)
 		zones.append(a)
+
+## Which bones get a hit zone (a subclass can leave some out).
+func _zone_bone_ok(_bone: String) -> bool:
+	return true
 
 # ---------------------------------------------------------------- clips and root motion
 func play(name: String, blend := 0.25, at := 0.0) -> void:
