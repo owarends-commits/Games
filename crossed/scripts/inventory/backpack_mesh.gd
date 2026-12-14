@@ -53,7 +53,7 @@ static var _fabric_n: ImageTexture
 static func fabric_texture() -> ImageTexture:
 	if _fabric: return _fabric
 	var S := 256
-	var C := 8                                   # texels per thread
+	var C := 8                                   # texels per thread: a coarse duck canvas, the weave visible from arm's length
 	var N := S / C
 	var img := Image.create(S, S, false, Image.FORMAT_RGB8)
 	var rng := RandomNumberGenerator.new()
@@ -61,8 +61,11 @@ static func fabric_texture() -> ImageTexture:
 	var warp := []                               # per-thread shade and thickness
 	var weft := []
 	for k in N:
-		warp.append(Vector2(rng.randf_range(-0.05, 0.05), rng.randf_range(0.72, 0.95)))
-		weft.append(Vector2(rng.randf_range(-0.05, 0.05), rng.randf_range(0.72, 0.95)))
+		# shade and thickness; now and then a slub, a thicker, paler thread, as real canvas has
+		var slub_w := rng.randf() < 0.15
+		var slub_f := rng.randf() < 0.15
+		warp.append(Vector2(rng.randf_range(-0.06, 0.06) + (0.08 if slub_w else 0.0), rng.randf_range(0.7, 0.88) + (0.1 if slub_w else 0.0)))
+		weft.append(Vector2(rng.randf_range(-0.06, 0.06) + (0.08 if slub_f else 0.0), rng.randf_range(0.7, 0.88) + (0.1 if slub_f else 0.0)))
 	var grime := FastNoiseLite.new()
 	grime.seed = 11
 	grime.frequency = 0.012
@@ -80,15 +83,15 @@ static func fabric_texture() -> ImageTexture:
 			if (cx + cy) % 2 == 0:                    # warp thread on top: runs up and down, rounded across x
 				var t: Vector2 = warp[cx]
 				var r := absf(fx - 0.5) * 2.0 / t.y
-				v = 0.74 + t.x + (0.07 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.08)
-				v -= 0.03 * absf(fy - 0.5)            # dips where it goes under
+				v = 0.66 + t.x + (0.13 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.17)
+				v -= 0.08 * absf(fy - 0.5)            # dips where it goes under
 			else:                                     # weft on top: runs across, rounded across y
 				var t: Vector2 = weft[cy]
 				var r := absf(fy - 0.5) * 2.0 / t.y
-				v = 0.7 + t.x + (0.07 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.08)
-				v -= 0.03 * absf(fx - 0.5)
-			v += fibre.get_noise_2d(x, y) * 0.035
-			v += grime.get_noise_2d(x, y) * 0.14      # grime and fading
+				v = 0.62 + t.x + (0.13 * sqrt(maxf(0.0, 1.0 - r * r)) if r < 1.0 else -0.17)
+				v -= 0.08 * absf(fx - 0.5)
+			v += fibre.get_noise_2d(x, y) * 0.05      # fibres along the threads
+			v += grime.get_noise_2d(x, y) * 0.08      # a little uneven fading
 			img.set_pixel(x, y, Color(v * 1.02, v, v * 0.95))
 	for i in 8:                                  # scuffs: short pale rubs
 		var p := Vector2(rng.randf() * S, rng.randf() * S)
@@ -98,7 +101,7 @@ static func fabric_texture() -> ImageTexture:
 			img.set_pixelv(c, img.get_pixelv(c).lightened(0.12))
 	var nimg := img.duplicate()
 	nimg.convert(Image.FORMAT_RGBA8)
-	nimg.bump_map_to_normal_map(4.0)
+	nimg.bump_map_to_normal_map(6.0)
 	nimg.generate_mipmaps()
 	_fabric_n = ImageTexture.create_from_image(nimg)
 	img.generate_mipmaps()
@@ -552,8 +555,8 @@ static func build() -> Node3D:
 	root.name = "Backpack"
 	var parts := {}
 	parts["handles"] = {}
-	var olive := cloth(Color("#55633f"))
-	var olive_lt := cloth(Color("#62704a"))
+	var olive := cloth(Color("#30492a"), 3.6)          # forest green duck canvas
+	var olive_lt := cloth(Color("#385431"), 3.6)
 	var pipe := cloth(Color("#262a1e"), 12.0)
 	var dark := cloth(Color("#1b1e15"), 4.0)
 	var leather := cloth(Color("#5a412a"), 3.0)

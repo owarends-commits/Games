@@ -107,3 +107,9 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 | Dragging an item | 74.0 / 83.4 ms | 58.3 / 67.4 ms | 198k → 56k | 625 → 457 |
 
 These timings come from a software renderer with no GPU, so the absolute numbers are far slower than a real machine. The before/after ratios, triangle counts and draw calls are what carry over.
+
+## Pass 10
+- Page turns go straight to the page asked for in one flip; they no longer pass through the middle page.
+- Turning a page no longer opens or shuts any of the bag's flaps. Each flap opens only when it is clicked or dragged.
+- While a page flips, everything on the pages (item models, the Inspect model, the rosary) lies flat on the paper, then stands back up as it lands.
+- The canvas is forest green (`#30492a`, lid and flaps `#385431`) with a coarser duck weave that reads at normal viewing distance: deeper gaps between threads, occasional thicker slub threads and a stronger bump.

@@ -1147,8 +1147,7 @@ func _goto_page(i: int) -> void:
 func _turn_to(to: int) -> void:
 	to = clampi(to, 0, 2)
 	if to == page or not turn_anim.is_empty(): return
-	var dir := 1 if to > page else -1
-	turn_anim = {"from": page, "to": page + dir, "t": 0.0, "final": to}
+	turn_anim = {"from": page, "to": to, "t": 0.0, "final": to}   # one flip, straight there: no passing through the middle page
 	_start_turn()
 
 func _start_turn() -> void:
@@ -1162,8 +1161,7 @@ func _start_turn() -> void:
 		pages[t].rotation.x = -PI; pages[t].position.z = 0.003
 		pages[f].position.z = 0.0
 	kit_ui.visible = false; keep_ui.visible = false; detail.visible = false
-	pocket = t
-	for k in 3: closures[k]["target"] = 1.0 if k == t else 0.0
+	pocket = t                                    # the bag's flaps stay as they are: each opens only when it is clicked
 
 func _step_turn(dt: float) -> void:
 	if turn_anim.is_empty(): return
@@ -1179,10 +1177,14 @@ func _step_turn(dt: float) -> void:
 	# a slight bend while it is up off the book; narrower too, so coming toward the camera it never reaches over the bag
 	leaf.scale = Vector3(1.0 - 0.16 * sin(-a), 1.0 - 0.06 * sin(-a), 1.0)
 	page_shade.visible = true
+	var flat := clampf(sin(PI * turn_anim["t"]) * 3.0, 0.0, 1.0)   # lie down as the flip starts, stand back up as it lands
+	(page_panels[f] as Node3D).scale.z = 1.0 - 0.97 * flat
+	(page_panels[t] as Node3D).scale.z = 1.0 - 0.97 * flat
 	(page_shade.material_override as StandardMaterial3D).albedo_color = Color(0, 0, 0, 0.45 * sin(-a) * (1.0 - 0.5 * absf(a) / PI))
 	if turn_anim["t"] >= 1.0:
 		leaf.scale = Vector3.ONE
 		page_shade.visible = false
+		for pk in 3: (page_panels[pk] as Node3D).scale.z = 1.0
 		page = t
 		var fin: int = turn_anim["final"]
 		turn_anim = {}
@@ -1371,9 +1373,9 @@ func _release(pos: Vector2) -> void:
 			var f: int = turn_anim["from"]
 			turn_anim = {}
 			page_shade.visible = false
+			for k in 3: (page_panels[k] as Node3D).scale.z = 1.0
 			pocket = f
 			page = f
-			for k in 3: closures[k]["target"] = 1.0 if k == f else 0.0
 			_show_pages(); _refresh()
 		page_drag = {}
 		return
@@ -1890,7 +1892,7 @@ func _selftest() -> void:
 	ok.call("ammo stacks", inv.count("ammo") == ammo_n + 1)
 	await _keypress(KEY_RIGHT)
 	await get_tree().create_timer(0.8).timeout
-	ok.call("right arrow turns to the Crafting Kit and opens the zipper", page == 1 and closures[1]["target"] == 1.0)
+	ok.call("right arrow turns to the Crafting Kit and leaves the zipper alone", page == 1 and closures[1]["target"] == 0.0)
 	var tp := func(id: String) -> Vector2: return _screen(page_panels[1], _tray_pos(_tray_ids().find(id)))
 	var cp := func(i: int) -> Vector2: return _screen(page_panels[1], _kit_cell_pos(i))
 	await _drag(tp.call("dish_rag"), cp.call(1), 12)

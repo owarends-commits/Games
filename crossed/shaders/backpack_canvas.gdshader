@@ -7,7 +7,7 @@ uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D tex : source_color, filter_nearest_mipmap, repeat_enable;
 uniform sampler2D ntex : hint_normal, filter_nearest_mipmap, repeat_enable;
 uniform float uv_scale = 3.0;
-uniform float normal_strength = 0.8;
+uniform float normal_strength = 1.3;
 
 void fragment() {
 	vec2 uv = UV * uv_scale;
