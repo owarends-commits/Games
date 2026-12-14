@@ -119,8 +119,21 @@ static func teeth_texture() -> ImageTexture:
 	return _teeth
 
 static var _canvas_shader: Shader
-static func cloth(color: Color, uv_scale := 3.0) -> ShaderMaterial:
+static func cloth(color: Color, uv_scale := 3.0) -> Material:
 	if not _canvas_shader: _canvas_shader = load("res://shaders/backpack_canvas.gdshader")
+	if not _canvas_shader:
+		# never a white bag: without the canvas shader, fall back to a plain textured canvas
+		push_warning("backpack_canvas.gdshader missing: using a plain canvas material")
+		var f := StandardMaterial3D.new()
+		f.albedo_color = color
+		f.albedo_texture = fabric_texture()
+		f.uv1_scale = Vector3(uv_scale, uv_scale, 1)
+		f.vertex_color_use_as_albedo = true
+		f.normal_enabled = true
+		f.normal_texture = _fabric_n
+		f.roughness = 0.95
+		f.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		return f
 	var m := ShaderMaterial.new()
 	m.shader = _canvas_shader
 	m.set_shader_parameter("albedo", color)

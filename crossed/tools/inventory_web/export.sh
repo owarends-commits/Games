@@ -9,7 +9,7 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="$(mktemp -d)"
 copy() { mkdir -p "$WORK/$(dirname "$1")"; cp -r "$SRC/$1" "$WORK/$1"; }
 for f in scenes/inventory scripts/inventory scripts/items/item_models.gd shaders/ps1_item.gdshader \
-         shaders/ps1_item_glass.gdshader shaders/inventory_ecg.gdshader data/inventory data/items/items_v2.json \
+         shaders/ps1_item_glass.gdshader shaders/inventory_ecg.gdshader shaders/backpack_canvas.gdshader data/inventory data/items/items_v2.json \
          data/items/items.json assets/meshes/items_v2 assets/textures/items_v2 assets/textures/inventory \
          assets/textures/docs assets/textures/fridge_pickle.png; do copy "$f"; done
 find "$WORK" -name '*.import' -delete
