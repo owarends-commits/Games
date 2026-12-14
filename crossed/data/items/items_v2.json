@@ -2035,7 +2035,7 @@
      "part": "Front",
      "pos": [
       0.0,
-      -0.0372,
+      -0.0319,
       0.0129
      ],
      "nrm": [
@@ -2050,7 +2050,7 @@
      "part": "Back",
      "pos": [
       0.0,
-      -0.0452,
+      -0.0399,
       -0.0131
      ],
      "nrm": [
@@ -2064,11 +2064,11 @@
    ],
    "size_cm": [
     6.5,
-    10.8,
+    9.8,
     2.6
    ],
-   "tris": 636,
-   "parts": 11,
+   "tris": 444,
+   "parts": 7,
    "materials": [
     "Back",
     "Bottom",
@@ -2076,8 +2076,6 @@
     "Inside",
     "Side L",
     "Side R",
-    "Tablet red",
-    "Tablet white",
     "Top"
    ],
    "textures": [
@@ -2087,6 +2085,65 @@
     "res://assets/textures/items_v2/v2_bu_side_l.png",
     "res://assets/textures/items_v2/v2_bu_side_r.png",
     "res://assets/textures/items_v2/v2_bu_top.png"
+   ]
+  },
+  "beatemups_pill": {
+   "name": "Beat-em'-up Pill",
+   "cat": "item",
+   "stores_in": "medicine",
+   "desc": "One huge red capsule with a lightning bolt on it. It looks like it came from a gas station.",
+   "pose": {
+    "yaw": 0,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "key": "beatemups_pill",
+   "group": "essentials",
+   "glb": "res://assets/meshes/items_v2/beatemups_pill.glb",
+   "pins": [
+    {
+     "part": "Pill body",
+     "pos": [
+      0.0,
+      -0.0292,
+      0.0114
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "A big yellow lightning bolt on the side. Subtle."
+    },
+    {
+     "part": "Pill cap",
+     "pos": [
+      0.0,
+      -0.0292,
+      0.0
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The two halves meet at a ridge in the middle."
+    }
+   ],
+   "size_cm": [
+    2.3,
+    5.8,
+    2.2
+   ],
+   "tris": 420,
+   "parts": 2,
+   "materials": [
+    "Capsule"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_pill_bolt.png"
    ]
   }
  }

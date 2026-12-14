@@ -178,7 +178,8 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 | `dish_rag` | Dish Rag | (new) | 772 | 13 | 23.2 x 3.5 x 10.5 | not placed yet |
 | `alcohol` | Rubbing Alcohol | (new) | 550 | 4 | 6.3 x 18.1 x 6.4 | not placed yet |
 | `bandage` | Bandage | (new) | 892 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
-| `beatemups` | Beat-em'-ups | (new) | 636 | 11 | 6.5 x 10.8 x 2.6 | not placed yet |
+| `beatemups` | Beat-em'-ups | (new) | 444 | 7 | 6.5 x 9.8 x 2.6 | not placed yet |
+| `beatemups_pill` | Beat-em'-up Pill | (new) | 420 | 2 | 2.3 x 5.8 x 2.2 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -335,11 +336,22 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 
 - **Model:** `assets/meshes/items_v2/beatemups.glb`
 - **Description:** A small, old-fashioned box of strength tablets. The box promises a lot.
-- **Materials:** Back, Bottom, Front, Inside, Side L, Side R, Tablet red, Tablet white, Top
+- **Materials:** Back, Bottom, Front, Inside, Side L, Side R, Top
 - **Textures:** `assets/textures/items_v2/v2_bu_back.png`, `assets/textures/items_v2/v2_bu_bottom.png`, `assets/textures/items_v2/v2_bu_front.png`, `assets/textures/items_v2/v2_bu_side_l.png`, `assets/textures/items_v2/v2_bu_side_r.png`, `assets/textures/items_v2/v2_bu_top.png`
 - **Examine (Front):** "TURNS NOODLE ARMS INTO WRECKING BALLS!"
 - **Examine (Back):** "WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS."
 - **Note:** The face on the front, back and right side is a stock photograph, cropped to a 56 x 53 texture (tools/art_src/beatemups_head.png) and put on a low-poly figure (tools/pillbox_figure.py). Confirm the stock licence covers this use.
+
+### Beat-em'-up Pill (`beatemups_pill`)
+
+![](beatemups_pill.png)
+
+- **Model:** `assets/meshes/items_v2/beatemups_pill.glb`
+- **Description:** One huge red capsule with a lightning bolt on it. It looks like it came from a gas station.
+- **Materials:** Capsule
+- **Textures:** `assets/textures/items_v2/v2_pill_bolt.png`
+- **Examine (Pill body):** A big yellow lightning bolt on the side. Subtle.
+- **Examine (Pill cap):** The two halves meet at a ridge in the middle.
 
 ## Story items
 

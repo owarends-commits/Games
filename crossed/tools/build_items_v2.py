@@ -1006,7 +1006,6 @@ def beatemups(T):
     W, H, D = 0.064, 0.094, 0.024
     face = lambda nm, key: Mat(nm, "#ffffff", T[key], "matte")
     inner = Mat("Inside", "#3a2a1c", None, "matte")
-    caps = Mat("Tablet red", "#c8321e", None, "glossy"); capw = Mat("Tablet white", "#f2eee4", None, "glossy")
     P = []
     puff = lambda amp: (lambda x, y: amp * math.cos(math.pi * x / W) * math.cos(math.pi * y / H))
     def crush(cx, cy, amp, rad):                      # a knocked-in corner
@@ -1018,20 +1017,72 @@ def beatemups(T):
     P.append(card("Side L", D, H, face("Side L", "bu_side_l"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, -90, 0)).at((-W / 2, 0, 0)))
     P.append(card("Side R", D, H, face("Side R", "bu_side_r"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, 90, 0)).at((W / 2, 0, 0)))
     P.append(card("Bottom", W, D, face("Bottom", "bu_bottom"), 4, 2).at((0, 0, 0), (90, 0, 0)).at((0, -H / 2, 0)))
-    # the tuck flap, pushed up a little at the front edge, with two tablets poking out of the gap
+    # the tuck flap, pushed up a little at the front edge
     top = card("Top", W, D, face("Top", "bu_top"), 4, 2).at((0, 0, 0), (-90, 0, 0)).at((0, 0, D / 2)).at((0, 0, 0), (-9, 0, 0)).at((0, H / 2, -D / 2))
     P.append(top)
-    for k, (x, ang, lift) in enumerate([(-0.012, 18, 0.0), (0.010, -24, 0.003)]):
-        r, L = 0.0030, 0.0080
-        a = lathe("Tablet %d red" % (k + 1), [(0.0, -L), (r * .8, -L + .001), (r, -L + .003), (r, 0.0), (0, 0.0)], 6, caps, 'y')
-        b = lathe("Tablet %d white" % (k + 1), [(0.0, 0.0), (r, 0.0), (r, L - .003), (r * .8, L - .001), (0.0, L)], 6, capw, 'y')
-        for q in (a, b): P.append(q.at((0, 0, 0), (0, 0, ang)).at((x, H / 2 + 0.0040 + lift, D / 2 - 0.0070)))
     return P, {"name": "Beat-em'-ups", "cat": "item", "stores_in": "medicine",
                "desc": "A small, old-fashioned box of strength tablets. The box promises a lot.",
                "note": "The face on the front, back and right side is a stock photograph, cropped to a 56 x 53 texture (tools/art_src/beatemups_head.png) and put on a low-poly figure (tools/pillbox_figure.py). Confirm the stock licence covers this use.",
                "pose": {"yaw": -22, "pitch": 12, "zoom": 1},
                "pins": [("Front", (0.0, -0.030, D / 2 + 0.001), (0, 0, 1), "examine", "\"TURNS NOODLE ARMS INTO WRECKING BALLS!\""),
                         ("Back", (0.0, -0.038, -D / 2 - 0.001), (0, 0, -1), "examine", "\"WARNING: MAY CAUSE EXTREME HANDSHAKES. NOT FOR ROBOTS.\"")]}
+
+
+# ------------------------------------------------------------------ the Beat-em'-up pill: one huge red gas-station capsule with a yellow lightning bolt
+def pill_texture(T):
+    """128 x 108, wrapping once round the capsule (the front is the middle): red, glossy streaks, a seam, and a big yellow bolt."""
+    from PIL import ImageDraw
+    W, H = 128, 108
+    im = Image.new("RGB", (W, H), (214, 30, 28)); d = ImageDraw.Draw(im)
+    yy, xx = np.mgrid[0:H, 0:W]
+    shade = 1.0 - 0.34 * (np.abs(((xx / W) - 0.5) * 2) ** 2)                    # darker round the sides, like a lit cylinder
+    a = np.asarray(im, float) * shade[..., None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 52, W, 55], fill=(132, 14, 16)); d.line([0, 56, W, 56], fill=(236, 90, 80))     # the seam between the two halves
+    for x0, y0, y1, w in [(30, 6, 46, 5), (30, 60, 100, 4), (92, 8, 24, 3)]:                      # painted gloss
+        d.rectangle([x0, y0, x0 + w, y1], fill=(246, 150, 140)); d.rectangle([x0 + 1, y0 + 2, x0 + w - 1, y1 - 2], fill=(255, 226, 220))
+    d.ellipse([84, 12, 96, 20], fill=(255, 236, 232)); d.ellipse([88, 24, 94, 28], fill=(255, 220, 214))
+    cx = W // 2; top, bot = 5, 103
+    bolt = [(0.58, 0.00), (0.14, 0.56), (0.44, 0.56), (0.26, 1.00), (0.88, 0.40), (0.56, 0.40), (0.82, 0.00)]
+    def pts(dx=0, dy=0, grow=0.0):
+        out = []
+        for u, v in bolt:
+            out.append((cx - 27 + u * 54 + dx + (u - 0.5) * grow, top + v * (bot - top) + dy + (v - 0.5) * grow))
+        return out
+    for k in range(10):                                                          # zap lines round it, to be loud about it
+        ang = math.radians(-62 + k * 14); r0, r1 = 36, 46
+        d.line([cx + r0 * math.cos(ang) * 0.9 + 0, 55 + r0 * math.sin(ang) * 1.3, cx + r1 * math.cos(ang) * 0.9, 55 + r1 * math.sin(ang) * 1.3], fill=(255, 224, 80), width=2)
+    d.polygon(pts(3, 3, 5), fill=(88, 8, 10))                                    # drop shadow
+    d.polygon(pts(0, 0, 5), fill=(24, 18, 22))                                   # the thick black edge
+    d.polygon(pts(0, 0, 0), fill=(255, 214, 20))
+    d.polygon([(x - 3, y) for x, y in pts(0, 0, -10)], fill=(255, 244, 150))
+    T["pill"] = _save("pill_bolt", _noise(np.asarray(im, float), 5, 91))
+    return T
+
+def pill_pill(T):
+    L, R = 0.058, 0.0110                                  # a huge capsule: 5.8 cm long, 2.2 cm across
+    ys = L * 0.50                                         # the seam, halfway
+    Rc = R * 1.035                                        # the cap half is a touch wider, so the lip shows
+    segs = 14
+    mat = Mat("Capsule", "#ffffff", T["pill"], "glossy")
+    body_pts = arc(0, R, R, -90, 0, 6) + [(R, ys)]
+    cap_pts = [(Rc, ys - 0.0012), (Rc, L - R)] + arc(0, L - R, Rc, 0, 90, 6)[1:]
+    def wrap(part, pts):
+        n = len(pts)
+        for idx in range(len(part.V)):
+            if idx < (segs + 1) * n:
+                i = idx // n; u = i / segs + 0.25
+            else:
+                u = 0.5
+            part.UV[idx] = (u, 1.0 - part.V[idx][1] / L)
+        return part
+    body = wrap(lathe("Pill body", body_pts, segs, mat, 'y', uvs=1.0), body_pts)
+    cap = wrap(lathe("Pill cap", cap_pts, segs, mat, 'y', uvs=1.0), cap_pts)
+    return [body, cap], {"name": "Beat-em'-up Pill", "cat": "item", "stores_in": "medicine",
+                         "desc": "One huge red capsule with a lightning bolt on it. It looks like it came from a gas station.",
+                         "pose": {"yaw": 0, "pitch": 8, "zoom": 1},
+                         "pins": [("Pill body", (0.0, 0.0, R + 0.0004), (0, 0, 1), "examine", "A big yellow lightning bolt on the side. Subtle."),
+                                  ("Pill cap", (0.0, 0.0, 0.0), (0, 0, 1), "examine", "The two halves meet at a ridge in the middle.")]}
 
 
 GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
@@ -1044,7 +1095,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
           "essentials": [("flashlight", flashlight), ("flashlight_dead", lambda T: flashlight(T, False)), ("batteries", batteries),
                          ("battery_half", battery_half), ("ammo", ammo), ("medicine", medicine), ("house_keys", house_keys), ("truck_keys", truck_keys),
                          ("shells", shells), ("rounds_22", rounds_22), ("flares", flares),
-                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage), ("beatemups", beatemups)],
+                         ("dish_rag", dish_rag), ("alcohol", alcohol), ("bandage", bandage), ("beatemups", beatemups), ("beatemups_pill", pill_pill)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
                     ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)]}
@@ -1052,7 +1103,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures())))))
+    T = pill_texture(beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures()))))))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:
