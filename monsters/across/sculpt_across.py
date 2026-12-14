@@ -359,8 +359,8 @@ def build_body():
 def build_trousers():
     """work trousers that now end at mid-shin: a loose shell, split at the outer seam, torn at the hem"""
     PRIMS.clear()
-    ell((0, -0.005, 1.480), (0.112, 0.092, 0.090), 'hips', 0.03)
-    ell((0, 0.000, 1.420), (0.108, 0.094, 0.080), 'hips', 0.03)
+    box((0, -0.004, 1.480), (0.180, 0.088, 0.085), 0.050, 'hips', 0.03)       # cut for a man, stretched over the wide v0.3 hips
+    box((0, 0.004, 1.420), (0.176, 0.100, 0.080), 0.050, 'hips', 0.03)
     for s, S in ((1, 'L'), (-1, 'R')):
         cone((s * 0.072, 0.000, 1.400), (s * 0.090, -0.020, 0.770), 0.060, 0.050, 'thigh.' + S, 0.03)
         cone((s * 0.090, -0.020, 0.770), (s * 0.088, -0.004, 0.360), 0.050, 0.046, 'shin.' + S, 0.03)
@@ -370,8 +370,8 @@ def build_trousers():
 def build_shirt():
     """a shirt stretched until it split: rides up over the ribs, sleeves stop above the elbow"""
     PRIMS.clear()
-    box((0, TC[1], 1.950), (TX + 0.004, TY + 0.012, 0.185), 0.050, 'spine_mid', 0.03)
-    box((0, TC[1] - 0.004, 2.075), (TX + 0.030, TY + 0.006, 0.065), 0.045, 'chest', 0.03)
+    box((0, TC[1], 1.950), (TX + 0.026, TY + 0.024, 0.185), 0.050, 'spine_mid', 0.03)
+    box((0, TC[1] - 0.004, 2.075), (TX + 0.044, TY + 0.018, 0.065), 0.045, 'chest', 0.03)
     for s, S in ((1, 'L'), (-1, 'R')):
         cone((s * 0.150, -0.030, 2.080), (s * 0.232, -0.030, 1.700), 0.050, 0.036, 'upperarm.' + S, 0.03)
     cone((0, -0.050, 2.110), (0, -0.075, 2.170), 0.060, 0.054, 'neck', 0.02)                    # collar

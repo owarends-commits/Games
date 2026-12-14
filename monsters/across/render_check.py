@@ -61,6 +61,8 @@ else:
             bpy.data.objects.remove(ob); continue
         if ob.type == 'MESH' and ob.data.shape_keys:
             ob.data.shape_keys.animation_data_clear()
+            if shp:      # Blender's glTF import skips shape keys under its armature modifier; the rest pose needs none
+                for m in [m for m in ob.modifiers if m.type == 'ARMATURE']: ob.modifiers.remove(m)
             for kb in ob.data.shape_keys.key_blocks:
                 if kb.name in shp: kb.value = float(shp[kb.name])
 

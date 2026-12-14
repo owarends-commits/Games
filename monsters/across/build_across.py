@@ -171,7 +171,7 @@ def main():
         select_only(lo)
         dec = lo.modifiers.new('decimate', 'DECIMATE')
         dec.ratio = min(1.0, tris / len(f))
-        dec.use_symmetry = key in ('body', 'trousers', 'shirt')
+        dec.use_symmetry = False          # v0.3 is asymmetric: a forced symmetric collapse tears thin features into flaps
         dec.symmetry_axis = 'X'
         bpy.ops.object.modifier_apply(modifier=dec.name)
         tri = lo.modifiers.new('tri', 'TRIANGULATE')
