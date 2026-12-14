@@ -85,3 +85,25 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Dirt is baked into vertex colours by `BackpackMesh.dirt_at()` from two seeded noise fields. Patches start `DIRT_LINE` (35%) down the body and thicken toward the base, with splashes, a few faint smudges higher up, grime along the side seams and faded rubs on the upper body. `DIRT_AMOUNT` scales it all. The canvas shader (`shaders/backpack_canvas.gdshader`) reads that colour as a tint plus a "caked" amount, which flattens the weave's bump and makes the mud fully matte. The body, zip strip, front pocket and its flap use it.
 - Fixed: the padded fronts of every pocket faced inward and never drew (only the flat slab behind them showed). They now render, so the pockets look stuffed.
 - New shots: `01a_three_quarter.png` and `01d_side.png`.
+
+## Pass 9 (base band, upward page flip, greener and lighter wear, speed)
+- Base band: tan leather (`#7e5531`) standing 7 mm proud of the canvas, mostly clean (only 35% of the body's dirt, darker toward its bottom edge), with a row of pale stitches along its top edge.
+- Page turn: a page now lifts from its bottom edge on a hinge along the book's top and swings up out of the way (going back, the earlier page swings down into place). It narrows slightly while it is up, so it stays over the book and never reaches over the bag. `PAGE_TURN_TIME` is 0.34 s with an ease-out. A soft shadow falls on the page underneath. Drag a bottom corner up to turn by hand (right corner forward, left corner back).
+- Colour and wear: the canvas is green again (`#55633f`, lid and flaps `#62704a`). `DIRT_LINE` is 0.55 and `DIRT_AMOUNT` 0.6, with lighter stain tints, so mud sits near the base without covering the green. There's a darned patch of paler canvas on the left side and a short tear with loose threads low on the right.
+- Speed:
+  - Rivets, snaps and pins were Godot's default spheres and cylinders (about 4,000 triangles each); they are now 10–14 sided.
+  - Stitches are flat quads, not boxes.
+  - The bag only re-poses (96 zipper teeth) when a closure actually moved.
+  - Small parts, page contents and strap slots cast no shadows.
+  - The book's shaders are compiled at load instead of on the first opening.
+  - `--perf` prints frame timings.
+
+| Phase | Before: avg / worst | After: avg / worst | Triangles before → after | Draw calls before → after |
+|---|---|---|---|---|
+| Bag shut | 64.7 / 77.0 ms | 45.6 / 51.2 ms | 177k → 45k | 237 → 225 |
+| Opening a pocket | 65.4 / 210.4 ms | 37.1 / 70.6 ms | 179k → 46k | 268 → 244 |
+| Page turns | 69.0 / 102.7 ms | 50.1 / 74.8 ms | 181k → 47k | 330 → 279 |
+| Page back | 76.3 / 138.5 ms | 59.9 / 93.3 ms | 193k → 53k | 533 → 385 |
+| Dragging an item | 74.0 / 83.4 ms | 58.3 / 67.4 ms | 198k → 56k | 625 → 457 |
+
+These timings come from a software renderer with no GPU, so the absolute numbers are far slower than a real machine. The before/after ratios, triangle counts and draw calls are what carry over.

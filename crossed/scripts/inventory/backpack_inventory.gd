@@ -24,7 +24,8 @@ var cam: Camera3D
 var bag: Node3D
 var parts: Dictionary
 var book: Node3D
-var pages: Array = []          # page pivots (rotate Y about the spine)
+var pages: Array = []          # page pivots (hinged along the book's top edge; rotate X to flip a page up)
+var page_shade: MeshInstance3D   # soft shadow the lifting page casts on the one below
 var page_panels: Array = []
 var page := 0                  # the page showing
 var pocket := -1               # the open pocket, -1 when the bag is shut
@@ -37,7 +38,7 @@ const BAG_YAW := 14.0             # degrees the bag turns, front toward the righ
 const BAG_HOME_S := 1.08
 const BAG_MOVE_OPEN := 0.65       # seconds the bag takes to slide, shrink and turn beside the book
 const BAG_MOVE_CLOSE := 0.6       # and back to the middle
-const PAGE_TURN_SPEED := 1.6      # page turns per second (was 2.4)          # shut, the bag is centred and a little closer
+const PAGE_TURN_TIME := 0.34      # seconds for a page to flip up (or back down) out of the way          # shut, the bag is centred and a little closer
 const BOOT_BOTTOM := -0.45        # the bottom of the bag's side boots, in the bag's own frame (its body runs 0 to -0.44)
 const HANG_TOP := 0.06            # a strapped long arm hangs muzzle / head down: its top end sits this high
 const BAG_OPEN_S := 0.74          # the bag's scale beside the open book (it is 1.0 shut)
@@ -87,6 +88,7 @@ var drag_moved := false
 var drag_last_t := 0.0
 var turning := ""                 # "ped" | "exam" | "keep" while dragging a model
 var page_drag := {}               # {dir, x0}
+var last_pose := Vector3(-9, -9, -9)
 var turn_anim := {}               # {from, to, t}
 
 # 2D
@@ -120,11 +122,35 @@ func _ready() -> void:
 	_ui()
 	inv.changed.connect(_refresh)
 	_refresh()
+	_prewarm()
 	_msg("Drag the buckle flap up, the zipper across, or the front pocket open.")
 	var args := OS.get_cmdline_user_args()
 	var i := args.find("--shots")
 	if i >= 0 and i + 1 < args.size(): _shots(args[i + 1])
 	if args.has("--selftest"): _selftest()
+	if args.has("--perf"): _perf()
+
+## Things on the pages, on the straps and in the grid lie flat or hang in the bag's shadow already:
+## they don't need to cast their own, which halves their draw calls.
+func _no_shadows(n: Node) -> void:
+	if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for c in n.get_children(): _no_shadows(c)
+
+## Draws the book once, tiny and out of sight behind the bag, so its shaders compile at load
+## and not as a stutter the first time a pocket opens.
+func _prewarm() -> void:
+	var keep_pos := book.position
+	var keep_s := book.scale
+	book.visible = true
+	book.scale = Vector3.ONE * 0.02
+	book.position = Vector3(0, 0.2, -0.3)
+	for k in 3: pages[k].visible = true
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	book.position = keep_pos
+	book.scale = keep_s
+	if pocket < 0: book.visible = false
+	_show_pages()
 
 # ================================================================== the hand cursor
 ## A small pale hand (tools/build_hand_cursor.py, skinned from Norah's hand texture): it points, opens over
@@ -206,10 +232,10 @@ func _book() -> void:
 	for i in 3:
 		var pivot := Node3D.new()
 		pivot.name = "Page%d" % i
-		pivot.position = Vector3(-PAGE.x * 0.5, 0, 0.001 * (3 - i))
+		pivot.position = Vector3(0, PAGE.y * 0.5, 0.001 * (3 - i))
 		book.add_child(pivot)
 		var panel := Node3D.new()
-		panel.position = Vector3(PAGE.x * 0.5, 0, 0)
+		panel.position = Vector3(0, -PAGE.y * 0.5, 0)
 		pivot.add_child(panel)
 		var q := QuadMesh.new()
 		q.size = PAGE
@@ -233,6 +259,18 @@ func _book() -> void:
 		panel.add_child(title)
 		pages.append(pivot)
 		page_panels.append(panel)
+	page_shade = MeshInstance3D.new()
+	var sq := QuadMesh.new()
+	sq.size = PAGE
+	page_shade.mesh = sq
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm.albedo_color = Color(0, 0, 0, 0)
+	page_shade.material_override = sm
+	page_shade.position = Vector3(0, 0, 0.0035)
+	page_shade.visible = false
+	book.add_child(page_shade)
 	_supplies_page(page_panels[0])
 	_kit_page(page_panels[1])
 	keep_ped = Node3D.new()
@@ -318,7 +356,8 @@ func _show_pages() -> void:
 	for i in 3:
 		var p: Node3D = pages[i]
 		if turn_anim.is_empty():
-			p.rotation.y = 0.0
+			p.rotation.x = 0.0
+			p.scale = Vector3.ONE
 			p.visible = i == page
 			p.position.z = 0.002 if i == page else 0.0
 
@@ -405,6 +444,8 @@ func _refresh() -> void:
 	_render_keep()
 	_render_bag_plates()
 	_hud()
+	_no_shadows(book)
+	_no_shadows(side_root) if side_root else null
 
 func _render_bag_plates() -> void:
 	var c: Dictionary = inv.cfg["condition"]
@@ -700,7 +741,7 @@ func _hud() -> void:
 	if examining: hud_hint.text = "Drag to turn it any way · double-click or F flips it · Q / E turn · W / S tilt · Esc puts it back"
 	elif pocket < 0: hud_hint.text = "Drag the buckle flap up · the zipper across · the front pocket open to the right (or click them)"
 	elif page == 0: hud_hint.text = "Click an item to pick it up, click to put it down · R / right click / wheel turn it · drag Inspect to turn it · Left / Right or a page corner turns the page · Esc closes"
-	else: hud_hint.text = "Left / Right or drag a page's bottom corner to turn the page · Esc closes the pack"
+	else: hud_hint.text = "Left / Right or drag a page's bottom corner up to turn the page · Esc closes the pack"
 
 func _msg(t: String) -> void:
 	hud_msg.text = t
@@ -1115,10 +1156,10 @@ func _start_turn() -> void:
 	var t: int = turn_anim["to"]
 	for i in 3: pages[i].visible = i == f or i == t
 	if t > f:
-		pages[t].rotation.y = 0.0; pages[t].position.z = 0.0
+		pages[t].rotation.x = 0.0; pages[t].position.z = 0.0
 		pages[f].position.z = 0.003
 	else:
-		pages[t].rotation.y = -PI; pages[t].position.z = 0.003
+		pages[t].rotation.x = -PI; pages[t].position.z = 0.003
 		pages[f].position.z = 0.0
 	kit_ui.visible = false; keep_ui.visible = false; detail.visible = false
 	pocket = t
@@ -1126,13 +1167,22 @@ func _start_turn() -> void:
 
 func _step_turn(dt: float) -> void:
 	if turn_anim.is_empty(): return
-	if not turn_anim.get("held", false): turn_anim["t"] = minf(1.0, turn_anim["t"] + dt * PAGE_TURN_SPEED)
-	var k := ease(turn_anim["t"], -2.0)
+	if not turn_anim.get("held", false): turn_anim["t"] = minf(1.0, turn_anim["t"] + dt / PAGE_TURN_TIME)
+	var k := ease(turn_anim["t"], 0.45)            # quick start, soft landing
 	var f: int = turn_anim["from"]
 	var t: int = turn_anim["to"]
-	if t > f: pages[f].rotation.y = -PI * k
-	else: pages[t].rotation.y = -PI * (1.0 - k)
+	# the page lifts from its bottom edge, swings up over its top hinge and out of the way;
+	# going back, the earlier page swings down into place. It stays over the book, never the bag.
+	var a := -PI * (k if t > f else 1.0 - k)
+	var leaf: Node3D = pages[f] if t > f else pages[t]
+	leaf.rotation.x = a
+	# a slight bend while it is up off the book; narrower too, so coming toward the camera it never reaches over the bag
+	leaf.scale = Vector3(1.0 - 0.16 * sin(-a), 1.0 - 0.06 * sin(-a), 1.0)
+	page_shade.visible = true
+	(page_shade.material_override as StandardMaterial3D).albedo_color = Color(0, 0, 0, 0.45 * sin(-a) * (1.0 - 0.5 * absf(a) / PI))
 	if turn_anim["t"] >= 1.0:
+		leaf.scale = Vector3.ONE
+		page_shade.visible = false
 		page = t
 		var fin: int = turn_anim["final"]
 		turn_anim = {}
@@ -1263,7 +1313,7 @@ func _press(pos: Vector2, dbl: bool) -> void:
 	if absf(lp.y + PAGE.y * 0.5) < 0.05 and absf(absf(lp.x) - PAGE.x * 0.5) < 0.07:
 		var dir := 1 if lp.x > 0 else -1
 		if (dir == 1 and page < 2) or (dir == -1 and page > 0):
-			page_drag = {"dir": dir, "x0": pos.x}
+			page_drag = {"dir": dir, "y0": pos.y}
 			turn_anim = {"from": page, "to": page + dir, "t": 0.0, "final": page + dir, "held": true}
 			_start_turn()
 			return
@@ -1320,6 +1370,7 @@ func _release(pos: Vector2) -> void:
 		else:
 			var f: int = turn_anim["from"]
 			turn_anim = {}
+			page_shade.visible = false
 			pocket = f
 			page = f
 			for k in 3: closures[k]["target"] = 1.0 if k == f else 0.0
@@ -1367,8 +1418,8 @@ func _motion(pos: Vector2, rel: Vector2) -> void:
 		"ped": ped_q = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * ped_q; return
 		"keep": keep_ped.quaternion = Quaternion(Vector3.UP, rel.x * 0.012) * Quaternion(Vector3.RIGHT, rel.y * 0.012) * keep_ped.quaternion; return
 	if not page_drag.is_empty():
-		var w := cam.unproject_position(book.global_position + Vector3(PAGE.x * 0.5, 0, 0)).x - cam.unproject_position(book.global_position - Vector3(PAGE.x * 0.5, 0, 0)).x
-		turn_anim["t"] = clampf((page_drag["x0"] - pos.x) * page_drag["dir"] / maxf(w, 1.0), 0.0, 1.0)
+		var h := cam.unproject_position(book.global_position - Vector3(0, PAGE.y * 0.5, 0)).y - cam.unproject_position(book.global_position + Vector3(0, PAGE.y * 0.5, 0)).y
+		turn_anim["t"] = clampf((page_drag["y0"] - pos.y) / maxf(h, 1.0), 0.0, 1.0)
 		return
 	if drag_handle != "":
 		var i := _hidx(drag_handle)
@@ -1589,7 +1640,10 @@ func _process(dt: float) -> void:
 			var acc: float = (c["target"] - c["v"]) * 140.0 - c["vel"] * 16.0
 			c["vel"] += acc * dt
 			c["v"] = clampf(c["v"] + c["vel"] * dt, -0.05, 1.06)
-	BackpackMesh.pose(parts, closures[0]["v"], closures[1]["v"], closures[2]["v"])
+	var pv := Vector3(closures[0]["v"], closures[1]["v"], closures[2]["v"])
+	if not pv.is_equal_approx(last_pose):        # only re-pose (96 zipper teeth and all) when something moved
+		last_pose = pv
+		BackpackMesh.pose(parts, pv.x, pv.y, pv.z)
 	_step_turn(dt)
 	# models that turn
 	if ped_model:
@@ -1628,6 +1682,12 @@ func _shots(dir: String) -> void:
 	await snap.call("01a_three_quarter")
 	bag.rotation.y = deg_to_rad(90)
 	await snap.call("01d_side")
+	bag.rotation.y = deg_to_rad(-30)
+	var cam_home := cam.transform
+	cam.position = bag.global_position + Vector3(0.05, -0.33, 0.62) * bag.scale.x
+	cam.look_at(bag.global_position + Vector3(0, -0.45, 0) * bag.scale.x)
+	await snap.call("01e_base_band")
+	cam.transform = cam_home
 	bag.rotation.y = 0.0
 	# close-ups: the buckle half undone, then the zipper half open
 	var home := cam.transform
@@ -1684,8 +1744,13 @@ func _shots(dir: String) -> void:
 	cam.look_at(m0 + Vector3(0, -0.02, 0) * bag.scale.x)
 	await snap.call("04e_side_strap_closeup")
 	cam.transform = home2
-	_open_pocket(1)
-	await get_tree().create_timer(0.8).timeout
+	_open_pocket(0)
+	await get_tree().create_timer(1.2).timeout
+	_turn_to(1)
+	await get_tree().create_timer(0.05).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("03b_page_flip.png"))
+	await get_tree().create_timer(0.6).timeout
 	_goto_page(1)
 	await get_tree().create_timer(0.6).timeout
 	kit_grid = ["dish_rag", "", "alcohol"]
@@ -1717,6 +1782,38 @@ func _shots(dir: String) -> void:
 	inv.add("pump_shotgun", 1); inv.add("baseball_bat", 1)
 	_pickup("rifle_22", 1)
 	await snap.call("09_no_room_straps")
+	get_tree().quit()
+
+# ================================================================== frame timing (--perf)
+## Prints average and worst frame time for: the bag shut, a pocket opening, page turns and an item being dragged.
+func _perf() -> void:
+	var measure := func(label: String, secs: float, act: Callable) -> void:
+		var times: Array[float] = []
+		var calls := 0.0
+		var prims := 0.0
+		var t0 := Time.get_ticks_usec()
+		act.call()
+		var last := Time.get_ticks_usec()
+		while (Time.get_ticks_usec() - t0) < secs * 1e6:
+			await get_tree().process_frame
+			var now := Time.get_ticks_usec()
+			times.append((now - last) / 1000.0)
+			last = now
+			calls += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+			prims += Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+		var sum := 0.0
+		var worst := 0.0
+		for x in times: sum += x; worst = maxf(worst, x)
+		var n := maxf(times.size(), 1)
+		print("PERF %-11s avg %6.2f ms  worst %6.2f ms  draw calls %4d  triangles %6d" % [label, sum / n, worst, int(calls / n), int(prims / n)])
+	await get_tree().create_timer(1.0).timeout
+	await measure.call("shut", 2.0, func(): pass)
+	await measure.call("opening", 2.0, func(): _click(cam.unproject_position(parts["handles"]["lid"].global_position)))
+	await measure.call("page turns", 2.0, func(): _turn_to(2))
+	await measure.call("page back", 1.5, func(): _turn_to(0))
+	await get_tree().create_timer(0.5).timeout
+	await measure.call("drag item", 2.0, func():
+		if inv.items.size(): _pick_up(inv.items[0], Vector2i.ZERO))
 	get_tree().quit()
 
 # ================================================================== a check with real clicks (--selftest)
@@ -1807,7 +1904,7 @@ func _selftest() -> void:
 	await get_tree().create_timer(0.3).timeout
 	ok.call("clicking the faded result makes a bandage", inv.count("bandage") == 1 and kit_grid.count("") == KIT_N)
 	var corner := _screen(page_panels[page], Vector3(PAGE.x * 0.5 - 0.02, -PAGE.y * 0.5 + 0.02, 0))
-	await _drag(corner, corner + Vector2(-400, 0))
+	await _drag(corner, corner + Vector2(0, -320))
 	await get_tree().create_timer(0.8).timeout
 	ok.call("dragging the page corner turns to Keepsakes", page == 2)
 	await _keypress(KEY_ESCAPE)

@@ -19,8 +19,8 @@ const BASE_SPREAD := 0.03         # how much wider each side is at the base than
 const BASE_ROUND := 2.4           # cross-section squareness at the base (2 = an oval, higher = boxier)
 const TOP_ROUND := 5.0            # and at the top
 const LUMP := 0.014               # how lumpy the lower body is (metres)
-const DIRT_LINE := 0.35           # how far down the body (0 top, 1 base) the heavy dirt starts
-const DIRT_AMOUNT := 0.85         # overall dirt
+const DIRT_LINE := 0.55           # how far down the body (0 top, 1 base) the heavy dirt starts
+const DIRT_AMOUNT := 0.6          # overall dirt
 const BODY_H := 0.48              # the body, top to base; its base hangs a little below the front pocket
 const LID_T := 0.016              # the top flap: two layers of cordura with foam between
 const LID_PUFF := 0.006
@@ -145,8 +145,8 @@ static func dirt_at(p: Vector3, edge := 0.0) -> Color:
 	d += edge * (0.18 + 0.3 * low)                          # grime where the bag is handled or touches ground
 	d = clampf(d * DIRT_AMOUNT, 0.0, 1.0)
 	var caked := clampf((d - 0.55) * 2.4, 0.0, 1.0)
-	var c := Color(1, 1, 1).lerp(Color(0.56, 0.45, 0.31), smoothstep(0.0, 0.6, d))
-	c = c.lerp(Color(0.34, 0.26, 0.17), caked)
+	var c := Color(1, 1, 1).lerp(Color(0.74, 0.66, 0.5), smoothstep(0.0, 0.6, d))
+	c = c.lerp(Color(0.5, 0.41, 0.29), caked)
 	# faded, rubbed patches on the upper body
 	var fade := maxf(_dirt_b.get_noise_3dv(p * 0.4 + Vector3(3, 1, 0)) - 0.35, 0.0) * (1.0 - low) * 0.5
 	c = c.lerp(Color(1.12, 1.1, 1.02), fade)
@@ -330,7 +330,7 @@ static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, be
 ## Boxy at the top and close to an oval at the base, wider and deeper toward the bottom, with seeded lumps
 ## low down. The back stays flat (it carries the back panel); the front follows `front_z(y)`.
 ## Vertex colours carry the dirt (see dirt_at). t0..t1 picks a band of it, `grow` puffs it outward (for the base trim).
-static func sack(front_z: Callable, t0 := 0.0, t1 := 1.0, grow := 0.0, rings := 40, around := 44) -> ArrayMesh:
+static func sack(front_z: Callable, t0 := 0.0, t1 := 1.0, grow := 0.0, rings := 40, around := 44, grime := 1.0) -> ArrayMesh:
 	var H := BODY_H
 	var back := BODY_DEPTH * 0.5
 	var lumps := FastNoiseLite.new()
@@ -377,7 +377,9 @@ static func sack(front_z: Callable, t0 := 0.0, t1 := 1.0, grow := 0.0, rings := 
 			var d: Vector3 = grid[j + 1][i]
 			for v in [a, c2, b, a, d, c2]:
 				var side_edge := clampf((absf(v.x) - 0.13) / 0.05, 0.0, 1.0)
-				st.set_color(dirt_at(v, side_edge))
+				var dc := dirt_at(v, side_edge)
+				if grime < 1.0: dc = Color(1, 1, 1).lerp(dc, grime * (0.4 + 0.6 * smoothstep(t0 * BODY_H, t1 * BODY_H, -v.y)))
+				st.set_color(dc)
 				st.set_uv(Vector2(atan2(v.z, v.x) * 0.13 / 0.32, -v.y / 0.32))
 				st.add_vertex(v)
 	if t1 >= 0.999:
@@ -385,11 +387,60 @@ static func sack(front_z: Callable, t0 := 0.0, t1 := 1.0, grow := 0.0, rings := 
 			var a: Vector3 = grid[rings][i]
 			var b: Vector3 = grid[rings][(i + 1) % around]
 			for v in [a, b, bot_c]:
-				st.set_color(dirt_at(v, 1.0))
+				st.set_color(Color(1, 1, 1).lerp(dirt_at(v, 1.0), grime))
 				st.set_uv(Vector2(v.x / 0.32 + 0.5, v.z / 0.32))
 				st.add_vertex(v)
 	st.generate_normals()
 	return st.commit()
+
+## Stitches running around the body at height t (0 top .. 1 base), sitting `grow` out from it.
+static func _band_stitches(parent: Node3D, front_z: Callable, t: float, grow: float) -> void:
+	var ring := sack(front_z, t, t + 0.0001, grow, 1, 88)
+	var a := ring.surface_get_arrays(0)
+	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var pts := []
+	for i in range(0, verts.size(), 6): pts.append(verts[i])   # one point per column of the 1-ring loft
+	var q := QuadMesh.new()
+	q.size = Vector2(0.004, 0.0012)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = q
+	var xfs := []
+	for i in pts.size():
+		var p: Vector3 = pts[i]
+		var n: Vector3 = pts[(i + 1) % pts.size()]
+		var along := (n - p).normalized()
+		var out := along.cross(Vector3.UP).normalized()
+		if out.dot(Vector3(p.x, 0, p.z)) < 0.0: out = -out
+		xfs.append(Transform3D(Basis(Vector3.UP.cross(out), Vector3.UP, out), p + out * 0.0008))
+	mm.instance_count = xfs.size()
+	for i in xfs.size(): mm.set_instance_transform(i, xfs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = flat(Color("#d8c9a0"), 0.0, 0.9)
+	mi.name = "BandStitches"
+	parent.add_child(mi)
+
+## A few signs of use: a darned square patch, a short tear showing the dark inside, frayed threads.
+static func _wear(body: Node3D, leather: Material, pipe: Material, inside: Material) -> void:
+	var patch_mat := cloth(Color("#6b6a48"), 3.0)                 # an odd scrap of paler canvas
+	var side_x := 0.16 + BASE_SPREAD * smoothstep(0.35, 0.95, 0.7) + 0.004
+	var pn := Node3D.new()
+	pn.name = "DarnedPatch"
+	pn.position = Vector3(-side_x, -0.3, 0.02)
+	pn.rotation = Vector3(0, -PI * 0.5, deg_to_rad(7))
+	body.add_child(pn)
+	panel(pn, "Patch", 0.05, 0.042, 0.004, 0.002, 0.001, patch_mat, pipe, Vector3.ZERO, 0.006)
+	var tn := Node3D.new()
+	tn.name = "Tear"
+	tn.position = Vector3(side_x + 0.001, -0.355, -0.02)
+	tn.rotation = Vector3(0, PI * 0.5, deg_to_rad(-20))
+	body.add_child(tn)
+	_mi(tn, slab(0.03, 0.005, 0.001, [0.0025, 0.0025, 0.0025, 0.0025]), inside, Vector3.ZERO, "Slit")
+	var thread := flat(Color("#7d8463"), 0.0, 1.0)
+	for k in 4:                                                    # loose threads at its edges
+		var b := _box(tn, Vector3(0.0006, 0.006, 0.0006), thread, Vector3(-0.012 + k * 0.008, 0.004 * (1 if k % 2 == 0 else -1), 0.0008), "Fray")
+		b.rotation.z = 0.5 * (1 if k % 2 == 0 else -1)
 
 ## A round cord swept along a closed outline: the piping that binds a bag's edges.
 static func piping(pts: PackedVector2Array, z: float, radius := 0.0028, sides := 6) -> ArrayMesh:
@@ -433,8 +484,8 @@ static func stitches(parent: Node3D, pts: PackedVector2Array, z: float, inset :=
 			var ang := (b - a).angle()
 			xfs.append(Transform3D(Basis(Vector3.BACK, ang), Vector3(p.x, p.y, z)))
 			k += every
-	var box := BoxMesh.new()
-	box.size = Vector3(every * 0.55, 0.0009, 0.0008)
+	var box := QuadMesh.new()                # two triangles a stitch: there are over a thousand of them
+	box.size = Vector2(every * 0.55, 0.0011)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = box
@@ -501,8 +552,8 @@ static func build() -> Node3D:
 	root.name = "Backpack"
 	var parts := {}
 	parts["handles"] = {}
-	var olive := cloth(Color("#4c523f"))
-	var olive_lt := cloth(Color("#5a6149"))
+	var olive := cloth(Color("#55633f"))
+	var olive_lt := cloth(Color("#62704a"))
 	var pipe := cloth(Color("#262a1e"), 12.0)
 	var dark := cloth(Color("#1b1e15"), 4.0)
 	var leather := cloth(Color("#5a412a"), 3.0)
@@ -520,7 +571,13 @@ static func build() -> Node3D:
 		return BODY_DEPTH * 0.5 + BODY_PUFF * smoothstep(0.0, 0.08, t) + bulge.call(y)
 	var body := _mi(root, sack(front_z), olive, Vector3.ZERO, "Body")
 	# a leather band around the base, as on a canvas rucksack's bottom
-	_mi(body, sack(front_z, 0.88, 1.0, 0.004, 8), leather, Vector3.ZERO, "BaseBand")
+	# tan leather, standing a little proud of the canvas, scuffed and only darker along its bottom edge
+	var tan := cloth(Color("#7e5531"), 3.0)
+	_mi(body, sack(front_z, 0.86, 1.0, 0.007, 8, 44, 0.35), tan, Vector3.ZERO, "BaseBand")
+	# its stitched top edge: a row of pale stitches just under the seam with the canvas
+	_band_stitches(body, front_z, 0.868, 0.0075)
+	# wear and small damage: a darned patch on the left side, a short tear low on the right
+	_wear(body, leather, pipe, inside)
 	# piping where the top meets the lid, and down the back corners
 	var top_ring := PackedVector2Array()
 	for i in 24:
@@ -739,8 +796,20 @@ static func build() -> Node3D:
 		mounts.append(mnt)
 	parts["side_mounts"] = mounts
 	root.set_meta("parts", parts)
+	_lighten(root)
 	pose(parts, 0.0, 0.0, 0.0)
 	return root
+
+## Rivets, snaps and pins are tiny: Godot's default sphere and cylinder are thousands of triangles each.
+static func _lighten(n: Node) -> void:
+	# stitches, zipper teeth, rivets and labels are too small to cast a shadow worth a second draw
+	if n is MultiMeshInstance3D or n is Label3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if n is MeshInstance3D:
+		var m: Mesh = (n as MeshInstance3D).mesh
+		if m is SphereMesh or m is CylinderMesh: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if m is SphereMesh: (m as SphereMesh).radial_segments = 10; (m as SphereMesh).rings = 5
+		elif m is CylinderMesh: (m as CylinderMesh).radial_segments = 14; (m as CylinderMesh).rings = 1
+	for c in n.get_children(): _lighten(c)
 
 ## Moves everything that moves. lid, zip and front run from 0 (shut) to 1 (open).
 ##   lid:   0 - 0.35 undoes the buckle (the prong flips out, the strap slides up out of the frame), then the lid lifts.
