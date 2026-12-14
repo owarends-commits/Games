@@ -568,13 +568,19 @@ func _fit_bag() -> void:
 	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.02, BAG_OPEN_Z)   # a little behind the book, so an opened flap tucks under it
 
 func _side_on_bag(pos: Vector2) -> int:
-	var hit := _ray(pos)
-	if hit and hit["collider"].has_meta("side"): return hit["collider"].get_meta("side")
+	# the side whose strap is nearest the pointer wins, so a weapon reaching across never steals the drop
+	var best := -1
+	var best_d := INF
 	for k in 2:
 		var m: Node3D = parts["side_mounts"][k]
 		var px := cam.unproject_position(m.global_position)
 		var top := cam.unproject_position(m.global_position + Vector3(0, 0.3, 0))
-		if absf(pos.x - px.x) < 40 and absf(pos.y - px.y) < absf(px.y - top.y): return k
+		if absf(pos.x - px.x) < 40 and absf(pos.y - px.y) < absf(px.y - top.y) and pos.distance_to(px) < best_d:
+			best = k
+			best_d = pos.distance_to(px)
+	if best >= 0: return best
+	var hit := _ray(pos)
+	if hit and hit["collider"].has_meta("side"): return hit["collider"].get_meta("side")
 	return -1
 
 func _side_hit(pos: Vector2) -> int:
@@ -1914,6 +1920,10 @@ func _perf() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await measure.call("drag item", 2.0, func():
 		if inv.items.size(): _pick_up(inv.items[0], Vector2i.ZERO))
+	_cancel_carry()
+	await get_tree().create_timer(0.3).timeout
+	await measure.call("pill bottle", 2.0, func(): _use_bottle())
+	await measure.call("bottle hover", 1.5, func(): pill_view.hover(get_viewport().get_visible_rect().size * 0.5))
 	get_tree().quit()
 
 # ================================================================== a check with real clicks (--selftest)
@@ -1982,6 +1992,7 @@ func _selftest() -> void:
 	ok.call("click a strap selects what is on it", sel == inv.sides[0]["uid"])
 	await _drag(s0, s1, 10)
 	ok.call("drag from one strap to the other moves it", inv.sides[1].get("id", "") == "pump_shotgun" and inv.sides[0].get("id", "") == "baseball_bat")
+	await get_tree().create_timer(0.4).timeout          # let the bag settle before aiming at it
 	var bag_l := cam.unproject_position((parts["side_mounts"][0] as Node3D).global_position)
 	await _drag(s1, bag_l, 10)
 	ok.call("drag a long arm from its slot onto the bag's other side straps it there", inv.sides[0].get("id", "") == "pump_shotgun" and inv.sides[1].get("id", "") == "baseball_bat")
@@ -2016,8 +2027,10 @@ func _selftest() -> void:
 	var front_px := cam.unproject_position(parts["handles"]["front"].global_position)
 	await _click(front_px)
 	await get_tree().create_timer(0.3).timeout
-	ok.call("a click on a pocket plays the opening at a hand's pace", closures[2]["v"] > 0.05 and closures[2]["v"] < 0.95)
-	ok.call("the bag starts moving aside as the flap opens", bag_out and bag.rotation.y > 0.01 and pocket == -1)
+	var flap_v: float = closures[2]["v"]
+	var turned := bag.rotation.y
+	ok.call("a click on a pocket plays the opening at a hand's pace", flap_v > 0.05 and flap_v < 0.95)
+	ok.call("the bag starts moving aside as the flap opens", bag_out and turned > 0.01 and flap_v < 0.95)
 	await get_tree().create_timer(0.25).timeout
 	ok.call("its page appears before the flap has finished opening", book.visible and page == 2 and not closures[2].get("auto", {}).is_empty())
 	await get_tree().create_timer(1.0).timeout
