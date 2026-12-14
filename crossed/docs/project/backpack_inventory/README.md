@@ -113,3 +113,10 @@ These timings come from a software renderer with no GPU, so the absolute numbers
 - Turning a page no longer opens or shuts any of the bag's flaps. Each flap opens only when it is clicked or dragged.
 - While a page flips, everything on the pages (item models, the Inspect model, the rosary) lies flat on the paper, then stands back up as it lands.
 - The canvas is forest green (`#30492a`, lid and flaps `#385431`) with a coarser duck weave that reads at normal viewing distance: deeper gaps between threads, occasional thicker slub threads and a stronger bump.
+
+## Pass 11 (one pouch open at a time)
+- The Combine button is gone from Inspect. Crafting is done on the Crafting Kit page.
+- Only the pouch for the page you're on stays open. Clicking another pouch, the arrow keys or a page corner flips the page while that pouch opens and the last one closes, both at a hand's pace (`HAND_TIME`). Esc closes every pouch the same way.
+- A clicked pouch shows its page partway through opening: at `REVEAL_AT` (half way) on first open, and at once when switching, so the flip and the flaps run together.
+- Grabbing a flap while it is animating takes over from the animation.
+- New shot `06b_switching_pouches.png`: the front flap rolling shut as the zipper starts to open and the Crafting Kit page appears.

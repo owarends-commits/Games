@@ -36,6 +36,7 @@ var bag_home_s := 1.0             # the bag's scale shut / beside the book; both
 var bag_side_s := 0.72
 const BAG_YAW := 14.0             # degrees the bag turns, front toward the right, when it stands beside the open book (shut it faces forward)
 const BAG_HOME_S := 1.08
+const REVEAL_AT := 0.5            # how far through a clicked pouch's opening its page starts to appear
 const BAG_MOVE_OPEN := 0.65       # seconds the bag takes to slide, shrink and turn beside the book
 const BAG_MOVE_CLOSE := 0.6       # and back to the middle
 const PAGE_TURN_TIME := 0.34      # seconds for a page to flip up (or back down) out of the way          # shut, the bag is centred and a little closer
@@ -793,7 +794,6 @@ func _render_detail() -> void:
 	_btn(row, "Use", _act.bind("use"), d.has("use"))
 	if slot != "": _btn(row, "Unequip" if inv.eq[slot] == it["uid"] else "Equip", _act.bind("equip"))
 	if it["id"] == "revolver": _btn(row, "Load", _act.bind("load"))
-	_btn(row, "Combine", _act.bind("combine"), _is_ingredient(it["id"]))
 	_btn(row, "Examine", _act.bind("examine"))
 	if it["qty"] > 1: _btn(row, "Split", _act.bind("split"))
 	_btn(row, "Drop? again" if drop_arm == it["uid"] else "Drop", _act.bind("drop"), not d.get("noDrop", false))
@@ -828,11 +828,6 @@ func _act(a: String) -> void:
 			it["loaded"] = int(it.get("loaded", 0)) + n
 			inv.take("ammo", n)
 			_msg("Loaded %d. %d / %d." % [n, it["loaded"], mx])
-		"combine":
-			inv.mat.clear()
-			inv.mat[it["id"]] = 1
-			_goto_page(1)
-			_render_kit()
 		"examine":
 			_open_exam(it["id"])
 		"split":
@@ -913,7 +908,7 @@ func _grid_counts() -> Dictionary:
 	return n
 
 ## The model keeps `inv.mat` (id -> count, shapeless). The grid is where those parts lie; when something
-## else sets the mat (Combine in Supplies, a finished craft) the grid is laid out again from it.
+## else sets the mat (a finished craft) the grid is laid out again from it.
 func _sync_grid() -> void:
 	if _grid_counts() == inv.mat: return
 	kit_grid = ["", "", ""]
@@ -1118,7 +1113,9 @@ func _open_pocket(i: int) -> void:
 	if pocket == i: return
 	var was_open := pocket >= 0
 	pocket = i
-	for k in 3: closures[k]["target"] = 1.0 if k == i else 0.0
+	for k in 3:
+		if k != i: _work(k, 0.0)
+		elif closures[k].get("auto", {}).is_empty() and not closures[k]["drag"]: closures[k]["target"] = 1.0
 	if was_open: _turn_to(i)
 	else:
 		page = i
@@ -1131,10 +1128,18 @@ func _open_pocket(i: int) -> void:
 		inv.fresh.clear()
 	_refresh()
 
+## Works closure k open (1) or shut (0) at a hand's pace, unless it is already on its way there.
+func _work(k: int, to: float) -> void:
+	var c: Dictionary = closures[k]
+	var au: Dictionary = c.get("auto", {})
+	if not au.is_empty() and au["to"] == to: return
+	if au.is_empty() and absf(c["v"] - to) < 0.01 and c["target"] == to: return
+	c["auto"] = {"from": c["v"], "to": to, "t": 0.0, "dur": maxf(HAND_TIME[k] * absf(to - c["v"]), 0.05), "done": func() -> void: pass}
+
 func _close_pocket() -> void:
 	if carry.size() > 0: _cancel_carry()
 	pocket = -1
-	for k in 3: closures[k]["target"] = 0.0
+	for k in 3: _work(k, 0.0)                     # every pouch closes
 	book.visible = false
 	_bag_move(false)
 	_refresh()
@@ -1161,7 +1166,8 @@ func _start_turn() -> void:
 		pages[t].rotation.x = -PI; pages[t].position.z = 0.003
 		pages[f].position.z = 0.0
 	kit_ui.visible = false; keep_ui.visible = false; detail.visible = false
-	pocket = t                                    # the bag's flaps stay as they are: each opens only when it is clicked
+	pocket = t
+	for k in 3: _work(k, 1.0 if k == t else 0.0)  # only the pouch for this page stays open
 
 func _step_turn(dt: float) -> void:
 	if turn_anim.is_empty(): return
@@ -1307,6 +1313,7 @@ func _press(pos: Vector2, dbl: bool) -> void:
 		drag_v0 = closures[_hidx(drag_handle)]["v"]
 		drag_moved = false
 		closures[_hidx(drag_handle)]["drag"] = true
+		closures[_hidx(drag_handle)]["auto"] = {}     # a hand on the flap takes over from any animation
 		drag_last_t = Time.get_ticks_msec() / 1000.0
 		return
 	if pocket < 0 or not turn_anim.is_empty(): return
@@ -1376,6 +1383,7 @@ func _release(pos: Vector2) -> void:
 			for k in 3: (page_panels[k] as Node3D).scale.z = 1.0
 			pocket = f
 			page = f
+			for k in 3: _work(k, 1.0 if k == f else 0.0)
 			_show_pages(); _refresh()
 		page_drag = {}
 		return
@@ -1389,6 +1397,10 @@ func _release(pos: Vector2) -> void:
 		drag_handle = ""
 		c["drag"] = false
 		var to := 1.0 if pocket != i else 0.0
+		if to > 0.5 and pocket >= 0:
+			# switching pouches: the page flips now, while this pouch opens and the last one closes
+			_goto_page(i)
+			return
 		var dur: float = HAND_TIME[i] * absf(to - c["v"])
 		var done := func() -> void:
 			if to > 0.5:
@@ -1396,6 +1408,7 @@ func _release(pos: Vector2) -> void:
 				else: _goto_page(i)
 			elif pocket == i: _close_pocket()
 		c["auto"] = {"from": c["v"], "to": to, "t": 0.0, "dur": maxf(dur, 0.05), "done": done}
+		if to > 0.5: c["auto"]["reveal_at"] = REVEAL_AT
 		if to > 0.5 and pocket < 0: _bag_move(true)
 		elif to < 0.5 and pocket == i: _bag_move(false)
 		return
@@ -1634,10 +1647,14 @@ func _process(dt: float) -> void:
 			var t: float = au["t"]
 			c["v"] = lerpf(au["from"], au["to"], t * t * (3.0 - 2.0 * t))
 			c["vel"] = 0.0
+			# a click reveals its page partway through the opening, not after it
+			if au.has("reveal_at") and not au.get("revealed", false) and t >= au["reveal_at"]:
+				au["revealed"] = true
+				(au["done"] as Callable).call()
 			if t >= 1.0:
 				c["auto"] = {}
 				c["target"] = au["to"]
-				(au["done"] as Callable).call()
+				if not au.get("revealed", false): (au["done"] as Callable).call()
 		elif not c["drag"]:
 			var acc: float = (c["target"] - c["v"]) * 140.0 - c["vel"] * 16.0
 			c["vel"] += acc * dt
@@ -1768,6 +1785,11 @@ func _shots(dir: String) -> void:
 	await get_tree().create_timer(1.6).timeout
 	_keep_pick("journal")
 	await snap.call("06_keepsakes")
+	await _click(cam.unproject_position(parts["handles"]["zip"].global_position))
+	await get_tree().create_timer(0.2).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("06b_switching_pouches.png"))
+	await get_tree().create_timer(1.4).timeout
 	_goto_page(0)
 	await get_tree().create_timer(1.2).timeout
 	_open_exam("revolver")
@@ -1892,7 +1914,8 @@ func _selftest() -> void:
 	ok.call("ammo stacks", inv.count("ammo") == ammo_n + 1)
 	await _keypress(KEY_RIGHT)
 	await get_tree().create_timer(0.8).timeout
-	ok.call("right arrow turns to the Crafting Kit and leaves the zipper alone", page == 1 and closures[1]["target"] == 0.0)
+	await get_tree().create_timer(0.8).timeout
+	ok.call("right arrow turns to the Crafting Kit, opens the zipper, closes the lid", page == 1 and closures[1]["v"] > 0.9 and closures[0]["v"] < 0.1 and closures[2]["v"] < 0.1)
 	var tp := func(id: String) -> Vector2: return _screen(page_panels[1], _tray_pos(_tray_ids().find(id)))
 	var cp := func(i: int) -> Vector2: return _screen(page_panels[1], _kit_cell_pos(i))
 	await _drag(tp.call("dish_rag"), cp.call(1), 12)
@@ -1912,15 +1935,23 @@ func _selftest() -> void:
 	await _keypress(KEY_ESCAPE)
 	await get_tree().create_timer(0.5).timeout
 	ok.call("Esc closes the pack", pocket == -1 and not book.visible)
+	await get_tree().create_timer(1.4).timeout   # the pouches close at a hand's pace
 	var front_px := cam.unproject_position(parts["handles"]["front"].global_position)
 	await _click(front_px)
 	await get_tree().create_timer(0.3).timeout
 	ok.call("a click on a pocket plays the opening at a hand's pace", closures[2]["v"] > 0.05 and closures[2]["v"] < 0.95)
 	ok.call("the bag starts moving aside as the flap opens", bag_out and bag.rotation.y > 0.01 and pocket == -1)
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(0.25).timeout
+	ok.call("its page appears before the flap has finished opening", book.visible and page == 2 and not closures[2].get("auto", {}).is_empty())
+	await get_tree().create_timer(1.0).timeout
 	ok.call("clicking the front pocket opens Keepsakes", pocket == 2 and page == 2)
+	await _click(cam.unproject_position(parts["handles"]["zip"].global_position))
+	await get_tree().create_timer(0.3).timeout
+	ok.call("clicking another pouch flips the page while one closes and the other opens", page == 1 or not turn_anim.is_empty())
+	await get_tree().create_timer(1.4).timeout
+	ok.call("after switching only that pouch is open", page == 1 and closures[1]["v"] > 0.9 and closures[2]["v"] < 0.1 and closures[0]["v"] < 0.1)
 	await _keypress(KEY_ESCAPE)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1.6).timeout
 	var zip_px := cam.unproject_position(parts["zip_pull"].global_position)
 	await _drag(zip_px, zip_px + Vector2(260, 0))
 	await get_tree().create_timer(0.8).timeout
