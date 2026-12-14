@@ -79,3 +79,9 @@ The 3D version of the browser prototype in `tools/inventory_prototype/`.
 - Bag move: `BAG_MOVE_OPEN` 0.65 s (was 0.45), `BAG_MOVE_CLOSE` 0.6 s (was 0.4). Page turns: `PAGE_TURN_SPEED` 1.6 per second (was 2.4).
 - The open bag stands further back: `BAG_OPEN_Z` -0.2 (was -0.1), at `BAG_OPEN_S` 0.74 and `BAG_OPEN_X` -0.33.
 - Shot `06a_opening_midway.png` is taken partway through opening the Keepsakes pocket.
+
+## Pass 8 (worn, bottom-heavy bag)
+- The main compartment is a new mesh (`BackpackMesh.sack`): rounded cross-sections lofted from the top to the base. Boxy at the top (`TOP_ROUND` 5) and close to an oval at the base (`BASE_ROUND` 2.4). Each side is `BASE_SPREAD` (3 cm) wider at the base. The front sags out `BODY_SAG` (4.5 cm) low down, the base curls under, and seeded lumps up to `LUMP` (1.4 cm) push out on the lower body and sides. They are held back where the pockets are sewn on. The body is now `BODY_H` 0.48 m, so its base shows below the front pocket, wrapped in a leather band.
+- Dirt is baked into vertex colours by `BackpackMesh.dirt_at()` from two seeded noise fields. Patches start `DIRT_LINE` (35%) down the body and thicken toward the base, with splashes, a few faint smudges higher up, grime along the side seams and faded rubs on the upper body. `DIRT_AMOUNT` scales it all. The canvas shader (`shaders/backpack_canvas.gdshader`) reads that colour as a tint plus a "caked" amount, which flattens the weave's bump and makes the mud fully matte. The body, zip strip, front pocket and its flap use it.
+- Fixed: the padded fronts of every pocket faced inward and never drew (only the flat slab behind them showed). They now render, so the pockets look stuffed.
+- New shots: `01a_three_quarter.png` and `01d_side.png`.

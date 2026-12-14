@@ -512,7 +512,7 @@ func _length(id: String) -> float:
 func _fit_bag() -> void:
 	bag_home_s = BAG_HOME_S
 	bag_side_s = BAG_OPEN_S
-	bag_home = Vector3(0, 0.205 * BAG_HOME_S, 0)
+	bag_home = Vector3(0, 0.235 * BAG_HOME_S, 0)
 	bag_side = Vector3(BAG_OPEN_X, 0.205 * BAG_OPEN_S - 0.02, BAG_OPEN_Z)   # a little behind the book, so an opened flap tucks under it
 
 func _side_on_bag(pos: Vector2) -> int:
@@ -1624,6 +1624,11 @@ func _shots(dir: String) -> void:
 		await get_tree().create_timer(0.9).timeout
 		get_viewport().get_texture().get_image().save_png(dir.path_join(name + ".png"))
 	await snap.call("01_closed")
+	bag.rotation.y = deg_to_rad(-38)
+	await snap.call("01a_three_quarter")
+	bag.rotation.y = deg_to_rad(90)
+	await snap.call("01d_side")
+	bag.rotation.y = 0.0
 	# close-ups: the buckle half undone, then the zipper half open
 	var home := cam.transform
 	cam.position = bag.global_position + Vector3(0, -0.2, 0.42)

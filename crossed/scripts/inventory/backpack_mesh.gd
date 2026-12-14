@@ -14,7 +14,14 @@ const PX := 0.001          # one prototype pixel
 ## Thicknesses, in metres, as a real pack's materials would be:
 const BODY_DEPTH := 0.17          # the main compartment, front to back, at its seams
 const BODY_PUFF := 0.026          # how much fuller the body is in the middle than at its piping
-const BODY_SAG := 0.03            # and how much more toward the bottom, where the load settles
+const BODY_SAG := 0.045           # and how much more toward the bottom, where the load settles
+const BASE_SPREAD := 0.03         # how much wider each side is at the base than at the top
+const BASE_ROUND := 2.4           # cross-section squareness at the base (2 = an oval, higher = boxier)
+const TOP_ROUND := 5.0            # and at the top
+const LUMP := 0.014               # how lumpy the lower body is (metres)
+const DIRT_LINE := 0.35           # how far down the body (0 top, 1 base) the heavy dirt starts
+const DIRT_AMOUNT := 0.85         # overall dirt
+const BODY_H := 0.48              # the body, top to base; its base hangs a little below the front pocket
 const LID_T := 0.016              # the top flap: two layers of cordura with foam between
 const LID_PUFF := 0.006
 const ZIP_STRIP_T := 0.012        # the padded band the zipper is sewn into
@@ -108,17 +115,43 @@ static func teeth_texture() -> ImageTexture:
 	_teeth = ImageTexture.create_from_image(img)
 	return _teeth
 
-static func cloth(color: Color, uv_scale := 3.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.albedo_texture = fabric_texture()
-	m.uv1_scale = Vector3(uv_scale, uv_scale, 1)
-	m.roughness = 0.95
-	m.normal_enabled = true
-	m.normal_texture = _fabric_n
-	m.normal_scale = 0.8
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+static var _canvas_shader: Shader
+static func cloth(color: Color, uv_scale := 3.0) -> ShaderMaterial:
+	if not _canvas_shader: _canvas_shader = load("res://shaders/backpack_canvas.gdshader")
+	var m := ShaderMaterial.new()
+	m.shader = _canvas_shader
+	m.set_shader_parameter("albedo", color)
+	m.set_shader_parameter("tex", fabric_texture())
+	m.set_shader_parameter("ntex", _fabric_n)
+	m.set_shader_parameter("uv_scale", uv_scale)
 	return m
+
+## ------------------------------------------------------------------ wear
+## Dirt at a point in the bag's own space (y = 0 at the top of the body, -0.44 at its base).
+## Returns the vertex colour the canvas shader reads: rgb tint, a = 1 clean .. 0 caked.
+## Patchy stains thicken toward the bottom; a few faint smudges reach higher up.
+static var _dirt_a: FastNoiseLite
+static var _dirt_b: FastNoiseLite
+static func dirt_at(p: Vector3, edge := 0.0) -> Color:
+	if not _dirt_a:
+		_dirt_a = FastNoiseLite.new(); _dirt_a.seed = 404; _dirt_a.frequency = 9.0; _dirt_a.fractal_octaves = 3
+		_dirt_b = FastNoiseLite.new(); _dirt_b.seed = 77; _dirt_b.frequency = 26.0; _dirt_b.fractal_octaves = 2
+	var t := clampf(-p.y / 0.44, 0.0, 1.15)
+	var low := smoothstep(DIRT_LINE, 1.0, t)
+	var n1 := _dirt_a.get_noise_3dv(p) * 0.5 + 0.5          # broad patches
+	var n2 := _dirt_b.get_noise_3dv(p) * 0.5 + 0.5          # splashes and flecks
+	var d := low * 0.55 + low * (n1 - 0.45) * 1.3 + low * maxf(n2 - 0.55, 0.0) * 1.4
+	d += maxf(n1 - 0.72, 0.0) * 1.2 * (1.0 - low)           # odd smudges higher up
+	d += edge * (0.18 + 0.3 * low)                          # grime where the bag is handled or touches ground
+	d = clampf(d * DIRT_AMOUNT, 0.0, 1.0)
+	var caked := clampf((d - 0.55) * 2.4, 0.0, 1.0)
+	var c := Color(1, 1, 1).lerp(Color(0.56, 0.45, 0.31), smoothstep(0.0, 0.6, d))
+	c = c.lerp(Color(0.34, 0.26, 0.17), caked)
+	# faded, rubbed patches on the upper body
+	var fade := maxf(_dirt_b.get_noise_3dv(p * 0.4 + Vector3(3, 1, 0)) - 0.35, 0.0) * (1.0 - low) * 0.5
+	c = c.lerp(Color(1.12, 1.1, 1.02), fade)
+	c.a = 1.0 - caked
+	return c
 
 static func flat(color: Color, metal := 0.0, rough := 0.8) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -252,7 +285,7 @@ static func outline(w: float, h: float, radii: Array, seg := 6) -> PackedVector2
 
 ## A padded panel: a slab `edge` thick with a stuffed front that rises `puff` higher toward the middle
 ## (over `bevel` metres in from the edge), so a pocket reads as filled, not flat. Centred, front at +Z.
-static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16, sag := 0.0) -> ArrayMesh:
+static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, bevel := 0.03, nx := 22, ny := 16, sag := 0.0, at := Vector3.INF) -> ArrayMesh:
 	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
 	var mesh := slab(w, h, edge, radii)
 	var st := SurfaceTool.new()
@@ -284,11 +317,79 @@ static func pillow(w: float, h: float, rr: Variant, edge: float, puff: float, be
 			var b: Vector3 = grid[j][i + 1]
 			var c2: Vector3 = grid[j + 1][i + 1]
 			var d: Vector3 = grid[j + 1][i]
-			for v in [a, c2, b, a, d, c2]:
+			for v in [a, b, c2, a, c2, d]:
+				if at != Vector3.INF: st.set_color(dirt_at(v + at, clampf((absf(v.x) - w * 0.5 + 0.03) / 0.03, 0.0, 1.0)))
 				st.set_uv(Vector2(v.x / 0.32 + 0.5, -v.y / 0.32))
 				st.add_vertex(v)
 	st.generate_normals()
-	return st.commit(mesh)
+	var out := st.commit()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(0))
+	return out
+
+## The main compartment: a loft of rounded cross-sections from the top (y = 0) to the base (y = -H).
+## Boxy at the top and close to an oval at the base, wider and deeper toward the bottom, with seeded lumps
+## low down. The back stays flat (it carries the back panel); the front follows `front_z(y)`.
+## Vertex colours carry the dirt (see dirt_at). t0..t1 picks a band of it, `grow` puffs it outward (for the base trim).
+static func sack(front_z: Callable, t0 := 0.0, t1 := 1.0, grow := 0.0, rings := 40, around := 44) -> ArrayMesh:
+	var H := BODY_H
+	var back := BODY_DEPTH * 0.5
+	var lumps := FastNoiseLite.new()
+	lumps.seed = 2024
+	lumps.frequency = 5.0
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var grid := []
+	for j in rings + 1:
+		var t := lerpf(t0, t1, float(j) / rings)
+		var y := -t * H
+		var low := smoothstep(0.4, 1.0, t)
+		var hw := 0.16 + BASE_SPREAD * smoothstep(0.35, 0.95, t)
+		var bf: float = front_z.call(y)
+		var n := lerpf(TOP_ROUND, BASE_ROUND, smoothstep(0.3, 1.0, t))
+		# round the base under: the last few cm curl in to the bottom
+		var curl := 1.0
+		if t > 0.9: curl = sqrt(maxf(1.0 - pow((t - 0.9) / 0.1, 2.0), 0.0)) * 0.55 + 0.45
+		var row := []
+		for i in around:
+			var a := TAU * i / around
+			var ca := cos(a)
+			var sa := sin(a)
+			var ex := signf(ca) * pow(absf(ca), 2.0 / n)
+			var ez := signf(sa) * pow(absf(sa), 2.0 / n)
+			var x := ex * hw * curl
+			var z := ez * (bf if sa > 0.0 else back) * (curl if sa > 0.0 else lerpf(1.0, curl, 0.6))
+			if sa < 0.0: z = maxf(z, -back)
+			var out := Vector3(x, 0, z).normalized()
+			# lumps: strong low down and on the sides, held back where the pockets are sewn on the front
+			var front_mid := maxf(sa, 0.0) * exp(-pow(x / 0.11, 2.0))
+			var amp := LUMP * low * (1.0 - 0.85 * front_mid) * (0.3 if sa < -0.2 else 1.0)
+			var p := Vector3(x, y, z)
+			p += out * (lumps.get_noise_3dv(p) * amp + grow)
+			row.append(p)
+		grid.append(row)
+	var bot_c := Vector3(0, -t1 * H - 0.004, 0.02)
+	for j in rings:
+		for i in around:
+			var i1 := (i + 1) % around
+			var a: Vector3 = grid[j][i]
+			var b: Vector3 = grid[j][i1]
+			var c2: Vector3 = grid[j + 1][i1]
+			var d: Vector3 = grid[j + 1][i]
+			for v in [a, c2, b, a, d, c2]:
+				var side_edge := clampf((absf(v.x) - 0.13) / 0.05, 0.0, 1.0)
+				st.set_color(dirt_at(v, side_edge))
+				st.set_uv(Vector2(atan2(v.z, v.x) * 0.13 / 0.32, -v.y / 0.32))
+				st.add_vertex(v)
+	if t1 >= 0.999:
+		for i in around:       # the base, closed with a fan
+			var a: Vector3 = grid[rings][i]
+			var b: Vector3 = grid[rings][(i + 1) % around]
+			for v in [a, b, bot_c]:
+				st.set_color(dirt_at(v, 1.0))
+				st.set_uv(Vector2(v.x / 0.32 + 0.5, v.z / 0.32))
+				st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
 
 ## A round cord swept along a closed outline: the piping that binds a bag's edges.
 static func piping(pts: PackedVector2Array, z: float, radius := 0.0028, sides := 6) -> ArrayMesh:
@@ -346,9 +447,9 @@ static func stitches(parent: Node3D, pts: PackedVector2Array, z: float, inset :=
 	parent.add_child(mi)
 
 ## A padded panel with its piping and a stitched line, added to `parent` at `pos`.
-static func panel(parent: Node3D, name: String, w: float, h: float, rr: Variant, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03, sag := 0.0) -> MeshInstance3D:
+static func panel(parent: Node3D, name: String, w: float, h: float, rr: Variant, edge: float, puff: float, mat: Material, pipe_mat: Material, pos: Vector3, bevel := 0.03, sag := 0.0, dirt: Variant = false) -> MeshInstance3D:
 	var radii: Array = rr if rr is Array else [rr, rr, rr, rr]
-	var m := _mi(parent, pillow(w, h, radii, edge, puff, bevel, 22, 16, sag), mat, pos, name)
+	var m := _mi(parent, pillow(w, h, radii, edge, puff, bevel, 22, 16, sag, dirt if dirt is Vector3 else (pos if dirt else Vector3.INF)), mat, pos, name)
 	var pts := outline(w, h, radii)
 	_mi(m, piping(pts, edge * 0.5), pipe_mat)
 	stitches(m, pts, edge * 0.5 + puff * 0.45, minf(0.008, bevel * 0.3))
@@ -410,11 +511,23 @@ static func build() -> Node3D:
 	var body_front := BODY_DEPTH * 0.5 + BODY_PUFF   # the front of the body at its fullest
 
 	# body: a stuffed pack, its back panel, straps and the carry handle
-	panel(root, "Body", 0.32, 0.44, 0.045, BODY_DEPTH, BODY_PUFF, olive, pipe, Vector3(0, -0.22, 0), 0.06, BODY_SAG)
 	# how much further forward the body's front sits at a height (root y), from its bottom-heavy sag
 	var bulge := func(y: float) -> float:
 		var low := clampf(-(y + 0.22) / 0.2196, 0.0, 1.0)
 		return BODY_SAG * low * low
+	var front_z := func(y: float) -> float:
+		var t := clampf(-y / BODY_H, 0.0, 1.0)
+		return BODY_DEPTH * 0.5 + BODY_PUFF * smoothstep(0.0, 0.08, t) + bulge.call(y)
+	var body := _mi(root, sack(front_z), olive, Vector3.ZERO, "Body")
+	# a leather band around the base, as on a canvas rucksack's bottom
+	_mi(body, sack(front_z, 0.88, 1.0, 0.004, 8), leather, Vector3.ZERO, "BaseBand")
+	# piping where the top meets the lid, and down the back corners
+	var top_ring := PackedVector2Array()
+	for i in 24:
+		var a := TAU * i / 24
+		top_ring.append(Vector2(signf(cos(a)) * pow(absf(cos(a)), 2.0 / TOP_ROUND) * 0.16, signf(sin(a)) * pow(absf(sin(a)), 2.0 / TOP_ROUND) * (BODY_DEPTH * 0.5 + 0.002)))
+	var tp := _mi(body, piping(top_ring, 0.0), pipe, Vector3(0, -0.002, 0), "TopPiping")
+	tp.rotation.x = PI * 0.5
 	_mi(root, slab(0.3, 0.42, 0.02, [0.04, 0.04, 0.03, 0.03]), dark, Vector3(0, -0.22, -BODY_DEPTH * 0.5 - 0.01), "BackPanel")
 	var strap := cloth(Color("#22251b"), 3.0)
 	for sx in [-1.0, 1.0]:
@@ -504,7 +617,7 @@ static func build() -> Node3D:
 	var glass := flat(Color("#0b0c0a"), 0.0, 0.25)
 	for side in [-1, 1]:
 		var pc: Vector3 = P.call(160 + side * 92, 313, body_front + 0.002)
-		_box(root, Vector3(0.092, 0.054, 0.006), plate_mat, pc)
+		_box(root, Vector3(0.092, 0.054, 0.016), plate_mat, pc - Vector3(0, 0, 0.005))   # runs back into the canvas
 		_box(root, Vector3(0.082, 0.044, 0.002), glass, pc + Vector3(0, 0, 0.0035))
 		if side == 1:
 			var q := QuadMesh.new()
@@ -530,7 +643,7 @@ static func build() -> Node3D:
 	var zb: float = bulge.call(zc.y)
 	zc.z += zb
 	# the strip is sewn to the body: its back reaches the body's edge line, under the body's padding
-	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T + BODY_PUFF + zb, 0.004, olive_lt, pipe, zc - Vector3(0, 0, (BODY_PUFF + zb) * 0.5), 0.012)
+	panel(root, "ZipStrip", 0.292, 0.044, 0.012, ZIP_STRIP_T + BODY_PUFF + zb, 0.004, olive_lt, pipe, zc - Vector3(0, 0, (BODY_PUFF + zb) * 0.5), 0.012, 0.0, true)
 	var zf := zc.z + ZIP_STRIP_T * 0.5 + 0.004 + ZIP_TAPE_T * 0.5
 	var link := _zip_link()
 	var mm := MultiMesh.new()
@@ -563,7 +676,7 @@ static func build() -> Node3D:
 	var fc: Vector3 = P.call(160, 442, body_front)
 	var fb: float = bulge.call(fc.y)
 	fc.z += fb
-	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF + fb, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF - fb) * 0.5), 0.02)
+	panel(root, "FrontPocket", 0.284, 0.09, 0.016, FRONT_POCKET_DEPTH + BODY_PUFF + fb, 0.006, olive, pipe, fc + Vector3(0, 0, (FRONT_POCKET_DEPTH - BODY_PUFF - fb) * 0.5), 0.02, 0.0, true)
 	var ff := fc.z + FRONT_POCKET_DEPTH + 0.006
 	_mi(root, slab(0.262, 0.072, 0.002, [0.01, 0.01, 0.012, 0.012]), inside, Vector3(fc.x, fc.y, ff + 0.0005), "FrontSlot")
 	# the flap is hinged along its bottom edge and rolls down and out, row by row, from the snap at its top
@@ -585,7 +698,7 @@ static func build() -> Node3D:
 		fat.add_child(j)
 		var rb := 0.016 if k == 0 else 0.004
 		var rt := 0.016 if k == FRONT_SEGS - 1 else 0.004
-		var seg := panel(j, "FrontSeg%d" % k, FW, rh, [rt, rt, rb, rb], FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(0, rh * 0.5, FRONT_FLAP_T * 0.5), 0.01)
+		var seg := panel(j, "FrontSeg%d" % k, FW, rh, [rt, rt, rb, rb], FRONT_FLAP_T, 0.003, olive_lt, pipe, Vector3(0, rh * 0.5, FRONT_FLAP_T * 0.5), 0.01, 0.0, fh.position + Vector3(0, rh * (k + 0.5), 0))
 		var hd := _handle(seg, "front", Vector3(FW, rh + 0.006, 0.04), Vector3(0, 0, 0.01))
 		if k == 1: parts["handles"]["front"] = hd
 		fjoints.append(j)
