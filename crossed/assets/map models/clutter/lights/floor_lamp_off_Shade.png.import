@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://wor4btxfk231"
+path="res://.godot/imported/floor_lamp_off_Shade.png-d71c06ec45e850013c33e21e797e4df4.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "fd4cb40e9c14074610f7253855c3845d"
+}
+
+[deps]
+
+source_file="res://assets/map models/clutter/lights/floor_lamp_off_Shade.png"
+dest_files=["res://.godot/imported/floor_lamp_off_Shade.png-d71c06ec45e850013c33e21e797e4df4.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

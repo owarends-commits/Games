@@ -279,6 +279,9 @@ def write_glb(path, name, parts, root, extras=None):
                 textures.append({'source': len(images) - 1, 'sampler': 0}); ti[key] = len(textures) - 1
             pm['pbrMetallicRoughness']['baseColorTexture'] = {'index': ti[key]}
         if m.kind == 'glossy': pm['extras'] = {'finish': 'glossy'}
+        if m.kind == 'glow':
+            pm['emissiveFactor'] = hexrgb(m.color)
+            if m.tex is not None: pm['emissiveTexture'] = {'index': ti[m.tex if isinstance(m.tex, str) else id(m.tex)]}
         if getattr(m, 'alpha', False) == 'blend': pm['alphaMode'] = 'BLEND'; pm['doubleSided'] = True
         elif getattr(m, 'alpha', False): pm['alphaMode'] = 'MASK'; pm['alphaCutoff'] = 0.5; pm['doubleSided'] = True
         mats.append(pm); mi[m.name] = len(mats) - 1
@@ -348,6 +351,7 @@ def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 
             n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
             if (n[..., 2][m]).mean() < 0: n = -n
             sh = 0.35 + 0.75 * np.clip(n @ L, 0, 1)
+            if p.mat.kind == 'glow': sh = np.full_like(sh, 1.25)
             spec = np.clip(n @ (L + np.array([0, 0, 1])) / np.linalg.norm(L + np.array([0, 0, 1])), 0, 1) ** 24 * (0.6 if p.mat.kind in ('metal', 'glossy') else 0)
             if ta is not None:
                 uv = w0[..., None] * PUV[t] + w1[..., None] * PUV[t + 1] + w2[..., None] * PUV[t + 2]

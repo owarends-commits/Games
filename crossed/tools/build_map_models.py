@@ -1566,6 +1566,192 @@ def _washbasin(state):
 for _st in ("clean", "cracked"):
     furniture("washbasin_mirror_%s" % _st, "bathroom", 320, ("box", .56, .86, .45), "A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): %s." % ("clean" if _st == "clean" else "grimy, the mirror cracked"))(lambda st=_st: _washbasin(st))
 
+# ================================================================== clutter and set dressing
+TEXTURES.update({
+    "shade_cream": lambda: mk.tex_fabric((214, 196, 150), seed=120), "shade_green": lambda: mk.tex_fabric((86, 112, 74), seed=121), "shade_torn": lambda: mk.tex_fabric((190, 170, 130), "torn", seed=122),
+    "print_landscape": lambda: mk.tex_painting("landscape"), "print_botanical": lambda: mk.tex_painting("botanical"), "clock_ok": lambda: mk.tex_clock("ok"), "clock_broken": lambda: mk.tex_clock("broken"),
+    "curtain_red": lambda: mk.tex_fabric((128, 36, 34), seed=123), "curtain_red_torn": lambda: mk.tex_fabric((128, 36, 34), "torn", seed=123),
+    "curtain_green": lambda: mk.tex_fabric((74, 96, 70), seed=124), "curtain_green_torn": lambda: mk.tex_fabric((74, 96, 70), "torn", seed=124),
+    "rug_red": lambda: mk.tex_rug("red"), "rug_red_worn": lambda: mk.tex_rug("red", "worn"), "rug_blue": lambda: mk.tex_rug("blue", seed=125), "rug_braided": lambda: mk.tex_rug("braided", seed=126),
+    "cardboard": lambda: mk.tex_cardboard(), "cardboard_plain": lambda: mk.tex_cardboard(tape=False, seed=127),
+    "can_red": lambda: mk.tex_can_label("red"), "can_green": lambda: mk.tex_can_label("green", seed=128), "can_blue": lambda: mk.tex_can_label("blue", seed=129),
+    "newspaper": lambda: mk.tex_newspaper(), "papers": lambda: mk.tex_paper_scatter(),
+    "blood_pool": lambda: mk.tex_blood("pool"), "blood_smear": lambda: mk.tex_blood("smear", seed=130), "blood_splatter": lambda: mk.tex_blood("splatter", seed=131), "glass_shards": lambda: mk.tex_glass_shards()})
+
+def _flat_decal(name, tex, w, d, seed=0, y=.008):
+    m = mat(name, tex, alpha=True)
+    return [card(name, w, d, m, 2, 2).at((0, 0, 0), (-90, 0, 0)).at((0, 0, 0), (0, seed * 37 % 360, 0)).at((0, y, 0))]
+
+# ------------------------------------------------------------------ lights (lit versions glow: an emissive bulb and shade)
+def _bulb(on, r=.035):
+    return mk.blob("Bulb", r, r * 1.3, r, Mat("Bulb", "#fff2c0" if on else "#c8c4b4", None, "glow" if on else "glossy"), 1, 6, (-40, 0, 40), .02)
+
+def _shade(name, rt, rb, h, tex, on, open_=True):
+    p_ = lathe(name, [(rb, 0), (rt, h)], 10, mat(name, tex, color="#ffe2a8" if on else "#ffffff", kind="glow" if on else "matte"), 'y', .3, True, False)
+    return p_
+
+def _table_lamp(col, state):
+    brass = Mat("Brass", "#9a8040", None, "metal"); on = state == "on"
+    base = lathe("Base", [(0, 0), (.08, 0), (.08, .02), (.03, .05), (.02, .32), (0, .33)], 8, brass, 'y')
+    P = [base, _bulb(on).at((0, .38, 0)), _shade("Shade", .09, .16, .2, "shade_" + col if state != "broken" else "shade_torn", on).at((0, .33, 0))]
+    if state == "broken":
+        _all(P, r=(0, 0, 82)); _all(P, r=(0, 30, 0))
+        P += _flat_decal("Glass", "glass_shards", .5, .5, 3)
+        P[1] = mk.blob("Bulb broken", .03, .02, .03, Mat("Bulb", "#8a8678", None, "glossy"), 2, 5, (0,), .3).at((-.3, .02, .1))
+    return P
+
+def _floor_lamp(state):
+    iron = Mat("Iron", "#2a2826", None, "metal"); on = state == "on"
+    P = [lathe("Base", [(0, 0), (.16, 0), (.15, .025), (0, .03)], 8, iron, 'y'), sweep("Pole", [(0, .02, 0), (0, 1.45, 0)], .014, iron, 5, .2, False, True),
+         _bulb(on).at((0, 1.5, 0)), _shade("Shade", .13, .24, .28, "shade_cream" if state != "knocked" else "shade_torn", on).at((0, 1.43, 0))]
+    if state == "knocked": _all(P, r=(0, 0, 86)); _all(P, r=(0, 25, 0))
+    return P
+
+def _bare_bulb(state):
+    cord = Mat("Cord", "#1a1a1a", None, "matte"); on = state == "on"; fit = Mat("Fitting", "#3a3836", None, "metal")
+    P = [sweep("Cord", [(0, 0, 0), (0, -.9, 0)], .005, cord, 3, .2, False, False), lathe("Fitting", [(0, 0), (.025, 0), (.025, .05), (0, .05)], 6, fit, 'y').at((0, -.95, 0))]
+    if state == "broken": P.append(lathe("Broken bulb", [(0, 0), (.03, 0), (.025, .02), (.012, .035), (0, .03)], 6, Mat("Glass", "#9aa4a8", None, "glossy"), 'y').at((0, -.98, 0)))
+    else: P.append(_bulb(on, .03).at((0, -.99, 0)))
+    return P
+
+for _c in ("cream", "green"):
+    for _st in ("on", "off"):
+        asset("clutter/lights", "table_lamp_%s_%s" % (_c, _st), 200, ("cylinder", .16, .55), "A brass table lamp, 0.55 m, %s shade: %s." % (_c, "lit (the bulb and shade glow; add a light to the scene)" if _st == "on" else "off"))(lambda c=_c, st=_st: _table_lamp(c, st))
+asset("clutter/lights", "table_lamp_broken", 220, ("none",), "A table lamp knocked to the floor: shade torn, bulb smashed, glass around it.")(lambda: _table_lamp("cream", "broken"))
+for _st in ("on", "off", "knocked"):
+    asset("clutter/lights", "floor_lamp_%s" % _st, 200, ("cylinder", .2, 1.7), "A standing iron floor lamp, 1.7 m: %s." % {"on": "lit", "off": "off", "knocked": "knocked over, the shade torn"}[_st])(lambda st=_st: _floor_lamp(st))
+for _st in ("on", "off", "broken"):
+    asset("clutter/lights", "bare_bulb_%s" % _st, 120, ("none",), "A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): %s." % {"on": "lit", "off": "off", "broken": "smashed, only the jagged base left"}[_st], "uniform", ground=False)(lambda st=_st: _bare_bulb(st))
+
+# ------------------------------------------------------------------ wall pieces: prints, clock, curtains (backs at z = 0, facing +Z, pivot at the hanging point)
+def _frame(kind, state, w=.6, h=.45):
+    wood = mat("Frame", "furn_wood_dark"); pic = mat("Print", "print_" + kind); gl = Mat("Glass", "#c8d4d8", None, "glossy")
+    P = [B("Frame top", w + .06, .04, .03, wood, (0, h / 2 + .02, 0)), B("Frame bottom", w + .06, .04, .03, wood, (0, -h / 2 - .02, 0)),
+         B("Frame side", .04, h, .03, wood, (-w / 2 - .02, 0, 0), vert=True), B("Frame side", .04, h, .03, wood, (w / 2 + .02, 0, 0), vert=True)]
+    P.append(_quad3("Print", (-w / 2, -h / 2, .005), (w / 2, -h / 2, .005), (w / 2, h / 2, .005), (-w / 2, h / 2, .005), pic, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    if state == "crooked":
+        _all(P, r=(0, 0, 11)); P += _all(_flat_decal("Glass", "glass_shards", .4, .4, 2, .0), r=(90, 0, 0), pos=(0, 0, .02))
+    if state == "fallen":
+        _all(P, r=(-80, 0, 0)); _all(P, r=(0, 20, 0)); _all(P, pos=(0, h / 2 + .05, .3)); P += _flat_decal("Glass", "glass_shards", .7, .7, 4)
+    return P
+
+def _clock(state):
+    wood = mat("Case", "furn_wood_dark")
+    rim = lathe("Rim", [(.16, 0), (.18, 0), (.18, .05), (.16, .05), (.16, 0)], 14, wood, 'z', .3, False, False).fix_winding()
+    face = _planar(lathe("Face", [(0, 0), (.16, 0)], 14, mat("Face", "clock_" + ("ok" if state == "ok" else "broken")), 'z', .3, False, True), .32, axes=(0, 1))
+    face.UV[:, 1] = 1 - face.UV[:, 1]
+    P = [rim, face.at((0, 0, .01))]
+    return P if state == "ok" else _all(P, r=(0, 0, 17))
+
+def _curtains(col, state):
+    tex = "curtain_%s%s" % (col, "_torn" if state == "torn" else ""); m = mat("Curtain", tex); rod = Mat("Rod", "#6a5a3a", None, "metal")
+    P = [sweep("Rod", [(-.8, 0, .08), (.8, 0, .08)], .012, rod, 5, .2, False, True)]
+    for s in (-1, 1):
+        drop = 2.2 if state != "torn" else (2.2 if s < 0 else 1.3)
+        c = card("Curtain", .55, drop, m, 6, 6, bend=lambda x, y: .035 * math.sin(x * 2 * math.pi / .11)).at((s * .5, -drop / 2, .1))
+        if state == "torn" and s > 0: _rot_about([c], (s * .5, 0, .1), (0, 0, -12))
+        P.append(c)
+    if state == "torn":
+        P.append(card("Curtain fallen", .55, .9, m, 4, 3, bend=lambda x, y: .03 * math.sin(x * 50) + .04 * math.sin(y * 9)).at((0, 0, 0), (-90, 0, 0)).at((.4, -2.2, .4)))
+    return P
+
+for _k in ("landscape", "botanical"):
+    for _st in ("hung", "crooked", "fallen"):
+        asset("clutter/wall", "picture_%s_%s" % (_k, _st), 140, ("none",), "A framed %s print, 0.6 x 0.45 m: %s (pivot at its centre for hanging; the back at z = 0)." % (_k, {"hung": "hanging straight", "crooked": "hanging crooked, its glass cracked", "fallen": "fallen to the floor below its nail, glass scattered"}[_st]), "uniform", ground=(_st == "fallen"))(lambda k=_k, st=_st: _frame(k, st))
+for _st in ("ok", "broken"):
+    asset("clutter/wall", "wall_clock_%s" % _st, 170, ("none",), "A round wall clock, 0.36 m: %s." % ("ticking" if _st == "ok" else "stopped, the face cracked, hanging askew"), "uniform", ground=False)(lambda st=_st: _clock(st))
+for _c in ("red", "green"):
+    for _st in ("closed", "torn"):
+        asset("clutter/wall", "curtains_%s_%s" % (_c, _st), 260, ("none",), "A pair of %s curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): %s." % (_c, "drawn" if _st == "closed" else "torn, one side ripped short and the rag of it on the floor"), "uniform", ground=False)(lambda c=_c, st=_st: _curtains(c, st))
+
+# ------------------------------------------------------------------ rugs
+def _rug(tex, shape, state):
+    m = mat("Rug", tex)
+    if shape == "round":
+        r = _planar(lathe("Rug", [(0, 0), (.8, 0), (.8, .012), (0, .012)], 16, m, 'y', .3, False), 1.6, axes=(0, 2)); P = [r]
+    else:
+        rb = card("Rug", 2.4, 1.6, m, 6, 4, thick=.01, bend=(lambda x, y: .03 * max(0, (x - .7) / .5) ** 2 * (1 if y > 0 else .3)) if state != "clean" else None).at((0, 0, 0), (-90, 0, 0))
+        P = [rb]
+    return _all(P, pos=(0, .006, 0))
+asset("clutter/rugs", "rug_red", 150, ("none",), "A 2.4 x 1.6 m patterned rug, red and gold.")(lambda: _rug("rug_red", "rect", "clean"))
+asset("clutter/rugs", "rug_red_worn", 150, ("none",), "The red rug, stained and worn bare, one corner kicked up.")(lambda: _rug("rug_red_worn", "rect", "worn"))
+asset("clutter/rugs", "rug_blue", 150, ("none",), "A 2.4 x 1.6 m patterned rug, blue and cream.")(lambda: _rug("rug_blue", "rect", "clean"))
+asset("clutter/rugs", "rug_braided_round", 110, ("none",), "A round braided rag rug, 1.6 m across.")(lambda: _rug("rug_braided", "round", "clean"))
+
+# ------------------------------------------------------------------ boxes, crates, bottles, cans
+def _cbox(state, w=.5, h=.4, d=.4):
+    c = mat("Cardboard", "cardboard"); cp = mat("Cardboard", "cardboard_plain")
+    if state == "closed": return [B("Box", w, h, d, c, (0, h / 2, 0), bev=.006)]
+    if state == "open":
+        P = [B("Box", w, h - .01, d, cp, (0, h / 2, 0), bev=.004), _quad3("Inside", (-w / 2 + .01, h - .02, -d / 2 + .01), (w / 2 - .01, h - .02, -d / 2 + .01), (w / 2 - .01, h - .02, d / 2 - .01), (-w / 2 + .01, h - .02, d / 2 - .01), Mat("Inside", "#3a2c1e", None, "matte"), [(0, 0), (1, 0), (1, 1), (0, 1)])]
+        for s in (-1, 1): P.append(_rot_about([B("Flap", w, .005, d / 2, cp, (0, h, s * d / 4), bev=0)], (0, h, s * d / 2), (s * 120, 0, 0))[0])
+        return P
+    q = B("Box", w, h * .45, d * 1.1, cp, (0, h * .225, 0), bev=.004); q.V[:, 1] *= np.where(q.V[:, 0] > 0, .7, 1.0); return [q]
+def _crate(state):
+    B0 = lambda n, w_, h, d, m, pos, r=(0, 0, 0), vert=False: B(n, w_, h, d, m, pos, r, 0, vert)
+    w = mat("Wood", "wood_rotten"); P = []
+    if state == "closed":
+        for y in (.06, .2, .34): P += [B0("Slat", .6, .1, .02, w, (0, y, s * .19)) for s in (-1, 1)] + [B0("Slat", .02, .1, .36, w, (s * .29, y, 0)) for s in (-1, 1)]
+        P += [B0("Lid slat", .6, .02, .12, w, (0, .41, z)) for z in (-.13, 0, .13)] + [B0("Corner", .04, .4, .04, w, (x, .2, z), vert=True) for x in (-.27, .27) for z in (-.17, .17)]
+        return P
+    return _wreck(_crate("closed"), 41, .35, 1.4)
+def _bottles(state):
+    cols = ["#3a5a2a", "#5a3a1c", "#2a3a2a", "#6a4a24"]; rng = np.random.default_rng(len(state)); P = []
+    for k in range(7):
+        m = Mat("Bottle", cols[k % 4], None, "glossy")
+        b = lathe("Bottle %d" % (k + 1), [(0, 0), (.035, 0), (.036, .17), (.014, .22), (.012, .27), (0, .27)], 6, m, 'y')
+        x, z = rng.uniform(-.25, .25, 2)
+        if state == "broken" and k % 2: b.at((0, 0, 0), (0, 0, 88)); b.at((0, 0, 0), (0, rng.uniform(0, 360), 0)); b.at((x * 1.6, .035, z * 1.6))
+        else: b.at((x, 0, z))
+        P.append(b)
+    if state == "broken": P += _flat_decal("Glass", "glass_shards", .7, .7, 5)
+    return P
+def _cans(state):
+    rng = np.random.default_rng(5); P = []
+    for k in range(6):
+        m = mat("Label", ["can_red", "can_green", "can_blue"][k % 3])
+        c = lathe("Can %d" % (k + 1), [(0, 0), (.037, 0), (.037, .11), (0, .11)], 7, m, 'y', 1.0)
+        c.UV = np.stack([c.UV[:, 0] / c.UV[:, 0].max(), 1 - c.V[:, 1] / .11], 1)
+        if state == "crushed": c.V[:, 1] *= rng.uniform(.3, .6); c.V[:, 0] *= 1.25
+        x, z = rng.uniform(-.25, .25, 2)
+        if k % 3 == 2: c.at((0, -.055, 0)); c.at((0, 0, 0), (90, rng.uniform(0, 180), 0)); c.at((x, .037, z))
+        else: c.at((x, 0, z))
+        P.append(c)
+    return P
+for _st in ("closed", "open", "crushed"):
+    asset("clutter/containers", "cardboard_box_%s" % _st, 60, ("box", .5, .4, .4), "A cardboard box, 0.5 x 0.4 x 0.4 m: %s." % {"closed": "taped shut", "open": "open, flaps up, empty", "crushed": "stepped on and crushed"}[_st])(lambda st=_st: _cbox(st))
+asset("clutter/containers", "crate_wood", 360, ("box", .6, .42, .4), "A nailed slat crate of grey, rotting wood, 0.6 m.")(lambda: _crate("closed"))
+asset("clutter/containers", "crate_wood_broken", 420, ("none",), "A slat crate smashed open, slats all over the floor.")(lambda: _crate("broken"))
+asset("clutter/containers", "bottles_cluster", 440, ("none",), "Seven glass bottles, green and brown, standing about.")(lambda: _bottles("standing"))
+asset("clutter/containers", "bottles_broken", 450, ("none",), "Bottles knocked over and broken, glass on the floor.")(lambda: _bottles("broken"))
+asset("clutter/containers", "cans_food", 270, ("none",), "A few food cans, labels red, green and blue, some on their sides.")(lambda: _cans("ok"))
+asset("clutter/containers", "cans_crushed", 270, ("none",), "Crushed, flattened cans.")(lambda: _cans("crushed"))
+
+# ------------------------------------------------------------------ trash, papers
+def _trash_bag(seed, torn=False):
+    m = Mat("Bag", "#18181a", None, "glossy"); P = [mk.blob("Bag", .26, .26, .24, m, seed, 8, (-55, -15, 25, 60), .2).at((0, .24, 0)), lathe("Knot", [(0, 0), (.04, 0), (.02, .08), (0, .09)], 5, m, 'y').at((0, .48, 0))]
+    if torn: P += _rubble("Trash", mat("Paper", "cardboard_plain"), 4, (.4, .4), seed + 1, (.04, .1)) + _cans("crushed")[:2]
+    return P
+asset("clutter/trash", "trash_bag", 140, ("sphere", .27, .5), "A tied black rubbish bag, 0.5 m.")(lambda: _trash_bag(3))
+asset("clutter/trash", "trash_bag_torn", 360, ("sphere", .27, .5), "A rubbish bag ripped open, rubbish spilling out.")(lambda: _trash_bag(4, True))
+asset("clutter/trash", "trash_bag_pile", 420, ("box", 1.2, .7, 1.0), "A heap of black rubbish bags.")(lambda: _all(_trash_bag(5), pos=(-.3, 0, 0)) + _all(_trash_bag(6), pos=(.25, 0, .15)) + _all(_trash_bag(7), r=(0, 40, 0), pos=(0, .38, 0)))
+asset("clutter/trash", "newspaper_stack", 60, ("box", .4, .2, .3), "A tied stack of old newspapers.")(lambda: [_bm(box("Newspapers", .4, .2, .3, mat("Paper", "newspaper"), .004, .4)).at((0, .1, 0)), sweep("String", [(0, .205, -.16), (0, .205, .16)], .004, Mat("String", "#c8b890", None, "matte"), 3, .2, False, False)])
+asset("clutter/trash", "papers_scattered", 30, ("none",), "Loose papers scattered across 1.5 m of floor (a flat cut-out decal).")(lambda: _flat_decal("Papers", "papers", 1.5, 1.5, 2))
+
+# ------------------------------------------------------------------ debris and decals
+def _rubble_pile(kind, seed):
+    m = mat("Rubble", "raw_stone" if kind == "plaster" else "brick_rubble")
+    P = _rubble("Rubble", m, 14, (.6, .5), seed, (.06, .2))
+    P += [mk.rock("Heap", "boulder", 1.1, .35, .9, m, seed + 50, 8, 3, .3)]
+    return P
+TEXTURES["brick_rubble"] = lambda: mk.tex_brick("peeling", seed=132)
+asset("clutter/decals", "rubble_pile_plaster", 560, ("box", 1.2, .4, 1.0), "A heap of fallen plaster and stone, 1.2 m across.")(lambda: _rubble_pile("plaster", 50))
+asset("clutter/decals", "rubble_pile_brick", 560, ("box", 1.2, .4, 1.0), "A heap of broken brick, 1.2 m across.")(lambda: _rubble_pile("brick", 51))
+asset("clutter/decals", "plaster_chunks", 300, ("none",), "Plaster chunks scattered over 1.4 m of floor.")(lambda: _rubble("Plaster", mat("Plaster", "plaster_edge"), 9, (.7, .7), 52, (.04, .12)))
+asset("clutter/decals", "broken_glass", 30, ("none",), "Broken glass on the floor, a 1 m cut-out decal.")(lambda: _flat_decal("Glass", "glass_shards", 1.0, 1.0, 6))
+for _k, _sz, _d in (("pool", 1.4, "a dark pool of blood, 1.4 m"), ("smear", 2.0, "a smear of blood where something was dragged, 2 m"), ("splatter", 1.4, "blood spattered in drops round a splash, 1.4 m")):
+    asset("clutter/decals", "blood_%s" % _k, 30, ("none",), "A flat cut-out decal: %s. Lay it on floors (or stand it against a wall)." % _d)(lambda k=_k, sz=_sz: _flat_decal("Blood", "blood_" + k, sz, sz * (.6 if k == "smear" else 1), 1))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -1648,7 +1834,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

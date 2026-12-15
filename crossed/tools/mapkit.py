@@ -807,3 +807,114 @@ def tex_mirror(state="clean", size=32, seed=96):
             d.line([(cx, cy), (cx + math.cos(ang) * L, cy + math.sin(ang) * L)], fill=(40, 40, 44), width=1)
         a2 = np.asarray(im, float); a2 *= (0.7 + .3 * fbm(size, 4, seed + 1, 2)[..., None]); im = _img(a2)
     return im
+
+# ------------------------------------------------------------------ clutter: prints, clock, rugs, cardboard, labels, paper, decals
+def tex_painting(kind, size=(64, 48), seed=110):
+    """A framed print: 'landscape' (hills, a lake, trees under a dusky sky) or 'botanical' (a flower study on cream)."""
+    w, h = size; im = Image.new("RGB", size); d = ImageDraw.Draw(im)
+    if kind == "landscape":
+        for y in range(h):
+            t = y / h; d.line([(0, y), (w, y)], fill=(int(210 - 90 * t), int(160 - 40 * t), int(120 + 40 * t)) if t < .55 else (int(60 + 30 * t), int(84 + 20 * t), 52))
+        d.polygon([(0, h * .55), (w * .3, h * .35), (w * .55, h * .5), (w * .8, h * .32), (w, h * .5), (w, h * .6), (0, h * .62)], fill=(70, 86, 92))
+        d.ellipse([w * .35, h * .65, w * .85, h * .82], fill=(110, 140, 156))
+        for k, x in enumerate((6, 12, 52, 58)): d.polygon([(x, h * .85), (x + 4, h * .5), (x + 8, h * .85)], fill=(36, 52, 34))
+    else:
+        d.rectangle([0, 0, w, h], fill=(226, 216, 190))
+        d.line([(w / 2, h * .9), (w / 2 + 2, h * .35)], fill=(70, 100, 50), width=2)
+        for a in range(0, 360, 45): d.ellipse([w / 2 + 8 * math.cos(math.radians(a)) - 5, h * .3 + 8 * math.sin(math.radians(a)) - 5, w / 2 + 8 * math.cos(math.radians(a)) + 5, h * .3 + 8 * math.sin(math.radians(a)) + 5], fill=(170, 60, 70))
+        d.ellipse([w / 2 - 4, h * .3 - 4, w / 2 + 4, h * .3 + 4], fill=(220, 180, 60))
+        for s in (-1, 1): d.ellipse([w / 2 + s * 8 - 5, h * .6, w / 2 + s * 8 + 5, h * .7], fill=(80, 120, 60))
+    a = np.asarray(im, float) * (0.9 + .12 * fbm(size, 4, seed, 2)[..., None])
+    return _img(a)
+
+def tex_clock(state="ok", size=64, seed=111):
+    im = Image.new("RGB", (size, size), (236, 230, 214)); d = ImageDraw.Draw(im); c = size / 2
+    for k in range(12):
+        a = math.radians(k * 30); d.line([(c + math.cos(a) * c * .78, c + math.sin(a) * c * .78), (c + math.cos(a) * c * .92, c + math.sin(a) * c * .92)], fill=(30, 30, 30), width=2 if k % 3 == 0 else 1)
+    hh, mm = (math.radians(-90 + 10 * 30 + 10), math.radians(-90 + 10 * 6)) if state == "ok" else (math.radians(-90 + 3 * 30), math.radians(-90 + 17 * 6))
+    d.line([(c, c), (c + math.cos(hh) * c * .45, c + math.sin(hh) * c * .45)], fill=(20, 20, 20), width=3); d.line([(c, c), (c + math.cos(mm) * c * .72, c + math.sin(mm) * c * .72)], fill=(20, 20, 20), width=2)
+    if state != "ok":
+        for k in range(7):
+            a = k * .9 + .3; d.line([(c * .7, c * 1.2), (c * .7 + math.cos(a) * size * .5, c * 1.2 + math.sin(a) * size * .5)], fill=(90, 90, 90), width=1)
+        a2 = np.asarray(im, float) * (0.75 + .25 * fbm(size, 4, seed, 2)[..., None]); return _img(a2)
+    return im
+
+def tex_rug(kind, wear="clean", size=64, seed=112):
+    yy, xx = np.mgrid[0:size, 0:size] + .5
+    if kind == "braided":
+        r = np.hypot(xx - size / 2, yy - size / 2); band = (r // 3).astype(int)
+        pal = np.array([(126, 76, 50), (168, 128, 80), (92, 60, 46), (140, 104, 70), (110, 88, 60)], float); a = pal[band % len(pal)]
+        a *= (0.88 + .2 * (np.sin(np.arctan2(yy - size / 2, xx - size / 2) * 18 + band) * .5 + .5))[..., None]
+    else:
+        base, accent = ((140, 36, 36), (214, 176, 110)) if kind == "red" else ((48, 70, 110), (200, 190, 150))
+        a = np.zeros((size, size, 3)); a[:] = base
+        e = np.minimum(np.minimum(xx, size - xx), np.minimum(yy, size - yy))
+        a[(e > 3) & (e < 6)] = accent; a[(e > 8) & (e < 9.5)] = accent
+        dm = np.abs(xx - size / 2) + np.abs(yy - size / 2); a[(dm > 12) & (dm < 15)] = accent; a[dm < 6] = accent
+        a *= (0.9 + .15 * wrap_noise(size, 32, seed)[..., None])
+    if wear != "clean":
+        st = fbm(size, 3, seed + 2, 2) > .58; a[st] *= np.array((.6, .52, .42))
+        worn = fbm(size, 4, seed + 3, 2) > .66; a[worn] = a[worn] * .55 + np.array((130, 118, 100)) * .45
+    return _img(a)
+
+def tex_cardboard(size=32, seed=113, tape=True):
+    a = np.zeros((size, size, 3)); a[:] = (182, 144, 98); a *= (0.88 + .15 * fbm(size, (2, 8), seed, 2)[..., None])
+    if tape: a[:, size // 2 - 3:size // 2 + 3] = (204, 184, 140)
+    return _img(a)
+
+def tex_can_label(kind, size=(32, 16), seed=114):
+    w, h = size; col = {"red": (176, 40, 36), "green": (60, 110, 60), "blue": (50, 80, 140)}[kind]
+    a = np.zeros((h, w, 3)); a[:] = col; a[h // 2 - 2:h // 2 + 2] = (236, 226, 200); a[:2] = a[-2:] = (180, 180, 184)
+    return _img(a * (0.9 + .1 * fbm(size, 4, seed, 2)[..., None]))
+
+def tex_newspaper(size=64, seed=115, yellow=.15):
+    """Newsprint: a masthead bar, a headline bar and columns of grey lines (no readable words), yellowed with age."""
+    a = np.zeros((size, size, 3)); a[:] = (220, 214, 196); a *= (1 - yellow * fbm(size, 3, seed, 2)[..., None])
+    a[3:7, 4:size - 4] = (40, 40, 40); a[10:14, 4:size * 2 // 3] = (70, 70, 70)
+    r = np.random.default_rng(seed)
+    for col in range(3):
+        x0 = 4 + col * (size - 8) // 3
+        for y in range(18, size - 4, 3):
+            L = (size - 8) // 3 - 3 - int(r.integers(0, 4)); a[y, x0:x0 + L] = (120, 118, 112)
+    a[30:44, 36:58] = (96, 96, 96)
+    return _img(a)
+
+def tex_paper_scatter(size=128, seed=116, n=14):
+    """Loose sheets of paper on a transparent ground (RGBA): some lined, some printed, some crumpled grey."""
+    rng = np.random.default_rng(seed); im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k in range(n):
+        cx, cy = rng.uniform(10, size - 10, 2); a = rng.uniform(0, math.pi); w, h = rng.uniform(14, 24), rng.uniform(18, 30)
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [(cx + ca * x - sa * y, cy + sa * x + ca * y) for x, y in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+        d.polygon([(px + 1.5, py + 1.5) for px, py in pts], fill=(20, 18, 14, 110))
+        tone = int(rng.uniform(200, 240)); d.polygon(pts, fill=(tone, tone - 4, tone - 16, 255))
+        for j in range(4):
+            t = -.3 + j * .2; y = h * t
+            p0 = (cx + ca * (-w * .38) - sa * y, cy + sa * (-w * .38) + ca * y); p1 = (cx + ca * (w * .38) - sa * y, cy + sa * (w * .38) + ca * y)
+            d.line([p0, p1], fill=(150, 150, 160, 255), width=1)
+    return im
+
+def tex_blood(kind, size=128, seed=117):
+    """Blood on a transparent ground (RGBA): 'pool', 'smear' (a drag), 'splatter'."""
+    rng = np.random.default_rng(seed); yy, xx = np.mgrid[0:size, 0:size] + .5
+    if kind == "pool":
+        d = np.hypot((xx - size / 2) * 1.1, yy - size / 2) + (fbm(size, 4, seed, 3) - .5) * 40; m = d < size * .32
+    elif kind == "smear":
+        band = np.abs(yy - size / 2 - 10 * np.sin(xx / 20)) < (8 + 6 * fbm(size, 6, seed, 2)) * (1 - xx / size * .6); m = band & (xx > 8) & (xx < size - 6)
+        streak = (wrap_noise((size, size), (2, 24), seed + 1) > .55); m &= ~(streak & (xx > size * .5))
+    else:
+        m = np.zeros((size, size), bool)
+        for k in range(26):
+            cx, cy = size / 2 + rng.normal(0, size * .18, 2); r = rng.uniform(1.2, 6) if k else 12
+            m |= np.hypot(xx - cx, yy - cy) < r
+    a = np.zeros((size, size, 4)); a[..., :3] = (96, 12, 10); a[..., :3] *= (0.6 + .5 * fbm(size, 5, seed + 2, 2)[..., None])
+    a[..., 3] = m * 255
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+def tex_glass_shards(size=64, seed=118, n=26):
+    rng = np.random.default_rng(seed); im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k in range(n):
+        cx, cy = size / 2 + rng.normal(0, size * .2, 2); r = rng.uniform(1.5, 5); a = rng.uniform(0, 6.28)
+        pts = [(cx + math.cos(a + t) * r * rng.uniform(.5, 1.2), cy + math.sin(a + t) * r * rng.uniform(.5, 1.2)) for t in (0, 2.1, 4.0)]
+        d.polygon(pts, fill=(200, 222, 228, 200)); d.line(pts[:2], fill=(250, 252, 252, 255), width=1)
+    return im

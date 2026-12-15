@@ -177,31 +177,31 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 |---|---|---|---|---|---|
 | `building/walls/wall_plain_cream_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. |
 | `building/walls/wall_plain_cream_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_cream_holed.glb` | 386 (420) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_cream_holed.glb` | 318 (420) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_plain_green_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. |
 | `building/walls/wall_plain_green_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_green_holed.glb` | 386 (420) | 2.00 x 2.80 x 0.91 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_green_holed.glb` | 382 (420) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_plain_blue_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. |
 | `building/walls/wall_plain_blue_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_blue_holed.glb` | 350 (420) | 2.00 x 2.80 x 0.88 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_blue_holed.glb` | 402 (420) | 2.00 x 2.80 x 0.94 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_doorway_cream_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_cream_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_cream_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_green_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_green_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_green_holed.glb` | 328 (420) | 2.00 x 2.80 x 0.83 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_blue_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_blue_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.87 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_holed.glb` | 318 (420) | 2.00 x 2.80 x 0.88 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_window_cream_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_cream_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_cream_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.81 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_holed.glb` | 314 (420) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 | `building/walls/wall_window_green_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_green_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_green_holed.glb` | 334 (420) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_holed.glb` | 332 (420) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 | `building/walls/wall_window_blue_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_blue_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 1.01 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_holed.glb` | 338 (420) | 2.00 x 2.80 x 0.85 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 
 ## Doors
 
@@ -388,6 +388,84 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `furniture/bathroom/bathtub_grimy.glb` | 476 (500) | 1.64 x 0.81 x 0.80 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: stained, rusted feet, sludge in the bottom. |
 | `furniture/bathroom/washbasin_mirror_clean.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): clean. |
 | `furniture/bathroom/washbasin_mirror_cracked.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): grimy, the mirror cracked. |
+
+## Lights
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/lights/table_lamp_cream_on.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: lit (the bulb and shade glow; add a light to the scene). |
+| `clutter/lights/table_lamp_cream_off.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: off. |
+| `clutter/lights/table_lamp_green_on.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: lit (the bulb and shade glow; add a light to the scene). |
+| `clutter/lights/table_lamp_green_off.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: off. |
+| `clutter/lights/table_lamp_broken.glb` | 118 (220) | 0.82 x 0.32 x 0.66 | 0.18x | none | A table lamp knocked to the floor: shade torn, bulb smashed, glass around it. |
+| `clutter/lights/floor_lamp_on.glb` | 124 (200) | 0.48 x 1.71 x 0.46 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: lit. |
+| `clutter/lights/floor_lamp_off.glb` | 124 (200) | 0.48 x 1.71 x 0.46 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: off. |
+| `clutter/lights/floor_lamp_knocked.glb` | 124 (200) | 1.67 x 0.50 x 0.98 | 0.28x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: knocked over, the shade torn. |
+| `clutter/lights/bare_bulb_on.glb` | 78 (120) | 0.05 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): lit. |
+| `clutter/lights/bare_bulb_off.glb` | 78 (120) | 0.05 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): off. |
+| `clutter/lights/bare_bulb_broken.glb` | 90 (120) | 0.06 x 0.98 x 0.05 | 0.55x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): smashed, only the jagged base left. |
+
+## On the walls: prints, clocks, curtains
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/wall/picture_landscape_hung.glb` | 114 (140) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed landscape print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_landscape_crooked.glb` | 122 (140) | 0.75 x 0.65 x 0.04 | 0.36x | none | A framed landscape print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_landscape_fallen.glb` | 122 (140) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed landscape print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_hung.glb` | 114 (140) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed botanical print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_crooked.glb` | 122 (140) | 0.75 x 0.65 x 0.04 | 0.36x | none | A framed botanical print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_fallen.glb` | 122 (140) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed botanical print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/wall_clock_ok.glb` | 154 (170) | 0.36 x 0.35 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: ticking. |
+| `clutter/wall/wall_clock_broken.glb` | 154 (170) | 0.36 x 0.36 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: stopped, the face cracked, hanging askew. |
+| `clutter/wall/curtains_red_closed.glb` | 164 (260) | 1.60 x 2.21 x 0.06 | 1.24x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
+| `clutter/wall/curtains_red_torn.glb` | 188 (260) | 1.60 x 2.32 x 0.90 | 1.31x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
+| `clutter/wall/curtains_green_closed.glb` | 164 (260) | 1.60 x 2.21 x 0.06 | 1.24x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
+| `clutter/wall/curtains_green_torn.glb` | 188 (260) | 1.60 x 2.32 x 0.90 | 1.31x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
+
+## Rugs
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/rugs/rug_red.glb` | 136 (150) | 2.40 x 0.01 x 1.60 | 0.01x | none | A 2.4 x 1.6 m patterned rug, red and gold. |
+| `clutter/rugs/rug_red_worn.glb` | 136 (150) | 2.40 x 0.04 x 1.60 | 0.02x | none | The red rug, stained and worn bare, one corner kicked up. |
+| `clutter/rugs/rug_blue.glb` | 136 (150) | 2.40 x 0.01 x 1.60 | 0.01x | none | A 2.4 x 1.6 m patterned rug, blue and cream. |
+| `clutter/rugs/rug_braided_round.glb` | 96 (110) | 1.60 x 0.01 x 1.60 | 0.01x | none | A round braided rag rug, 1.6 m across. |
+
+## Boxes, crates, bottles, cans
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/containers/cardboard_box_closed.glb` | 28 (60) | 0.50 x 0.40 x 0.40 | 0.22x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: taped shut. |
+| `clutter/containers/cardboard_box_open.glb` | 54 (60) | 0.50 x 0.57 x 0.60 | 0.32x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: open, flaps up, empty. |
+| `clutter/containers/cardboard_box_crushed.glb` | 28 (60) | 0.50 x 0.18 x 0.44 | 0.10x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: stepped on and crushed. |
+| `clutter/containers/crate_wood.glb` | 228 (360) | 0.60 x 0.42 x 0.40 | 0.24x | box 0.60 x 0.42 x 0.40 | A nailed slat crate of grey, rotting wood, 0.6 m. |
+| `clutter/containers/crate_wood_broken.glb` | 276 (420) | 1.06 x 0.41 x 0.73 | 0.23x | none | A slat crate smashed open, slats all over the floor. |
+| `clutter/containers/bottles_cluster.glb` | 420 (440) | 0.45 x 0.27 x 0.46 | 0.15x | none | Seven glass bottles, green and brown, standing about. |
+| `clutter/containers/bottles_broken.glb` | 428 (450) | 0.91 x 0.27 x 0.78 | 0.15x | none | Bottles knocked over and broken, glass on the floor. |
+| `clutter/containers/cans_food.glb` | 252 (270) | 0.55 x 0.11 x 0.45 | 0.06x | none | A few food cans, labels red, green and blue, some on their sides. |
+| `clutter/containers/cans_crushed.glb` | 252 (270) | 0.52 x 0.07 x 0.49 | 0.04x | none | Crushed, flattened cans. |
+
+## Trash and papers
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/trash/trash_bag.glb` | 94 (140) | 0.53 x 0.57 x 0.49 | 0.32x | sphere 0.27 x 0.50 | A tied black rubbish bag, 0.5 m. |
+| `clutter/trash/trash_bag_torn.glb` | 298 (360) | 0.61 x 0.61 x 0.68 | 0.34x | sphere 0.27 x 0.50 | A rubbish bag ripped open, rubbish spilling out. |
+| `clutter/trash/trash_bag_pile.glb` | 282 (420) | 1.09 x 0.99 x 0.61 | 0.55x | box 1.20 x 0.70 x 1.00 | A heap of black rubbish bags. |
+| `clutter/trash/newspaper_stack.glb` | 34 (60) | 0.40 x 0.21 x 0.32 | 0.12x | box 0.40 x 0.20 x 0.30 | A tied stack of old newspapers. |
+| `clutter/trash/papers_scattered.glb` | 8 (30) | 1.86 x 0.00 x 1.86 | 0.00x | none | Loose papers scattered across 1.5 m of floor (a flat cut-out decal). |
+
+## Debris and decals
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `clutter/decals/rubble_pile_plaster.glb` | 468 (560) | 1.32 x 0.38 x 1.10 | 0.21x | box 1.20 x 0.40 x 1.00 | A heap of fallen plaster and stone, 1.2 m across. |
+| `clutter/decals/rubble_pile_brick.glb` | 468 (560) | 1.26 x 0.38 x 1.05 | 0.21x | box 1.20 x 0.40 x 1.00 | A heap of broken brick, 1.2 m across. |
+| `clutter/decals/plaster_chunks.glb` | 270 (300) | 0.93 x 0.07 x 1.14 | 0.04x | none | Plaster chunks scattered over 1.4 m of floor. |
+| `clutter/decals/broken_glass.glb` | 8 (30) | 1.41 x 0.00 x 1.41 | 0.00x | none | Broken glass on the floor, a 1 m cut-out decal. |
+| `clutter/decals/blood_pool.glb` | 8 (30) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: a dark pool of blood, 1.4 m. Lay it on floors (or stand it against a wall). |
+| `clutter/decals/blood_smear.glb` | 8 (30) | 2.32 x 0.00 x 2.16 | 0.00x | none | A flat cut-out decal: a smear of blood where something was dragged, 2 m. Lay it on floors (or stand it against a wall). |
+| `clutter/decals/blood_splatter.glb` | 8 (30) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: blood spattered in drops round a splash, 1.4 m. Lay it on floors (or stand it against a wall). |
 
 ## Textures and materials
 

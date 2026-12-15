@@ -130,7 +130,34 @@
   "pillow": "assets/map models/textures/parts/pillow.png",
   "stuffing": "assets/map models/textures/parts/stuffing.png",
   "counter_top": "assets/map models/textures/parts/counter_top.png",
-  "paint_grimy": "assets/map models/textures/parts/paint_grimy.png"
+  "paint_grimy": "assets/map models/textures/parts/paint_grimy.png",
+  "shade_cream": "assets/map models/textures/parts/shade_cream.png",
+  "shade_green": "assets/map models/textures/parts/shade_green.png",
+  "shade_torn": "assets/map models/textures/parts/shade_torn.png",
+  "print_landscape": "assets/map models/textures/parts/print_landscape.png",
+  "print_botanical": "assets/map models/textures/parts/print_botanical.png",
+  "clock_ok": "assets/map models/textures/parts/clock_ok.png",
+  "clock_broken": "assets/map models/textures/parts/clock_broken.png",
+  "curtain_red": "assets/map models/textures/parts/curtain_red.png",
+  "curtain_red_torn": "assets/map models/textures/parts/curtain_red_torn.png",
+  "curtain_green": "assets/map models/textures/parts/curtain_green.png",
+  "curtain_green_torn": "assets/map models/textures/parts/curtain_green_torn.png",
+  "rug_red": "assets/map models/textures/parts/rug_red.png",
+  "rug_red_worn": "assets/map models/textures/parts/rug_red_worn.png",
+  "rug_blue": "assets/map models/textures/parts/rug_blue.png",
+  "rug_braided": "assets/map models/textures/parts/rug_braided.png",
+  "cardboard": "assets/map models/textures/parts/cardboard.png",
+  "cardboard_plain": "assets/map models/textures/parts/cardboard_plain.png",
+  "can_red": "assets/map models/textures/parts/can_red.png",
+  "can_green": "assets/map models/textures/parts/can_green.png",
+  "can_blue": "assets/map models/textures/parts/can_blue.png",
+  "newspaper": "assets/map models/textures/parts/newspaper.png",
+  "papers": "assets/map models/textures/parts/papers.png",
+  "blood_pool": "assets/map models/textures/parts/blood_pool.png",
+  "blood_smear": "assets/map models/textures/parts/blood_smear.png",
+  "blood_splatter": "assets/map models/textures/parts/blood_splatter.png",
+  "glass_shards": "assets/map models/textures/parts/glass_shards.png",
+  "brick_rubble": "assets/map models/textures/parts/brick_rubble.png"
  },
  "materials": {
   "dirt_road": "assets/map models/materials/dirt_road.tres",
@@ -3407,7 +3434,7 @@
    "key": "wall_plain_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_cream_holed.glb",
-   "tris": 386,
+   "tris": 318,
    "budget": 420,
    "ok": true,
    "size_m": [
@@ -3431,7 +3458,7 @@
     "Wall edge"
    ],
    "note": "Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor.",
-   "parts": 108
+   "parts": 74
   },
   {
    "key": "wall_plain_green_clean",
@@ -3493,13 +3520,13 @@
    "key": "wall_plain_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_green_holed.glb",
-   "tris": 386,
+   "tris": 382,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.91
+    0.79
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3517,7 +3544,7 @@
     "Wall edge"
    ],
    "note": "Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor.",
-   "parts": 108
+   "parts": 106
   },
   {
    "key": "wall_plain_blue_clean",
@@ -3579,13 +3606,13 @@
    "key": "wall_plain_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_blue_holed.glb",
-   "tris": 350,
+   "tris": 402,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.88
+    0.94
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3603,7 +3630,7 @@
     "Wall edge"
    ],
    "note": "Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor.",
-   "parts": 90
+   "parts": 116
   },
   {
    "key": "wall_doorway_cream_clean",
@@ -3661,13 +3688,13 @@
    "key": "wall_doorway_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_cream_holed.glb",
-   "tris": 116,
+   "tris": 322,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.15
+    0.79
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3675,13 +3702,15 @@
    ],
    "scale": "none",
    "textures": [
+    "Broken",
     "Inside",
     "Opening",
     "Outside",
+    "Plaster",
     "Wall edge"
    ],
    "note": "Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5.",
-   "parts": 58
+   "parts": 76
   },
   {
    "key": "wall_doorway_green_clean",
@@ -3739,13 +3768,13 @@
    "key": "wall_doorway_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_green_holed.glb",
-   "tris": 328,
+   "tris": 116,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.83
+    0.15
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3753,15 +3782,13 @@
    ],
    "scale": "none",
    "textures": [
-    "Broken",
     "Inside",
     "Opening",
     "Outside",
-    "Plaster",
     "Wall edge"
    ],
    "note": "Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5.",
-   "parts": 79
+   "parts": 58
   },
   {
    "key": "wall_doorway_blue_clean",
@@ -3819,13 +3846,13 @@
    "key": "wall_doorway_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_blue_holed.glb",
-   "tris": 322,
+   "tris": 318,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.87
+    0.88
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3841,7 +3868,7 @@
     "Wall edge"
    ],
    "note": "Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5.",
-   "parts": 76
+   "parts": 74
   },
   {
    "key": "wall_window_cream_clean",
@@ -3899,13 +3926,13 @@
    "key": "wall_window_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_cream_holed.glb",
-   "tris": 322,
+   "tris": 314,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    0.81
+    0.79
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -3921,7 +3948,7 @@
     "Wall edge"
    ],
    "note": "Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5.",
-   "parts": 76
+   "parts": 72
   },
   {
    "key": "wall_window_green_clean",
@@ -3979,7 +4006,7 @@
    "key": "wall_window_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_green_holed.glb",
-   "tris": 334,
+   "tris": 332,
    "budget": 420,
    "ok": true,
    "size_m": [
@@ -4001,7 +4028,7 @@
     "Wall edge"
    ],
    "note": "Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5.",
-   "parts": 82
+   "parts": 81
   },
   {
    "key": "wall_window_blue_clean",
@@ -4059,13 +4086,13 @@
    "key": "wall_window_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_blue_holed.glb",
-   "tris": 322,
+   "tris": 338,
    "budget": 420,
    "ok": true,
    "size_m": [
     2.0,
     2.8,
-    1.01
+    0.85
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -4081,7 +4108,7 @@
     "Wall edge"
    ],
    "note": "Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5.",
-   "parts": 76
+   "parts": 84
   },
   {
    "key": "door_white_closed",
@@ -6927,6 +6954,1197 @@
    ],
    "note": "A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): grimy, the mirror cracked.",
    "parts": 5
+  },
+  {
+   "key": "table_lamp_cream_on",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/table_lamp_cream_on.glb",
+   "tris": 136,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.53,
+    0.3
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Shade"
+   ],
+   "note": "A brass table lamp, 0.55 m, cream shade: lit (the bulb and shade glow; add a light to the scene).",
+   "parts": 3
+  },
+  {
+   "key": "table_lamp_cream_off",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/table_lamp_cream_off.glb",
+   "tris": 136,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.53,
+    0.3
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Shade"
+   ],
+   "note": "A brass table lamp, 0.55 m, cream shade: off.",
+   "parts": 3
+  },
+  {
+   "key": "table_lamp_green_on",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/table_lamp_green_on.glb",
+   "tris": 136,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.53,
+    0.3
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Shade"
+   ],
+   "note": "A brass table lamp, 0.55 m, green shade: lit (the bulb and shade glow; add a light to the scene).",
+   "parts": 3
+  },
+  {
+   "key": "table_lamp_green_off",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/table_lamp_green_off.glb",
+   "tris": 136,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.53,
+    0.3
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Shade"
+   ],
+   "note": "A brass table lamp, 0.55 m, green shade: off.",
+   "parts": 3
+  },
+  {
+   "key": "table_lamp_broken",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/table_lamp_broken.glb",
+   "tris": 118,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    0.82,
+    0.32,
+    0.66
+   ],
+   "height_vs_player": 0.18,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Glass",
+    "Shade"
+   ],
+   "note": "A table lamp knocked to the floor: shade torn, bulb smashed, glass around it.",
+   "parts": 4
+  },
+  {
+   "key": "floor_lamp_on",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/floor_lamp_on.glb",
+   "tris": 124,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.48,
+    1.71,
+    0.46
+   ],
+   "height_vs_player": 0.96,
+   "collider": [
+    "cylinder",
+    0.2,
+    1.7
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bulb",
+    "Iron",
+    "Shade"
+   ],
+   "note": "A standing iron floor lamp, 1.7 m: lit.",
+   "parts": 4
+  },
+  {
+   "key": "floor_lamp_off",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/floor_lamp_off.glb",
+   "tris": 124,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.48,
+    1.71,
+    0.46
+   ],
+   "height_vs_player": 0.96,
+   "collider": [
+    "cylinder",
+    0.2,
+    1.7
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bulb",
+    "Iron",
+    "Shade"
+   ],
+   "note": "A standing iron floor lamp, 1.7 m: off.",
+   "parts": 4
+  },
+  {
+   "key": "floor_lamp_knocked",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/floor_lamp_knocked.glb",
+   "tris": 124,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    1.67,
+    0.5,
+    0.98
+   ],
+   "height_vs_player": 0.28,
+   "collider": [
+    "cylinder",
+    0.2,
+    1.7
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bulb",
+    "Iron",
+    "Shade"
+   ],
+   "note": "A standing iron floor lamp, 1.7 m: knocked over, the shade torn.",
+   "parts": 4
+  },
+  {
+   "key": "bare_bulb_on",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/bare_bulb_on.glb",
+   "tris": 78,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.05,
+    1.03,
+    0.06
+   ],
+   "height_vs_player": 0.58,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bulb",
+    "Cord",
+    "Fitting"
+   ],
+   "note": "A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): lit.",
+   "parts": 3
+  },
+  {
+   "key": "bare_bulb_off",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/bare_bulb_off.glb",
+   "tris": 78,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.05,
+    1.03,
+    0.06
+   ],
+   "height_vs_player": 0.58,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bulb",
+    "Cord",
+    "Fitting"
+   ],
+   "note": "A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): off.",
+   "parts": 3
+  },
+  {
+   "key": "bare_bulb_broken",
+   "sub": "clutter/lights",
+   "path": "assets/map models/clutter/lights/bare_bulb_broken.glb",
+   "tris": 90,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.06,
+    0.98,
+    0.05
+   ],
+   "height_vs_player": 0.55,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cord",
+    "Fitting",
+    "Glass"
+   ],
+   "note": "A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): smashed, only the jagged base left.",
+   "parts": 3
+  },
+  {
+   "key": "picture_landscape_hung",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_landscape_hung.glb",
+   "tris": 114,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.68,
+    0.53,
+    0.03
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Print"
+   ],
+   "note": "A framed landscape print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 5
+  },
+  {
+   "key": "picture_landscape_crooked",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_landscape_crooked.glb",
+   "tris": 122,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.75,
+    0.65,
+    0.04
+   ],
+   "height_vs_player": 0.36,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Glass",
+    "Print"
+   ],
+   "note": "A framed landscape print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 6
+  },
+  {
+   "key": "picture_landscape_fallen",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_landscape_fallen.glb",
+   "tris": 122,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.96,
+    0.33,
+    1.14
+   ],
+   "height_vs_player": 0.18,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Glass",
+    "Print"
+   ],
+   "note": "A framed landscape print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 6
+  },
+  {
+   "key": "picture_botanical_hung",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_botanical_hung.glb",
+   "tris": 114,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.68,
+    0.53,
+    0.03
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Print"
+   ],
+   "note": "A framed botanical print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 5
+  },
+  {
+   "key": "picture_botanical_crooked",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_botanical_crooked.glb",
+   "tris": 122,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.75,
+    0.65,
+    0.04
+   ],
+   "height_vs_player": 0.36,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Glass",
+    "Print"
+   ],
+   "note": "A framed botanical print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 6
+  },
+  {
+   "key": "picture_botanical_fallen",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/picture_botanical_fallen.glb",
+   "tris": 122,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.96,
+    0.33,
+    1.14
+   ],
+   "height_vs_player": 0.18,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Frame",
+    "Glass",
+    "Print"
+   ],
+   "note": "A framed botanical print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0).",
+   "parts": 6
+  },
+  {
+   "key": "wall_clock_ok",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/wall_clock_ok.glb",
+   "tris": 154,
+   "budget": 170,
+   "ok": true,
+   "size_m": [
+    0.36,
+    0.35,
+    0.05
+   ],
+   "height_vs_player": 0.2,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Case",
+    "Face"
+   ],
+   "note": "A round wall clock, 0.36 m: ticking.",
+   "parts": 2
+  },
+  {
+   "key": "wall_clock_broken",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/wall_clock_broken.glb",
+   "tris": 154,
+   "budget": 170,
+   "ok": true,
+   "size_m": [
+    0.36,
+    0.36,
+    0.05
+   ],
+   "height_vs_player": 0.2,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Case",
+    "Face"
+   ],
+   "note": "A round wall clock, 0.36 m: stopped, the face cracked, hanging askew.",
+   "parts": 2
+  },
+  {
+   "key": "curtains_red_closed",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/curtains_red_closed.glb",
+   "tris": 164,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    1.6,
+    2.21,
+    0.06
+   ],
+   "height_vs_player": 1.24,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Curtain",
+    "Rod"
+   ],
+   "note": "A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn.",
+   "parts": 3
+  },
+  {
+   "key": "curtains_red_torn",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/curtains_red_torn.glb",
+   "tris": 188,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    1.6,
+    2.32,
+    0.9
+   ],
+   "height_vs_player": 1.31,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Curtain",
+    "Rod"
+   ],
+   "note": "A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor.",
+   "parts": 4
+  },
+  {
+   "key": "curtains_green_closed",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/curtains_green_closed.glb",
+   "tris": 164,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    1.6,
+    2.21,
+    0.06
+   ],
+   "height_vs_player": 1.24,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Curtain",
+    "Rod"
+   ],
+   "note": "A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn.",
+   "parts": 3
+  },
+  {
+   "key": "curtains_green_torn",
+   "sub": "clutter/wall",
+   "path": "assets/map models/clutter/wall/curtains_green_torn.glb",
+   "tris": 188,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    1.6,
+    2.32,
+    0.9
+   ],
+   "height_vs_player": 1.31,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Curtain",
+    "Rod"
+   ],
+   "note": "A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor.",
+   "parts": 4
+  },
+  {
+   "key": "rug_red",
+   "sub": "clutter/rugs",
+   "path": "assets/map models/clutter/rugs/rug_red.glb",
+   "tris": 136,
+   "budget": 150,
+   "ok": true,
+   "size_m": [
+    2.4,
+    0.01,
+    1.6
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rug"
+   ],
+   "note": "A 2.4 x 1.6 m patterned rug, red and gold.",
+   "parts": 1
+  },
+  {
+   "key": "rug_red_worn",
+   "sub": "clutter/rugs",
+   "path": "assets/map models/clutter/rugs/rug_red_worn.glb",
+   "tris": 136,
+   "budget": 150,
+   "ok": true,
+   "size_m": [
+    2.4,
+    0.04,
+    1.6
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rug"
+   ],
+   "note": "The red rug, stained and worn bare, one corner kicked up.",
+   "parts": 1
+  },
+  {
+   "key": "rug_blue",
+   "sub": "clutter/rugs",
+   "path": "assets/map models/clutter/rugs/rug_blue.glb",
+   "tris": 136,
+   "budget": 150,
+   "ok": true,
+   "size_m": [
+    2.4,
+    0.01,
+    1.6
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rug"
+   ],
+   "note": "A 2.4 x 1.6 m patterned rug, blue and cream.",
+   "parts": 1
+  },
+  {
+   "key": "rug_braided_round",
+   "sub": "clutter/rugs",
+   "path": "assets/map models/clutter/rugs/rug_braided_round.glb",
+   "tris": 96,
+   "budget": 110,
+   "ok": true,
+   "size_m": [
+    1.6,
+    0.01,
+    1.6
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rug"
+   ],
+   "note": "A round braided rag rug, 1.6 m across.",
+   "parts": 1
+  },
+  {
+   "key": "cardboard_box_closed",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/cardboard_box_closed.glb",
+   "tris": 28,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    0.5,
+    0.4,
+    0.4
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "box",
+    0.5,
+    0.4,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cardboard"
+   ],
+   "note": "A cardboard box, 0.5 x 0.4 x 0.4 m: taped shut.",
+   "parts": 1
+  },
+  {
+   "key": "cardboard_box_open",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/cardboard_box_open.glb",
+   "tris": 54,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    0.5,
+    0.57,
+    0.6
+   ],
+   "height_vs_player": 0.32,
+   "collider": [
+    "box",
+    0.5,
+    0.4,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cardboard",
+    "Inside"
+   ],
+   "note": "A cardboard box, 0.5 x 0.4 x 0.4 m: open, flaps up, empty.",
+   "parts": 4
+  },
+  {
+   "key": "cardboard_box_crushed",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/cardboard_box_crushed.glb",
+   "tris": 28,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    0.5,
+    0.18,
+    0.44
+   ],
+   "height_vs_player": 0.1,
+   "collider": [
+    "box",
+    0.5,
+    0.4,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cardboard"
+   ],
+   "note": "A cardboard box, 0.5 x 0.4 x 0.4 m: stepped on and crushed.",
+   "parts": 1
+  },
+  {
+   "key": "crate_wood",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/crate_wood.glb",
+   "tris": 228,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    0.6,
+    0.42,
+    0.4
+   ],
+   "height_vs_player": 0.24,
+   "collider": [
+    "box",
+    0.6,
+    0.42,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Wood"
+   ],
+   "note": "A nailed slat crate of grey, rotting wood, 0.6 m.",
+   "parts": 19
+  },
+  {
+   "key": "crate_wood_broken",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/crate_wood_broken.glb",
+   "tris": 276,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.06,
+    0.41,
+    0.73
+   ],
+   "height_vs_player": 0.23,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Break",
+    "Wood"
+   ],
+   "note": "A slat crate smashed open, slats all over the floor.",
+   "parts": 23
+  },
+  {
+   "key": "bottles_cluster",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/bottles_cluster.glb",
+   "tris": 420,
+   "budget": 440,
+   "ok": true,
+   "size_m": [
+    0.45,
+    0.27,
+    0.46
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bottle"
+   ],
+   "note": "Seven glass bottles, green and brown, standing about.",
+   "parts": 7
+  },
+  {
+   "key": "bottles_broken",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/bottles_broken.glb",
+   "tris": 428,
+   "budget": 450,
+   "ok": true,
+   "size_m": [
+    0.91,
+    0.27,
+    0.78
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bottle",
+    "Glass"
+   ],
+   "note": "Bottles knocked over and broken, glass on the floor.",
+   "parts": 8
+  },
+  {
+   "key": "cans_food",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/cans_food.glb",
+   "tris": 252,
+   "budget": 270,
+   "ok": true,
+   "size_m": [
+    0.55,
+    0.11,
+    0.45
+   ],
+   "height_vs_player": 0.06,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Label"
+   ],
+   "note": "A few food cans, labels red, green and blue, some on their sides.",
+   "parts": 6
+  },
+  {
+   "key": "cans_crushed",
+   "sub": "clutter/containers",
+   "path": "assets/map models/clutter/containers/cans_crushed.glb",
+   "tris": 252,
+   "budget": 270,
+   "ok": true,
+   "size_m": [
+    0.52,
+    0.07,
+    0.49
+   ],
+   "height_vs_player": 0.04,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Label"
+   ],
+   "note": "Crushed, flattened cans.",
+   "parts": 6
+  },
+  {
+   "key": "trash_bag",
+   "sub": "clutter/trash",
+   "path": "assets/map models/clutter/trash/trash_bag.glb",
+   "tris": 94,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.53,
+    0.57,
+    0.49
+   ],
+   "height_vs_player": 0.32,
+   "collider": [
+    "sphere",
+    0.27,
+    0.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bag"
+   ],
+   "note": "A tied black rubbish bag, 0.5 m.",
+   "parts": 2
+  },
+  {
+   "key": "trash_bag_torn",
+   "sub": "clutter/trash",
+   "path": "assets/map models/clutter/trash/trash_bag_torn.glb",
+   "tris": 298,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    0.61,
+    0.61,
+    0.68
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "sphere",
+    0.27,
+    0.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bag",
+    "Label",
+    "Paper"
+   ],
+   "note": "A rubbish bag ripped open, rubbish spilling out.",
+   "parts": 8
+  },
+  {
+   "key": "trash_bag_pile",
+   "sub": "clutter/trash",
+   "path": "assets/map models/clutter/trash/trash_bag_pile.glb",
+   "tris": 282,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.09,
+    0.99,
+    0.61
+   ],
+   "height_vs_player": 0.55,
+   "collider": [
+    "box",
+    1.2,
+    0.7,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bag"
+   ],
+   "note": "A heap of black rubbish bags.",
+   "parts": 6
+  },
+  {
+   "key": "newspaper_stack",
+   "sub": "clutter/trash",
+   "path": "assets/map models/clutter/trash/newspaper_stack.glb",
+   "tris": 34,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    0.4,
+    0.21,
+    0.32
+   ],
+   "height_vs_player": 0.12,
+   "collider": [
+    "box",
+    0.4,
+    0.2,
+    0.3
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Paper",
+    "String"
+   ],
+   "note": "A tied stack of old newspapers.",
+   "parts": 2
+  },
+  {
+   "key": "papers_scattered",
+   "sub": "clutter/trash",
+   "path": "assets/map models/clutter/trash/papers_scattered.glb",
+   "tris": 8,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    1.86,
+    0.0,
+    1.86
+   ],
+   "height_vs_player": 0.0,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Papers"
+   ],
+   "note": "Loose papers scattered across 1.5 m of floor (a flat cut-out decal).",
+   "parts": 1
+  },
+  {
+   "key": "rubble_pile_plaster",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/rubble_pile_plaster.glb",
+   "tris": 468,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    1.32,
+    0.38,
+    1.1
+   ],
+   "height_vs_player": 0.21,
+   "collider": [
+    "box",
+    1.2,
+    0.4,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rubble"
+   ],
+   "note": "A heap of fallen plaster and stone, 1.2 m across.",
+   "parts": 15
+  },
+  {
+   "key": "rubble_pile_brick",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/rubble_pile_brick.glb",
+   "tris": 468,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    1.26,
+    0.38,
+    1.05
+   ],
+   "height_vs_player": 0.21,
+   "collider": [
+    "box",
+    1.2,
+    0.4,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Rubble"
+   ],
+   "note": "A heap of broken brick, 1.2 m across.",
+   "parts": 15
+  },
+  {
+   "key": "plaster_chunks",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/plaster_chunks.glb",
+   "tris": 270,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.93,
+    0.07,
+    1.14
+   ],
+   "height_vs_player": 0.04,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Plaster"
+   ],
+   "note": "Plaster chunks scattered over 1.4 m of floor.",
+   "parts": 9
+  },
+  {
+   "key": "broken_glass",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/broken_glass.glb",
+   "tris": 8,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    1.41,
+    0.0,
+    1.41
+   ],
+   "height_vs_player": 0.0,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Glass"
+   ],
+   "note": "Broken glass on the floor, a 1 m cut-out decal.",
+   "parts": 1
+  },
+  {
+   "key": "blood_pool",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/blood_pool.glb",
+   "tris": 8,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    1.96,
+    0.0,
+    1.96
+   ],
+   "height_vs_player": 0.0,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blood"
+   ],
+   "note": "A flat cut-out decal: a dark pool of blood, 1.4 m. Lay it on floors (or stand it against a wall).",
+   "parts": 1
+  },
+  {
+   "key": "blood_smear",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/blood_smear.glb",
+   "tris": 8,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    2.32,
+    0.0,
+    2.16
+   ],
+   "height_vs_player": 0.0,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blood"
+   ],
+   "note": "A flat cut-out decal: a smear of blood where something was dragged, 2 m. Lay it on floors (or stand it against a wall).",
+   "parts": 1
+  },
+  {
+   "key": "blood_splatter",
+   "sub": "clutter/decals",
+   "path": "assets/map models/clutter/decals/blood_splatter.glb",
+   "tris": 8,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    1.96,
+    0.0,
+    1.96
+   ],
+   "height_vs_player": 0.0,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blood"
+   ],
+   "note": "A flat cut-out decal: blood spattered in drops round a splash, 1.4 m. Lay it on floors (or stand it against a wall).",
+   "parts": 1
   }
  ]
 }
