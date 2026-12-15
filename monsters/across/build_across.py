@@ -24,7 +24,7 @@ NPZ = os.path.join(HERE, 'across_sculpt.npz')
 
 # game mesh budgets (triangles) and texture sizes
 PIECES = {   # key in the npz: (object name, triangles, texture size, has normal map)
-    'body': ('across_body', 14000, 2048),
+    'body': ('across_body', 16000, 2048),
     'shirt': ('clothes_shirt', 3000, 1024),
     'ring': ('extra_ring', 160, 256),
     'wristband': ('extra_wristband', 240, 256),
@@ -219,16 +219,28 @@ def main():
         elif key == 'body':
             # the game mesh comes from the sculpt's forms without the fine skin noise (veins, pores, ridges),
             # which the decimator otherwise turns into flaps; that detail lives in the baked maps instead
-            bvl, bfl = SC.mesh_from([dict(p) for p in SC.build_body()], vox=0.003)
+            bvl, bfl = SC.mesh_from(SC.game_prims(), vox=0.003)
             lo = mesh_obj(name, bvl, bfl)
         else:
             lo = mesh_obj(name, v, f)
         select_only(lo)
         dec = lo.modifiers.new('decimate', 'DECIMATE')
         dec.ratio = min(1.0, tris / len(lo.data.polygons))
+        if key == 'body':
+            # keep the face dense (about 3,000 triangles) so its soft forms and the face blend shapes hold up.
+            # A decimate vertex group of weight 1 reduces fully; the head's tiny weight makes it collapse last.
+            lv0 = np.array([vv.co[:] for vv in lo.data.vertices])
+            wgt = np.round(1 - 0.015 * np.clip((lv0[:, 2] - 2.30) / 0.04, 0, 1), 3)
+            vg = lo.vertex_groups.new(name='decimate_weight')
+            for val in np.unique(wgt):
+                vg.add(np.nonzero(wgt == val)[0].tolist(), float(val), 'REPLACE')
+            dec.vertex_group = 'decimate_weight'
         dec.use_symmetry = False          # v0.3 is asymmetric: a forced symmetric collapse tears thin features into flaps
         dec.symmetry_axis = 'X'
         bpy.ops.object.modifier_apply(modifier=dec.name)
+        if key == 'body':
+            lo.vertex_groups.remove(lo.vertex_groups['decimate_weight'])
+            print('  head triangles: %d' % sum(1 for pp in lo.data.polygons if pp.center[2] > 2.33))
         tri = lo.modifiers.new('tri', 'TRIANGULATE')
         bpy.ops.object.modifier_apply(modifier=tri.name)
         lo.data.polygons.foreach_set('use_smooth', np.ones(len(lo.data.polygons), bool))
@@ -329,7 +341,7 @@ def main():
     # --------------------------------------------------------------------------- variation blend shapes
     # each low body vertex is moved onto the deformed sculpt's surface; clothing follows the body beneath it
     from scipy.spatial import cKDTree as _KD
-    base = [dict(p) for p in SC.build_body()]      # a copy: the variant builders reuse the shared PRIMS list
+    base = SC.game_prims()      # a copy: the variant builders reuse the shared PRIMS list
     body = lows['body']
     bv = np.empty(len(body.data.vertices) * 3); body.data.vertices.foreach_get('co', bv); bv = bv.reshape(-1, 3)
     d0 = SC.sdf(bv, base)

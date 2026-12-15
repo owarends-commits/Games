@@ -230,30 +230,33 @@ def build_body():
     # ------------------------------------------------ head: a long skull, skin shrunk onto it, a relaxed face
     HC = V(0, -0.115, 2.425)
     def H(x, y, z): return tuple(HC + V(x, y, z))
-    ell(H(0, 0.012, 0.045), (0.071, 0.097, 0.097), 'head', 0.02)                         # cranium
-    ell(H(0, -0.036, -0.005), (0.052, 0.062, 0.060), 'head', 0.055)                      # face
-    ell(H(0, -0.056, -0.068), (0.036, 0.046, 0.045), 'jaw', 0.03)                         # narrow lower face
+    # v0.4: a softer, rounder face. Fuller, wider blends and soft fat pads over the bone; the same relaxed,
+    # neutral expression (half-lowered lids, mouth barely parted).
+    ell(H(0, 0.010, 0.045), (0.076, 0.098, 0.100), 'head', 0.02)                         # cranium, rounder
+    ell(H(0, -0.034, -0.008), (0.058, 0.066, 0.066), 'head', 0.060)                      # face, full
+    ell(H(0, -0.052, -0.066), (0.044, 0.050, 0.050), 'jaw', 0.050)                        # lower face, rounded
     for s in (-1, 1):
-        chain([H(s * 0.052, -0.008, -0.035), H(s * 0.046, -0.022, -0.095), H(s * 0.022, -0.070, -0.118), H(0, -0.084, -0.117)],
-              [0.008, 0.009, 0.008, 0.008], 'jaw', 0.016, tag='bone')                   # mandible
-        chain([H(s * 0.054, -0.010, -0.010), H(s * 0.052, -0.050, -0.004), H(s * 0.040, -0.080, -0.008)],
-              [0.004, 0.007, 0.006], 'head', 0.018, tag='bone')                         # cheekbone and arch
-        ell(H(s * 0.076, -0.018, 0.040), (0.016, 0.030, 0.030), 'head', 0.028, 'sub')   # temple hollow
-        ell(H(s * 0.052, -0.083, -0.058), (0.024, 0.030, 0.034), 'head', 0.018, 'sub')  # sunken cheek
-        ell(H(s * 0.033, -0.094, 0.020), (0.022, 0.022, 0.019), 'head', 0.014, 'sub')   # deep eye socket
+        chain([H(s * 0.052, -0.008, -0.035), H(s * 0.046, -0.022, -0.095), H(s * 0.022, -0.068, -0.118), H(0, -0.082, -0.117)],
+              [0.005, 0.006, 0.006, 0.006], 'jaw', 0.030, tag='bone')                   # mandible, under soft skin
+        chain([H(s * 0.054, -0.010, -0.010), H(s * 0.050, -0.050, -0.006), H(s * 0.038, -0.078, -0.010)],
+              [0.003, 0.004, 0.004], 'head', 0.030, tag='bone')                         # cheekbone, barely there
+        ell(H(s * 0.040, -0.078, -0.028), (0.023, 0.018, 0.026), 'head', 0.032)          # soft, round cheek, full
+        ell(H(s * 0.076, -0.018, 0.040), (0.008, 0.022, 0.022), 'head', 0.045, 'sub')   # temple, a faint dip
+        ell(H(s * 0.052, -0.078, -0.064), (0.009, 0.012, 0.013), 'head', 0.040, 'sub')  # the barest hollow under the cheek
+        ell(H(s * 0.033, -0.094, 0.020), (0.020, 0.020, 0.017), 'head', 0.020, 'sub')   # eye socket, rounded
         ell(H(s * 0.033, -0.073, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
-        ell(H(s * 0.033, -0.077, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.004, tag='lid', rot=rot_x(-12))  # lowered lid
-        cone(H(s * 0.025, -0.084, 0.006), H(s * 0.041, -0.081, 0.007), 0.0025, 0.0025, 'head', 0.008)       # lower lid
-        cone(H(s * 0.014, -0.091, 0.042), H(s * 0.046, -0.082, 0.044), 0.004, 0.0035, 'head', 0.022, tag='bone')  # brow bone, hairless
-        ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.006)                               # small shrunken ears
-        ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.004, 'sub')
-        ell(H(s * 0.007, -0.106, -0.029), (0.0045, 0.0045, 0.004), 'head', 0.003, 'sub')                    # nostril
-    ell(H(0, -0.082, -0.114), (0.018, 0.013, 0.015), 'jaw', 0.016, tag='bone')           # chin
-    cone(H(0, -0.094, 0.030), H(0, -0.103, -0.012), 0.005, 0.007, 'head', 0.012)       # shrunken nose
-    ell(H(0, -0.103, -0.019), (0.010, 0.007, 0.0075), 'head', 0.012)
-    cone(H(-0.017, -0.099, -0.050), H(0.017, -0.099, -0.050), 0.0032, 0.0032, 'head', 0.014, tag='lip')   # thin lips
-    cone(H(-0.016, -0.097, -0.060), H(0.016, -0.097, -0.060), 0.0038, 0.0038, 'jaw', 0.014, tag='lip')
-    cone(H(-0.021, -0.104, -0.0552), H(0.021, -0.104, -0.0552), 0.0018, 0.0018, 'head', 0.004, 'sub')     # relaxed, barely parted
+        ell(H(s * 0.033, -0.077, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
+        cone(H(s * 0.025, -0.084, 0.006), H(s * 0.041, -0.081, 0.007), 0.0025, 0.0025, 'head', 0.012)       # lower lid
+        cone(H(s * 0.014, -0.090, 0.042), H(s * 0.046, -0.081, 0.044), 0.003, 0.003, 'head', 0.035, tag='bone')   # brow, soft
+        ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)                               # small ears
+        ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
+        ell(H(s * 0.007, -0.106, -0.029), (0.0042, 0.0042, 0.0038), 'head', 0.005, 'sub')                   # nostril
+    ell(H(0, -0.075, -0.110), (0.021, 0.015, 0.018), 'jaw', 0.035)                        # round chin
+    cone(H(0, -0.094, 0.030), H(0, -0.106, -0.014), 0.0065, 0.0085, 'head', 0.016)     # nose
+    ell(H(0, -0.106, -0.020), (0.012, 0.010, 0.010), 'head', 0.014)                       # soft, rounded tip
+    cone(H(-0.018, -0.099, -0.050), H(0.018, -0.099, -0.050), 0.0040, 0.0040, 'head', 0.016, tag='lip')   # lips
+    cone(H(-0.017, -0.097, -0.061), H(0.017, -0.097, -0.061), 0.0048, 0.0048, 'jaw', 0.016, tag='lip')
+    # relaxed, lips together: the parting is a soft painted line (see body_detail), not cut into the shape
     # ------------------------------------------------ arms: cable-thin, strands of wasted muscle, knotted joints
     for s, S in ((1, 'L'), (-1, 'R')):
         up, fo, ha = 'upperarm.' + S, 'forearm.' + S, 'hand.' + S
@@ -455,7 +458,130 @@ def _knee_knob():                         # a hard knob growing on the inside of
 def _elbow_spur():                        # a bone spur pushing out of the back of the left elbow
     cone((0.243, 0.004, 1.520), (0.246, 0.024, 1.500), 0.010, 0.004, 'forearm.L', 0.006, tag='bone')
 
+# ---- face variation: small differences between individuals, all keeping the same relaxed, blank expression
+HEAD_C = np.array([0, -0.115, 2.425])
+def Hp(x, y, z): return tuple(HEAD_C + np.array([x, y, z]))
+HEAD_BONES = ('head', 'jaw')
+
+def _move_head(prims, test, fn):
+    out = []
+    for pr in prims:
+        pr = dict(pr)
+        if pr['bone'] in HEAD_BONES and test(pr):
+            for k in ('a', 'b', 'c'):
+                if k in pr: pr[k] = fn(pr[k].copy())
+            pr['bc'] = pr['c'] if 'c' in pr else (pr['a'] + pr['b']) / 2
+        out.append(pr)
+    return out
+
+def _face_wide(prims):                     # a broader face and skull
+    def f(p): p[0] *= 1.10; return p
+    return _move_head(prims, lambda pr: True, f)
+
+def _face_asym(prims):                     # the left eye and cheek sit a little lower
+    def f(p): p[2] -= 0.009; return p
+    def t(pr):
+        c = pr['c'] if 'c' in pr else (pr['a'] + pr['b']) / 2
+        return c[0] > 0.012 and HEAD_C[2] - 0.07 < c[2] < HEAD_C[2] + 0.05 and c[1] < HEAD_C[1] - 0.03
+    return _move_head(prims, t, f)
+
+def _pc(pr):
+    return pr['c'] if 'c' in pr else (pr['a'] + pr['b']) / 2
+
+def _edit_head(prims, edits):
+    """edits: list of (point near a head prim's centre, fn(prim dict)). Resizes or moves the face's own shapes,
+    so a variant blends exactly like the base face does."""
+    out = []
+    for pr in prims:
+        pr = dict(pr)
+        if pr['bone'] in HEAD_BONES:
+            for pt, fn in edits:
+                if np.linalg.norm(_pc(pr) - np.array(pt)) < 0.004:
+                    fn(pr)
+                    pr['bc'] = _pc(pr)
+                    pr['br'] = float(np.max(pr['r'])) if 'r' in pr else \
+                        float(np.linalg.norm(pr['b'] - pr['a']) / 2 + max(pr['ra'], pr['rb']))
+        out.append(pr)
+    return out
+
+def _scale_r(k):
+    def f(pr):
+        if 'r' in pr: pr['r'] = pr['r'] * np.array(k)
+        else: pr['ra'] *= k; pr['rb'] *= k
+    return f
+
+CHEEK = [Hp(s * 0.040, -0.078, -0.028) for s in (-1, 1)]
+UNDER_CHEEK = [Hp(s * 0.052, -0.078, -0.064) for s in (-1, 1)]
+TEMPLE = [Hp(s * 0.076, -0.018, 0.040) for s in (-1, 1)]
+NOSE = Hp(0, -0.100, 0.008)
+NOSE_TIP = Hp(0, -0.106, -0.020)
+
+def _face_full(prims):                     # fuller, softer cheeks: the cheek pads grow, the hollows fill in
+    return _edit_head(prims, [(c, _scale_r(1.30)) for c in CHEEK] + [(c, _scale_r(0.55)) for c in UNDER_CHEEK])
+
+def _face_gaunt(prims):                    # hollower cheeks and temples: the pads shrink, the hollows deepen
+    return _edit_head(prims, [(c, _scale_r(0.70)) for c in CHEEK] + [(c, _scale_r(1.35)) for c in UNDER_CHEEK]
+                      + [(c, _scale_r(1.35)) for c in TEMPLE])
+
+def _nose_long(prims):                     # a longer nose: the tip drops and comes forward
+    d = np.array([0, -0.005, -0.012])
+    def f(pr): pr['b'] = pr['b'] + d
+    def g(pr): pr['c'] = pr['c'] + d
+    return _edit_head(prims, [(NOSE, f), (NOSE_TIP, g)])
+
+def _nose_flat(prims):                     # a short, flattened nose: the tip sits back and spreads
+    d = np.array([0, 0.007, 0.003])
+    def f(pr): pr['b'] = pr['b'] + d; pr['rb'] *= 1.15
+    def g(pr): pr['c'] = pr['c'] + d; pr['r'] = pr['r'] * np.array([1.25, 0.8, 0.9])
+    return _edit_head(prims, [(NOSE, f), (NOSE_TIP, g)])
+
+def _jaw_round(prims):                     # a rounder, more circular jaw that sits back, chin less forward
+    lower = Hp(0, -0.052, -0.066); chin = Hp(0, -0.075, -0.110)
+    def lf(pr):
+        pr['c'] = pr['c'] + np.array([0, 0.008, 0.004]); pr['r'] = np.array([0.048, 0.048, 0.048])
+    def cf(pr):
+        pr['c'] = pr['c'] + np.array([0, 0.012, 0.006]); pr['r'] = np.array([0.022, 0.018, 0.020])
+    out = _edit_head(prims, [(lower, lf), (chin, cf)])
+    # the mandible bends in a rounder arc: its front points pulled back and outward a little
+    res = []
+    for pr in out:
+        if pr['bone'] == 'jaw' and pr['kind'] == 'cone' and pr.get('tag') == 'bone':
+            pr = dict(pr)
+            for key in ('a', 'b'):
+                q = pr[key].copy(); fwd = np.clip((HEAD_C[1] - 0.040 - q[1]) / 0.04, 0, 1)
+                q[1] += 0.010 * fwd; q[0] *= 1 + 0.10 * fwd
+                pr[key] = q
+            pr['bc'] = _pc(pr)
+        res.append(pr)
+    return res
+
+def _face_long():                          # a longer lower face and chin
+    ell(Hp(0, -0.060, -0.105), (0.034, 0.040, 0.046), 'jaw', 0.040)
+    ell(Hp(0, -0.072, -0.130), (0.019, 0.014, 0.016), 'jaw', 0.030)
+
+def _brow_heavy():                         # a heavier, overhanging brow
+    for s in (-1, 1):
+        cone(Hp(s * 0.012, -0.096, 0.042), Hp(s * 0.048, -0.086, 0.044), 0.0100, 0.0080, 'head', 0.020)
+
+def _eyes_deep():                          # eyes set deeper under the brow
+    for s in (-1, 1):
+        ell(Hp(s * 0.033, -0.098, 0.026), (0.022, 0.016, 0.017), 'head', 0.012, 'sub')
+
+def _chin_receding():                      # a weak, receding chin
+    ell(Hp(0, -0.096, -0.112), (0.026, 0.016, 0.024), 'jaw', 0.020, 'sub')
+
 VARIANTS = {   # blend shape name: function(base prims) -> prims
+    'face_full': _face_full,
+    'face_gaunt': _face_gaunt,
+    'face_long': _deform(_face_long),
+    'face_wide': _face_wide,
+    'face_asym': _face_asym,
+    'face_brow_heavy': _deform(_brow_heavy),
+    'face_nose_long': _nose_long,
+    'face_nose_flat': _nose_flat,
+    'face_eyes_deep': _deform(_eyes_deep),
+    'face_chin_receding': _deform(_chin_receding),
+    'face_jaw_round': _jaw_round,
     'deform_spine_curve': _spine_curve,
     'deform_shoulder_hitch': _deform(_shoulder_hitch),
     'deform_knee_knob': _deform(_knee_knob),
@@ -476,6 +602,11 @@ def sdf(P, prims, base=1.0):
         di = sd_prim(P, pr)
         d = smin(d, di, pr['k']) if pr['op'] == 'add' else ssub(d, di, pr['k'])
     return d
+
+def game_prims():
+    """the body for the game mesh: the sculpt minus the thin mouth slit (at 3 mm it opens a slot whose inner
+    walls render black). The parting still shows through the baked normal map and the painted line."""
+    return [dict(p) for p in build_body() if p.get('tag') != 'mouthline']
 
 def mesh_from(prims, vox=VOX, block=24, shell=None, cut=None):
     """marching cubes over a narrow band. shell: thickness for a hollow cloth shell. cut: fn(points) -> mask to remove"""
@@ -627,6 +758,9 @@ def body_detail(v, f, prims):
     # veins: raised, branching, blue-violet
     vp, vr = vein_curves(v, tags)
     vp = project_to_surface(vp, prims)
+    nb = cKDTree(vp).query_ball_point(vp, 0.004, return_length=True)
+    keep = nb >= 5                                                                    # lone points show as specks
+    vp, vr = vp[keep], vr[keep]
     dist, j = cKDTree(vp).query(v, distance_upper_bound=0.01)
     ok = np.isfinite(dist)
     rr = np.where(ok, vr[np.minimum(j, len(vr) - 1)], 1.0)
@@ -637,6 +771,11 @@ def body_detail(v, f, prims):
     pores = noise3(v, [260], [0.12], 9)
     muscle = np.isin(tags, ['muscle', 'cord']).astype(float)
     fib = noise3(v * np.array([1, 1, 0.12]), [180], [0.25], 13) * muscle       # striated, stringy muscle
+    # the head stays soft: much less leathery ridging, and few veins across the face itself
+    head = np.clip((v[:, 2] - 2.34) / 0.04, 0, 1)
+    face = head * np.clip((-0.20 - v[:, 1]) / 0.03, 0, 1)
+    ridges = ridges * (1 - 0.75 * head); pores = pores * (1 - 0.5 * head)
+    vein = vein * (1 - 0.8 * face)
     disp = 0.0016 * vein + 0.0010 * ridges + 0.00035 * pores + 0.0008 * fib
     disp[np.isin(tags, ['eye', 'nail'])] = 0
     v2 = v + n * disp[:, None]
@@ -658,8 +797,13 @@ def body_detail(v, f, prims):
     col = col * (1 - 0.7 * blood[:, None]) + np.array([0.34, 0.12, 0.10]) * (0.7 * blood[:, None])
     col[tags == 'nail'] = np.array([0.30, 0.27, 0.21])
     col[tags == 'eye'] = np.array([0.88, 0.90, 0.88])
-    col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.82, 0.78, 0.82])
+    col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.95, 0.93, 0.95])
     col[tags == 'lid'] = col[tags == 'lid'] * 0.96
+    # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
+    mz, my = 2.425 - 0.0555, -0.115 - 0.100
+    line = np.clip(1 - np.abs(v2[:, 2] - mz) / 0.0026, 0, 1) * np.clip((0.019 - np.abs(v2[:, 0])) / 0.006, 0, 1) \
+        * (v2[:, 1] < my + 0.012)
+    col = col * (1 - 0.45 * line[:, None])
     return v2, np.clip(col, 0, 1).astype(np.float32), owner, bones, bd
 
 def cloth_detail(v, f, kind):

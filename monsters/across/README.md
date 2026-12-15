@@ -1,4 +1,4 @@
-# ACROSS: v0.3 (sculpted)
+# ACROSS: v0.4 (sculpted)
 
 The most common monster: a pale, stretched, 2.55 m human. The face stays relaxed and blank,
 the movement is slow, steady and calculated. Design brief and concept sheet: see the
@@ -32,6 +32,16 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
   below the left knee.
 - Face unchanged.
 
+## v0.4 changes: the face
+
+- Softer and rounder: a fuller, rounder skull and face, full soft cheek pads instead of hard cheekbone ridges,
+  barely any hollow under the cheekbones or at the temples, a rounded nose tip and chin, softer brow and jaw line.
+- Smoother skin on the face: fewer ridges and pores, and the dark vein specks on the face are gone.
+- The game mesh keeps the head dense (about 3,000 triangles of the 16,000), so the soft forms hold up.
+- The expression is unchanged: relaxed, lids half lowered, lips resting together. The parting between the lips
+  is a soft painted line; a cut slit baked into the normal map as a black slot.
+- Eleven face blend shapes, so each ACROSS you meet has a slightly different face (below).
+
 ## Blend shapes (variation)
 
 On the body and both clothing pieces, each 0 to 1. `across_variant.gd` sets them, and `randomize_look(seed)`
@@ -50,6 +60,18 @@ gives each ACROSS a torso width and two to four deformations.
 | `deform_shoulder_hitch` | the left shoulder hitched up |
 | `deform_knee_knob` | a knob on the inside of the right knee |
 | `deform_elbow_spur` | a bone spur at the back of the left elbow |
+| `face_full` / `face_gaunt` | softer, fuller cheeks / hollow cheeks and temples |
+| `face_wide` / `face_long` | a broader head / a longer, narrower head |
+| `face_nose_long` / `face_nose_flat` | a longer nose / a short, flattened nose |
+| `face_brow_heavy` | a heavier, lower brow |
+| `face_eyes_deep` | eyes set deeper in the sockets |
+| `face_chin_receding` | the chin set back |
+| `face_jaw_round` | a rounder, more circular jaw that sits back instead of jutting forward |
+| `face_asym` | the left eye and cheek sit a little lower |
+
+In `across_variant.gd` the paired face shapes are one slider each (`face_fullness`, `face_shape`, `nose`,
+from -1 to +1), so opposites can't be on together. `randomize_look()` keeps faces close to each other:
+the three paired sliders within ±0.6, plus one or two of the other face traits at 0.2 to 0.7.
 
 ## Skeleton
 
@@ -88,6 +110,7 @@ All share one skeleton, so every animation works on every variant.
 - Extras: a wedding ring (right ring finger), a hospital wristband (left wrist).
 - Skin undertone: neutral pale, grey-blue, sickly yellow, bruised violet.
 - Height: 2.30 to 2.80 m.
+- Face: slight differences in fullness, head shape, nose, brow, eye depth, chin and symmetry.
 
 `across_variant.gd` has these as editor settings, and `randomize_look(seed)` picks a mix.
 

@@ -54,6 +54,28 @@ const SKIN_SHADER := preload("res://monsters/across/godot/across_skin.gdshader")
 	set(v): knee_knob = v; _apply()
 @export_range(0.0, 1.0, 0.05) var elbow_spur: float = 0.0:
 	set(v): elbow_spur = v; _apply()
+## face: small differences so no two ACROSS share a face. The expression never changes.
+## -1 gaunt (hollow cheeks) .. +1 full (soft, rounder cheeks)
+@export_range(-1.0, 1.0, 0.05) var face_fullness: float = 0.0:
+	set(v): face_fullness = v; _apply()
+## -1 long, narrow head .. +1 broad head
+@export_range(-1.0, 1.0, 0.05) var face_shape: float = 0.0:
+	set(v): face_shape = v; _apply()
+## -1 flat, short nose .. +1 longer nose
+@export_range(-1.0, 1.0, 0.05) var nose: float = 0.0:
+	set(v): nose = v; _apply()
+@export_range(0.0, 1.0, 0.05) var brow_heavy: float = 0.0:
+	set(v): brow_heavy = v; _apply()
+@export_range(0.0, 1.0, 0.05) var eyes_deep: float = 0.0:
+	set(v): eyes_deep = v; _apply()
+@export_range(0.0, 1.0, 0.05) var chin_receding: float = 0.0:
+	set(v): chin_receding = v; _apply()
+## a rounder, more circular jaw that sits back rather than jutting forward
+@export_range(0.0, 1.0, 0.05) var jaw_round: float = 0.0:
+	set(v): jaw_round = v; _apply()
+## the left eye and cheek sit a little lower
+@export_range(0.0, 1.0, 0.05) var face_asym: float = 0.0:
+	set(v): face_asym = v; _apply()
 ## the model is built at 2.55 m
 @export_range(2.30, 2.80, 0.01) var height_m: float = 2.55:
 	set(v): height_m = v; _apply()
@@ -62,6 +84,7 @@ const BASE_HEIGHT := 2.55
 const TONES := [Color(1, 1, 1), Color(0.90, 0.95, 1.0), Color(1.0, 0.98, 0.86), Color(0.96, 0.90, 0.98)]
 const DEFORMS := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist",
 	"spine_curve", "shoulder_hitch", "knee_knob", "elbow_spur"]
+const FACE_EXTRAS := ["brow_heavy", "eyes_deep", "chin_receding", "face_asym", "jaw_round"]
 
 var _skin: ShaderMaterial
 
@@ -93,6 +116,17 @@ func randomize_look(seed_value: int = -1) -> void:
 	names.shuffle()
 	for i in rng.randi_range(2, 4):
 		set(names[i], rng.randf_range(0.4, 1.0))
+	# the face varies only slightly: every ACROSS gets its own mix of the three paired axes,
+	# plus one or two of the smaller traits at low strength
+	face_fullness = rng.randf_range(-0.6, 0.6)
+	face_shape = rng.randf_range(-0.6, 0.6)
+	nose = rng.randf_range(-0.6, 0.6)
+	var extras := FACE_EXTRAS.duplicate()
+	for n in extras:
+		set(n, 0.0)
+	extras.shuffle()
+	for i in rng.randi_range(1, 2):
+		set(extras[i], rng.randf_range(0.2, 0.7))
 
 func _apply() -> void:
 	if not is_inside_tree():
@@ -122,6 +156,11 @@ func _apply() -> void:
 		"deform_hip_bulge": hip_bulge, "deform_back_plate": back_plate, "deform_belly_twist": belly_twist,
 		"deform_spine_curve": spine_curve, "deform_shoulder_hitch": shoulder_hitch, "deform_knee_knob": knee_knob,
 		"deform_elbow_spur": elbow_spur,
+		"face_full": max(face_fullness, 0.0), "face_gaunt": max(-face_fullness, 0.0),
+		"face_wide": max(face_shape, 0.0), "face_long": max(-face_shape, 0.0),
+		"face_nose_long": max(nose, 0.0), "face_nose_flat": max(-nose, 0.0),
+		"face_brow_heavy": brow_heavy, "face_eyes_deep": eyes_deep,
+		"face_chin_receding": chin_receding, "face_asym": face_asym, "face_jaw_round": jaw_round,
 	}
 	for mesh_name in ["across_body", "clothes_shirt"]:
 		var mi := find_child(mesh_name, true, false) as MeshInstance3D
