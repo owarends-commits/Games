@@ -968,3 +968,179 @@ def tex_sidewalk(state="intact", size=64, seed=143):
         st = fbm(size, 3, seed + 2, 2) > .6; a[st] *= .8
         weed = (joint | cr) & (wrap_noise(size, 16, seed + 3) > .55); a[weed] = (70, 100, 44)
     return _img(lit(fbm(size, 8, seed + 4, 2) * .2, a, .5))
+
+# ------------------------------------------------------------------ mock buildings: facades (one texture = 2 bays x 2 floors, 64 px per bay and floor)
+def _tile2(im):
+    im = im.convert("RGB").resize((64, 64)); t = Image.new("RGB", (128, 128))
+    for x in (0, 64):
+        for y in (0, 64): t.paste(im, (x, y))
+    return np.asarray(t, float).copy()
+
+def tex_corrugated(color, rust=0.0, size=64, seed=170):
+    xx = np.mgrid[0:size, 0:size][1]
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.78 + .3 * (0.5 + 0.5 * np.sin(xx / size * math.pi * 16)))[..., None]
+    a *= (0.9 + .12 * fbm(size, (8, 2), seed, 2)[..., None])
+    if rust:
+        r = fbm(size, 5, seed + 1, 3) > 1 - rust * .8
+        a[r] = a[r] * .3 + np.array((120, 60, 30)) * .7
+        streak = (fbm(size, (16, 2), seed + 2, 2) > .62); a[streak] *= .75
+    return _img(a)
+
+def tex_shingles(color, wear="clean", size=64, seed=171):
+    yy, xx = np.mgrid[0:size, 0:size]
+    row = yy // 8; off = (row % 2) * 6
+    a = np.zeros((size, size, 3)); a[:] = color
+    r = np.random.default_rng(seed); tone = r.uniform(.8, 1.15, (size // 8 + 1, size // 12 + 2))
+    a *= tone[row, (xx + off) // 12][..., None]
+    a[(yy % 8) == 7] *= .5; a[((xx + off) % 12) == 0] *= .7
+    a *= (0.9 + .15 * fbm(size, 8, seed + 1, 2)[..., None])
+    if wear != "clean":
+        miss = (wrap_noise(size, (6, 8), seed + 3) > .78); a[miss] = (60, 48, 36)
+        moss = fbm(size, 4, seed + 4, 2) > .6; a[moss] = a[moss] * .5 + np.array((70, 90, 40)) * .5
+    return _img(a)
+
+def tex_tar_roof(size=64, seed=172):
+    a = np.zeros((size, size, 3)); a[:] = (70, 70, 72)
+    a *= (0.75 + .4 * fbm(size, 16, seed, 2)[..., None])
+    stain = fbm(size, 3, seed + 1, 3) > .6; a[stain] *= .7
+    return _img(a)
+
+def tex_stone_wall(color=(140, 132, 118), size=64, seed=173):
+    yy, xx = np.mgrid[0:size, 0:size]
+    r = np.random.default_rng(seed)
+    a = np.zeros((size, size, 3)); a[:] = color
+    row = yy // 11; off = (row % 3) * 7
+    tone = r.uniform(.7, 1.2, (size // 11 + 2, size // 14 + 3))
+    a *= tone[row, (xx + off) // 14][..., None]
+    a[(yy % 11) == 0] *= .45; a[((xx + off) % 14) == 0] *= .5
+    a *= (0.85 + .2 * fbm(size, 8, seed + 1, 2)[..., None])
+    return _img(a)
+
+def _wall_base(kind, color, wear, seed):
+    if kind == "brick":
+        a = _tile2(tex_brick("clean" if wear == "clean" else "peeling", seed=seed))
+        a *= np.array(color) / np.array((150, 66, 48)) * .95
+    elif kind == "siding": a = _tile2(tex_siding(color, wear, seed=seed))
+    elif kind == "stucco": a = _tile2(tex_wall_paint(color, "clean", seed=seed))
+    elif kind == "concrete":
+        a = np.zeros((128, 128, 3)); a[:] = color
+        a *= (0.88 + .16 * fbm(128, 8, seed, 3)[..., None])
+        a[np.arange(128) % 64 == 63] *= .6; a[:, np.arange(128) % 64 == 0] *= .75
+    elif kind == "stone": a = _tile2(tex_stone_wall(color, seed=seed))
+    elif kind == "planks":
+        a = _tile2(tex_wood(seed=seed)) * np.array(color) / 120.0
+    elif kind == "metal": a = _tile2(tex_corrugated(color, .3 if wear != "clean" else 0, seed=seed))
+    elif kind == "glass": a = np.zeros((128, 128, 3)); a[:] = color
+    return a
+
+def _glass_pane(a, x0, y0, x1, y1, rng, lit_p, state, tint=(56, 70, 88)):
+    h = y1 - y0
+    if state == "boarded":
+        a[y0:y1, x0:x1] = (112, 90, 62)
+        for yy in range(y0, y1, 5): a[yy, x0:x1] *= .6
+        return
+    if state == "broken" and rng.random() < .6:
+        a[y0:y1, x0:x1] = (14, 14, 16)
+        for k in range(3):
+            xx = int(rng.integers(x0, x1)); a[y0:y0 + int(rng.integers(1, max(2, h // 2))), xx:xx + 1] = (120, 130, 136)
+        return
+    if rng.random() < lit_p:
+        a[y0:y1, x0:x1] = (214, 180, 96); a[y0:y0 + 2, x0:x1] = (240, 214, 140)
+        return
+    g = np.linspace(1.25, .7, h)[:, None, None]
+    a[y0:y1, x0:x1] = np.array(tint) * g
+    a[y0:y0 + max(1, h // 6), x0:x1] = np.array(tint) * 1.6                   # sky reflection at the top
+
+def tex_facade(wall, color, win="punched", wear="clean", lit_p=0.12, frame=(214, 208, 196), seed=180, tint=(56, 70, 88)):
+    """A tileable facade: 2 bays x 2 floors (each bay and floor 64 px). win: punched, tall, pair, ribbon, curtain, shutters, none.
+    wear: clean, worn, broken (some panes smashed), boarded."""
+    rng = np.random.default_rng(seed)
+    a = _wall_base(wall, color, "clean" if wear == "clean" else "worn", seed)
+    state = {"clean": "ok", "worn": "ok", "broken": "broken", "boarded": "boarded"}[wear]
+    for by in (0, 64):
+        for bx in (0, 64):
+            st = state if (state == "ok" or rng.random() < .7) else "ok"
+            if win == "curtain":
+                for k in range(2):
+                    _glass_pane(a, bx + 2 + k * 31, by + 2, bx + 31 + k * 31, by + 58, rng, lit_p, st, tint)
+                a[by + 58:by + 64, bx:bx + 64] = np.array(frame) * .6                # spandrel
+                a[by:by + 64, bx:bx + 2] = frame; a[by:by + 64, bx + 32:bx + 33] = frame
+            elif win == "ribbon":
+                _glass_pane(a, bx, by + 18, bx + 64, by + 44, rng, lit_p, st, tint)
+                for x in range(bx, bx + 64, 16): a[by + 18:by + 44, x:x + 1] = frame
+            elif win in ("punched", "tall", "shutters"):
+                w, y0, y1 = (22, 14, 48) if win != "tall" else (18, 8, 54)
+                x0 = bx + 32 - w // 2
+                a[y0 + by - 2:y1 + by + 3, x0 - 2:x0 + w + 2] = frame
+                _glass_pane(a, x0, by + y0, x0 + w, by + y1, rng, lit_p, st, tint)
+                a[by + (y0 + y1) // 2, x0:x0 + w] = frame; a[by + y0:by + y1, x0 + w // 2] = frame
+                a[by + y1 + 3:by + y1 + 5, x0 - 3:x0 + w + 3] = np.array(frame) * .8     # sill
+                if win == "shutters":
+                    sc = np.array(frame) * .45 if wall != "siding" else np.array((40, 52, 44))
+                    a[by + y0 - 2:by + y1 + 3, x0 - 10:x0 - 3] = sc; a[by + y0 - 2:by + y1 + 3, x0 + w + 3:x0 + w + 10] = sc
+                    for yy in range(by + y0, by + y1, 4):
+                        a[yy, x0 - 10:x0 - 3] *= .7; a[yy, x0 + w + 3:x0 + w + 10] *= .7
+            elif win == "pair":
+                for k in (-1, 1):
+                    x0 = bx + 32 + k * 14 - 7
+                    a[by + 12:by + 50, x0 - 2:x0 + 16] = frame
+                    _glass_pane(a, x0, by + 14, x0 + 14, by + 48, rng, lit_p, st, tint)
+    if wear != "clean":
+        streak = fbm(128, (16, 2), seed + 9, 2) > .6; a[streak] *= .8
+        dirt = np.clip((np.arange(128)[:, None] % 64) / 64.0, 0, 1)
+        a *= (1 - .12 * dirt)[..., None]
+    return _img(a)
+
+def tex_shopfront(color, sign=(150, 40, 34), wear="clean", seed=190, lit_p=.3, frame=(40, 38, 36)):
+    """Ground-floor shopfront, 2 bays x 1 floor (128 x 64): sign band, display windows, a door."""
+    rng = np.random.default_rng(seed)
+    a = np.zeros((64, 128, 3)); a[:] = color
+    a *= (0.9 + .1 * fbm(64, 8, seed, 2)[..., None]).repeat(2, 1)
+    a[2:14] = sign; a[2:3] *= 1.3; a[13:14] *= .6
+    for k in range(4):                                                     # blank lettering blocks, no words
+        x = 12 + k * 28; a[6:10, x:x + int(rng.integers(10, 20))] = np.array(sign) * .4 + 140
+    state = {"clean": "ok", "worn": "ok", "broken": "broken", "boarded": "boarded"}[wear]
+    a[16:62, 2:126] = frame
+    for x0, x1 in ((4, 46), (64, 124)):
+        _glass_pane(a, x0, 18, x1, 60, rng, lit_p, state if rng.random() < .8 else "ok", (48, 58, 66))
+    a[18:62, 48:62] = (70, 48, 34) if state != "boarded" else (112, 90, 62)      # door
+    a[22:40, 50:60] = (40, 50, 60) if state == "ok" else (16, 16, 18)
+    a[61:64] = (90, 88, 84)
+    if wear != "clean":
+        streak = fbm(128, (16, 2), seed + 9, 2)[:64] > .62; a[streak] *= .75
+    return _img(a)
+
+def tex_garage_door(color, size=64, seed=191, rust=False):
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = color
+    a[(yy % 16) == 0] *= .55; a[(yy % 16) == 1] *= 1.15
+    if rust:
+        r = fbm(size, 5, seed, 3) > .6; a[r] = a[r] * .3 + np.array((120, 64, 34)) * .7
+    return _img(a)
+
+def tex_scaffold_net(size=64, seed=192):
+    """Green debris netting for scaffolds (RGBA, partly see-through)."""
+    a = np.zeros((size, size, 4)); a[..., :3] = (40, 96, 60); a[..., 3] = 170
+    yy, xx = np.mgrid[0:size, 0:size]
+    a[((xx + yy) % 4 == 0) | ((xx - yy) % 4 == 0), 3] = 230
+    a[..., :3] *= (0.8 + .3 * fbm(size, 4, seed, 2)[..., None])
+    tear = fbm(size, 5, seed + 1, 2) > .7; a[tear, 3] = 0
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+def tex_hoarding(color=(60, 84, 120), size=64, seed=193):
+    """Painted plywood site hoarding with a blank notice panel."""
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.85 + .2 * fbm(size, (4, 8), seed, 2)[..., None])
+    a[:, ::32] *= .5
+    a[20:44, 8:24] = (224, 220, 206); a[24:26, 10:22] = (60, 60, 60); a[30:31, 10:20] = (90, 90, 90); a[34:35, 10:21] = (90, 90, 90)
+    graffiti = fbm(size, 6, seed + 2, 2) > .7; a[graffiti] = (190, 60, 150)
+    return _img(a)
+
+def tex_vehicle_paint(color, dirt=.3, rust=0.0, size=64, seed=194, stripe=None):
+    a = np.asarray(tex_paint(color, rust, size, seed, 6), float).copy()
+    yy = np.mgrid[0:size, 0:size][0]
+    a *= (1 - dirt * np.clip((yy / size - .55) * 2.2, 0, 1))[..., None]
+    if stripe is not None:
+        a[(yy > size * .42) & (yy < size * .5)] = stripe
+    return _img(a)

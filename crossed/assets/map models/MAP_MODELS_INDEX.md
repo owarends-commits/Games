@@ -523,6 +523,84 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `outdoor/street/street_bin.glb` | 160 (180) | 0.56 x 1.03 x 0.53 | 0.58x | cylinder 0.28 x 1.00 | A green metal street litter bin with a domed lid, 1 m. |
 | `outdoor/street/street_bin_knocked.glb` | 364 (380) | 1.20 x 0.66 x 1.08 | 0.37x | none | A street bin knocked over, lid off, rubbish spilled. |
 
+## Downtown buildings
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `buildings/downtown/downtown_brick_shops.glb` | 82 (1400) | 12.60 x 13.15 x 13.70 | 7.39x | box | A three-storey red-brick block with two shops under an awning. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_stucco_tower.glb` | 234 (1400) | 12.60 x 26.25 x 15.70 | 14.75x | box | A six-storey cream stucco building, tall windows, a wooden water tank on the roof. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_narrow_shop.glb` | 70 (1400) | 6.60 x 9.95 x 11.70 | 5.59x | box | A narrow two-storey brown-brick shop with a big blank sign. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_office_block.glb` | 106 (1400) | 18.60 x 32.35 x 17.70 | 18.17x | box | A nine-storey grey concrete office block with ribbon windows. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_corner_hotel.glb` | 330 (1400) | 14.60 x 29.45 x 15.70 | 16.54x | box | A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_abandoned.glb` | 358 (1400) | 10.60 x 16.35 x 15.53 | 9.19x | box | A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_stone_bank.glb` | 606 (1400) | 16.60 x 16.35 x 17.30 | 9.19x | box | A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior. |
+
+## Rural buildings
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `buildings/rural/barn_red.glb` | 88 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door. |
+| `buildings/rural/barn_weathered.glb` | 88 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | An old grey weathered barn, rusting tin roof, a door hanging open. |
+| `buildings/rural/shack_wood.glb` | 98 (260) | 6.80 x 3.45 x 6.15 | 1.94x | box | A small wooden shack on stilts, rusting tin lean-to roof, two windows. |
+| `buildings/rural/shack_leaning.glb` | 174 (320) | 7.93 x 3.88 x 6.15 | 2.18x | box | A grey shack leaning off true, with a woodpile and an old barrel. |
+| `buildings/rural/farmhouse_white.glb` | 138 (900) | 12.00 x 9.08 x 11.97 | 5.10x | box | A two-storey white farmhouse with a deep porch, chimney and green roof. |
+| `buildings/rural/cottage_stone.glb` | 50 (700) | 9.00 x 5.50 x 7.00 | 3.09x | box | A small stone cottage with a steep worn roof and chimney. |
+| `buildings/rural/trailer_home.glb` | 154 (360) | 14.00 x 3.40 x 5.97 | 1.91x | box | A single-wide mobile home on blocks, 14 m, with a wooden deck. |
+| `buildings/rural/trailer_home_rusted.glb` | 218 (380) | 14.00 x 3.40 x 5.97 | 1.91x | box | A rusting mobile home, a tyre in the yard. |
+| `buildings/rural/grain_silos.glb` | 330 (500) | 13.80 x 13.61 x 5.28 | 7.65x | box | Three corrugated grain silos of different sizes with a chute and ladder. |
+| `buildings/rural/grain_silos_rusted.glb` | 330 (500) | 13.80 x 13.61 x 5.28 | 7.65x | box | The grain silos rusted red and streaked. |
+
+## Suburban houses
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `buildings/suburban/suburb_ranch_white.glb` | 64 (900) | 17.75 x 5.86 x 14.26 | 3.29x | box | A long single-storey white ranch house with an attached garage and driveway. Cosmetic shell. |
+| `buildings/suburban/suburb_colonial_blue.glb` | 138 (900) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey blue colonial with shutters, a front porch and a chimney. Cosmetic shell. |
+| `buildings/suburban/suburb_bungalow_brick.glb` | 138 (900) | 10.00 x 6.18 x 11.97 | 3.47x | box | A brick bungalow with a deep porch and chimney. Cosmetic shell. |
+| `buildings/suburban/suburb_split_yellow.glb` | 64 (900) | 16.75 x 8.76 x 14.26 | 4.92x | box | A two-storey pale yellow house with a garage. Cosmetic shell. |
+| `buildings/suburban/suburb_stucco_pink.glb` | 64 (900) | 15.75 x 6.18 x 15.26 | 3.47x | box | A faded pink stucco house with a worn red roof and garage. Cosmetic shell. |
+| `buildings/suburban/suburb_abandoned_grey.glb` | 126 (900) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles. Cosmetic shell. |
+
+## Company buildings
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `buildings/company/corp_glass_tower_blue.glb` | 138 (1200) | 24.40 x 88.80 x 29.40 | 49.89x | box | A 20-storey blue glass office tower, 24 x 24 m, with a mast on top. |
+| `buildings/company/corp_stepped_green.glb` | 110 (1200) | 28.00 x 86.20 x 27.20 | 48.43x | box | A 22-storey green-glass tower stepping back in three tiers. |
+| `buildings/company/corp_concrete_slab.glb` | 90 (1200) | 40.00 x 50.20 x 21.20 | 28.20x | box | A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows. |
+| `buildings/company/corp_brown_tower.glb` | 138 (1200) | 22.40 x 74.40 x 27.40 | 41.80x | box | A 16-storey brown-brick and glass headquarters with a dark crown. |
+| `buildings/company/warehouse_grey.glb` | 42 (600) | 50.00 x 9.00 x 27.00 | 5.06x | box | A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office. |
+| `buildings/company/factory_sawtooth.glb` | 210 (900) | 57.00 x 26.60 x 27.00 | 14.94x | box | A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank. |
+| `buildings/company/parking_garage.glb` | 420 (900) | 40.00 x 14.18 x 20.20 | 7.96x | box | A four-deck open concrete parking garage with a ramp and stair tower. |
+
+## Construction sites
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `buildings/construction/site_foundation.glb` | 1344 (3200) | 40.00 x 5.83 x 30.00 | 3.28x | custom | A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic. |
+| `buildings/construction/site_steel_frame.glb` | 1538 (3200) | 40.01 x 37.00 x 33.96 | 20.79x | custom | A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic. |
+| `buildings/construction/site_concrete_frame.glb` | 1734 (3200) | 40.00 x 19.35 x 30.00 | 10.87x | custom | A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic. |
+| `buildings/construction/site_house_frame.glb` | 1808 (3200) | 40.00 x 5.41 x 30.00 | 3.04x | custom | An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic. |
+| `buildings/construction/site_abandoned.glb` | 922 (3200) | 40.86 x 37.08 x 30.96 | 20.83x | custom | A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic. |
+
+## Construction vehicles
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `vehicles/construction/excavator_yellow.glb` | 248 (300) | 7.69 x 4.45 x 2.80 | 2.50x | box 6.00 x 3.80 x 2.80 | A tracked excavator, yellow, boom raised. |
+| `vehicles/construction/excavator_orange_digging.glb` | 248 (300) | 7.58 x 5.83 x 2.80 | 3.28x | box 6.00 x 3.80 x 2.80 | A tracked excavator, orange, bucket down digging. |
+| `vehicles/construction/excavator_rusted.glb` | 248 (300) | 7.47 x 4.45 x 5.08 | 2.50x | box 6.00 x 3.80 x 2.80 | A rusted, abandoned excavator, cab glass gone dark. |
+| `vehicles/construction/bulldozer_yellow.glb` | 196 (260) | 4.35 x 3.40 x 3.20 | 1.91x | box 5.00 x 3.50 x 3.40 | A yellow tracked bulldozer with a big front blade. |
+| `vehicles/construction/dump_truck_orange.glb` | 752 (800) | 7.20 x 2.87 x 2.40 | 1.61x | box 8.00 x 3.00 x 2.60 | An orange dump truck with a loaded bed. |
+| `vehicles/construction/dump_truck_tipping.glb` | 752 (800) | 7.20 x 4.92 x 2.40 | 2.77x | box 8.00 x 5.00 x 2.60 | A yellow dump truck with its bed tipped up. |
+| `vehicles/construction/cement_mixer.glb` | 656 (700) | 7.47 x 3.41 x 2.40 | 1.92x | box 8.00 x 3.60 x 2.60 | A cement mixer truck: red cab, white drum with a stripe. |
+| `vehicles/construction/pickup_truck_white.glb` | 512 (560) | 5.20 x 1.73 x 1.82 | 0.97x | box 5.20 x 1.80 x 1.90 | A white work pickup with lumber in the bed. |
+| `vehicles/construction/pickup_truck_blue.glb` | 512 (560) | 5.20 x 1.73 x 1.82 | 0.97x | box 5.20 x 1.80 x 1.90 | A faded blue pickup truck. |
+| `vehicles/construction/tower_crane.glb` | 124 (220) | 32.20 x 37.00 x 5.30 | 20.79x | box 5.00 x 37.00 x 5.00 | A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture). |
+| `vehicles/construction/tower_crane_rusted.glb` | 124 (220) | 25.76 x 37.00 x 22.00 | 20.79x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
+| `vehicles/construction/portable_toilet_blue.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A blue portable site toilet. |
+| `vehicles/construction/portable_toilet_green.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A green portable site toilet. |
+
 ## Textures and materials
 
 Tileable, low resolution, with the 3D look painted in (light from the top left). In `textures/`:

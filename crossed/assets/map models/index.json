@@ -178,7 +178,72 @@
   "paint_red": "assets/map models/textures/parts/paint_red.png",
   "paint_red_rusty2": "assets/map models/textures/parts/paint_red_rusty2.png",
   "plastic_beige": "assets/map models/textures/parts/plastic_beige.png",
-  "paint_grey": "assets/map models/textures/parts/paint_grey.png"
+  "paint_grey": "assets/map models/textures/parts/paint_grey.png",
+  "roof_tar": "assets/map models/textures/parts/roof_tar.png",
+  "roof_tin_red": "assets/map models/textures/parts/roof_tin_red.png",
+  "roof_tin_grey": "assets/map models/textures/parts/roof_tin_grey.png",
+  "roof_tin_green": "assets/map models/textures/parts/roof_tin_green.png",
+  "shingle_brown": "assets/map models/textures/parts/shingle_brown.png",
+  "shingle_grey": "assets/map models/textures/parts/shingle_grey.png",
+  "shingle_black": "assets/map models/textures/parts/shingle_black.png",
+  "shingle_green": "assets/map models/textures/parts/shingle_green.png",
+  "shingle_red_worn": "assets/map models/textures/parts/shingle_red_worn.png",
+  "shingle_brown_worn": "assets/map models/textures/parts/shingle_brown_worn.png",
+  "stone_grey": "assets/map models/textures/parts/stone_grey.png",
+  "garage_white": "assets/map models/textures/parts/garage_white.png",
+  "garage_brown": "assets/map models/textures/parts/garage_brown.png",
+  "garage_rusty": "assets/map models/textures/parts/garage_rusty.png",
+  "scaffold_net": "assets/map models/textures/parts/scaffold_net.png",
+  "hoarding_blue": "assets/map models/textures/parts/hoarding_blue.png",
+  "hoarding_green": "assets/map models/textures/parts/hoarding_green.png",
+  "veh_yellow": "assets/map models/textures/parts/veh_yellow.png",
+  "veh_orange": "assets/map models/textures/parts/veh_orange.png",
+  "veh_yellow_rusty": "assets/map models/textures/parts/veh_yellow_rusty.png",
+  "veh_white": "assets/map models/textures/parts/veh_white.png",
+  "veh_red": "assets/map models/textures/parts/veh_red.png",
+  "veh_blue": "assets/map models/textures/parts/veh_blue.png",
+  "dirt_pad": "assets/map models/textures/parts/dirt_pad.png",
+  "lattice_yellow": "assets/map models/textures/parts/lattice_yellow.png",
+  "lattice_rusty": "assets/map models/textures/parts/lattice_rusty.png",
+  "lumber": "assets/map models/textures/parts/lumber.png",
+  "concrete_bare": "assets/map models/textures/parts/concrete_bare.png",
+  "fac_downtown_brick_shops": "assets/map models/textures/parts/fac_downtown_brick_shops.png",
+  "shop_downtown_brick_shops": "assets/map models/textures/parts/shop_downtown_brick_shops.png",
+  "fac_downtown_stucco_tower": "assets/map models/textures/parts/fac_downtown_stucco_tower.png",
+  "shop_downtown_stucco_tower": "assets/map models/textures/parts/shop_downtown_stucco_tower.png",
+  "fac_downtown_narrow_shop": "assets/map models/textures/parts/fac_downtown_narrow_shop.png",
+  "shop_downtown_narrow_shop": "assets/map models/textures/parts/shop_downtown_narrow_shop.png",
+  "fac_downtown_office_block": "assets/map models/textures/parts/fac_downtown_office_block.png",
+  "shop_downtown_office_block": "assets/map models/textures/parts/shop_downtown_office_block.png",
+  "fac_downtown_corner_hotel": "assets/map models/textures/parts/fac_downtown_corner_hotel.png",
+  "shop_downtown_corner_hotel": "assets/map models/textures/parts/shop_downtown_corner_hotel.png",
+  "fac_downtown_abandoned": "assets/map models/textures/parts/fac_downtown_abandoned.png",
+  "shop_downtown_abandoned": "assets/map models/textures/parts/shop_downtown_abandoned.png",
+  "fac_downtown_stone_bank": "assets/map models/textures/parts/fac_downtown_stone_bank.png",
+  "fac_suburb_ranch_white": "assets/map models/textures/parts/fac_suburb_ranch_white.png",
+  "fac_suburb_colonial_blue": "assets/map models/textures/parts/fac_suburb_colonial_blue.png",
+  "fac_suburb_bungalow_brick": "assets/map models/textures/parts/fac_suburb_bungalow_brick.png",
+  "fac_suburb_split_yellow": "assets/map models/textures/parts/fac_suburb_split_yellow.png",
+  "fac_suburb_stucco_pink": "assets/map models/textures/parts/fac_suburb_stucco_pink.png",
+  "fac_suburb_abandoned_grey": "assets/map models/textures/parts/fac_suburb_abandoned_grey.png",
+  "fac_barn_red": "assets/map models/textures/parts/fac_barn_red.png",
+  "fac_barn_weathered": "assets/map models/textures/parts/fac_barn_weathered.png",
+  "fac_shack_wood": "assets/map models/textures/parts/fac_shack_wood.png",
+  "fac_shack_leaning": "assets/map models/textures/parts/fac_shack_leaning.png",
+  "fac_farmhouse_white": "assets/map models/textures/parts/fac_farmhouse_white.png",
+  "fac_cottage_stone": "assets/map models/textures/parts/fac_cottage_stone.png",
+  "fac_trailer_home": "assets/map models/textures/parts/fac_trailer_home.png",
+  "fac_trailer_home_rusted": "assets/map models/textures/parts/fac_trailer_home_rusted.png",
+  "fac_corp_glass_tower_blue": "assets/map models/textures/parts/fac_corp_glass_tower_blue.png",
+  "base_corp_glass_tower_blue": "assets/map models/textures/parts/base_corp_glass_tower_blue.png",
+  "fac_corp_stepped_green": "assets/map models/textures/parts/fac_corp_stepped_green.png",
+  "base_corp_stepped_green": "assets/map models/textures/parts/base_corp_stepped_green.png",
+  "fac_corp_concrete_slab": "assets/map models/textures/parts/fac_corp_concrete_slab.png",
+  "base_corp_concrete_slab": "assets/map models/textures/parts/base_corp_concrete_slab.png",
+  "fac_corp_brown_tower": "assets/map models/textures/parts/fac_corp_brown_tower.png",
+  "base_corp_brown_tower": "assets/map models/textures/parts/base_corp_brown_tower.png",
+  "fac_warehouse_grey": "assets/map models/textures/parts/fac_warehouse_grey.png",
+  "fac_factory_sawtooth": "assets/map models/textures/parts/fac_factory_sawtooth.png"
  },
  "materials": {
   "dirt_road": "assets/map models/materials/dirt_road.tres",
@@ -9380,6 +9445,1385 @@
    ],
    "note": "A street bin knocked over, lid off, rubbish spilled.",
    "parts": 8
+  },
+  {
+   "key": "downtown_brick_shops",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_brick_shops.glb",
+   "tris": 82,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    12.6,
+    13.15,
+    13.7
+   ],
+   "height_vs_player": 7.39,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "A three-storey red-brick block with two shops under an awning. Cosmetic: a shell with no interior.",
+   "parts": 16
+  },
+  {
+   "key": "downtown_stucco_tower",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_stucco_tower.glb",
+   "tris": 234,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    12.6,
+    26.25,
+    15.7
+   ],
+   "height_vs_player": 14.75,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units",
+    "Tank"
+   ],
+   "note": "A six-storey cream stucco building, tall windows, a wooden water tank on the roof. Cosmetic: a shell with no interior.",
+   "parts": 20
+  },
+  {
+   "key": "downtown_narrow_shop",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_narrow_shop.glb",
+   "tris": 70,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    6.6,
+    9.95,
+    11.7
+   ],
+   "height_vs_player": 5.59,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "A narrow two-storey brown-brick shop with a big blank sign. Cosmetic: a shell with no interior.",
+   "parts": 15
+  },
+  {
+   "key": "downtown_office_block",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_office_block.glb",
+   "tris": 106,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    18.6,
+    32.35,
+    17.7
+   ],
+   "height_vs_player": 18.17,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "A nine-storey grey concrete office block with ribbon windows. Cosmetic: a shell with no interior.",
+   "parts": 18
+  },
+  {
+   "key": "downtown_corner_hotel",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_corner_hotel.glb",
+   "tris": 330,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    14.6,
+    29.45,
+    15.7
+   ],
+   "height_vs_player": 16.54,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Cornice",
+    "Facade",
+    "Fire escape",
+    "Hut",
+    "Letters",
+    "Roof",
+    "Rooftop units",
+    "Sign",
+    "Tank"
+   ],
+   "note": "A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior.",
+   "parts": 28
+  },
+  {
+   "key": "downtown_abandoned",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_abandoned.glb",
+   "tris": 358,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    10.6,
+    16.35,
+    15.53
+   ],
+   "height_vs_player": 9.19,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Brick",
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof"
+   ],
+   "note": "A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior.",
+   "parts": 24
+  },
+  {
+   "key": "downtown_stone_bank",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_stone_bank.glb",
+   "tris": 606,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    16.6,
+    16.35,
+    17.3
+   ],
+   "height_vs_player": 9.19,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cornice",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior.",
+   "parts": 24
+  },
+  {
+   "key": "suburb_ranch_white",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_ranch_white.glb",
+   "tris": 64,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    17.75,
+    5.86,
+    14.26
+   ],
+   "height_vs_player": 3.29,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Driveway",
+    "Facade",
+    "Foundation",
+    "Garage door",
+    "Roof"
+   ],
+   "note": "A long single-storey white ranch house with an attached garage and driveway. Cosmetic shell.",
+   "parts": 26
+  },
+  {
+   "key": "suburb_colonial_blue",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_colonial_blue.glb",
+   "tris": 138,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    11.0,
+    8.76,
+    10.97
+   ],
+   "height_vs_player": 4.92,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Door",
+    "Facade",
+    "Foundation",
+    "Porch",
+    "Roof"
+   ],
+   "note": "A two-storey blue colonial with shutters, a front porch and a chimney. Cosmetic shell.",
+   "parts": 25
+  },
+  {
+   "key": "suburb_bungalow_brick",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_bungalow_brick.glb",
+   "tris": 138,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    10.0,
+    6.18,
+    11.97
+   ],
+   "height_vs_player": 3.47,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Door",
+    "Facade",
+    "Foundation",
+    "Porch",
+    "Roof"
+   ],
+   "note": "A brick bungalow with a deep porch and chimney. Cosmetic shell.",
+   "parts": 25
+  },
+  {
+   "key": "suburb_split_yellow",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_split_yellow.glb",
+   "tris": 64,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    16.75,
+    8.76,
+    14.26
+   ],
+   "height_vs_player": 4.92,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Driveway",
+    "Facade",
+    "Foundation",
+    "Garage door",
+    "Roof"
+   ],
+   "note": "A two-storey pale yellow house with a garage. Cosmetic shell.",
+   "parts": 26
+  },
+  {
+   "key": "suburb_stucco_pink",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_stucco_pink.glb",
+   "tris": 64,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    15.75,
+    6.18,
+    15.26
+   ],
+   "height_vs_player": 3.47,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Driveway",
+    "Facade",
+    "Foundation",
+    "Garage door",
+    "Roof"
+   ],
+   "note": "A faded pink stucco house with a worn red roof and garage. Cosmetic shell.",
+   "parts": 26
+  },
+  {
+   "key": "suburb_abandoned_grey",
+   "sub": "buildings/suburban",
+   "path": "assets/map models/buildings/suburban/suburb_abandoned_grey.glb",
+   "tris": 126,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    11.0,
+    8.76,
+    10.97
+   ],
+   "height_vs_player": 4.92,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Facade",
+    "Foundation",
+    "Porch",
+    "Roof"
+   ],
+   "note": "A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles. Cosmetic shell.",
+   "parts": 24
+  },
+  {
+   "key": "barn_red",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/barn_red.glb",
+   "tris": 88,
+   "budget": 400,
+   "ok": true,
+   "size_m": [
+    10.6,
+    7.94,
+    16.6
+   ],
+   "height_vs_player": 4.46,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Facade",
+    "Roof",
+    "Trim"
+   ],
+   "note": "A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door.",
+   "parts": 24
+  },
+  {
+   "key": "barn_weathered",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/barn_weathered.glb",
+   "tris": 88,
+   "budget": 400,
+   "ok": true,
+   "size_m": [
+    10.6,
+    7.94,
+    16.6
+   ],
+   "height_vs_player": 4.46,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Facade",
+    "Roof",
+    "Trim"
+   ],
+   "note": "An old grey weathered barn, rusting tin roof, a door hanging open.",
+   "parts": 24
+  },
+  {
+   "key": "shack_wood",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/shack_wood.glb",
+   "tris": 98,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    6.8,
+    3.45,
+    6.15
+   ],
+   "height_vs_player": 1.94,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Facade",
+    "Roof",
+    "Wood"
+   ],
+   "note": "A small wooden shack on stilts, rusting tin lean-to roof, two windows.",
+   "parts": 14
+  },
+  {
+   "key": "shack_leaning",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/shack_leaning.glb",
+   "tris": 174,
+   "budget": 320,
+   "ok": true,
+   "size_m": [
+    7.93,
+    3.88,
+    6.15
+   ],
+   "height_vs_player": 2.18,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Barrel",
+    "Door",
+    "Facade",
+    "Logs",
+    "Roof",
+    "Wood"
+   ],
+   "note": "A grey shack leaning off true, with a woodpile and an old barrel.",
+   "parts": 16
+  },
+  {
+   "key": "farmhouse_white",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/farmhouse_white.glb",
+   "tris": 138,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    12.0,
+    9.08,
+    11.97
+   ],
+   "height_vs_player": 5.1,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Door",
+    "Facade",
+    "Foundation",
+    "Porch",
+    "Roof"
+   ],
+   "note": "A two-storey white farmhouse with a deep porch, chimney and green roof.",
+   "parts": 25
+  },
+  {
+   "key": "cottage_stone",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/cottage_stone.glb",
+   "tris": 50,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    9.0,
+    5.5,
+    7.0
+   ],
+   "height_vs_player": 3.09,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Door",
+    "Facade",
+    "Foundation",
+    "Roof"
+   ],
+   "note": "A small stone cottage with a steep worn roof and chimney.",
+   "parts": 16
+  },
+  {
+   "key": "trailer_home",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/trailer_home.glb",
+   "tris": 154,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    14.0,
+    3.4,
+    5.97
+   ],
+   "height_vs_player": 1.91,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blocks",
+    "Door",
+    "Facade",
+    "Roof",
+    "Skirt",
+    "Wood"
+   ],
+   "note": "A single-wide mobile home on blocks, 14 m, with a wooden deck.",
+   "parts": 17
+  },
+  {
+   "key": "trailer_home_rusted",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/trailer_home_rusted.glb",
+   "tris": 218,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    14.0,
+    3.4,
+    5.97
+   ],
+   "height_vs_player": 1.91,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blocks",
+    "Door",
+    "Facade",
+    "Roof",
+    "Skirt",
+    "Tyre",
+    "Wood"
+   ],
+   "note": "A rusting mobile home, a tyre in the yard.",
+   "parts": 18
+  },
+  {
+   "key": "grain_silos",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/grain_silos.glb",
+   "tris": 330,
+   "budget": 500,
+   "ok": true,
+   "size_m": [
+    13.8,
+    13.61,
+    5.28
+   ],
+   "height_vs_player": 7.65,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chute",
+    "Ladder",
+    "Silo"
+   ],
+   "note": "Three corrugated grain silos of different sizes with a chute and ladder.",
+   "parts": 5
+  },
+  {
+   "key": "grain_silos_rusted",
+   "sub": "buildings/rural",
+   "path": "assets/map models/buildings/rural/grain_silos_rusted.glb",
+   "tris": 330,
+   "budget": 500,
+   "ok": true,
+   "size_m": [
+    13.8,
+    13.61,
+    5.28
+   ],
+   "height_vs_player": 7.65,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chute",
+    "Ladder",
+    "Silo"
+   ],
+   "note": "The grain silos rusted red and streaked.",
+   "parts": 5
+  },
+  {
+   "key": "corp_glass_tower_blue",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_glass_tower_blue.glb",
+   "tris": 138,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    24.4,
+    88.8,
+    29.4
+   ],
+   "height_vs_player": 49.89,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Crown",
+    "Facade",
+    "Hut",
+    "Mast",
+    "Roof",
+    "Rooftop units",
+    "Sign"
+   ],
+   "note": "A 20-storey blue glass office tower, 24 x 24 m, with a mast on top.",
+   "parts": 17
+  },
+  {
+   "key": "corp_stepped_green",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_stepped_green.glb",
+   "tris": 110,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    28.0,
+    86.2,
+    27.2
+   ],
+   "height_vs_player": 48.43,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units",
+    "Sign"
+   ],
+   "note": "A 22-storey green-glass tower stepping back in three tiers.",
+   "parts": 25
+  },
+  {
+   "key": "corp_concrete_slab",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_concrete_slab.glb",
+   "tris": 90,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    40.0,
+    50.2,
+    21.2
+   ],
+   "height_vs_player": 28.2,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units",
+    "Sign"
+   ],
+   "note": "A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows.",
+   "parts": 15
+  },
+  {
+   "key": "corp_brown_tower",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_brown_tower.glb",
+   "tris": 138,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    22.4,
+    74.4,
+    27.4
+   ],
+   "height_vs_player": 41.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Crown",
+    "Facade",
+    "Hut",
+    "Mast",
+    "Roof",
+    "Rooftop units",
+    "Sign"
+   ],
+   "note": "A 16-storey brown-brick and glass headquarters with a dark crown.",
+   "parts": 17
+  },
+  {
+   "key": "warehouse_grey",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/warehouse_grey.glb",
+   "tris": 42,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    50.0,
+    9.0,
+    27.0
+   ],
+   "height_vs_player": 5.06,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Concrete",
+    "Facade",
+    "Loading door",
+    "Office",
+    "Roof"
+   ],
+   "note": "A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office.",
+   "parts": 11
+  },
+  {
+   "key": "factory_sawtooth",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/factory_sawtooth.glb",
+   "tris": 210,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    57.0,
+    26.6,
+    27.0
+   ],
+   "height_vs_player": 14.94,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Concrete",
+    "Facade",
+    "Loading door",
+    "Office",
+    "Roof",
+    "Skylight",
+    "Tank"
+   ],
+   "note": "A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank.",
+   "parts": 32
+  },
+  {
+   "key": "parking_garage",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/parking_garage.glb",
+   "tris": 420,
+   "budget": 900,
+   "ok": true,
+   "size_m": [
+    40.0,
+    14.18,
+    20.2
+   ],
+   "height_vs_player": 7.96,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Concrete",
+    "Stair tower"
+   ],
+   "note": "A four-deck open concrete parking garage with a ramp and stair tower.",
+   "parts": 35
+  },
+  {
+   "key": "excavator_yellow",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/excavator_yellow.glb",
+   "tris": 248,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    7.69,
+    4.45,
+    2.8
+   ],
+   "height_vs_player": 2.5,
+   "collider": [
+    "box",
+    6.0,
+    3.8,
+    2.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cab glass",
+    "Paint",
+    "Steel",
+    "Track"
+   ],
+   "note": "A tracked excavator, yellow, boom raised.",
+   "parts": 10
+  },
+  {
+   "key": "excavator_orange_digging",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/excavator_orange_digging.glb",
+   "tris": 248,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    7.58,
+    5.83,
+    2.8
+   ],
+   "height_vs_player": 3.28,
+   "collider": [
+    "box",
+    6.0,
+    3.8,
+    2.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cab glass",
+    "Paint",
+    "Steel",
+    "Track"
+   ],
+   "note": "A tracked excavator, orange, bucket down digging.",
+   "parts": 10
+  },
+  {
+   "key": "excavator_rusted",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/excavator_rusted.glb",
+   "tris": 248,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    7.47,
+    4.45,
+    5.08
+   ],
+   "height_vs_player": 2.5,
+   "collider": [
+    "box",
+    6.0,
+    3.8,
+    2.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cab glass",
+    "Paint",
+    "Steel",
+    "Track"
+   ],
+   "note": "A rusted, abandoned excavator, cab glass gone dark.",
+   "parts": 10
+  },
+  {
+   "key": "bulldozer_yellow",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/bulldozer_yellow.glb",
+   "tris": 196,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    4.35,
+    3.4,
+    3.2
+   ],
+   "height_vs_player": 1.91,
+   "collider": [
+    "box",
+    5.0,
+    3.5,
+    3.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Glass",
+    "Paint",
+    "Steel",
+    "Track"
+   ],
+   "note": "A yellow tracked bulldozer with a big front blade.",
+   "parts": 9
+  },
+  {
+   "key": "dump_truck_orange",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/dump_truck_orange.glb",
+   "tris": 752,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    7.2,
+    2.87,
+    2.4
+   ],
+   "height_vs_player": 1.61,
+   "collider": [
+    "box",
+    8.0,
+    3.0,
+    2.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Dirt",
+    "Glass",
+    "Paint",
+    "Steel",
+    "Tyre"
+   ],
+   "note": "An orange dump truck with a loaded bed.",
+   "parts": 17
+  },
+  {
+   "key": "dump_truck_tipping",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/dump_truck_tipping.glb",
+   "tris": 752,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    7.2,
+    4.92,
+    2.4
+   ],
+   "height_vs_player": 2.77,
+   "collider": [
+    "box",
+    8.0,
+    5.0,
+    2.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Dirt",
+    "Glass",
+    "Paint",
+    "Steel",
+    "Tyre"
+   ],
+   "note": "A yellow dump truck with its bed tipped up.",
+   "parts": 17
+  },
+  {
+   "key": "cement_mixer",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/cement_mixer.glb",
+   "tris": 656,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    7.47,
+    3.41,
+    2.4
+   ],
+   "height_vs_player": 1.92,
+   "collider": [
+    "box",
+    8.0,
+    3.6,
+    2.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Drum",
+    "Glass",
+    "Paint",
+    "Steel",
+    "Tyre"
+   ],
+   "note": "A cement mixer truck: red cab, white drum with a stripe.",
+   "parts": 12
+  },
+  {
+   "key": "pickup_truck_white",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/pickup_truck_white.glb",
+   "tris": 512,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    5.2,
+    1.73,
+    1.82
+   ],
+   "height_vs_player": 0.97,
+   "collider": [
+    "box",
+    5.2,
+    1.8,
+    1.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Glass",
+    "Paint",
+    "Tyre",
+    "Wood"
+   ],
+   "note": "A white work pickup with lumber in the bed.",
+   "parts": 10
+  },
+  {
+   "key": "pickup_truck_blue",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/pickup_truck_blue.glb",
+   "tris": 512,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    5.2,
+    1.73,
+    1.82
+   ],
+   "height_vs_player": 0.97,
+   "collider": [
+    "box",
+    5.2,
+    1.8,
+    1.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Glass",
+    "Paint",
+    "Tyre",
+    "Wood"
+   ],
+   "note": "A faded blue pickup truck.",
+   "parts": 10
+  },
+  {
+   "key": "tower_crane",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/tower_crane.glb",
+   "tris": 124,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    32.2,
+    37.0,
+    5.3
+   ],
+   "height_vs_player": 20.79,
+   "collider": [
+    "box",
+    5,
+    37,
+    5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cable",
+    "Concrete",
+    "Lattice",
+    "Paint"
+   ],
+   "note": "A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture).",
+   "parts": 19
+  },
+  {
+   "key": "tower_crane_rusted",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/tower_crane_rusted.glb",
+   "tris": 124,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    25.76,
+    37.0,
+    22.0
+   ],
+   "height_vs_player": 20.79,
+   "collider": [
+    "box",
+    5,
+    37,
+    5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cable",
+    "Concrete",
+    "Lattice",
+    "Paint"
+   ],
+   "note": "The tower crane rusting, abandoned.",
+   "parts": 19
+  },
+  {
+   "key": "portable_toilet_blue",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/portable_toilet_blue.glb",
+   "tris": 68,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.32,
+    1.2
+   ],
+   "height_vs_player": 1.3,
+   "collider": [
+    "box",
+    1.1,
+    2.3,
+    1.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Plastic",
+    "Roof"
+   ],
+   "note": "A blue portable site toilet.",
+   "parts": 3
+  },
+  {
+   "key": "portable_toilet_green",
+   "sub": "vehicles/construction",
+   "path": "assets/map models/vehicles/construction/portable_toilet_green.glb",
+   "tris": 68,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.32,
+    1.2
+   ],
+   "height_vs_player": 1.3,
+   "collider": [
+    "box",
+    1.1,
+    2.3,
+    1.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Door",
+    "Plastic",
+    "Roof"
+   ],
+   "note": "A green portable site toilet.",
+   "parts": 3
+  },
+  {
+   "key": "site_foundation",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_foundation.glb",
+   "tris": 1344,
+   "budget": 3200,
+   "ok": true,
+   "size_m": [
+    40.0,
+    5.83,
+    30.0
+   ],
+   "height_vs_player": 3.28,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cab glass",
+    "Concrete",
+    "Dirt",
+    "Glass",
+    "Ground",
+    "Hoarding",
+    "Paint",
+    "Rust",
+    "Steel",
+    "Track",
+    "Tyre"
+   ],
+   "note": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic.",
+   "parts": 69
+  },
+  {
+   "key": "site_steel_frame",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_steel_frame.glb",
+   "tris": 1538,
+   "budget": 3200,
+   "ok": true,
+   "size_m": [
+    40.01,
+    37.0,
+    33.96
+   ],
+   "height_vs_player": 20.79,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cable",
+    "Concrete",
+    "Door",
+    "Glass",
+    "Ground",
+    "Hoarding",
+    "Lattice",
+    "Paint",
+    "Plastic",
+    "Roof",
+    "Steel",
+    "Tyre",
+    "Wood"
+   ],
+   "note": "A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic.",
+   "parts": 108
+  },
+  {
+   "key": "site_concrete_frame",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_concrete_frame.glb",
+   "tris": 1734,
+   "budget": 3200,
+   "ok": true,
+   "size_m": [
+    40.0,
+    19.35,
+    30.0
+   ],
+   "height_vs_player": 10.87,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blocks",
+    "Concrete",
+    "Door",
+    "Drum",
+    "Glass",
+    "Ground",
+    "Hoarding",
+    "Netting",
+    "Paint",
+    "Plastic",
+    "Roof",
+    "Steel",
+    "Tyre"
+   ],
+   "note": "A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic.",
+   "parts": 110
+  },
+  {
+   "key": "site_house_frame",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_house_frame.glb",
+   "tris": 1808,
+   "budget": 3200,
+   "ok": true,
+   "size_m": [
+    40.0,
+    5.41,
+    30.0
+   ],
+   "height_vs_player": 3.04,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Concrete",
+    "Door",
+    "Glass",
+    "Ground",
+    "Ladder",
+    "Lumber",
+    "Paint",
+    "Plastic",
+    "Roof",
+    "Tyre",
+    "Wood"
+   ],
+   "note": "An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic.",
+   "parts": 117
+  },
+  {
+   "key": "site_abandoned",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_abandoned.glb",
+   "tris": 922,
+   "budget": 3200,
+   "ok": true,
+   "size_m": [
+    40.86,
+    37.08,
+    30.96
+   ],
+   "height_vs_player": 20.83,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cab glass",
+    "Cable",
+    "Concrete",
+    "Ground",
+    "Hoarding",
+    "Lattice",
+    "Paint",
+    "Rust",
+    "Steel",
+    "Track",
+    "Weeds"
+   ],
+   "note": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic.",
+   "parts": 92
   }
  ]
 }

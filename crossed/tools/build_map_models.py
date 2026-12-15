@@ -1983,6 +1983,480 @@ def _street_bin(state):
 asset("outdoor/street", "street_bin", 180, ("cylinder", .28, 1.0), "A green metal street litter bin with a domed lid, 1 m.")(lambda: _street_bin("ok"))
 asset("outdoor/street", "street_bin_knocked", 380, ("none",), "A street bin knocked over, lid off, rubbish spilled.")(lambda: _street_bin("knocked"))
 
+# ================================================================== mock buildings (cosmetic, no interiors): pivot at the base centre, front faces +Z
+def _q(name, pts, uv, m, out):
+    """A quad whose winding faces the 'out' direction."""
+    P = np.asarray(pts, float); n = np.cross(P[1] - P[0], P[2] - P[0])
+    q = Part(name, P, [(0, 1, 2), (0, 2, 3)], uv, m, False)
+    if np.dot(n, out) < 0: q.F = q.F[:, ::-1]
+    return q
+
+def fbox(name, x0, x1, y0, y1, z0, z1, m, us=6.0, vs=6.4, top=None, sides="nsew"):
+    """A building mass: facade quads (u along the face / us, v up the face / vs, so one texture spans us x vs metres) and an optional roof."""
+    P = []
+    def uv(a0, a1): return [(a0 / us, 1), (a1 / us, 1), (a1 / us, 1 - (y1 - y0) / vs), (a0 / us, 1 - (y1 - y0) / vs)]
+    if "s" in sides: P.append(_q(name, [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], uv(0, x1 - x0), m, (0, 0, 1)))
+    if "n" in sides: P.append(_q(name, [(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], uv(0, x1 - x0), m, (0, 0, -1)))
+    if "e" in sides: P.append(_q(name, [(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], uv(0, z1 - z0), m, (1, 0, 0)))
+    if "w" in sides: P.append(_q(name, [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], uv(0, z1 - z0), m, (-1, 0, 0)))
+    if top is not None:
+        P.append(_q(name + " roof", [(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], [(x0 / 4, z1 / 4), (x1 / 4, z1 / 4), (x1 / 4, z0 / 4), (x0 / 4, z0 / 4)], top, (0, 1, 0)))
+    return P
+
+def _gable(name, x0, x1, z0, z1, y, rise, roof, wall, over=.4, axis="x", us=6.0, vs=6.4):
+    """A pitched roof (ridge along x or z) with its gable-end triangles; both roof faces two-sided."""
+    P = []
+    if axis == "x":
+        zm = (z0 + z1) / 2; L = math.hypot(rise, (z1 - z0) / 2 + over)
+        for zz, sgn in ((z1 + over, 1), (z0 - over, -1)):
+            pts = [(x0 - over, y - over * rise / ((z1 - z0) / 2), zz), (x1 + over, y - over * rise / ((z1 - z0) / 2), zz), (x1 + over, y + rise, zm), (x0 - over, y + rise, zm)]
+            uvq = [(0, L / 3), ((x1 - x0 + 2 * over) / 3, L / 3), ((x1 - x0 + 2 * over) / 3, 0), (0, 0)]
+            P += [_q(name, pts, uvq, roof, (0, 1, sgn)), _q(name + " under", pts, uvq, roof, (0, -1, -sgn))]
+        for xx, sgn in ((x0, -1), (x1, 1)):
+            t = Part(name + " gable", [(xx, y, z0), (xx, y, z1), (xx, y + rise, zm)], [(0, 1, 2)], [(z0 / us, 1), (z1 / us, 1), (zm / us, 1 - rise / vs)], wall, False)
+            if np.dot(np.cross(t.V[1] - t.V[0], t.V[2] - t.V[0]), (sgn, 0, 0)) < 0: t.F = t.F[:, ::-1]
+            P.append(t)
+    else:
+        P = _gable(name, z0, z1, x0, x1, y, rise, roof, wall, over, "x", us, vs)
+        for p in P: p.V = p.V[:, [2, 1, 0]]; p.F = p.F[:, ::-1]
+    return P
+
+def _rooftop(x0, x1, z0, z1, y, seed, tank=False, ac=2, parapet=.6, pm=None):
+    rng = np.random.default_rng(seed); P = []
+    metal = Mat("Rooftop units", "#8a8c8a", None, "metal")
+    if parapet and pm is not None:
+        P += fbox("Parapet", x0, x1, y, y + parapet, z0, z1, pm, 6, 6.4) + fbox("Parapet inner", x0 + .25, x1 - .25, y, y + parapet, z0 + .25, z1 - .25, pm, 6, 6.4)
+        for p in P[-4:]: p.F = p.F[:, ::-1]
+        P += [_q("Parapet cap", [(x0, y + parapet, z1), (x1, y + parapet, z1), (x1, y + parapet, z0), (x0, y + parapet, z0)], [(0, 0), (1, 0), (1, 1), (0, 1)], Mat("Cap", "#6a6a66", None, "matte"), (0, 1, 0))]
+    for k in range(ac):
+        P.append(B("AC unit", rng.uniform(1.2, 2.0), rng.uniform(.8, 1.2), rng.uniform(1.0, 1.6), metal, (rng.uniform(x0 + 2, x1 - 2), y + .5, rng.uniform(z0 + 2, z1 - 2)), (0, rng.uniform(0, 90), 0), 0))
+    P.append(B("Stair hut", 2.4, 2.4, 2.4, Mat("Hut", "#7c7a74", None, "matte"), (x0 + 2.0, y + 1.2, z0 + 2.0), bev=0))
+    if tank:
+        wood = mat("Tank", "wood_rotten"); tx_, tz_ = x1 - 3.0, z0 + 3.0
+        P += [sweep("Tank leg", [(tx_ + dx, y, tz_ + dz), (tx_ + dx, y + 2.2, tz_ + dz)], .08, metal, 4, .3, False, True) for dx in (-1, 1) for dz in (-1, 1)]
+        P += [lathe("Water tank", [(0, 0), (1.5, 0), (1.45, 2.6), (1.55, 2.6), (.4, 3.6), (0, 3.7)], 10, wood, 'y').at((tx_, y + 2.2, tz_))]
+    return P
+
+def _awning(x0, x1, y, z, m, depth=1.4):
+    return [_q("Awning", [(x0, y, z), (x1, y, z), (x1, y - .6, z + depth), (x0, y - .6, z + depth)], [(0, 0), ((x1 - x0) / 2, 0), ((x1 - x0) / 2, 1), (0, 1)], m, (0, 1, .5)),
+            _q("Awning under", [(x0, y, z), (x1, y, z), (x1, y - .6, z + depth), (x0, y - .6, z + depth)], [(0, 0), ((x1 - x0) / 2, 0), ((x1 - x0) / 2, 1), (0, 1)], m, (0, -1, -.5))]
+
+def _fac(key, fn):
+    TEXTURES[key] = fn
+    return mat("Facade", key)
+
+TEXTURES.update({
+    "roof_tar": lambda: mk.tex_tar_roof(), "roof_tin_red": lambda: mk.tex_corrugated((150, 50, 36), .5, seed=200), "roof_tin_grey": lambda: mk.tex_corrugated((140, 144, 146), .25, seed=201),
+    "roof_tin_green": lambda: mk.tex_corrugated((60, 96, 70), .2, seed=202), "shingle_brown": lambda: mk.tex_shingles((96, 70, 54), seed=203), "shingle_grey": lambda: mk.tex_shingles((84, 84, 88), seed=204),
+    "shingle_black": lambda: mk.tex_shingles((50, 50, 54), seed=205), "shingle_green": lambda: mk.tex_shingles((60, 84, 66), seed=206), "shingle_red_worn": lambda: mk.tex_shingles((130, 60, 48), "worn", seed=207),
+    "shingle_brown_worn": lambda: mk.tex_shingles((96, 70, 54), "worn", seed=208), "stone_grey": lambda: mk.tex_stone_wall((140, 132, 118), seed=209),
+    "garage_white": lambda: mk.tex_garage_door((214, 210, 200)), "garage_brown": lambda: mk.tex_garage_door((120, 90, 64), seed=210), "garage_rusty": lambda: mk.tex_garage_door((120, 126, 130), seed=211, rust=True),
+    "scaffold_net": lambda: mk.tex_scaffold_net(), "hoarding_blue": lambda: mk.tex_hoarding(), "hoarding_green": lambda: mk.tex_hoarding((60, 100, 64), seed=212),
+    "veh_yellow": lambda: mk.tex_vehicle_paint((214, 168, 30), seed=213), "veh_orange": lambda: mk.tex_vehicle_paint((214, 110, 30), seed=214), "veh_yellow_rusty": lambda: mk.tex_vehicle_paint((190, 150, 40), .5, .55, seed=215),
+    "veh_white": lambda: mk.tex_vehicle_paint((212, 210, 204), .35, seed=216, stripe=(170, 40, 34)), "veh_red": lambda: mk.tex_vehicle_paint((150, 34, 30), .3, seed=217), "veh_blue": lambda: mk.tex_vehicle_paint((50, 76, 120), .3, .15, seed=218),
+    "dirt_pad": lambda: mk.tex_ground("mud", 64, 219), "lattice_yellow": lambda: _lattice((214, 168, 30)), "lattice_rusty": lambda: _lattice((140, 84, 44)),
+    "lumber": lambda: mk.tex_planks("light", seed=220), "concrete_bare": lambda: mk.tex_facade("concrete", (150, 150, 146), "none", seed=221)})
+
+def _lattice(col):
+    from PIL import ImageDraw
+    im = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for x in (0, 63): d.line([(x, 0), (x, 63)], fill=col + (255,), width=4)
+    d.line([(0, 0), (63, 63)], fill=col + (255,), width=3); d.line([(0, 63), (63, 31)], fill=col + (255,), width=3)
+    d.line([(0, 0), (63, 0)], fill=col + (255,), width=3); d.line([(0, 32), (63, 32)], fill=col + (255,), width=2)
+    return im
+
+# ------------------------------------------------------------------ downtown
+DT = {  # key: (wall, color, win, wear, floors, w, d, shop, sign, roof extras, note)
+    "downtown_brick_shops":   ("brick", (150, 66, 48), "punched", "clean", 3, 12, 12, (60, 30, 24), (150, 40, 34), dict(ac=2), "A three-storey red-brick block with two shops under an awning."),
+    "downtown_stucco_tower":  ("stucco", (210, 196, 160), "tall", "worn", 6, 12, 14, (50, 46, 40), (40, 70, 110), dict(tank=True, ac=1), "A six-storey cream stucco building, tall windows, a wooden water tank on the roof."),
+    "downtown_narrow_shop":   ("brick", (100, 70, 54), "pair", "worn", 2, 6, 10, (40, 60, 52), (210, 170, 40), dict(ac=1), "A narrow two-storey brown-brick shop with a big blank sign."),
+    "downtown_office_block":  ("concrete", (156, 156, 150), "ribbon", "clean", 9, 18, 16, (40, 40, 44), (60, 60, 64), dict(ac=4), "A nine-storey grey concrete office block with ribbon windows."),
+    "downtown_corner_hotel":  ("stucco", (96, 128, 108), "shutters", "worn", 7, 14, 14, (36, 34, 32), (120, 30, 30), dict(tank=True, ac=2, sign=True), "A seven-storey green corner hotel with shutters and a tall blank vertical sign."),
+    "downtown_abandoned":     ("brick", (110, 60, 44), "punched", "boarded", 4, 10, 12, (50, 46, 42), (70, 64, 60), dict(ac=0), "A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded."),
+    "downtown_stone_bank":    ("stone", (176, 168, 150), "tall", "clean", 4, 16, 14, None, None, dict(ac=2, columns=True), "A four-storey pale stone building with a columned front and steps (no shops)."),
+}
+def _downtown(key):
+    wall, col, win, wear, fl, W, D, shopcol, sign, ex, note = DT[key]
+    FH = 3.2; GH = 4.0 if shopcol is not None or ex.get("columns") else 3.2
+    fm = _fac("fac_" + key, lambda: mk.tex_facade(wall, col, win, wear, .15, seed=zlib.crc32(key.encode()) % 997))
+    x0, x1, z0, z1 = -W / 2, W / 2, -D / 2, D / 2; H = GH + (fl - 1) * FH
+    P = fbox("Upper floors", x0, x1, GH, H, z0, z1, fm, 6, 2 * FH, mat("Roof", "roof_tar"))
+    if shopcol is not None:
+        sm = _fac("shop_" + key, lambda: mk.tex_shopfront(shopcol, sign, "boarded" if wear == "boarded" else wear, seed=zlib.crc32(key.encode()) % 991))
+        P += fbox("Shopfronts", x0, x1, 0, GH, z0, z1, sm, 6, GH, None, "se")
+        P += fbox("Ground floor", x0, x1, 0, GH, z0, z1, fm, 6, 2 * FH, None, "nw")
+        P += _awning(x0 + .5, x1 - .5, GH - .3, z1, Mat("Awning", "#%02x%02x%02x" % tuple(int(c * .9) for c in sign), None, "matte"))
+    else:
+        P += fbox("Ground floor", x0, x1, 0, GH, z0, z1, fm, 6, 2 * FH)
+    stone = Mat("Cornice", "#%02x%02x%02x" % tuple(min(255, int(c * .8 + 40)) for c in col), None, "matte")
+    P.append(B("Cornice", W + .6, .5, D + .6, stone, (0, H + .1, 0), bev=0))
+    P.append(B("Floor band", W + .2, .25, D + .2, stone, (0, GH, 0), bev=0))
+    P += _rooftop(x0, x1, z0, z1, H + .35, zlib.crc32(key.encode()) % 89, ex.get("tank", False), ex.get("ac", 2), .5, None)
+    if ex.get("sign"):
+        P.append(B("Vertical sign", .4, 6.0, 1.2, Mat("Sign", "#a02a24", None, "glossy"), (x1 - 1.0, GH + 4.0, z1 + .7), bev=0))
+        for k in range(5): P.append(B("Sign letter", .42, .7, .7, Mat("Letters", "#f0e0b0", None, "glow" if False else "matte"), (x1 - 1.0, GH + 6.0 - k * 1.1, z1 + .7), bev=0))
+        P.append(B("Fire escape", 3.0, H - GH, .8, Mat("Fire escape", "#2a2a2c", None, "metal"), (x0 + 2.5, GH + (H - GH) / 2, z1 + .4), bev=0))
+    if ex.get("columns"):
+        for k in range(6): P.append(lathe("Column", [(0, 0), (.45, 0), (.4, .3), (.35, 3.6), (.45, 3.9), (0, 4.0)], 8, stone, 'y').at((x0 + 1.6 + k * (W - 3.2) / 5, .6, z1 + 1.2)))
+        P.append(B("Portico", W - 1.2, .6, 2.8, stone, (0, 4.9, z1 + 1.0), bev=0))
+        for k in range(3): P.append(B("Step", W - 1.6 - k * .6, .2, 3.2 - k * .7, stone, (0, .1 + k * .2, z1 + 1.4 - k * .1), bev=0))
+    if wear == "boarded":
+        rng = np.random.default_rng(4); P += _rubble("Rubble", mat("Brick", "brick_peeling" if "brick_peeling" in TEXTURES else "rock"), 10, (W / 2, 2), 41, (.15, .4))
+        for p in P[-10:]: p.at((0, 0, z1 + 1.2))
+    return P
+for _k in DT:
+    asset("buildings/downtown", _k, 1400, ("box",), DT[_k][-1] + " Cosmetic: a shell with no interior.")(lambda k=_k: _downtown(k))
+
+# ------------------------------------------------------------------ suburban houses
+def _house(name, W, D, floors, wall, col, win, roof, wear="clean", garage=None, porch=False, chimney=False, hip=False, seed=0, door="#5a3020", lit=.1):
+    FH = 2.9
+    fm = _fac("fac_" + name, lambda: mk.tex_facade(wall, col, win, wear, lit, seed=seed))
+    x0, x1, z0, z1 = -W / 2, W / 2, -D / 2, D / 2; H = floors * FH + .4
+    P = fbox("Walls", x0, x1, .4, H, z0, z1, fm, 6, 2 * FH)
+    P += fbox("Foundation", x0 - .05, x1 + .05, 0, .4, z0 - .05, z1 + .05, Mat("Foundation", "#7a766e", None, "matte"), 6, 6.4)
+    rm = mat("Roof", roof)
+    P += _gable("Roof", x0, x1, z0, z1, H, min(W, D) * .32, rm, fm, .5, "x" if W >= D else "z", 6, 2 * FH)
+    P.append(B("Front door", 1.0, 2.1, .1, Mat("Door", door, None, "matte"), (0, .4 + 1.05, z1 + .03), bev=0))
+    if porch:
+        wood = Mat("Porch", "#c8c0b0", None, "matte")
+        P.append(B("Porch deck", W * .6, .2, 2.0, wood, (0, .35, z1 + 1.0), bev=0))
+        P += [B("Porch post", .15, 2.6, .15, wood, (x * W * .28, 1.75, z1 + 1.9), bev=0) for x in (-1, -.33, .33, 1)]
+        P += _gable("Porch roof", -W * .32, W * .32, z1, z1 + 2.1, 3.05, .6, rm, fm, .15, "x", 6, 2 * FH)[:2]
+        P += [B("Step", 1.6, .15, .35, wood, (0, .08 + k * .15, z1 + 2.3 - k * .3), bev=0) for k in range(2)]
+    if garage:
+        gw, gm = 3.6, mat("Garage door", garage)
+        gx0, gx1 = x1, x1 + gw
+        P += fbox("Garage", gx0, gx1, 0, 2.8, z0 + 1.0, z1, fm, 6, 2 * FH, None, "nse")
+        P += _gable("Garage roof", gx0, gx1, z0 + 1.0, z1, 2.8, 1.1, rm, fm, .3, "z", 6, 2 * FH)
+        P.append(_q("Garage door", [(gx0 + .4, 0, z1 + .02), (gx1 - .4, 0, z1 + .02), (gx1 - .4, 2.3, z1 + .02), (gx0 + .4, 2.3, z1 + .02)], [(0, 1), (1, 1), (1, 0), (0, 0)], gm, (0, 0, 1)))
+        P.append(_flat_decal("Driveway", "ground_concrete", gw, 6.0, 3, .01)[0].at((gx0 + gw / 2, 0, z1 + 3.0)))
+    if chimney:
+        P.append(B("Chimney", .8, 2.4, .8, mat("Brick", "brick_clean" if "brick_clean" in TEXTURES else "rock"), (x0 + 1.2, H + 1.0, 0), bev=0))
+    return P
+
+SUB = {
+    "suburb_ranch_white": dict(W=12, D=8, floors=1, wall="siding", col=(222, 218, 204), win="shutters", roof="shingle_grey", garage="garage_white", seed=301, note="A long single-storey white ranch house with an attached garage and driveway."),
+    "suburb_colonial_blue": dict(W=10, D=8, floors=2, wall="siding", col=(98, 124, 156), win="shutters", roof="shingle_black", porch=True, chimney=True, seed=302, note="A two-storey blue colonial with shutters, a front porch and a chimney."),
+    "suburb_bungalow_brick": dict(W=9, D=9, floors=1, wall="brick", col=(140, 80, 60), win="pair", roof="shingle_brown", porch=True, chimney=True, seed=303, door="#2a4a3a", note="A brick bungalow with a deep porch and chimney."),
+    "suburb_split_yellow": dict(W=11, D=8, floors=2, wall="siding", col=(214, 192, 120), win="punched", roof="shingle_green", garage="garage_brown", seed=304, note="A two-storey pale yellow house with a garage."),
+    "suburb_stucco_pink": dict(W=10, D=9, floors=1, wall="stucco", col=(214, 170, 156), win="tall", roof="shingle_red_worn", garage="garage_white", seed=305, door="#7a2a24", note="A faded pink stucco house with a worn red roof and garage."),
+    "suburb_abandoned_grey": dict(W=10, D=8, floors=2, wall="siding", col=(150, 150, 144), win="shutters", roof="shingle_brown_worn", wear="boarded", porch=True, seed=306, door="#3a3430", lit=0, note="A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles."),
+}
+for _k, _v in SUB.items():
+    asset("buildings/suburban", _k, 900, ("box",), _v["note"] + " Cosmetic shell.")(lambda k=_k, v=_v: _house(k, **{a: b for a, b in v.items() if a != "note"}))
+
+# ------------------------------------------------------------------ rural
+def _barn(name, col, roofk, worn):
+    fm = _fac("fac_" + name, lambda: mk.tex_facade("planks", col, "none", "worn" if worn else "clean", 0, seed=311))
+    W, D, H = 10, 16, 4.5
+    P = fbox("Barn walls", -W / 2, W / 2, 0, H, -D / 2, D / 2, fm, 6, 6.4)
+    rm = mat("Roof", roofk)
+    prof = [(-W / 2 - .3, H - .2), (-W / 2 + 1.0, H + 2.2), (0, H + 3.4), (W / 2 - 1.0, H + 2.2), (W / 2 + .3, H - .2)]
+    for a, b in zip(prof[:-1], prof[1:]):
+        pts = [(a[0], a[1], D / 2 + .3), (b[0], b[1], D / 2 + .3), (b[0], b[1], -D / 2 - .3), (a[0], a[1], -D / 2 - .3)]
+        P += [_q("Roof", pts, [(0, 0), (1, 0), (1, 5), (0, 5)], rm, (0, 1, 0)), _q("Roof under", pts, [(0, 0), (1, 0), (1, 5), (0, 5)], rm, (0, -1, 0))]
+    for z, sgn in ((D / 2, 1), (-D / 2, -1)):
+        pts = [(-W / 2, H), (-W / 2 + 1.0, H + 2.2), (0, H + 3.4), (W / 2 - 1.0, H + 2.2), (W / 2, H)]
+        for a, b in zip(pts[:-1], pts[1:]):
+            t = Part("Gable", [(a[0], a[1], z), (b[0], b[1], z), (0, H, z)], [(0, 0)] * 3, [((a[0] + 5) / 6, 1 - (a[1]) / 6.4), ((b[0] + 5) / 6, 1 - b[1] / 6.4), (5 / 6, 1 - H / 6.4)], fm, False)
+            if np.dot(np.cross(t.V[1] - t.V[0], t.V[2] - t.V[0]), (0, 0, sgn)) < 0: t.F = t.F[:, ::-1]
+            P.append(t)
+    trim = Mat("Trim", "#e8e4da" if not worn else "#a8a49a", None, "matte")
+    P += [B("Barn door", 3.6, 3.8, .12, Mat("Door", "#%02x%02x%02x" % tuple(int(c * .8) for c in col), None, "matte"), (0, 1.9, D / 2 + .06), (0, 0, 0) if not worn else (0, 0, 0), 0)]
+    P += [B("Door X", 5.2, .2, .05, trim, (0, 1.9, D / 2 + .14), (0, 0, a), 0) for a in (46, -46)]
+    P += [B("Loft door", 1.8, 1.6, .1, trim, (0, H + 1.3, D / 2 + .06), bev=0)]
+    if worn: _rot_about(P[-4:-3], (1.8, 0, D / 2), (0, -35, 0))
+    return P
+asset("buildings/rural", "barn_red", 400, ("box",), "A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door.")(lambda: _barn("barn_red", (150, 44, 34), "roof_tin_grey", False))
+asset("buildings/rural", "barn_weathered", 400, ("box",), "An old grey weathered barn, rusting tin roof, a door hanging open.")(lambda: _barn("barn_weathered", (120, 112, 100), "roof_tin_red", True))
+
+def _shack(name, col, roofk, lean):
+    fm = _fac("fac_" + name, lambda: mk.tex_facade("planks", col, "pair", "worn", .05, seed=321))
+    W, D = 6, 5
+    P = fbox("Walls", -W / 2, W / 2, .3, 2.8, -D / 2, D / 2, fm, 6, 5.8)
+    P += [B("Stilt", .25, .4, .25, mat("Wood", "wood_rotten"), (x, .15, z), bev=0) for x in (-2.7, 2.7) for z in (-2.2, 2.2)]
+    rm = mat("Roof", roofk)
+    pts = [(-W / 2 - .4, 3.4, -D / 2 - .4), (W / 2 + .4, 3.4, -D / 2 - .4), (W / 2 + .4, 2.6, D / 2 + .6), (-W / 2 - .4, 2.6, D / 2 + .6)]
+    P += [_q("Roof", pts, [(0, 0), (2, 0), (2, 2), (0, 2)], rm, (0, 1, 0)), _q("Roof under", pts, [(0, 0), (2, 0), (2, 2), (0, 2)], rm, (0, -1, 0))]
+    P += fbox("Back wall top", -W / 2, W / 2, 2.8, 3.4, -D / 2, -D / 2 + .01, fm, 6, 5.8, None, "n")
+    P.append(B("Door", .9, 2.0, .08, Mat("Door", "#4a3a2a", None, "matte"), (1.4, 1.3, D / 2 + .04), bev=0))
+    P += [B("Step", 1.0, .15, .4, mat("Wood", "wood_rotten"), (1.4, .1 + k * .14, D / 2 + .55 - k * .3), bev=0) for k in range(2)]
+    if lean:
+        _all(P, r=(0, 0, 4))
+        P += [B("Woodpile", 2.0, .9, .8, mat("Logs", "lumber"), (-W / 2 - .6, .45, 0), (0, 90, 0), 0)]
+        P += [lathe("Barrel", [(0, 0), (.3, 0), (.33, .45), (.3, .9), (0, .9)], 8, mat("Barrel", "rust"), 'y').at((W / 2 + .6, 0, 1.5))]
+    return P
+asset("buildings/rural", "shack_wood", 260, ("box",), "A small wooden shack on stilts, rusting tin lean-to roof, two windows.")(lambda: _shack("shack_wood", (130, 110, 84), "roof_tin_red", False))
+asset("buildings/rural", "shack_leaning", 320, ("box",), "A grey shack leaning off true, with a woodpile and an old barrel.")(lambda: _shack("shack_leaning", (110, 108, 100), "roof_tin_grey", True))
+
+asset("buildings/rural", "farmhouse_white", 900, ("box",), "A two-storey white farmhouse with a deep porch, chimney and green roof.")(lambda: _house("farmhouse_white", 11, 9, 2, "siding", (226, 222, 210), "tall", "roof_tin_green", porch=True, chimney=True, seed=331))
+asset("buildings/rural", "cottage_stone", 700, ("box",), "A small stone cottage with a steep worn roof and chimney.")(lambda: _house("cottage_stone", 8, 6, 1, "stone", (150, 140, 122), "pair", "shingle_brown_worn", "worn", chimney=True, seed=332, door="#3a4a2a"))
+
+def _trailer(name, col, rust):
+    fm = _fac("fac_" + name, lambda: mk.tex_facade("metal", col, "punched", "worn" if rust else "clean", .1, frame=(180, 180, 176), seed=341))
+    W, D = 14, 4
+    P = fbox("Trailer", -W / 2, W / 2, .7, 3.4, -D / 2, D / 2, fm, 5, 5.6, mat("Roof", "roof_tin_grey"))
+    P += [B("Block", .4, .7, .4, Mat("Blocks", "#7a7670", None, "matte"), (x, .35, z), bev=0) for x in (-5, 0, 5) for z in (-1.6, 1.6)]
+    P.append(B("Skirt", W, .7, D - .2, Mat("Skirt", "#5a5650", None, "matte"), (0, .35, 0), bev=0))
+    P.append(B("Door", .9, 2.0, .08, Mat("Door", "#d8d4c8", None, "matte"), (3.0, 1.75, D / 2 + .04), bev=0))
+    P += [B("Deck", 2.4, .15, 1.6, mat("Wood", "wood_rotten"), (3.0, .7, D / 2 + .8), bev=0)]
+    P += [B("Step", 1.0, .15, .35, mat("Wood", "wood_rotten"), (3.0, .1 + k * .2, D / 2 + 1.8 - k * .3), bev=0) for k in range(3)]
+    if rust: P += [_tyre("Tyre", mat("Tyre", "tread"), .35, .2, 1.0, 8, True).at((-5.5, .1, D / 2 + 1.0))]
+    return P
+asset("buildings/rural", "trailer_home", 360, ("box",), "A single-wide mobile home on blocks, 14 m, with a wooden deck.")(lambda: _trailer("trailer_home", (214, 206, 180), False))
+asset("buildings/rural", "trailer_home_rusted", 380, ("box",), "A rusting mobile home, a tyre in the yard.")(lambda: _trailer("trailer_home_rusted", (150, 160, 156), True))
+
+def _silos(name, rusty):
+    tm = mat("Silo", "roof_tin_grey" if not rusty else "roof_tin_red")
+    P = []
+    for k, (x, r, h) in enumerate(((-3.2, 2.6, 12), (2.6, 2.2, 10), (6.6, 1.4, 7))):
+        P += [lathe("Silo", [(0, 0), (r, 0), (r, h), (r * .2, h + r * .6), (0, h + r * .62)], 12, tm, 'y', 1.0).at((x, 0, 0))]
+    P += [sweep("Chute", [(-.6, 11, 0), (1.4, 8.5, 0), (2.6, 6, 0)], .25, Mat("Chute", "#7a7a76", None, "metal"), 5, .4, False, True)]
+    P += [B("Ladder", .4, 11.5, .05, Mat("Ladder", "#4a4a4c", None, "metal"), (-3.2, 5.75, 2.65), bev=0)]
+    return P
+asset("buildings/rural", "grain_silos", 500, ("box",), "Three corrugated grain silos of different sizes with a chute and ladder.")(lambda: _silos("grain_silos", False))
+asset("buildings/rural", "grain_silos_rusted", 500, ("box",), "The grain silos rusted red and streaked.")(lambda: _silos("grain_silos_rusted", True))
+
+# ------------------------------------------------------------------ large company buildings
+def _tower(name, W, D, floors, wall, col, win, tint, setback=0, base_floors=1, crown=False, seed=0, lit=.2, frame=(200, 204, 208)):
+    FH = 3.6
+    fm = _fac("fac_" + name, lambda: mk.tex_facade(wall, col, win, "clean", lit, frame, seed, tint))
+    bm = _fac("base_" + name, lambda: mk.tex_facade("glass", (30, 34, 38), "curtain", "clean", .5, (60, 62, 64), seed + 1, (36, 46, 54)))
+    P = []; x, z, y = W / 2, D / 2, 0.0
+    P += fbox("Lobby", -x, x, 0, base_floors * FH + 1.0, -z, z, bm, 6, 2 * (base_floors * FH + 1.0) / 1.0 if False else 2 * FH)
+    y = base_floors * FH + 1.0; tiers = [floors] if not setback else [floors - 2 * setback, setback, setback]
+    for k, n in enumerate(tiers):
+        h = n * FH; top = mat("Roof", "roof_tar")
+        P += fbox("Tier %d" % (k + 1), -x, x, y, y + h, -z, z, fm, 6, 2 * FH, top)
+        y += h; x -= 2.0 if setback else 0; z -= 2.0 if setback else 0
+    P += _rooftop(-x, x, -z, z, y, seed % 97, False, 3, 0, None)
+    if crown:
+        P += [lathe("Mast", [(0, 0), (.4, 0), (.1, 12), (0, 12.2)], 6, Mat("Mast", "#b0b4b8", None, "metal"), 'y').at((0, y, 0))]
+        P.append(B("Crown", 2 * x + .4, 2.0, 2 * z + .4, Mat("Crown", "#2a2e34", None, "metal"), (0, y + 1.0, 0), bev=0))
+    P.append(B("Canopy", 8.0, .3, 3.0, Mat("Canopy", "#2a2c2e", None, "metal"), (0, 3.6, D / 2 + 1.5), bev=0))
+    P.append(B("Blank company sign", 6.0, 1.2, .4, Mat("Sign", "#d8d8d4", None, "matte"), (0, 1.0, D / 2 + 5.0), bev=0))
+    return P
+asset("buildings/company", "corp_glass_tower_blue", 1200, ("box",), "A 20-storey blue glass office tower, 24 x 24 m, with a mast on top.")(lambda: _tower("corp_glass_tower_blue", 24, 24, 20, "glass", (40, 60, 90), "curtain", (50, 80, 120), crown=True, seed=401))
+asset("buildings/company", "corp_stepped_green", 1200, ("box",), "A 22-storey green-glass tower stepping back in three tiers.")(lambda: _tower("corp_stepped_green", 28, 22, 22, "glass", (40, 80, 70), "curtain", (50, 110, 96), setback=4, seed=402, frame=(150, 170, 160)))
+asset("buildings/company", "corp_concrete_slab", 1200, ("box",), "A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows.")(lambda: _tower("corp_concrete_slab", 40, 16, 12, "concrete", (170, 166, 156), "ribbon", (46, 56, 66), seed=403, lit=.25, frame=(120, 120, 118)))
+asset("buildings/company", "corp_brown_tower", 1200, ("box",), "A 16-storey brown-brick and glass headquarters with a dark crown.")(lambda: _tower("corp_brown_tower", 22, 22, 16, "brick", (120, 84, 60), "ribbon", (40, 50, 58), crown=True, seed=404, frame=(60, 50, 44)))
+
+def _warehouse(name, col, rust, sawtooth=False, stack=False):
+    fm = _fac("fac_" + name, lambda: mk.tex_facade("metal", col, "none", "worn" if rust else "clean", 0, seed=411))
+    W, D, H = 40, 24, 9
+    P = fbox("Walls", -W / 2, W / 2, 0, H, -D / 2, D / 2, fm, 6, 6.4, None if sawtooth else mat("Roof", "roof_tin_grey"))
+    if sawtooth:
+        rm = mat("Roof", "roof_tin_grey"); gl = Mat("Skylight", "#5a7080", None, "glossy")
+        for k in range(5):
+            x0 = -W / 2 + k * 8
+            P += [_q("Roof", [(x0, H, D / 2), (x0 + 8, H + 3, D / 2), (x0 + 8, H + 3, -D / 2), (x0, H, -D / 2)], [(0, 0), (2, 0), (2, 6), (0, 6)], rm, (-1, 3, 0)),
+                  _q("Skylight", [(x0 + 8, H, -D / 2), (x0 + 8, H, D / 2), (x0 + 8, H + 3, D / 2), (x0 + 8, H + 3, -D / 2)], [(0, 0), (1, 0), (1, 1), (0, 1)], gl, (1, 0, 0))]
+            for zz, s in ((D / 2, 1), (-D / 2, -1)):
+                t = Part("Gable", [(x0, H, zz), (x0 + 8, H, zz), (x0 + 8, H + 3, zz)], [(0, 1, 2)], [(0, 1), (1.3, 1), (1.3, .5)], fm, False)
+                if np.dot(np.cross(t.V[1] - t.V[0], t.V[2] - t.V[0]), (0, 0, s)) < 0: t.F = t.F[:, ::-1]
+                P.append(t)
+    dm = mat("Loading door", "garage_rusty" if rust else "garage_white")
+    for k in range(4):
+        x = -W / 2 + 6 + k * 8
+        P.append(_q("Loading door", [(x - 2, 1.2, D / 2 + .02), (x + 2, 1.2, D / 2 + .02), (x + 2, 5.2, D / 2 + .02), (x - 2, 5.2, D / 2 + .02)], [(0, 1), (1, 1), (1, 0), (0, 0)], dm, (0, 0, 1)))
+    P.append(B("Loading dock", W - 4, 1.2, 3.0, mat("Concrete", "ground_concrete"), (0, .6, D / 2 + 1.5), bev=0))
+    P.append(B("Office block", 10, 6.5, 6, Mat("Office", "#b8b4aa", None, "matte"), (W / 2 + 5, 3.25, D / 2 - 3), bev=0))
+    if stack:
+        P += [lathe("Smokestack", [(0, 0), (1.4, 0), (1.0, 26), (1.15, 26.5), (0, 26.6)], 10, mat("Brick", "brick_clean" if "brick_clean" in TEXTURES else "rock"), 'y').at((-W / 2 - 3, 0, -D / 2 + 4))]
+        P += [lathe("Tank", [(0, 0), (3, 0), (3, 7), (0, 7.5)], 10, Mat("Tank", "#9a9a96", None, "metal"), 'y').at((-W / 2 - 4, 0, 6))]
+    return P
+asset("buildings/company", "warehouse_grey", 600, ("box",), "A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office.")(lambda: _warehouse("warehouse_grey", (140, 146, 150), False))
+asset("buildings/company", "factory_sawtooth", 900, ("box",), "A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank.")(lambda: _warehouse("factory_sawtooth", (120, 80, 60), True, True, True))
+
+def _parking(name, decks, col):
+    conc = Mat("Concrete", "#%02x%02x%02x" % col, None, "matte"); P = []
+    W, D, FH = 30, 20, 3.0
+    for k in range(decks + 1):
+        P.append(B("Deck", W, .35, D, conc, (0, k * FH, 0), bev=0))
+        if k: P += [B("Barrier", W, .9, .2, conc, (0, k * FH + .6, z), bev=0) for z in (-D / 2, D / 2)] + [B("Barrier", .2, .9, D, conc, (x, k * FH + .6, 0), bev=0) for x in (-W / 2, W / 2)]
+    P += [B("Column", .6, decks * FH, .6, conc, (x, decks * FH / 2, z), bev=0) for x in (-12, -4, 4, 12) for z in (-8, 0, 8)]
+    P.append(B("Ramp", 6, .3, 12, conc, (W / 2 + 3, FH / 2, 0), (atan_deg := -math.degrees(math.atan(FH / 12)), 0, 0) if False else (math.degrees(math.atan(FH / 12)), 0, 0), 0))
+    P.append(B("Stair tower", 4, decks * FH + 2, 4, Mat("Stair tower", "#8a8478", None, "matte"), (-W / 2 - 2, (decks * FH + 2) / 2, -D / 2 + 2), bev=0))
+    return P
+asset("buildings/company", "parking_garage", 900, ("box",), "A four-deck open concrete parking garage with a ramp and stair tower.")(lambda: _parking("parking_garage", 4, (150, 148, 140)))
+
+# ------------------------------------------------------------------ construction vehicles
+def _tracks(L, wd, gap, tm, h=.8):
+    return [B("Track", L, h, wd, tm, (0, h / 2, s * gap), bev=.08) for s in (-1, 1)]
+
+def _excavator(col, rust=False, dig=False):
+    pm = mat("Paint", col); tm = mat("Track", "tread"); dark = Mat("Steel", "#3a3a3a", None, "metal"); gl = Mat("Cab glass", "#2a3238" if not rust else "#101214", None, "glossy")
+    P = _tracks(4.2, .6, 1.1, tm) + [B("Turntable", 1.6, .4, 1.6, dark, (0, 1.0, 0), bev=0)]
+    P += [B("House", 3.0, 1.2, 2.4, pm, (-.4, 1.8, 0), bev=.06), B("Cab", 1.0, 1.4, 1.0, pm, (.6, 3.1, .6), bev=.04), B("Cab glass", 1.02, .8, .9, gl, (.62, 3.3, .6), bev=0), B("Counterweight", .6, 1.0, 2.4, dark, (-2.0, 1.8, 0), bev=.05)]
+    ang = (-20 if dig else 35)
+    boom = B("Boom", 3.6, .45, .4, pm, (1.8, 0, 0), bev=.03); arm = B("Arm", 2.6, .35, .3, pm, (1.3, 0, 0), bev=.03)
+    _all([boom], pos=(0, 0, 0), r=(0, 0, ang)); _all([boom], pos=(.9, 2.2, -.2))
+    tip = np.array((.9, 2.2, -.2)) + 3.6 * np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0))
+    a2 = ang - (110 if not dig else 70)
+    _all([arm], r=(0, 0, a2)); _all([arm], pos=tuple(tip))
+    tip2 = tip + 2.6 * np.array((math.cos(math.radians(a2)), math.sin(math.radians(a2)), 0))
+    P += [boom, arm, extrude("Bucket", [(0, 0), (.9, 0), (1.0, .6), (.2, .9)], .9, dark, .02, .3).at((0, 0, 0), (0, 0, a2 + 90)).at(tuple(tip2 - (0, .4, .2)))]
+    if rust: _all(P[2:], r=(0, 25, 0))
+    return P
+asset("vehicles/construction", "excavator_yellow", 300, ("box", 6.0, 3.8, 2.8), "A tracked excavator, yellow, boom raised.")(lambda: _excavator("veh_yellow"))
+asset("vehicles/construction", "excavator_orange_digging", 300, ("box", 6.0, 3.8, 2.8), "A tracked excavator, orange, bucket down digging.")(lambda: _excavator("veh_orange", dig=True))
+asset("vehicles/construction", "excavator_rusted", 300, ("box", 6.0, 3.8, 2.8), "A rusted, abandoned excavator, cab glass gone dark.")(lambda: _excavator("veh_yellow_rusty", True))
+
+def _bulldozer(col):
+    pm = mat("Paint", col); tm = mat("Track", "tread"); dark = Mat("Steel", "#3a3a3a", None, "metal")
+    P = _tracks(3.6, .55, .95, tm, .9) + [B("Body", 2.4, 1.2, 1.6, pm, (-.3, 1.5, 0), bev=.06), B("Cab", 1.2, 1.3, 1.4, pm, (-.9, 2.75, 0), bev=.04), B("Cab glass", 1.22, .7, 1.3, Mat("Glass", "#2a3238", None, "glossy"), (-.9, 2.9, 0), bev=0), B("Exhaust", .12, .9, .12, dark, (.6, 2.5, .5), bev=0)]
+    P += [extrude("Blade", [(0, 0), (.25, 0), (.35, 1.4), (.1, 1.5), (-.1, .8)], 3.2, pm, .02, .4).at((2.2, .05, 0))] + [B("Push arm", 1.6, .2, .2, dark, (1.4, .8, s * 1.1), (0, 0, 10), 0) for s in (-1, 1)]
+    return P
+asset("vehicles/construction", "bulldozer_yellow", 260, ("box", 5.0, 3.5, 3.4), "A yellow tracked bulldozer with a big front blade.")(lambda: _bulldozer("veh_yellow"))
+
+def _truck_cab(pm, x=0.0, w=2.4):
+    gl = Mat("Glass", "#2a3238", None, "glossy"); dark = Mat("Steel", "#3a3a3a", None, "metal"); tm = mat("Tyre", "tread")
+    P = [B("Cab", 1.8, 1.8, w, pm, (x, 1.9, 0), bev=.08), B("Windscreen", .05, .8, w - .3, gl, (x + .92, 2.3, 0), bev=0), B("Bumper", .2, .35, w, dark, (x + 1.0, .7, 0), bev=0), B("Chassis", 7.0, .3, 1.2, dark, (x - 2.6, .9, 0), bev=0)]
+    for xx in (x + .3, x - 3.4, x - 4.6):
+        for s in (-1, 1): P.append(_tyre("Wheel", tm, .55, .4, 1.0, 10, True).at((0, 0, 0), (90, 0, 0)).at((xx, .55, s * (w / 2 - .2))))
+    return P
+
+def _dump_truck(col, tipped):
+    pm = mat("Paint", col); P = _truck_cab(pm, 1.5)
+    bed = [B("Bed", 4.4, 1.4, 2.4, pm, (0, 0, 0), bev=.04)] + _all(_rubble("Load", mat("Dirt", "dirt_pad"), 6, (1.8, .9), 77, (.3, .6)), pos=(0, .6, 0))
+    _all(bed, r=(0, 0, 45 if tipped else 0)); _all(bed, pos=(-1.6, 1.9 if not tipped else 2.9, 0))
+    return P + bed
+asset("vehicles/construction", "dump_truck_orange", 800, ("box", 8.0, 3.0, 2.6), "An orange dump truck with a loaded bed.")(lambda: _dump_truck("veh_orange", False))
+asset("vehicles/construction", "dump_truck_tipping", 800, ("box", 8.0, 5.0, 2.6), "A yellow dump truck with its bed tipped up.")(lambda: _dump_truck("veh_yellow", True))
+
+def _mixer(col):
+    pm = mat("Paint", col); P = _truck_cab(pm, 1.5)
+    drum = lathe("Drum", [(0, 0), (.6, 0), (1.15, 1.6), (1.1, 3.2), (.5, 4.2), (0, 4.3)], 10, mat("Drum", "veh_white"), 'y')
+    _all([drum], r=(0, 0, 76)); _all([drum], pos=(1.5, 1.6, 0)); P.append(drum)
+    P.append(B("Chute", 1.4, .15, .4, Mat("Steel", "#5a5a5a", None, "metal"), (-4.2, 1.8, 0), (0, 0, -25), 0))
+    return P
+asset("vehicles/construction", "cement_mixer", 700, ("box", 8.0, 3.6, 2.6), "A cement mixer truck: red cab, white drum with a stripe.")(lambda: _mixer("veh_red"))
+
+def _pickup(col):
+    pm = mat("Paint", col); gl = Mat("Glass", "#2a3238", None, "glossy"); tm = mat("Tyre", "tread")
+    side = [(-2.6, .45), (2.6, .45), (2.6, 1.05), (1.4, 1.1), (.9, 1.75), (-.6, 1.75), (-.7, 1.1), (-2.6, 1.1)]
+    P = [extrude("Body", side, 1.8, pm, .05, .6), extrude("Windows", [(-.55, 1.15), (.85, 1.15), (.75, 1.65), (-.5, 1.65)], 1.82, gl, 0, .6)]
+    P += [_tyre("Wheel", tm, .4, .28, 1.0, 10, True).at((0, 0, 0), (90, 0, 0)).at((x, .4, s * .78)) for x in (-1.7, 1.7) for s in (-1, 1)]
+    P += [_rubble("Lumber", mat("Wood", "lumber"), 4, (.8, .5), 7, (.2, .3))[k].at((-1.6, 1.1, 0)) for k in range(4)]
+    return P
+asset("vehicles/construction", "pickup_truck_white", 560, ("box", 5.2, 1.8, 1.9), "A white work pickup with lumber in the bed.")(lambda: _pickup("veh_white"))
+asset("vehicles/construction", "pickup_truck_blue", 560, ("box", 5.2, 1.8, 1.9), "A faded blue pickup truck.")(lambda: _pickup("veh_blue"))
+
+def _tower_crane(lat, height=30, jib=24, rot_=0):
+    lm = mat("Lattice", lat, alpha=True); pm = mat("Paint", "veh_yellow" if lat == "lattice_yellow" else "veh_yellow_rusty")
+    P = []
+    s = 1.0
+    for (x0, z0, x1, z1, out) in ((-s, s, s, s, (0, 0, 1)), (s, -s, -s, -s, (0, 0, -1)), (s, s, s, -s, (1, 0, 0)), (-s, -s, -s, s, (-1, 0, 0))):
+        q = _q("Mast", [(x0, 0, z0), (x1, 0, z1), (x1, height, z1), (x0, height, z0)], [(0, height / 2), (1, height / 2), (1, 0), (0, 0)], lm, out)
+        P += [q, Part("Mast back", q.V.copy(), q.F[:, ::-1].copy(), q.UV.copy(), lm, False)]
+    for (y0, y1, L0, L1) in ((height, height + 2, -8, jib),):
+        for z, out in ((.8, (0, 0, 1)), (-.8, (0, 0, -1))):
+            q = _q("Jib", [(L0, y0, z), (L1, y0, z), (L1, y1, z), (L0, y1, z)], [(0, 1), ((L1 - L0) / 2, 1), ((L1 - L0) / 2, 0), (0, 0)], lm, out)
+            P += [q, Part("Jib back", q.V.copy(), q.F[:, ::-1].copy(), q.UV.copy(), lm, False)]
+    P += [B("Cab", 2.0, 2.0, 1.8, pm, (1.8, height - 1.0, 1.9), bev=.04), B("Counterweight", 2.4, 2.0, 1.8, Mat("Concrete", "#8a8a86", None, "matte"), (-7, height - .8, 0), bev=0),
+          sweep("Peak", [(0, height + 2, 0), (0, height + 7, 0)], .25, pm, 4, .3, False, True), B("Trolley", 1.0, .5, 1.4, pm, (14, height - .3, 0), bev=0),
+          sweep("Hook cable", [(14, height - .5, 0), (14, height - 14, 0)], .03, Mat("Cable", "#202020", None, "metal"), 4, .3, False, False), B("Hook block", .5, .8, .4, pm, (14, height - 14.4, 0), bev=0),
+          B("Base", 5, 1.0, 5, Mat("Concrete", "#8a8a86", None, "matte"), (0, .5, 0), bev=0)]
+    for p in P[-3:]: pass
+    return _all(P, r=(0, rot_, 0))
+asset("vehicles/construction", "tower_crane", 220, ("box", 5, 37, 5), "A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture).")(lambda: _tower_crane("lattice_yellow"))
+asset("vehicles/construction", "tower_crane_rusted", 220, ("box", 5, 37, 5), "The tower crane rusting, abandoned.")(lambda: _tower_crane("lattice_rusty", rot_=40))
+
+def _porta_potty(col):
+    m = Mat("Plastic", col, None, "matte")
+    return [B("Toilet cabin", 1.1, 2.2, 1.1, m, (0, 1.1, 0), bev=.04), B("Roof", 1.2, .12, 1.2, Mat("Roof", "#e0e0dc", None, "matte"), (0, 2.26, 0), bev=.03), B("Door", .8, 1.9, .04, Mat("Door", col, None, "matte"), (0, 1.05, .56), bev=0)]
+asset("vehicles/construction", "portable_toilet_blue", 80, ("box", 1.1, 2.3, 1.1), "A blue portable site toilet.")(lambda: _porta_potty("#2a5aa0"))
+asset("vehicles/construction", "portable_toilet_green", 80, ("box", 1.1, 2.3, 1.1), "A green portable site toilet.")(lambda: _porta_potty("#3a7a44"))
+
+# ------------------------------------------------------------------ construction sites (one model each: ground pad, structure, fencing, vehicles)
+def _site_fence(W, D, hm, gap=6.0):
+    P = []
+    for (a, b, out) in (((-W / 2, D / 2), (-gap / 2, D / 2), (0, 0, 1)), ((gap / 2, D / 2), (W / 2, D / 2), (0, 0, 1)), ((W / 2, D / 2), (W / 2, -D / 2), (1, 0, 0)), ((W / 2, -D / 2), (-W / 2, -D / 2), (0, 0, -1)), ((-W / 2, -D / 2), (-W / 2, D / 2), (-1, 0, 0))):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        q = _q("Hoarding", [(a[0], 0, a[1]), (b[0], 0, b[1]), (b[0], 2.4, b[1]), (a[0], 2.4, a[1])], [(0, 1), (L / 2.4, 1), (L / 2.4, 0), (0, 0)], hm, out)
+        P += [q, Part("Hoarding back", q.V.copy(), q.F[:, ::-1].copy(), q.UV.copy(), hm, False)]
+    return P
+
+def _site_frame(nx, nz, floors, sx, sz, fh, m, slabs=0, sm=None, skip=()):
+    P = []; x0 = -(nx - 1) * sx / 2; z0 = -(nz - 1) * sz / 2
+    for i in range(nx):
+        for k in range(nz):
+            if (i, k) in skip: continue
+            P.append(B("Column", .35, floors * fh, .35, m, (x0 + i * sx, floors * fh / 2, z0 + k * sz), bev=0))
+    for f in range(1, floors + 1):
+        y = f * fh
+        for k in range(nz): P.append(B("Beam", (nx - 1) * sx, .3, .25, m, (0, y, z0 + k * sz), bev=0))
+        for i in range(nx): P.append(B("Beam", .25, .3, (nz - 1) * sz, m, (x0 + i * sx, y, 0), bev=0))
+        if f <= slabs: P.append(B("Slab", (nx - 1) * sx + .6, .25, (nz - 1) * sz + .6, sm, (0, y - .1, 0), bev=0))
+    return P
+
+def _site(kind):
+    rng = np.random.default_rng(zlib.crc32(kind.encode()) % 1000)
+    pad = mat("Ground", "dirt_pad"); steel = Mat("Steel", "#5a5e62", None, "metal"); rust = mat("Rust", "rust"); conc = mat("Concrete", "concrete_bare")
+    W, D = 40, 30
+    P = [_q("Site ground", [(-W / 2, .02, D / 2), (W / 2, .02, D / 2), (W / 2, .02, -D / 2), (-W / 2, .02, -D / 2)], [(0, 0), (W / 6, 0), (W / 6, D / 6), (0, D / 6)], pad, (0, 1, 0))]
+    def place(parts, pos, yaw=0): return _all(parts, r=(0, yaw, 0), pos=pos)
+    if kind == "site_foundation":
+        P += _site_fence(W, D, mat("Hoarding", "hoarding_blue"))
+        P += [_q("Pit floor", [(-12, -1.5, 8), (12, -1.5, 8), (12, -1.5, -8), (-12, -1.5, -8)], [(0, 0), (4, 0), (4, 3), (0, 3)], conc, (0, 1, 0))]
+        for (a, b, out) in (((-12, 8), (12, 8), (0, 0, -1)), ((12, -8), (-12, -8), (0, 0, 1)), ((12, 8), (12, -8), (-1, 0, 0)), ((-12, -8), (-12, 8), (1, 0, 0))):
+            P.append(_q("Pit wall", [(a[0], -1.5, a[1]), (b[0], -1.5, b[1]), (b[0], .02, b[1]), (a[0], .02, a[1])], [(0, 1), (4, 1), (4, .7), (0, .7)], pad, out))
+        P[0] = None; P = [p for p in P if p is not None]
+        for (x0, x1, z0, z1) in ((-W / 2, -12, -D / 2, D / 2), (12, W / 2, -D / 2, D / 2), (-12, 12, 8, D / 2), (-12, 12, -D / 2, -8)):
+            P.append(_q("Site ground", [(x0, .02, z1), (x1, .02, z1), (x1, .02, z0), (x0, .02, z0)], [(x0 / 6, z1 / 6), (x1 / 6, z1 / 6), (x1 / 6, z0 / 6), (x0 / 6, z0 / 6)], pad, (0, 1, 0)))
+        P += [B("Rebar", 23, .05, .05, rust, (0, -1.2, z), bev=0) for z in np.arange(-7, 8, 1.5)] + [B("Rebar", .05, .05, 15, rust, (x, -1.15, 0), bev=0) for x in np.arange(-11, 12, 2)]
+        P += place(_excavator("veh_yellow", dig=True), (-14, 0, 2), 90)
+        P += [mk.blob("Dirt pile", 4.5, 2.6, 3.5, pad, 51, 7, (-40, 0, 40), .3).at((13, 1.0, -10))]
+        P += place(_dump_truck("veh_orange", False), (14, 0, 10), 200)
+    elif kind == "site_steel_frame":
+        P += _site_fence(W, D, mat("Hoarding", "hoarding_green"))
+        P += place(_site_frame(5, 4, 4, 5, 5, 3.6, steel, 2, conc, skip={(4, 3)}), (-4, 0, -2))
+        P += place(_tower_crane("lattice_yellow"), (12, 0, -10), 160)
+        P += [B("Beam stack", 6, .3, .3, steel, (14, .15 + k * .32, 8 + (k % 2) * .4), bev=0) for k in range(5)]
+        P += place(_porta_potty("#2a5aa0"), (-17, 0, 12)) + place(_porta_potty("#2a5aa0"), (-15.6, 0, 12))
+        P += place(_pickup("veh_white"), (6, 0, 11), 20)
+    elif kind == "site_concrete_frame":
+        P += _site_fence(W, D, mat("Hoarding", "hoarding_blue"))
+        P += place(_site_frame(5, 3, 6, 5, 6, 3.2, conc, 5, conc), (-4, 0, -4))
+        net = mat("Netting", "scaffold_net", alpha=True)
+        for (z, out) in ((2.4, (0, 0, 1)),):
+            q = _q("Scaffold netting", [(-15, 0, z), (7, 0, z), (7, 18, z), (-15, 18, z)], [(0, 9), (11, 9), (11, 0), (0, 0)], net, out)
+            P += [q, Part("Scaffold netting back", q.V.copy(), q.F[:, ::-1].copy(), q.UV.copy(), net, False)]
+        P += [B("Scaffold pole", .06, 18, .06, steel, (x, 9, 2.2), bev=0) for x in np.arange(-15, 8, 2.75)]
+        P += place(_mixer("veh_red"), (12, 0, 8), -30) + place(_porta_potty("#3a7a44"), (16, 0, -12))
+        P += [B("Pallet of blocks", 1.2, 1.0, 1.0, Mat("Blocks", "#9a968c", None, "matte"), (14 + (k % 3) * 1.4, .5, -4 - (k // 3) * 1.3), bev=0) for k in range(5)]
+    elif kind == "site_house_frame":
+        P += [_q("Site ground", [(-W / 2, .02, D / 2), (W / 2, .02, D / 2), (W / 2, .02, -D / 2), (-W / 2, .02, -D / 2)], [(0, 0), (W / 6, 0), (W / 6, D / 6), (0, D / 6)], pad, (0, 1, 0))]
+        wood = mat("Lumber", "lumber")
+        P.append(B("Slab", 12, .3, 9, conc, (0, .15, 0), bev=0))
+        for x in np.arange(-5.8, 6, .6):
+            for z in (-4.4, 4.4): P.append(B("Stud", .1, 2.6, .1, wood, (x, 1.6, z), bev=0))
+        for z in np.arange(-4.4, 4.5, .6):
+            for x in (-5.8, 5.8): P.append(B("Stud", .1, 2.6, .1, wood, (x, 1.6, z), bev=0))
+        P += [B("Top plate", 12, .1, .12, wood, (0, 2.95, z), bev=0) for z in (-4.4, 4.4)] + [B("Top plate", .12, .1, 9, wood, (x, 2.95, 0), bev=0) for x in (-5.8, 5.8)]
+        for x in np.arange(-5.6, 5.7, 1.2):
+            P += [B("Rafter", .1, .15, 5.6, wood, (x, 4.0, s * 2.3), (s * 26, 0, 0) if False else (-s * 26, 0, 0), 0) for s in (-1, 1)]
+        P += [B("Lumber stack", 4.0, .12, 1.0, wood, (9, .06 + k * .13, 6), bev=0) for k in range(6)]
+        P += place(_pickup("veh_blue"), (-11, 0, 9), -15) + place(_porta_potty("#2a5aa0"), (13, 0, -9))
+        P += [B("Ladder", .5, 3.4, .06, Mat("Ladder", "#b0a040", None, "metal"), (6.2, 1.6, 0), (0, 0, -12), 0)]
+    elif kind == "site_abandoned":
+        P += _site_fence(W, D, mat("Hoarding", "hoarding_green"))
+        for p in P[-10:-6]: p.at((0, 0, 0), (0, 0, 0))
+        fr = _site_frame(4, 3, 3, 6, 6, 3.6, rust, 1, conc, skip={(3, 2), (0, 0)})
+        _rot_about(fr[-6:], (0, 7.2, 0), (0, 0, 9)); P += place(fr, (-6, 0, -4))
+        P += place(_excavator("veh_yellow_rusty", True), (10, 0, 6), 40)
+        P += place(_tower_crane("lattice_rusty"), (14, 0, -10), 220)
+        P += _all(_cards("Weeds", "grass_dry", 1.2, .9, 6, 8, 5), pos=(-10, 0, 8)) + _all(_cards("Weeds", "grass_dry", 1.4, 1.0, 6, 8, 6), pos=(4, 0, 10))
+        P += [B("Fallen scaffold", 6, .06, .06, rust, (rng.uniform(-14, 0), .1, rng.uniform(4, 12)), (0, rng.uniform(0, 180), 0), 0) for _ in range(8)]
+    return P
+SITES = {"site_foundation": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding.",
+         "site_steel_frame": "A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding.",
+         "site_concrete_frame": "A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks.",
+         "site_house_frame": "An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder.",
+         "site_abandoned": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold."}
+for _k, _n in SITES.items():
+    asset("buildings/construction", _k, 3200, ("custom",), _n + " Cosmetic.")(lambda k=_k: _site(k))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -2065,7 +2539,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "
