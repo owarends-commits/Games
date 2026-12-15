@@ -131,6 +131,8 @@ var P := {}
 
 # ================================================================== setup
 func _ready() -> void:
+	for k in Backpack.EXTRA:           # the backpack's extra items (weapons, ammo) join the item table
+		if not ITEM_DB.has(k): ITEM_DB[k] = [Backpack.EXTRA[k][0], Backpack.EXTRA[k][1], ""]
 	_sync_item_text()
 	_soften_steam(louis.get_node_or_null("Steam") as CPUParticles3D)
 	$Audio.process_mode = Node.PROCESS_MODE_ALWAYS     # sounds (and the UI blips) carry on while a menu pauses the game
@@ -140,6 +142,9 @@ func _ready() -> void:
 		if a == "shots": shots = true
 		if a.begins_with("stop="): stop_at = a.substr(5)
 		if a.begins_with("louis_life="): _test_life = float(a.substr(11))     # tests: how much he has left
+		if a == "pickups=demo": _pickups_demo = true      # tests: every extra weapon and its ammo, lying around her in free roam
+		if a == "backpack_demo": _backpack_demo = true    # video: a scripted backpack run in free roam, then quit
+		if a == "backpack_test": _backpack_test = true    # tests: run the backpack self-test in free roam, then quit
 	if resume_at != "":
 		start_at = resume_at
 		resume_at = ""
@@ -1267,6 +1272,15 @@ func _louis_part() -> void:
 	_bounds_on = true
 	_bounds_walk_only = false
 	stalker.enabled = true
+	if _pickups_demo or _backpack_test or _backpack_demo: _spawn_demo_pickups()
+	if _backpack_demo:
+		await BackpackDemo.run(self)
+		get_tree().quit()
+		return
+	if _backpack_test:
+		await BackpackTest.run(self)
+		get_tree().quit()
+		return
 	if autoplay:
 		combat.engage = false             # the stalker decides when the test run stands and fights
 		combat.damage_scale = 0.25
@@ -2205,9 +2219,10 @@ func _ui_hold(on: bool) -> void:
 
 ## A wait that keeps counting while the game is paused (for menus and overlays).
 func _uwait(t: float) -> void:
-	var end := Time.get_ticks_msec() + int(t * 1000.0)
-	while Time.get_ticks_msec() < end and not dead:
+	var left := t                         # game time, so a recording at a fixed frame rate keeps the pacing
+	while left > 0.0 and not dead:
 		await get_tree().process_frame
+		left -= get_process_delta_time()
 
 ## Feedback from using or combining things: on the items screen while it's open, a caption otherwise.
 func _say(t: String, col := Color(0.9, 0.9, 0.85), secs := 2.4) -> void:
@@ -2248,7 +2263,7 @@ func _inv_loop() -> void:
 var _photo_tex := {}
 func _model_for(tab: String, id: String) -> Array:
 	match tab:
-		"ITEMS", "KEYS":
+		"ITEMS", "KEYS", "VALUABLES":
 			if ItemModels.has(id): return [id, {}]
 		"FILES":
 			if id == "journal" or id == "rosary": return [id, {}] if ItemModels.has(id) else []
@@ -2373,6 +2388,109 @@ func _combine(a: String, b: String) -> void:
 func _take(item: String, n := 1) -> void:
 	inv[item] = inv.get(item, 0) - n
 	if inv[item] <= 0: inv.erase(item)
+
+# ================================================================== the backpack: room, the equipped weapon, dropping, pickups in the world
+var equipped := ""                 ## the weapon she has ready; "" = the revolver if she has it, "__none" = empty hands
+var gun_loaded := {}               ## rounds in the guns other than the revolver (the revolver's cylinder is `loaded`)
+var _pickups_demo := false
+var _backpack_test := false
+var _backpack_demo := false
+
+## The weapon in her hands (what Aim / Fire use and what the Shove key swings), or "".
+func weapon() -> String:
+	if equipped == "__none": return ""
+	if equipped != "" and inv.has(equipped): return equipped
+	return "revolver" if inv.has("revolver") else ""
+
+func rounds(gun: String) -> int:
+	return loaded if gun == "revolver" else int(gun_loaded.get(gun, 0))
+
+func set_rounds(gun: String, n: int) -> void:
+	if gun == "revolver": loaded = n
+	else: gun_loaded[gun] = n
+
+func backpack_used() -> int:
+	return Backpack.used(inv, TREASURE_DB)
+
+func _equip(k: String) -> void:
+	if not Backpack.is_weapon(k) or not inv.has(k): return
+	equipped = k
+	audio.sfx("gun_cock" if Backpack.is_gun(k) else "drawer_open", -10.0, 1.3)
+	_say("Equipped: %s." % ITEM_DB[k][0], Color(0.95, 0.85, 0.55), 2.0)
+	_refresh_props()
+
+func _unequip() -> void:
+	equipped = "__none"
+	audio.sfx("drawer_open", -12.0, 1.1)
+	_say("Her hands are empty. The Shove key shoves.", Color(0.8, 0.8, 0.75), 2.0)
+	_refresh_props()
+
+## Put it down where she stands: it stays in the world as a pickup (a gun keeps its rounds).
+func _drop(k: String) -> void:
+	if not inv.has(k) or k in Backpack.KEEP: return
+	var n: int = inv[k]
+	var r := rounds(k) if Backpack.is_gun(k) else -1
+	inv.erase(k)
+	gun_loaded.erase(k)
+	if equipped == k: equipped = ""
+	var fwd := -player.global_transform.basis.z
+	var spot := player.global_position + Vector3(fwd.x, 0, fwd.z).normalized() * 0.55
+	if BodySweep.blocked_at(player, spot, 0.1, 0.2): spot = player.global_position
+	_spawn_pickup(k, n, Vector3(spot.x, player.global_position.y, spot.z), r)
+	audio.sfx("body_land", -16.0, 1.6)
+	_say("Dropped: %s." % ITEM_DB[k][0], Color(0.8, 0.8, 0.75), 2.0)
+	_refresh_props()
+
+func _spawn_pickup(k: String, n: int, pos: Vector3, r := -1) -> WorldPickup:
+	var p := WorldPickup.new()
+	p.key = k
+	p.count = n
+	p.rounds = r
+	p.name = "Pickup_%s_%d" % [k, Time.get_ticks_usec() % 100000]
+	$Screen/World/Points.add_child(p)
+	p.global_position = pos
+	p.used.connect(func(_w): _on_pickup(p))
+	return p
+
+func _on_pickup(p: WorldPickup) -> void:
+	if _busy or not is_instance_valid(p): return
+	await _run_beat(_take_pickup.bind(p))
+
+## Into the backpack if there's room. A weapon picked up with empty hands goes straight into them.
+func _take_pickup(p: WorldPickup) -> bool:
+	if not Backpack.fits(inv, TREASURE_DB, p.key):
+		audio.sfx("dial_click", -8.0, 0.7)
+		HUD.caption("No room in the backpack (%d / %d). Drop something first: Tab." % [backpack_used(), Backpack.SLOTS], "", Color(0.9, 0.6, 0.45), 2.6)
+		return false
+	var k := p.key
+	var n := p.count
+	var r := p.rounds
+	p.enabled = false
+	p.queue_free()
+	await _pickup(k, n)
+	if Backpack.is_gun(k) and k != "revolver":
+		if r >= 0: set_rounds(k, r)                                   # dropped earlier: as she left it
+		elif not gun_loaded.has(k): set_rounds(k, int(Backpack.weapon(k)["capacity"]) / 2)   # found half loaded
+	if Backpack.is_weapon(k) and weapon() == "":
+		equipped = k
+	_refresh_props()
+	return true
+
+## Tests: every extra weapon and its ammo, in a ring around her.
+func _spawn_demo_pickups() -> void:
+	var keys := ["kitchen_knife", "claw_hammer", "hatchet", "tire_iron", "lead_pipe", "crowbar", "baseball_bat",
+		"pump_shotgun", "shells", "rifle_22", "rounds_22", "flare_gun", "flares"]
+	var c := player.global_position
+	for i in keys.size():
+		var a := TAU * i / keys.size()
+		var spot := c + Vector3(cos(a), 0, sin(a)) * 1.6
+		if BodySweep.blocked_at(player, spot, 0.1, 0.2): spot = c + Vector3(cos(a), 0, sin(a)) * 0.8
+		var n := 1
+		match keys[i]:
+			"shells": n = 8
+			"rounds_22": n = 20
+			"flares": n = 3
+		_spawn_pickup(keys[i], n, Vector3(spot.x, c.y, spot.z))
 
 # ================================================================== the TV: the broadcast on the screen itself
 func _tv_on(animated: bool) -> void:
@@ -2527,8 +2645,19 @@ func _refresh_props() -> void:
 	_props.clear()
 	if player.model == null or player.model.skeleton == null:
 		return
+	var w := weapon()
+	if w != "" and w != "revolver":
+		_props.append(player.model.attach(_weapon_prop(w), "hand.R"))
+		if inv.has("revolver"):        # the revolver stays in her waistband
+			var gh := _revolver_mesh()
+			gh.rotation_degrees = Vector3(-150, 0, 8)
+			gh.position = Vector3(0.07, -0.02, 0.1)
+			_props.append(player.model.attach(gh, "hips"))
+		if flashlight and flashlight.visible and not _aiming_prop:
+			_props.append(player.model.attach(_flashlight_mesh(), "hand.L"))
+		return
 	if inv.has("revolver"):
-		if _aiming_prop:
+		if _aiming_prop and w == "revolver":
 			_props.append(player.model.attach(_revolver_mesh(), "hand.R"))
 		else:
 			var g := _revolver_mesh()
@@ -2537,6 +2666,23 @@ func _refresh_props() -> void:
 			_props.append(player.model.attach(g, "hips"))
 	if flashlight and flashlight.visible and not _aiming_prop:
 		_props.append(player.model.attach(_flashlight_mesh(), "hand.R"))
+
+## The equipped weapon's 3D model, its grip in her right hand. Guns point the way the revolver does;
+## clubs and blades come up out of the fist.
+const GUN_HOLD := Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0))
+const CLUB_HOLD := Basis(Vector3(0, 0, -1), Vector3(0, -1, 0), Vector3(-1, 0, 0))
+func _weapon_prop(k: String) -> Node3D:
+	var hold := Node3D.new()
+	hold.name = "Held_" + k
+	var m := ItemModels.build(k)
+	var e: Dictionary = ItemModels.db2()["items"].get(ItemModels.v2_key(k), {})
+	var g: Array = e.get("grip", [0, 0, 0])
+	m.position = -Vector3(g[0], g[1], g[2])
+	hold.basis = GUN_HOLD if Backpack.is_gun(k) else CLUB_HOLD
+	hold.add_child(m)
+	for mt in m.get_meta("materials", []):
+		(mt as ShaderMaterial).set_shader_parameter("snap_resolution", Vector2(320, 240))
+	return hold
 
 func _prop_mat(col: Color, glow := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -3464,7 +3610,14 @@ func _process(delta: float) -> void:
 	if _follow_mode != "":
 		_update_follow()
 	if combat and combat.aiming:
-		HUD.show_prompt("Rounds %d / 5    Spare %d" % [loaded, inv.get("ammo", 0)])
+		var gw := weapon()
+		if Backpack.is_gun(gw):
+			var wd := Backpack.weapon(gw)
+			HUD.show_prompt("Rounds %d / %d    Spare %d" % [rounds(gw), wd["capacity"], inv.get(wd["ammo"], 0)])
+		elif gw != "":
+			HUD.show_prompt("%s    Fire: swing" % ITEM_DB[gw][0])
+		else:
+			HUD.show_prompt("Empty hands    Shove: V")
 		_ammo_prompt = true
 	elif _ammo_prompt:
 		_ammo_prompt = false

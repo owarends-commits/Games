@@ -13,6 +13,10 @@ var interactive := false
 var spin := true                    ## turns slowly on its own while nobody is handling it
 var show_pins := true
 var caption_box := true             ## draw the examine line inside the viewer
+var stage := false                  ## items-screen turntable: a warm spotlight from above and a cold rim, for a lit display look
+var fit_scale := 1.0                ## >1 frames the item tighter (long thin items fill a wide box better)
+var tight_fit := 0.0                ## >0: long, flat items get this fit_scale and tall ones 1.0 (set per item in show_item)
+var pins_always := false            ## draw the examine markers even when the viewer isn't the one being handled
 var key := ""
 
 var vp: SubViewport
@@ -69,6 +73,19 @@ func _build() -> void:
 	rim.light_energy = 0.55
 	rim.rotation_degrees = Vector3(-15, 150, 0)
 	vp.add_child(rim)
+	if stage:
+		key_l.light_energy = 0.95
+		var spot := SpotLight3D.new()
+		spot.light_color = Color(1.0, 0.86, 0.66)
+		spot.light_energy = 3.2
+		spot.spot_range = 3.0
+		spot.spot_angle = 26.0
+		spot.spot_attenuation = 0.6
+		spot.position = Vector3(0.05, 1.2, 0.35)
+		spot.look_at_from_position(spot.position, Vector3.ZERO, Vector3.FORWARD)
+		vp.add_child(spot)
+		env.ambient_light_energy = 0.75
+		rim.light_energy = 0.9
 	pivot = Node3D.new()
 	vp.add_child(pivot)
 	cam = Camera3D.new()
@@ -123,6 +140,9 @@ func show_item(k: String, overrides: Dictionary = {}) -> void:
 	pitch = float(pose.get("pitch", 22))
 	_base_zoom = float(pose.get("zoom", 1))
 	zoom = _base_zoom
+	if tight_fit > 0.0:
+		var sz: Vector3 = model.get_meta("size", Vector3.ONE)
+		fit_scale = tight_fit if sz.y < 0.45 * maxf(sz.x, sz.z) else 1.0
 	_target = Vector3.INF
 	_off = Vector3.ZERO
 	_off_to = Vector3.ZERO
@@ -155,7 +175,7 @@ func _place() -> void:
 	var aspect := size.x / maxf(1.0, size.y)
 	var half := deg_to_rad(cam.fov * 0.5)
 	var fit := minf(tan(half), tan(half) * aspect)       # the narrower way the frame fits
-	cam.position = Vector3(0, 0, rad / fit * 1.08 / zoom)
+	cam.position = Vector3(0, 0, rad / fit * 1.08 / zoom / fit_scale)
 
 func _process(delta: float) -> void:
 	if model == null or not is_visible_in_tree(): return
@@ -191,7 +211,7 @@ func _process(delta: float) -> void:
 		yaw += delta * 26.0
 	_off = _off.lerp(_off_to, 1.0 - exp(-delta * 6.0))
 	_place()
-	if show_pins and interactive:
+	if show_pins and (interactive or pins_always):
 		_marks.size = size
 		_marks.queue_redraw()
 
@@ -210,7 +230,7 @@ func _gui_input(e: InputEvent) -> void:
 
 ## Examine points: small pulsing diamonds over the spots worth a closer look (pale when on the far side).
 func _draw_pins() -> void:
-	if not (show_pins and interactive) or model == null: return
+	if not (show_pins and (interactive or pins_always)) or model == null: return
 	var sc := size / Vector2(vp.size)
 	for i in _pins.size():
 		var w := model.global_transform * (_pins[i]["pos"] as Vector3)
@@ -225,3 +245,13 @@ func _draw_pins() -> void:
 		_marks.draw_colored_polygon(pts, Color(0, 0, 0, 0.6 * col.a))
 		pts.append(q + Vector2(0, -r))
 		_marks.draw_polyline(pts, col, 1.0)
+
+## A still of the item at its pose (for item icons). Await it: the viewport needs a frame to draw.
+func snapshot(k: String, overrides: Dictionary = {}) -> Texture2D:
+	spin = false
+	show_item(k, overrides)
+	for i in 2:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	return ImageTexture.create_from_image(img) if img else null

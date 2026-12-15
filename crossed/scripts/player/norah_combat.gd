@@ -2,10 +2,13 @@ class_name NorahCombat
 extends Node
 ## Norah's fighting: aim (feet planted, auto-aim on the nearest threat in front), fire, reload, a shove, a dodge,
 ## and her health. The director owns the ammo count (inv["ammo"]) and the revolver's cylinder (`loaded`).
+## What Fire / Reload / Shove do depends on the equipped weapon (director.weapon(), stats in Backpack.WEAPONS):
+## a gun fires its own ammo; a club or blade swings (Fire while aiming, or the Shove key); empty hands shove.
 ##   Aim: C / right mouse / LB     Fire: F / left mouse / RB     Reload: R / pad X
 ##   Shove: V / middle mouse / pad Y     Dodge: while aiming, tap Run (Shift / B) with a direction (default: back)
 
 signal fired(hit: bool)
+signal swung(hit: bool)
 signal hurt(amount: float)
 signal died
 
@@ -146,17 +149,24 @@ func _enemy_of(n: Node3D):
 	return null
 
 func fire() -> void:
+	var gun := _weapon()
+	if not Backpack.is_gun(gun):
+		melee()                       # a club or a blade swings; empty hands shove
+		return
+	var w := Backpack.weapon(gun)
 	if _cool > 0.0 or _busy_t > 0.0:
 		return
-	if director.loaded <= 0:
+	if director.rounds(gun) <= 0:
 		_cool = 0.4
 		director.audio.sfx("dial_click", -2.0, 0.7)
 		HUD.caption("Empty. Reload: R / pad X.", "", Color(0.9, 0.7, 0.5), 1.6)
 		return
-	_cool = SHOT_PAUSE
-	director.loaded -= 1
+	_cool = float(w["pause"])
+	director.set_rounds(gun, director.rounds(gun) - 1)
+	var power := float(w["damage"])
+	var reach := float(w["range"])
 	# the shot: loud, bright, and it shoves her
-	director.audio.sfx("gunshot", 6.0, randf_range(0.9, 0.97))
+	director.audio.sfx("gunshot", 6.0, randf_range(0.97, 1.03) * float(w.get("sound", 0.93)))
 	director.audio.sfx("flash_boom", -9.0, 1.7)
 	HUD.flash(2, Color(1, 0.86, 0.55))
 	Cameras.shake(0.26, 0.4)
@@ -167,6 +177,8 @@ func fire() -> void:
 	if _free_aim():
 		player.ots.kick(5.5)
 		var r := _ray_hit()
+		if r.has("enemy") and (r["enemy"].actor.global_position - player.global_position).length() > reach:
+			r.erase("enemy")              # out of this gun's reach: the shot spends itself
 		if r.has("enemy"):
 			var e = r["enemy"]
 			var to: Vector3 = e.actor.global_position - player.global_position
@@ -175,9 +187,10 @@ func fire() -> void:
 			var zone: String = r.get("zone", "torso")
 			var killing: bool = e.would_kill(zone) if e.has_method("would_kill") else e.hp <= 1.0
 			if e.has_method("take_hit_zone"):
-				e.take_hit_zone(zone, r.get("limb", ""), r.get("segment", ""), dir)
+				e.take_hit_zone(zone, r.get("limb", ""), r.get("segment", ""), dir, power)
 			else:
-				e.take_hit(1.0, dir)
+				e.take_hit(power, dir)
+			if w.get("knock", false) and not e.dead and e.has_method("shoved"): e.shoved(dir)
 			hit = true
 			_impact(killing)
 		elif r.has("point"):
@@ -188,19 +201,20 @@ func fire() -> void:
 			var to := target.global_position - player.global_position
 			to.y = 0.0
 			var facing := -player.global_transform.basis.z
-			if to.length() < 11.0 and facing.dot(to.normalized()) > 0.9:
+			if to.length() < reach and facing.dot(to.normalized()) > 0.9:
 				var aim: Array = _auto_zone(e)
 				var killing: bool = e.would_kill(aim[0]) if e.has_method("would_kill") else e.hp <= 1.0
 				if e.has_method("take_hit_zone"):
-					e.take_hit_zone(aim[0], aim[1], aim[2], to.normalized())
+					e.take_hit_zone(aim[0], aim[1], aim[2], to.normalized(), power)
 				else:
-					e.take_hit(1.0, to.normalized())
+					e.take_hit(power, to.normalized())
+				if w.get("knock", false) and not e.dead and e.has_method("shoved"): e.shoved(to.normalized())
 				hit = true
 				_impact(killing)
 	fired.emit(hit)
 	# the hammer comes back: the click is the cue that she can fire again
-	await get_tree().create_timer(0.72, false).timeout
-	if director.loaded > 0:
+	await get_tree().create_timer(minf(0.72, float(w["pause"]) * 0.6), false).timeout
+	if director.rounds(gun) > 0:
 		director.audio.sfx("gun_cock", -9.0, 1.15)
 	await get_tree().create_timer(0.3, false).timeout
 	if aiming and player.model.current == "fire":
@@ -324,11 +338,17 @@ func _impact(killing: bool) -> void:
 	Engine.time_scale = 1.0
 
 func reload() -> void:
-	if _busy_t > 0.0 or director.loaded >= CAPACITY:
+	var gun := _weapon()
+	if not Backpack.is_gun(gun):
 		return
-	var spare: int = director.inv.get("ammo", 0)
+	var w := Backpack.weapon(gun)
+	var cap := int(w["capacity"])
+	var ammo: String = w["ammo"]
+	if _busy_t > 0.0 or director.rounds(gun) >= cap:
+		return
+	var spare: int = director.inv.get(ammo, 0)
 	if spare <= 0:
-		HUD.caption("No spare rounds.", "", Color(0.85, 0.6, 0.5), 1.6)
+		HUD.caption("No %s." % String(director.ITEM_DB.get(ammo, ["ammo"])[0]).to_lower(), "", Color(0.85, 0.6, 0.5), 1.6)
 		return
 	_busy_t = 1.25
 	var was_aiming := aiming
@@ -336,19 +356,60 @@ func reload() -> void:
 	player.control_locked = true
 	director.audio.sfx("gun_cock", -8.0, 0.8)
 	await player.model.play_once("reload", 0.05)
-	var k: int = mini(CAPACITY - director.loaded, spare)
-	director.loaded += k
-	director.inv["ammo"] = spare - k
-	if director.inv["ammo"] <= 0: director.inv.erase("ammo")
+	var k: int = mini(cap - director.rounds(gun), spare)
+	director.set_rounds(gun, director.rounds(gun) + k)
+	director.inv[ammo] = spare - k
+	if director.inv[ammo] <= 0: director.inv.erase(ammo)
 	director.audio.sfx("gun_cock", -4.0)
 	player.control_locked = false
 	if was_aiming and Input.is_action_pressed("aim"):
 		_set_aim(true)   # back on target: the Rounds line under the reticle already shows the count
 	else:
-		HUD.caption("Reloaded: %d / %d." % [director.loaded, CAPACITY], "", Color(0.95, 0.85, 0.55), 1.4)
+		HUD.caption("Reloaded: %d / %d." % [director.rounds(gun), cap], "", Color(0.95, 0.85, 0.55), 1.4)
 		player.model.play(player.idle_anim, 0.15)
 
+func _weapon() -> String:
+	return director.weapon() if director.has_method("weapon") else ("revolver" if director.inv.has("revolver") else "")
+
+## A club or a blade: one swing, everything in reach in front of her takes the weapon's damage.
+func swing() -> void:
+	var k := _weapon()
+	var w := Backpack.weapon(k)
+	if w.get("type", "") != "melee" or _melee_cool > 0.0 or _busy_t > 0.0:
+		return
+	var t := float(w["swing"])
+	_melee_cool = t
+	_busy_t = t * 0.6
+	if aiming: _set_aim(false)
+	player.control_locked = true
+	director.audio.sfx("brute_whoosh", -8.0, randf_range(1.5, 1.75) * (1.2 - t * 0.25))
+	player.model.play_once("melee", 0.03)
+	await get_tree().create_timer(minf(0.2, t * 0.35), false).timeout
+	var fwd := -player.global_transform.basis.z
+	var hit := false
+	for e in enemies:
+		if e.dead: continue
+		var to: Vector3 = e.actor.global_position - player.global_position
+		to.y = 0.0
+		if to.length() < float(w["reach"]) and fwd.dot(to.normalized()) > 0.3:
+			var dir := to.normalized()
+			if e.has_method("take_hit_zone"):
+				e.take_hit_zone("torso", "", "", dir, float(w["damage"]))
+			else:
+				e.take_hit(float(w["damage"]), dir)
+			if w.get("knock", false) and not e.dead and e.has_method("shoved"): e.shoved(dir)
+			hit = true
+	if hit:
+		director.audio.sfx("knockdown", -4.0, 0.85)
+		Cameras.shake(0.12, 0.2)
+	swung.emit(hit)
+	await get_tree().create_timer(maxf(0.05, t * 0.6 - minf(0.2, t * 0.35)), false).timeout
+	player.control_locked = false
+
 func melee() -> void:
+	if Backpack.is_melee(_weapon()):
+		swing()
+		return
 	if _melee_cool > 0.0 or _busy_t > 0.0:
 		return
 	_melee_cool = 1.3

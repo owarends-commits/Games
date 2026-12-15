@@ -9,10 +9,16 @@ extends RefCounted
 ## overrides: {"Part name": {"c": "#rrggbb", "t": "b:Black leather", "tex": Texture2D}}
 
 const PATH := "res://data/items/items.json"
+## v2: real 3D meshes from tools/build_items_v2.py (assets/meshes/items_v2/*.glb, data/items/items_v2.json).
+## A v2 model is used in place of the v1 one with the same key ("replaces"), or on its own for new items.
+## Set false to go back to the Item Modeler models everywhere.
+const USE_V2 := true
+const PATH_V2 := "res://data/items/items_v2.json"
 const SHADER := preload("res://shaders/ps1_item.gdshader")
 const GLASS := preload("res://shaders/ps1_item_glass.gdshader")
 
 static var _db: Dictionary = {}
+static var _db2: Dictionary = {}
 static var _meshes: Dictionary = {}
 
 static func db() -> Dictionary:
@@ -24,10 +30,35 @@ static func db() -> Dictionary:
 	return _db
 
 static func has(key: String) -> bool:
-	return db().get("items", {}).has(key)
+	return db().get("items", {}).has(key) or v2_key(key) != ""
 
 static func item(key: String) -> Dictionary:
-	return db().get("items", {}).get(key, {})
+	var it: Dictionary = db().get("items", {}).get(key, {})
+	var k2 := v2_key(key)
+	if k2 == "": return it
+	var merged := it.duplicate()
+	for f in ["name", "desc", "cat", "pose"]:
+		if db2()["items"][k2].has(f) and not merged.has(f): merged[f] = db2()["items"][k2][f]
+	return merged
+
+static func db2() -> Dictionary:
+	if _db2.is_empty():
+		_db2 = {"items": {}}
+		var f := FileAccess.open(PATH_V2, FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary and d.get("items") is Dictionary: _db2 = d
+	return _db2
+
+## The v2 entry for a game key: its own key, or the v2 item that "replaces" it. "" when there is none (or v2 is off).
+static func v2_key(key: String) -> String:
+	if not USE_V2: return ""
+	var items: Dictionary = db2()["items"]
+	for k in items:
+		var e: Dictionary = items[k]
+		if e.get("replaces", "") == key and ResourceLoader.exists(e.get("glb", "")): return k
+	if items.has(key) and ResourceLoader.exists(items[key].get("glb", "")): return key
+	return ""
 
 static func texture(id: String) -> Texture2D:
 	var p: String = db().get("textures", {}).get(id, "")
@@ -35,6 +66,8 @@ static func texture(id: String) -> Texture2D:
 
 ## ------------------------------------------------------------------ the model
 static func build(key: String, overrides: Dictionary = {}) -> Node3D:
+	var k2 := v2_key(key)
+	if k2 != "": return build_v2(k2, overrides)
 	var it := item(key)
 	var root := Node3D.new()
 	root.name = "Item_" + key
@@ -330,3 +363,60 @@ static func photo_print(path: String) -> Texture2D:
 		for x in W:
 			out.set_pixel(x, y, out.get_pixel(x, y).darkened(0.03 * float(y - 84) / 23.0))
 	return ImageTexture.create_from_image(out)
+
+## ------------------------------------------------------------------ v2 models (real meshes)
+## Same result as build(): a Node3D centred on the item with meta pins / radius / size / pose / materials,
+## and every surface on the PS1 item shader (texture and colour taken from the glTF material).
+static func build_v2(k2: String, overrides: Dictionary = {}) -> Node3D:
+	var e: Dictionary = db2()["items"][k2]
+	var root := Node3D.new()
+	root.name = "Item_" + k2
+	var scene := load(e["glb"]) as PackedScene
+	var mats: Array = []
+	var box := AABB()
+	var first := true
+	if scene:
+		var inst := scene.instantiate()
+		inst.name = "Parts"
+		root.add_child(inst)
+		for mi in inst.find_children("*", "MeshInstance3D", true, false):
+			var m3 := mi as MeshInstance3D
+			var src: Material = m3.get_active_material(0)
+			var p := {"mat": "matte", "c": "#ffffff", "tint": true}
+			var tex: Texture2D = null
+			if src is BaseMaterial3D:
+				var sm := src as BaseMaterial3D
+				p["c"] = "#" + sm.albedo_color.to_html(false)
+				tex = sm.albedo_texture
+				if sm.resource_name.to_lower().contains("glass"): p["mat"] = "glass"
+				elif sm.metallic > 0.5: p["mat"] = "metal"
+				elif sm.roughness < 0.5: p["mat"] = "glossy"
+			var ov: Dictionary = overrides.get(String(m3.name), {}).duplicate()
+			if tex != null and not ov.has("tex") and not ov.has("t"): ov["tex"] = tex
+			var m := material(p, ov)
+			mats.append(m)
+			m3.material_override = m
+			var bb := _xf_to(m3, inst) * m3.get_aabb()
+			box = bb if first else box.merge(bb)
+			first = false
+	var pins := []
+	for pin in e.get("pins", []):
+		var pp: Array = pin.get("pos", [0, 0, 0])
+		var nn: Array = pin.get("nrm", [0, 0, 1])
+		pins.append({"pos": Vector3(pp[0], pp[1], pp[2]), "nrm": Vector3(nn[0], nn[1], nn[2]).normalized(),
+			"text": pin.get("text", ""), "kind": pin.get("kind", "examine"), "part": pin.get("part", "")})
+	root.set_meta("pins", pins)
+	root.set_meta("radius", maxf(0.01, box.size.length() * 0.5))
+	root.set_meta("size", box.size)
+	root.set_meta("pose", e.get("pose", {"yaw": -30, "pitch": 22, "zoom": 1}))
+	root.set_meta("materials", mats)
+	return root
+
+static func _xf_to(n: Node3D, top: Node) -> Transform3D:
+	var xf := n.transform
+	var p := n.get_parent()
+	while p != null and p != top and p is Node3D:
+		xf = (p as Node3D).transform * xf
+		p = p.get_parent()
+	if top is Node3D: xf = (top as Node3D).transform * xf
+	return xf
