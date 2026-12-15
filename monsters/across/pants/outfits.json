@@ -1,0 +1,32 @@
+{
+ "_note": "One entry per pants texture. Run make_pants.py to turn each into <name>.png for the body's pants slot. Heights are metres up the body (the ACROSS is 2.55 m; the knee is at about 0.75, the ankle 0.10, the waist 1.53). Colours are 0-1 sRGB. Copy an entry and change it to make a new outfit.",
+ "work_trousers": {
+  "colour": [0.36, 0.34, 0.29], "waist": 1.535, "hem": 0.40, "ragged": 1.0,
+  "folds": 0.18, "knee_wear": 0.10, "seam": 0.25, "waistband": 0.20,
+  "holes": [[-0.110, -0.050, 0.62, 0.020, 0.030, 0.035], [0.150, 0.010, 1.12, 0.012, 0.020, 0.090]]
+ },
+ "jeans": {
+  "colour": [0.22, 0.27, 0.38], "waist": 1.53, "hem": 0.13, "ragged": 0.3,
+  "folds": 0.20, "knee_wear": 0.25, "seam": 0.35, "waistband": 0.25,
+  "holes": [[0.090, -0.060, 0.76, 0.022, 0.030, 0.020]]
+ },
+ "hospital_pants": {
+  "colour": [0.56, 0.66, 0.63], "waist": 1.545, "hem": 0.30, "ragged": 0.0,
+  "folds": 0.10, "knee_wear": 0.05, "seam": 0.12, "waistband": 0.10, "holes": []
+ },
+ "cutoff_shorts": {
+  "colour": [0.50, 0.45, 0.34], "waist": 1.53, "hem": 0.98, "ragged": 1.6,
+  "folds": 0.15, "knee_wear": 0.0, "seam": 0.25, "waistband": 0.22, "holes": []
+ },
+ "pyjama_bottoms": {
+  "colour": [0.62, 0.64, 0.68], "stripes": [0.32, 0.38, 0.52], "stripe_width": 0.012, "stripe_period": 0.045,
+  "waist": 1.54, "hem": 0.22, "ragged": 0.2,
+  "folds": 0.12, "knee_wear": 0.05, "seam": 0.10, "waistband": 0.12, "holes": []
+ },
+ "rags": {
+  "colour": [0.27, 0.25, 0.22], "waist": 1.50, "hem": 0.62, "ragged": 2.5,
+  "folds": 0.22, "knee_wear": 0.0, "seam": 0.20, "waistband": 0.0,
+  "holes": [[0.100, -0.050, 1.05, 0.030, 0.040, 0.050], [-0.070, 0.040, 1.20, 0.025, 0.030, 0.040],
+            [-0.120, -0.020, 0.78, 0.020, 0.030, 0.045], [0.140, 0.010, 1.36, 0.020, 0.030, 0.030]]
+ }
+}

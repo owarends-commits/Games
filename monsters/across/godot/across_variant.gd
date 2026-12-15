@@ -1,13 +1,28 @@
-## Makes each ACROSS look different: clothes, extras, skin undertone and height.
-## Put this on the root of an instanced across.glb scene. Call randomize_look(seed) when spawning,
-## or set the exports by hand in the editor.
+## Makes each ACROSS look different: pants (or none), shirt, extras, skin undertone, height, torso width
+## and unexplained deformations. Put this on the root of an instanced across.glb scene. Call
+## randomize_look(seed) when spawning, or set the exports by hand in the editor.
+##
+## PANTS: some ACROSS wear pants and others don't. Pants are not a mesh: they are a texture laid over the
+## body's skin (across_skin.gdshader), so they bend with every animation and blend shape and never clip.
+## Drop any pants texture made for the body's UV layout into `pants` (or into `pants_library` for random
+## picks). Make new ones with monsters/across/pants/make_pants.py, or paint over pants/body_uv_layout.png.
 @tool
 extends Node3D
 
-enum Clothes { BARE, TROUSERS, TROUSERS_AND_SHIRT }
+const SKIN_SHADER := preload("res://monsters/across/godot/across_skin.gdshader")
 
-@export var clothes: Clothes = Clothes.TROUSERS:
-	set(v): clothes = v; _apply()
+## null = bare legs
+@export var pants: Texture2D:
+	set(v): pants = v; _apply()
+## slight colour shift on the pants, so the same texture reads as a different pair
+@export var pants_tint: Color = Color(1, 1, 1):
+	set(v): pants_tint = v; _apply()
+## the pants textures randomize_look() picks from
+@export var pants_library: Array[Texture2D] = []
+## chance that a randomized ACROSS wears pants at all
+@export_range(0.0, 1.0, 0.05) var pants_chance: float = 0.65
+@export var shirt: bool = false:
+	set(v): shirt = v; _apply()
 @export var ring: bool = false:
 	set(v): ring = v; _apply()
 @export var wristband: bool = false:
@@ -45,6 +60,10 @@ enum Clothes { BARE, TROUSERS, TROUSERS_AND_SHIRT }
 
 const BASE_HEIGHT := 2.55
 const TONES := [Color(1, 1, 1), Color(0.90, 0.95, 1.0), Color(1.0, 0.98, 0.86), Color(0.96, 0.90, 0.98)]
+const DEFORMS := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist",
+	"spine_curve", "shoulder_hitch", "knee_knob", "elbow_spur"]
+
+var _skin: ShaderMaterial
 
 func _ready() -> void:
 	_apply()
@@ -55,16 +74,20 @@ func randomize_look(seed_value: int = -1) -> void:
 		rng.seed = seed_value
 	else:
 		rng.randomize()
-	var roll := rng.randf()
-	clothes = Clothes.BARE if roll < 0.35 else (Clothes.TROUSERS if roll < 0.80 else Clothes.TROUSERS_AND_SHIRT)
+	if not pants_library.is_empty() and rng.randf() < pants_chance:
+		pants = pants_library[rng.randi_range(0, pants_library.size() - 1)]
+		var shade := rng.randf_range(0.8, 1.1)
+		pants_tint = Color(shade * rng.randf_range(0.95, 1.05), shade, shade * rng.randf_range(0.95, 1.05))
+	else:
+		pants = null
+	shirt = rng.randf() < 0.2
 	ring = rng.randf() < 0.15
-	wristband = rng.randf() < 0.20
+	wristband = rng.randf() < 0.2
 	undertone = rng.randi_range(0, 3)
 	height_m = rng.randf_range(2.30, 2.80)
 	torso_width = rng.randf_range(-0.6, 1.0)
 	# each ACROSS gets two to four deformations, at different strengths
-	var names := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back_plate", "belly_twist",
-		"spine_curve", "shoulder_hitch", "knee_knob", "elbow_spur"]
+	var names := DEFORMS.duplicate()
 	for n in names:
 		set(n, 0.0)
 	names.shuffle()
@@ -74,21 +97,25 @@ func randomize_look(seed_value: int = -1) -> void:
 func _apply() -> void:
 	if not is_inside_tree():
 		return
-	_set_visible("clothes_trousers", clothes != Clothes.BARE)
-	_set_visible("clothes_shirt", clothes == Clothes.TROUSERS_AND_SHIRT)
+	_set_visible("clothes_shirt", shirt)
 	_set_visible("extra_ring", ring)
 	_set_visible("extra_wristband", wristband)
 	scale = Vector3.ONE * (height_m / BASE_HEIGHT)
 	var body := find_child("across_body", true, false) as MeshInstance3D
 	if body and body.mesh:
-		var mat := body.mesh.surface_get_material(0)
-		if mat is BaseMaterial3D:
-			var m := (body.get_surface_override_material(0) as BaseMaterial3D)
-			if m == null:
-				m = mat.duplicate()
-				body.set_surface_override_material(0, m)
-			m.albedo_color = TONES[undertone]
-
+		if _skin == null:
+			# swap the imported material for the skin shader, keeping its baked textures
+			_skin = ShaderMaterial.new()
+			_skin.shader = SKIN_SHADER
+			var src := body.mesh.surface_get_material(0) as BaseMaterial3D
+			if src:
+				_skin.set_shader_parameter("skin_albedo", src.albedo_texture)
+				_skin.set_shader_parameter("skin_normal", src.normal_texture)
+			body.set_surface_override_material(0, _skin)
+		_skin.set_shader_parameter("skin_tint", TONES[undertone])
+		_skin.set_shader_parameter("pants_on", pants != null)
+		_skin.set_shader_parameter("pants_texture", pants)
+		_skin.set_shader_parameter("pants_tint", pants_tint)
 	var shapes := {
 		"torso_wide": max(torso_width, 0.0), "torso_narrow": max(-torso_width, 0.0),
 		"deform_sunken_flank": sunken_flank, "deform_rib_shift": rib_shift, "deform_chest_mound": chest_mound,
@@ -96,7 +123,7 @@ func _apply() -> void:
 		"deform_spine_curve": spine_curve, "deform_shoulder_hitch": shoulder_hitch, "deform_knee_knob": knee_knob,
 		"deform_elbow_spur": elbow_spur,
 	}
-	for mesh_name in ["across_body", "clothes_trousers", "clothes_shirt"]:
+	for mesh_name in ["across_body", "clothes_shirt"]:
 		var mi := find_child(mesh_name, true, false) as MeshInstance3D
 		if mi == null or mi.mesh == null:
 			continue

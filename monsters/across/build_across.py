@@ -25,7 +25,6 @@ NPZ = os.path.join(HERE, 'across_sculpt.npz')
 # game mesh budgets (triangles) and texture sizes
 PIECES = {   # key in the npz: (object name, triangles, texture size, has normal map)
     'body': ('across_body', 14000, 2048),
-    'trousers': ('clothes_trousers', 3000, 1024),
     'shirt': ('clothes_shirt', 3000, 1024),
     'ring': ('extra_ring', 160, 256),
     'wristband': ('extra_wristband', 240, 256),
@@ -105,6 +104,57 @@ def save_image(arr, path, quality=None):
     else:
         im.save(path)
 
+def write_position_map(ob, size):
+    """rasterise the body's UV triangles: for each texel, the 3D rest position it shows. Saved as a 16-bit PNG
+    (RGB = x, y, z scaled into the box in the .json) with alpha = 1 inside a UV island. Same orientation as the
+    albedo PNG, so a texture made from it drops straight into the body's UVs."""
+    from PIL import Image, ImageDraw
+    me = ob.data
+    uvl = me.uv_layers.active.data
+    co = np.array([v.co[:] for v in me.vertices])
+    tris = []
+    for poly in me.polygons:
+        li = list(poly.loop_indices)
+        for k in range(1, len(li) - 1):
+            tris.append((li[0], li[k], li[k + 1]))
+    loops_v = np.array([l.vertex_index for l in me.loops])
+    uv = np.array([d.uv[:] for d in uvl])
+    pix = np.stack([uv[:, 0] * size, (1 - uv[:, 1]) * size], 1)
+    pos = np.zeros((size, size, 3)); inside = np.zeros((size, size), bool)
+    for (a, b, c) in tris:
+        P = pix[[a, b, c]]; X = co[loops_v[[a, b, c]]]
+        x0, y0 = np.floor(P.min(0)).astype(int); x1, y1 = np.ceil(P.max(0)).astype(int)
+        x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, size - 1), min(y1, size - 1)
+        if x1 < x0 or y1 < y0: continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        d = (P[1, 1] - P[2, 1]) * (P[0, 0] - P[2, 0]) + (P[2, 0] - P[1, 0]) * (P[0, 1] - P[2, 1])
+        if abs(d) < 1e-12: continue
+        l0 = ((P[1, 1] - P[2, 1]) * (gx - P[2, 0]) + (P[2, 0] - P[1, 0]) * (gy - P[2, 1])) / d
+        l1 = ((P[2, 1] - P[0, 1]) * (gx - P[2, 0]) + (P[0, 0] - P[2, 0]) * (gy - P[2, 1])) / d
+        l2 = 1 - l0 - l1
+        m = (l0 >= -0.01) & (l1 >= -0.01) & (l2 >= -0.01)
+        if not m.any(): continue
+        p3 = l0[..., None] * X[0] + l1[..., None] * X[1] + l2[..., None] * X[2]
+        sub = pos[y0:y1 + 1, x0:x1 + 1]; sub[m] = p3[m]
+        inside[y0:y1 + 1, x0:x1 + 1] |= m
+    # pad past the island edges so filtering never pulls in empty texels
+    from scipy.ndimage import distance_transform_edt
+    _, (iy, ix) = distance_transform_edt(~inside, return_indices=True)
+    pos = pos[iy, ix]
+    pdir = os.path.join(HERE, 'pants'); os.makedirs(pdir, exist_ok=True)
+    np.savez_compressed(os.path.join(pdir, 'body_position_map.npz'), pos=pos.astype(np.float32), inside=inside,
+                        note=np.array('pos[row, col] = rest position in metres (Blender axes: +Z up, faces -Y, +X is '
+                                      'its left) of that texel of the body UVs; inside = texel is on a UV island. '
+                                      'Row 0 is the top of the image, as in the albedo PNG.'))
+    lo, hi = co.min(0), co.max(0)
+    Image.fromarray((np.clip((pos - lo) / (hi - lo), 0, 1) * 255 * inside[..., None]).astype(np.uint8)).save(
+        os.path.join(pdir, 'body_position_preview.png'))
+    lay = Image.new('RGB', (size, size), (24, 24, 28)); dr = ImageDraw.Draw(lay)
+    for (a, b, c) in tris:
+        dr.polygon([tuple(pix[a]), tuple(pix[b]), tuple(pix[c])], outline=(90, 90, 100))
+    lay.save(os.path.join(pdir, 'body_uv_layout.png'))
+    print('  position map: %.1f%% of the texture is body' % (100 * inside.mean()))
+
 # ----------------------------------------------------------------------------------------------------------------
 def main():
     t0 = time.time()
@@ -148,8 +198,8 @@ def main():
 
         # game mesh: decimated copy, symmetric. Cloth is a thin two-walled shell in the sculpt; the game mesh keeps
         # only the outer wall (one layer, drawn double-sided), or the two walls cross each other once decimated.
-        if key in ('trousers', 'shirt'):
-            builder = SC.build_trousers if key == 'trousers' else SC.build_shirt
+        if key == 'shirt':
+            builder = SC.build_shirt
             cps = [dict(p) for p in builder()]
             d = SC.sdf(v, cps)
             keep = d[f].mean(1) > 0
@@ -302,7 +352,7 @@ def main():
         sk.data.foreach_set('co', (bv + off).astype(np.float32).ravel())
         print('  blend shape %s: %d vertices moved, max %.1f mm' % (vname, (np.abs(off).sum(1) > 0).sum(), 1000 * np.linalg.norm(off, axis=1).max()))
     tree = _KD(bv)
-    for key in ('trousers', 'shirt'):
+    for key in [k for k in ('shirt',) if k in lows]:
         ob = lows[key]
         cv = np.empty(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', cv); cv = cv.reshape(-1, 3)
         dist, idx = tree.query(cv, k=6)
@@ -311,6 +361,11 @@ def main():
         for vname, off in offsets.items():
             co = cv + (off[idx] * w[..., None]).sum(1) * 1.05
             ob.shape_key_add(name=vname, from_mix=False).data.foreach_set('co', co.astype(np.float32).ravel())
+
+    # --------------------------------------------------------------------------- trousers slot: position map
+    # Trousers are a texture layer on the body (see pants/), not a mesh. To make one, every texel of the body's
+    # UV layout needs to know where on the body it is: this writes that map (rest pose, metres) and a UV layout.
+    write_position_map(lows['body'], 1024)
 
     # --------------------------------------------------------------------------- hitboxes
     hb_json = []

@@ -17,7 +17,9 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 | `textures/` | Baked maps: `*_albedo`, `*_normal` (and `*_ao`, not committed). |
 | `hitboxes.json` | Hitbox capsules (bone, zone, damage, ends, radius). |
 | `godot/across_hitboxes.gd` | Builds the hitboxes on a Godot instance from `hitboxes.json`. |
-| `godot/across_variant.gd` | Clothes, extras, skin undertone and height, set by hand or randomised. |
+| `godot/across_variant.gd` | Pants, shirt, extras, skin undertone, height, torso width and deformations, set by hand or randomised. |
+| `godot/across_skin.gdshader` | The body's skin, with the pants slot. |
+| `pants/` | Pants textures and the tools to make more (see Pants below). |
 
 ## v0.3 changes
 
@@ -81,12 +83,43 @@ In Godot, add a `Node3D` with `across_hitboxes.gd` under the instanced `across.g
 
 All share one skeleton, so every animation works on every variant.
 
-- Clothes: bare, trousers (too short, torn), or trousers and shirt (split, ridden up over the ribs).
+- Pants: none, or any pants texture (see below).
+- Shirt: on or off (split, ridden up over the ribs).
 - Extras: a wedding ring (right ring finger), a hospital wristband (left wrist).
 - Skin undertone: neutral pale, grey-blue, sickly yellow, bruised violet.
 - Height: 2.30 to 2.80 m.
 
 `across_variant.gd` has these as editor settings, and `randomize_look(seed)` picks a mix.
+
+## Pants
+
+**Some ACROSS wear pants and others don't.** Pants are not a separate mesh: they are a texture laid over the
+body's own skin by `godot/across_skin.gdshader`. So they bend with every animation and blend shape, can never
+clip, and cost nothing extra to draw.
+
+- **Bare:** leave `pants` empty in `across_variant.gd`.
+- **Wearing pants:** drop a pants texture into `pants`. For random spawns, put several into `pants_library`;
+  `randomize_look()` gives about 65% of them pants (`pants_chance`) and shifts the colour a little each time
+  (`pants_tint`), so one texture reads as several pairs.
+- **A pants texture** is an RGBA PNG in the body's UV layout: colour is the cloth, alpha is where it covers.
+
+Ready-made, in `pants/`:
+
+| Texture | Look |
+| --- | --- |
+| `work_trousers.png` | drab work trousers, torn off at mid-shin, a hole at the knee |
+| `jeans.png` | faded blue jeans to the ankle, worn knees |
+| `hospital_pants.png` | pale green scrub pants, too short |
+| `cutoff_shorts.png` | khaki cut down to ragged shorts |
+| `pyjama_bottoms.png` | striped pyjama bottoms |
+| `rags.png` | what is left of a pair: ragged, full of holes |
+
+**Making more outfits.** `pants/outfits.json` describes each one in body terms (waist and hem heights, colour,
+stripes, holes, wear); copy an entry, change it, and run `python pants/make_pants.py`. It uses
+`pants/body_position_map.npz`, which `build_across.py` writes: where on the body each texel sits. To paint one
+by hand instead, paint over `pants/body_uv_layout.png` (use `body_position_preview.png` to find the legs:
+its colours are positions) and keep the alpha for coverage. If the model is rebuilt, its UVs change, so
+regenerate the pants textures with `make_pants.py`.
 
 ## Rebuilding
 
@@ -98,4 +131,8 @@ python sculpt_across.py
 
 ```bash
 python build_across.py
+```
+
+```bash
+python pants/make_pants.py
 ```

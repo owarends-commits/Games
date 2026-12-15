@@ -356,17 +356,6 @@ def build_body():
 # ----------------------------------------------------------------------------------------------------------------
 # clothing and extras: separate meshes on the same skeleton
 # ----------------------------------------------------------------------------------------------------------------
-def build_trousers():
-    """work trousers that now end at mid-shin: a loose shell, split at the outer seam, torn at the hem"""
-    PRIMS.clear()
-    box((0, -0.004, 1.480), (0.180, 0.088, 0.085), 0.050, 'hips', 0.03)       # cut for a man, stretched over the wide v0.3 hips
-    box((0, 0.004, 1.420), (0.176, 0.100, 0.080), 0.050, 'hips', 0.03)
-    for s, S in ((1, 'L'), (-1, 'R')):
-        cone((s * 0.072, 0.000, 1.400), (s * 0.090, -0.020, 0.770), 0.060, 0.050, 'thigh.' + S, 0.03)
-        cone((s * 0.090, -0.020, 0.770), (s * 0.088, -0.004, 0.360), 0.050, 0.046, 'shin.' + S, 0.03)
-        ell((s * 0.090, -0.050, 0.760), (0.040, 0.020, 0.045), 'shin.' + S, 0.03)              # baggy at the knee
-    return PRIMS
-
 def build_shirt():
     """a shirt stretched until it split: rides up over the ribs, sleeves stop above the elbow"""
     PRIMS.clear()
@@ -675,35 +664,22 @@ def body_detail(v, f, prims):
 
 def cloth_detail(v, f, kind):
     n = vertex_normals(v, f)
-    folds = noise3(v * np.array([1, 1, 0.3]), [18, 40], [1.0, 0.4], 61 if kind == 'trousers' else 67)
+    folds = noise3(v * np.array([1, 1, 0.3]), [18, 40], [1.0, 0.4], 67)
     weave = noise3(v, [400], [1.0], 71)
     v2 = v + n * (0.0025 * folds + 0.00015 * weave)[:, None]
-    if kind == 'trousers':
-        base = np.array([0.36, 0.34, 0.29])
-    elif kind == 'shirt':
+    if kind == 'shirt':
         base = np.array([0.56, 0.55, 0.51])
     elif kind == 'ring':
         base = np.array([0.62, 0.52, 0.30])
     else:
         base = np.array([0.80, 0.80, 0.76])
     col = base[None, :] * (1 + 0.06 * noise3(v, [12], [1], 73))[:, None]
-    if kind in ('trousers', 'shirt'):
+    if kind == 'shirt':
         dirt = np.clip(noise3(v, [9, 22], [1, 0.6], 79) - 0.3, 0, 1)
         col = col * (1 - 0.5 * dirt[:, None]) + np.array([0.22, 0.20, 0.16]) * (0.5 * dirt[:, None])
-        blood = np.clip(noise3(v, [14, 35], [1, 0.5], 83 if kind == 'shirt' else 89) - 0.75, 0, 1) * 3
+        blood = np.clip(noise3(v, [14, 35], [1, 0.5], 83) - 0.75, 0, 1) * 3
         col = col * (1 - 0.8 * blood[:, None]) + np.array([0.30, 0.09, 0.08]) * (0.8 * blood[:, None])
     return v2, np.clip(col, 0, 1).astype(np.float32)
-
-def trousers_cut(P):
-    """open the waist and the hems, the ragged split up the outer seam, and a few tears"""
-    x, y, z = P[:, 0], P[:, 1], P[:, 2]
-    rag = 0.015 * np.sin(np.arctan2(y, np.abs(x) - 0.09) * 9) + 0.01 * np.sin(np.arctan2(y, np.abs(x) - 0.09) * 23)
-    hem = z < 0.40 + rag
-    waist = z > 1.545
-    crotch = (np.abs(x) < 0.03) & (z < 1.36) & (z > 0.3)
-    seam = (np.abs(np.abs(x) - 0.150) < 0.010 + 0.006 * np.sin(z * 60)) & (z > 1.02) & (z < 1.24) & (y > -0.03) & (y < 0.02)
-    tear = ((np.abs(x) - 0.09) ** 2 / 0.0005 + (y + 0.065) ** 2 / 0.0006 + (z - 0.62) ** 2 / 0.0012) < 1
-    return hem | waist | crotch | seam | tear
 
 def shirt_cut(P):
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
@@ -727,7 +703,7 @@ def build_all(out=os.path.join(HERE, 'across_sculpt.npz')):
     res['body'] = dict(v=v, f=f, col=col, bones=bones, jn=order, wt=wt)
     print('body', len(v), 'verts', len(f), 'tris', round(time.time() - t, 1), 's')
     body_prims = list(prims)
-    for kind, builder, cut, shell in (('trousers', build_trousers, trousers_cut, 0.0022), ('shirt', build_shirt, shirt_cut, 0.0020),
+    for kind, builder, cut, shell in (('shirt', build_shirt, shirt_cut, 0.0020),
                                       ('ring', build_ring, None, None), ('wristband', build_wristband, None, None)):
         t = time.time()
         ps = [dict(p) for p in builder()]

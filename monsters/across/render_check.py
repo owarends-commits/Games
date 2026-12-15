@@ -56,6 +56,18 @@ else:
     bpy.ops.import_scene.gltf(filepath=src)
     # optional blend shape values, e.g. SHAPES="torso_wide=1,deform_rib_shift=0.8"
     shp = dict(kv.split('=') for kv in os.environ.get('SHAPES', '').split(',') if '=' in kv)
+    # optional pants texture laid over the body's skin, as across_skin.gdshader does, e.g. PANTS=pants/jeans.png
+    if os.environ.get('PANTS') and 'across_body' in bpy.data.objects:
+        mat = bpy.data.objects['across_body'].active_material
+        nt = mat.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        skin = bsdf.inputs['Base Color'].links[0].from_socket
+        pt = nt.nodes.new('ShaderNodeTexImage'); pt.image = bpy.data.images.load(os.path.abspath(os.environ['PANTS']))
+        uvn = nt.nodes.new('ShaderNodeUVMap'); nt.links.new(uvn.outputs['UV'], pt.inputs['Vector'])
+        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
+        nt.links.new(pt.outputs['Alpha'], mix.inputs['Factor'])
+        nt.links.new(skin, mix.inputs[6]); nt.links.new(pt.outputs['Color'], mix.inputs[7])
+        nt.links.new(mix.outputs[2], bsdf.inputs['Base Color'])
     for ob in list(bpy.data.objects):
         if keys and ob.type == 'MESH' and ob.name not in keys:
             bpy.data.objects.remove(ob); continue
