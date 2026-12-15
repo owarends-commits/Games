@@ -230,32 +230,34 @@ def build_body():
     # ------------------------------------------------ head: a long skull, skin shrunk onto it, a relaxed face
     HC = V(0, -0.115, 2.425)
     def H(x, y, z): return tuple(HC + V(x, y, z))
-    # v0.4: a softer, rounder face. Fuller, wider blends and soft fat pads over the bone; the same relaxed,
-    # neutral expression (half-lowered lids, mouth barely parted).
-    ell(H(0, 0.010, 0.045), (0.076, 0.098, 0.100), 'head', 0.02)                         # cranium, rounder
-    ell(H(0, -0.034, -0.008), (0.058, 0.066, 0.066), 'head', 0.060)                      # face, full
-    ell(H(0, -0.052, -0.066), (0.044, 0.050, 0.050), 'jaw', 0.050)                        # lower face, rounded
+    # v0.4: modelled on the Hannibal Wendigo's face: long and narrow, skin pulled tight over the skull,
+    # high cheekbones standing out to the sides with a sunken (not hollowed-out) shadow beneath, a heavy brow
+    # over deep sockets, a thin, sharp nose, thin lips, a defined jaw line. Relaxed, blank expression.
+    ell(H(0, 0.010, 0.045), (0.070, 0.096, 0.102), 'head', 0.02)                         # cranium, long
+    ell(H(0, -0.034, -0.008), (0.050, 0.064, 0.070), 'head', 0.045)                      # face, narrow
+    ell(H(0, -0.052, -0.066), (0.038, 0.046, 0.054), 'jaw', 0.035)                        # lower face, narrow
     for s in (-1, 1):
-        chain([H(s * 0.052, -0.008, -0.035), H(s * 0.046, -0.022, -0.095), H(s * 0.022, -0.068, -0.118), H(0, -0.082, -0.117)],
-              [0.005, 0.006, 0.006, 0.006], 'jaw', 0.030, tag='bone')                   # mandible, under soft skin
-        chain([H(s * 0.054, -0.010, -0.010), H(s * 0.050, -0.050, -0.006), H(s * 0.038, -0.078, -0.010)],
-              [0.004, 0.0045, 0.004], 'head', 0.030, tag='bone')                        # cheekbone, a natural line
-        ell(H(s * 0.040, -0.078, -0.028), (0.019, 0.015, 0.022), 'head', 0.030)          # natural cheek, neither puffed nor sunken
-        ell(H(s * 0.076, -0.018, 0.040), (0.008, 0.022, 0.022), 'head', 0.045, 'sub')   # temple, a faint dip
-        ell(H(s * 0.052, -0.078, -0.064), (0.011, 0.013, 0.015), 'head', 0.040, 'sub')  # a lean, natural shadow under the cheekbone
-        ell(H(s * 0.033, -0.094, 0.020), (0.020, 0.020, 0.017), 'head', 0.020, 'sub')   # eye socket, rounded
-        ell(H(s * 0.033, -0.073, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
-        ell(H(s * 0.033, -0.077, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
-        cone(H(s * 0.025, -0.084, 0.006), H(s * 0.041, -0.081, 0.007), 0.0025, 0.0025, 'head', 0.012)       # lower lid
-        cone(H(s * 0.014, -0.090, 0.042), H(s * 0.046, -0.081, 0.044), 0.003, 0.003, 'head', 0.035, tag='bone')   # brow, soft
+        chain([H(s * 0.050, -0.008, -0.030), H(s * 0.044, -0.020, -0.100), H(s * 0.020, -0.070, -0.122), H(0, -0.084, -0.124)],
+              [0.006, 0.007, 0.006, 0.006], 'jaw', 0.024, tag='bone')                   # mandible: a defined jaw line
+        chain([H(s * 0.056, -0.016, -0.006), H(s * 0.058, -0.042, 0.000), H(s * 0.046, -0.070, 0.004), H(s * 0.030, -0.084, 0.008)],
+              [0.005, 0.0085, 0.0085, 0.0055], 'head', 0.020, tag='bone')               # cheekbone: high, standing out
+        ell(H(s * 0.040, -0.078, -0.028), (0.012, 0.010, 0.014), 'head', 0.020)          # what little cheek is left
+        ell(H(s * 0.076, -0.018, 0.040), (0.012, 0.026, 0.026), 'head', 0.030, 'sub')   # temple, sunken
+        ell(H(s * 0.052, -0.078, -0.064), (0.016, 0.018, 0.022), 'head', 0.030, 'sub')  # sunken under the cheekbone, skin intact
+        ell(H(s * 0.033, -0.094, 0.020), (0.021, 0.022, 0.019), 'head', 0.015, 'sub')   # eye socket, deep
+        ell(H(s * 0.033, -0.070, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
+        ell(H(s * 0.033, -0.074, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
+        cone(H(s * 0.025, -0.081, 0.006), H(s * 0.041, -0.078, 0.007), 0.0025, 0.0025, 'head', 0.012)       # lower lid
+        chain([H(s * 0.008, -0.098, 0.036), H(s * 0.030, -0.096, 0.043), H(s * 0.050, -0.082, 0.036)],
+              [0.006, 0.006, 0.0042], 'head', 0.022, tag='bone')                        # heavy brow, arched
         ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)                               # small ears
         ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
-        ell(H(s * 0.007, -0.106, -0.029), (0.0042, 0.0042, 0.0038), 'head', 0.005, 'sub')                   # nostril
-    ell(H(0, -0.075, -0.110), (0.021, 0.015, 0.018), 'jaw', 0.035)                        # round chin
-    cone(H(0, -0.094, 0.030), H(0, -0.106, -0.014), 0.0065, 0.0085, 'head', 0.016)     # nose
-    ell(H(0, -0.106, -0.020), (0.012, 0.010, 0.010), 'head', 0.014)                       # soft, rounded tip
-    cone(H(-0.018, -0.099, -0.050), H(0.018, -0.099, -0.050), 0.0040, 0.0040, 'head', 0.016, tag='lip')   # lips
-    cone(H(-0.017, -0.097, -0.061), H(0.017, -0.097, -0.061), 0.0048, 0.0048, 'jaw', 0.016, tag='lip')
+        ell(H(s * 0.006, -0.104, -0.027), (0.0036, 0.0036, 0.0034), 'head', 0.004, 'sub')                   # nostril
+    ell(H(0, -0.075, -0.110), (0.016, 0.013, 0.018), 'jaw', 0.020)                        # narrow chin
+    cone(H(0, -0.092, 0.034), H(0, -0.108, -0.018), 0.0045, 0.0065, 'head', 0.012)     # nose: thin, sharp bridge
+    ell(H(0, -0.106, -0.020), (0.0085, 0.0085, 0.0080), 'head', 0.010)                    # small tip
+    cone(H(-0.015, -0.094, -0.050), H(0.015, -0.094, -0.050), 0.0030, 0.0030, 'head', 0.018, tag='lip')   # thin lips, set in
+    cone(H(-0.014, -0.092, -0.061), H(0.014, -0.092, -0.061), 0.0034, 0.0034, 'jaw', 0.018, tag='lip')
     # relaxed, lips together: the parting is a soft painted line (see body_detail), not cut into the shape
     # ------------------------------------------------ arms: cable-thin, strands of wasted muscle, knotted joints
     for s, S in ((1, 'L'), (-1, 'R')):
@@ -524,7 +526,7 @@ def _face_gaunt(prims):                    # hollower cheeks and temples: the pa
                       + [(c, _scale_r(1.15)) for c in TEMPLE])
 
 def _nose_long(prims):                     # a longer nose: the tip drops and comes forward
-    d = np.array([0, -0.005, -0.012])
+    d = np.array([0, -0.004, -0.008])
     def f(pr): pr['b'] = pr['b'] + d
     def g(pr): pr['c'] = pr['c'] + d
     return _edit_head(prims, [(NOSE, f), (NOSE_TIP, g)])
@@ -561,14 +563,14 @@ def _face_long():                          # a longer lower face and chin
 
 def _brow_heavy():                         # a heavier, overhanging brow
     for s in (-1, 1):
-        cone(Hp(s * 0.012, -0.096, 0.042), Hp(s * 0.048, -0.086, 0.044), 0.0100, 0.0080, 'head', 0.020)
+        cone(Hp(s * 0.010, -0.099, 0.038), Hp(s * 0.044, -0.090, 0.042), 0.0075, 0.0060, 'head', 0.025)
 
 def _eyes_deep():                          # eyes set deeper under the brow
     for s in (-1, 1):
-        ell(Hp(s * 0.033, -0.098, 0.026), (0.022, 0.016, 0.017), 'head', 0.012, 'sub')
+        ell(Hp(s * 0.033, -0.096, 0.024), (0.018, 0.012, 0.013), 'head', 0.018, 'sub')
 
 def _chin_receding():                      # a weak, receding chin
-    ell(Hp(0, -0.096, -0.112), (0.026, 0.016, 0.024), 'jaw', 0.020, 'sub')
+    ell(Hp(0, -0.094, -0.114), (0.022, 0.012, 0.020), 'jaw', 0.025, 'sub')
 
 VARIANTS = {   # blend shape name: function(base prims) -> prims
     'face_full': _face_full,

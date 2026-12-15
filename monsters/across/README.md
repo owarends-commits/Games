@@ -34,13 +34,14 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 
 ## v0.4 changes: the face
 
-- The face is the most natural, intact part of the body: a lean human face with a natural cheekbone line
-  and only a light shadow beneath it (the Hannibal Wendigo's face is lean, not hollowed out). Rounder skull,
-  soft brow and jaw line, faint temples, a rounded nose tip and chin, softer brow and jaw line.
-- Smoother skin on the face: fewer ridges and pores, and the dark vein specks on the face are gone.
-- The game mesh keeps the head dense (about 3,000 triangles of the 16,000), so the soft forms hold up.
+- The face is modelled on the Hannibal Wendigo's (no antlers): long and narrow, skin pulled tight over the
+  skull, high cheekbones standing out to the sides with a sunken, not hollowed-out, shadow beneath, a heavy
+  arched brow over deep sockets, a thin sharp nose, thin lips, a defined jaw line, sunken temples. It is still
+  the most intact part of the body: no veins on it, and smooth, taut skin.
+- Smoother skin on the face: fewer ridges and pores.
+- The game mesh keeps the head dense (about 3,600 triangles of the 16,000), so the bone structure holds up.
 - The expression is unchanged: relaxed, lids half lowered, lips resting together. The parting between the lips
-  is a soft painted line; a cut slit baked into the normal map as a black slot.
+  is a soft painted line (a cut slit baked into the normal map as a black slot).
 - Eleven face blend shapes, so each ACROSS you meet has a slightly different face (below).
 
 ## Blend shapes (variation)
