@@ -740,3 +740,70 @@ def tex_ceiling(wear="clean", size=64, seed=70):
             a[d < rr] *= np.array((.86, .78, .62)); a[np.abs(d - rr) < 1.5] *= np.array((.6, .48, .32))
         mold = fbm(size, 6, seed + 4, 2) > .7; a[mold] *= .55
     return _img(a)
+
+# ------------------------------------------------------------------ furniture fabrics, bedding, porcelain, appliances, books, mirror
+def tex_fabric(color, wear="clean", size=64, seed=90):
+    """Upholstery: a woven texture; 'torn' adds stains and rips showing the yellowed stuffing."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.9 + .08 * (((xx + yy) % 2) == 0)[..., None] + .1 * fbm(size, 6, seed, 2)[..., None])
+    if wear != "clean":
+        st = fbm(size, 3, seed + 2, 2) > .6; a[st] *= np.array((.66, .58, .48))
+        rip = (wrap_noise((size, size), (3, 9), seed + 3) > .8); a[rip] = (214, 198, 150)
+        a[(wrap_noise((size, size), (3, 9), seed + 3) > .77) & ~rip] *= .5
+    return _img(lit(fbm(size, 8, seed + 5, 2) * .2, a, .5))
+
+def tex_quilt(color, size=64, seed=91):
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = color
+    patch = ((xx // 16) + (yy // 16)) % 2 == 0; a[patch] *= .82
+    seam = (xx % 16 == 0) | (yy % 16 == 0); a[seam] = (226, 220, 200)
+    a *= (0.9 + .15 * fbm(size, 5, seed, 2)[..., None])
+    return _img(lit(fbm(size, 4, seed + 1, 2) * .4, a, .8))
+
+def tex_mattress(wear="clean", size=64, seed=92):
+    xx = np.arange(size)[None, :] * np.ones((size, 1))
+    a = np.zeros((size, size, 3)); a[:] = (226, 222, 210); a[(xx % 8) < 3] = (132, 150, 176)
+    if wear != "clean":
+        st = fbm(size, 3, seed, 3); a = a * (1 - .4 * (st[..., None] > .55)) * np.where((st > .55)[..., None], np.array((1.0, .86, .6)), 1)
+        yy, xx2 = np.mgrid[0:size, 0:size]
+        for cx, cy, r in ((22, 30, 12), (44, 18, 8)):
+            d = np.hypot(xx2 - cx, yy - cy) + fbm(size, 5, seed + 2, 2) * 5; a[np.abs(d - r) < 1.4] *= np.array((.6, .5, .38))
+    return _img(a)
+
+def tex_porcelain(wear="clean", size=32, seed=93):
+    a = np.zeros((size, size, 3)); a[:] = (236, 236, 230); a *= (0.95 + .06 * fbm(size, 4, seed, 2)[..., None])
+    if wear != "clean":
+        g = fbm(size, 4, seed + 1, 3); a = a * (1 - .45 * g[..., None]) + np.array((120, 96, 50)) * .45 * g[..., None]
+        yy = np.arange(size)[:, None] * np.ones((1, size)); drip = wrap_noise((size, size), (10, 2), seed + 2) > .7; a[drip] *= np.array((.78, .7, .5))
+    return _img(a)
+
+def tex_enamel(wear="clean", size=32, seed=94):
+    a = np.zeros((size, size, 3)); a[:] = (226, 224, 214); a *= (0.95 + .06 * fbm(size, 4, seed, 2)[..., None])
+    if wear != "clean":
+        rust = np.asarray(tex_rust(size, seed + 1), float); m = fbm(size, 4, seed + 2, 3) > .58; a[m] = rust[m]
+        a *= (0.8 + .2 * fbm(size, 3, seed + 3, 2)[..., None])
+    return _img(a)
+
+def tex_books(size=64, seed=95):
+    """Rows of book spines (u across a shelf, v up a shelf's height)."""
+    r = np.random.default_rng(seed); a = np.zeros((size, size, 3)); x = 0
+    pal = [(120, 30, 28), (34, 60, 92), (40, 80, 52), (150, 120, 60), (70, 50, 40), (100, 90, 110), (180, 160, 130), (50, 50, 56)]
+    while x < size:
+        w = int(r.integers(3, 7)); c = np.array(pal[int(r.integers(0, len(pal)))], float) * r.uniform(.8, 1.1); top = int(r.integers(0, 14))
+        a[top:, x:x + w] = c; a[top:, x] *= .6; a[top + 6:top + 8, x:x + w] = np.minimum(255, c * 1.5)
+        a[size - 12:size - 10, x:x + w] = np.minimum(255, c * 1.4); x += w
+    return _img(a)
+
+def tex_mirror(state="clean", size=32, seed=96):
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = (150, 162, 168); a += ((xx + yy) / (2 * size))[..., None] * 40
+    a[(np.abs(xx - yy - 4) < 2)] += 50
+    im = _img(a)
+    if state != "clean":
+        d = ImageDraw.Draw(im); cx, cy = size * .4, size * .55; rng = np.random.default_rng(seed)
+        for k in range(8):
+            ang = k * .8 + rng.uniform(-.2, .2); L = rng.uniform(.4, .9) * size
+            d.line([(cx, cy), (cx + math.cos(ang) * L, cy + math.sin(ang) * L)], fill=(40, 40, 44), width=1)
+        a2 = np.asarray(im, float); a2 *= (0.7 + .3 * fbm(size, 4, seed + 1, 2)[..., None]); im = _img(a2)
+    return im

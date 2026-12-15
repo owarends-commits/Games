@@ -177,31 +177,31 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 |---|---|---|---|---|---|
 | `building/walls/wall_plain_cream_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. |
 | `building/walls/wall_plain_cream_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_cream_holed.glb` | 338 (420) | 2.00 x 2.80 x 0.86 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_cream_holed.glb` | 386 (420) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_plain_green_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. |
 | `building/walls/wall_plain_green_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_green_holed.glb` | 390 (420) | 2.00 x 2.80 x 0.95 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_green_holed.glb` | 386 (420) | 2.00 x 2.80 x 0.91 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_plain_blue_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. |
 | `building/walls/wall_plain_blue_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_blue_holed.glb` | 402 (420) | 2.00 x 2.80 x 0.94 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_blue_holed.glb` | 350 (420) | 2.00 x 2.80 x 0.88 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
 | `building/walls/wall_doorway_cream_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_cream_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_cream_holed.glb` | 326 (420) | 2.00 x 2.80 x 1.01 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_green_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_green_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_green_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_holed.glb` | 328 (420) | 2.00 x 2.80 x 0.83 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_blue_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits doors at x = 0.5. |
 | `building/walls/wall_doorway_blue_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_blue_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.87 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
 | `building/walls/wall_window_cream_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_cream_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_cream_holed.glb` | 330 (420) | 2.00 x 2.80 x 0.90 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.81 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 | `building/walls/wall_window_green_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_green_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_green_holed.glb` | 320 (420) | 2.00 x 2.80 x 0.93 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_holed.glb` | 334 (420) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 | `building/walls/wall_window_blue_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits windows at x = 0.5. |
 | `building/walls/wall_window_blue_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 1.01 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 
 ## Doors
 
@@ -297,6 +297,97 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `furniture/end_tables/endtable_stone_dark.glb` | 320 (340) | 0.52 x 0.62 x 0.52 | 0.35x | cylinder 0.26 x 0.62 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Standing. |
 | `furniture/end_tables/endtable_stone_dark_tipped.glb` | 320 (340) | 0.74 x 0.52 x 0.66 | 0.29x | box 0.62 x 0.52 x 0.52 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Tipped over on its side. |
 | `furniture/end_tables/endtable_stone_dark_destroyed.glb` | 616 (620) | 0.86 x 0.25 x 1.07 | 0.14x | none | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble. |
+
+## Seating
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/seating/chair_light.glb` | 308 (320) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, light wood, 1.0 m high, seat at 0.45 m. |
+| `furniture/seating/chair_light_tipped.glb` | 308 (320) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
+| `furniture/seating/chair_light_destroyed.glb` | 356 (380) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
+| `furniture/seating/chair_dark.glb` | 308 (320) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, dark wood, 1.0 m high, seat at 0.45 m. |
+| `furniture/seating/chair_dark_tipped.glb` | 308 (320) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
+| `furniture/seating/chair_dark_destroyed.glb` | 356 (380) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
+| `furniture/seating/armchair_green_clean.glb` | 252 (420) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: clean. |
+| `furniture/seating/armchair_green_torn.glb` | 302 (420) | 0.87 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: stained and ripped, stuffing out, the cushion half off. |
+| `furniture/seating/armchair_green_tipped.glb` | 252 (420) | 1.10 x 0.82 x 1.19 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: tipped over onto its back. |
+| `furniture/seating/armchair_red_clean.glb` | 252 (420) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: clean. |
+| `furniture/seating/armchair_red_torn.glb` | 302 (420) | 0.87 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: stained and ripped, stuffing out, the cushion half off. |
+| `furniture/seating/armchair_red_tipped.glb` | 252 (420) | 1.10 x 0.82 x 1.19 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: tipped over onto its back. |
+| `furniture/seating/sofa_brown_clean.glb` | 308 (560) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: clean. |
+| `furniture/seating/sofa_brown_torn.glb` | 358 (560) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: stained and ripped, stuffing out, a cushion pulled off. |
+| `furniture/seating/sofa_brown_destroyed.glb` | 388 (560) | 2.24 x 1.00 x 2.07 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
+| `furniture/seating/sofa_blue_clean.glb` | 308 (560) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: clean. |
+| `furniture/seating/sofa_blue_torn.glb` | 358 (560) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: stained and ripped, stuffing out, a cushion pulled off. |
+| `furniture/seating/sofa_blue_destroyed.glb` | 388 (560) | 2.24 x 1.00 x 2.07 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
+| `furniture/seating/stool_upright.glb` | 150 (160) | 0.39 x 0.64 x 0.38 | 0.36x | cylinder 0.20 x 0.63 | A round wooden stool, 0.63 m. |
+| `furniture/seating/stool_tipped.glb` | 150 (160) | 0.68 x 0.47 x 0.59 | 0.26x | none | A stool knocked over. |
+
+## Tables
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/tables/dining_table_light.glb` | 252 (280) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, light wood. |
+| `furniture/tables/dining_table_light_tipped.glb` | 252 (280) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
+| `furniture/tables/dining_table_light_destroyed.glb` | 300 (320) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
+| `furniture/tables/dining_table_dark.glb` | 252 (280) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, dark wood. |
+| `furniture/tables/dining_table_dark_tipped.glb` | 252 (280) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
+| `furniture/tables/dining_table_dark_destroyed.glb` | 300 (320) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
+| `furniture/tables/coffee_table.glb` | 168 (180) | 1.10 x 0.43 x 0.55 | 0.24x | box 1.10 x 0.43 x 0.55 | A low coffee table with a shelf, dark wood. |
+| `furniture/tables/coffee_table_destroyed.glb` | 216 (240) | 2.00 x 0.42 x 1.21 | 0.23x | none | A coffee table stamped flat: boards and legs on the floor. |
+
+## Bedroom
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/bedroom/bed_double_made.glb` | 364 (420) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: made, with a patchwork quilt and two pillows. |
+| `furniture/bedroom/bed_double_stripped.glb` | 294 (420) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: stripped to a stained mattress, one pillow. |
+| `furniture/bedroom/bed_double_collapsed.glb` | 302 (420) | 1.79 x 1.34 x 2.75 | 0.75x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: collapsed: the mattress sagging to the floor at the foot, the footboard knocked off, stuffing torn out. |
+| `furniture/bedroom/dresser_light_upright.glb` | 264 (420) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: drawers shut. |
+| `furniture/bedroom/dresser_light_ransacked.glb` | 388 (420) | 1.80 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
+| `furniture/bedroom/dresser_light_tipped.glb` | 264 (420) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: pulled over onto its face. |
+| `furniture/bedroom/dresser_dark_upright.glb` | 264 (420) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: drawers shut. |
+| `furniture/bedroom/dresser_dark_ransacked.glb` | 388 (420) | 1.80 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
+| `furniture/bedroom/dresser_dark_tipped.glb` | 264 (420) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: pulled over onto its face. |
+| `furniture/bedroom/wardrobe_closed.glb` | 164 (300) | 1.06 x 1.99 x 0.61 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: doors shut. |
+| `furniture/bedroom/wardrobe_open.glb` | 242 (300) | 1.21 x 1.99 x 1.07 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: both doors standing open, empty inside but for a few hangers. |
+| `furniture/bedroom/wardrobe_tipped.glb` | 164 (300) | 2.07 x 1.06 x 1.08 | 0.60x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: fallen on its side. |
+
+## Storage
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/storage/bookshelf_full.glb` | 272 (440) | 0.91 x 1.80 x 0.30 | 1.01x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: full of books. |
+| `furniture/storage/bookshelf_ransacked.glb` | 392 (440) | 1.50 x 1.91 x 1.26 | 1.08x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: two shelves swept bare, books all over the floor. |
+| `furniture/storage/bookshelf_tipped.glb` | 416 (440) | 1.50 x 0.30 x 1.87 | 0.17x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: pulled over face down, books spilled out. |
+| `furniture/storage/cabinet_closed.glb` | 136 (140) | 0.84 x 0.85 x 0.49 | 0.48x | box 0.80 x 0.87 x 0.45 | A low painted cupboard, 0.8 m, doors shut. |
+| `furniture/storage/cabinet_broken.glb` | 136 (200) | 1.15 x 0.98 x 1.24 | 0.55x | box 0.80 x 0.87 x 0.45 | The cupboard grimy and broken: one door torn off and on the floor, the other hanging open. |
+
+## Kitchen
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/kitchen/kitchen_counter_sink_clean.glb` | 234 (260) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: clean. |
+| `furniture/kitchen/kitchen_counter_clean.glb` | 124 (140) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: clean. |
+| `furniture/kitchen/kitchen_counter_sink_dirty.glb` | 234 (260) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: grimy, the paint peeling, the sink stained. |
+| `furniture/kitchen/kitchen_counter_dirty.glb` | 124 (140) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: grimy. |
+| `furniture/kitchen/fridge_clean.glb` | 152 (240) | 0.70 x 1.59 x 0.73 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: clean white enamel. |
+| `furniture/kitchen/fridge_rusty.glb` | 154 (240) | 0.70 x 1.59 x 1.12 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: rusting through, the door hanging open on a dark inside. |
+| `furniture/kitchen/fridge_tipped.glb` | 154 (240) | 1.19 x 1.34 x 1.73 | 0.75x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: fallen on its back, the door swung open. |
+| `furniture/kitchen/stove_clean.glb` | 450 (480) | 0.76 x 1.04 x 0.70 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: clean white enamel. |
+| `furniture/kitchen/stove_grimy.glb` | 452 (480) | 0.76 x 1.04 x 1.09 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: rusted and greasy, the oven door dropped open. |
+
+## Bathroom
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/bathroom/toilet_clean.glb` | 268 (420) | 0.48 x 0.81 x 0.61 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: clean. |
+| `furniture/bathroom/toilet_filthy.glb` | 268 (420) | 0.48 x 0.81 x 0.61 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: filthy: stained porcelain, dark water. |
+| `furniture/bathroom/toilet_broken.glb` | 388 (420) | 1.00 x 0.85 x 0.85 | 0.48x | box 0.48 x 0.80 x 0.70 | A toilet: filthy and broken: the seat up, the tank lid smashed on the floor, porcelain pieces. |
+| `furniture/bathroom/bathtub_clean.glb` | 474 (500) | 1.64 x 0.81 x 0.80 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: clean. |
+| `furniture/bathroom/bathtub_grimy.glb` | 476 (500) | 1.64 x 0.81 x 0.80 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: stained, rusted feet, sludge in the bottom. |
+| `furniture/bathroom/washbasin_mirror_clean.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): clean. |
+| `furniture/bathroom/washbasin_mirror_cracked.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): grimy, the mirror cracked. |
 
 ## Textures and materials
 

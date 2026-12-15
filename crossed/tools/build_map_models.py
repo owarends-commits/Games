@@ -1269,6 +1269,303 @@ asset("building/trim", "skirting_white_broken", 80, ("none",), "A skirting board
 asset("building/trim", "crown_white", 50, ("none",), "A 2 m white crown moulding for the top of a wall's inside face, at 2.7 to 2.8 m (place with the wall).", "length", ground=False)(lambda: _trim("crown", "white", "intact"))
 asset("building/trim", "crown_white_broken", 100, ("none",), "A crown moulding with a length fallen loose and hanging.", "length", ground=False)(lambda: _trim("crown", "white", "broken"))
 
+# ================================================================== indoor furniture (seating, tables, bedroom, storage, kitchen, bathroom)
+TEXTURES.update({
+    "fabric_green": lambda: mk.tex_fabric((70, 96, 62), seed=101), "fabric_green_torn": lambda: mk.tex_fabric((70, 96, 62), "torn", seed=101),
+    "fabric_red": lambda: mk.tex_fabric((132, 44, 40), seed=102), "fabric_red_torn": lambda: mk.tex_fabric((132, 44, 40), "torn", seed=102),
+    "fabric_brown": lambda: mk.tex_fabric((104, 78, 56), seed=103), "fabric_brown_torn": lambda: mk.tex_fabric((104, 78, 56), "torn", seed=103),
+    "fabric_blue": lambda: mk.tex_fabric((64, 82, 116), seed=104), "fabric_blue_torn": lambda: mk.tex_fabric((64, 82, 116), "torn", seed=104),
+    "quilt": lambda: mk.tex_quilt((150, 64, 58)), "mattress": lambda: mk.tex_mattress(), "mattress_stained": lambda: mk.tex_mattress("stained"),
+    "porcelain": lambda: mk.tex_porcelain(), "porcelain_filthy": lambda: mk.tex_porcelain("filthy"), "enamel": lambda: mk.tex_enamel(), "enamel_rusty": lambda: mk.tex_enamel("rusty"),
+    "books": lambda: mk.tex_books(), "mirror": lambda: mk.tex_mirror(), "mirror_cracked": lambda: mk.tex_mirror("cracked"),
+    "pillow": lambda: mk.tex_wall_paint((232, 228, 218), "clean", seed=105), "stuffing": lambda: mk.tex_wall_paint((222, 210, 170), "clean", seed=106),
+    "counter_top": lambda: mk.tex_ground("concrete", 64, seed=107), "paint_grimy": lambda: mk.tex_wall_paint((226, 222, 210), "peeling", seed=108)})
+
+def B(name, w, h, d, m, pos, r=(0, 0, 0), bev=.004, vert=False):
+    return _bm(box(name, w, h, d, m, bev, .5), .3, vert).at((0, 0, 0), r).at(pos)
+
+def _tip(P, r=(0, 0, 90), yaw=20):
+    _all(P, r=r); return _all(P, r=(0, yaw, 0))
+
+def _wreck(P, seed, keep=.3, spread=1.25, splinters=4, raw="raw_wood"):
+    """Smash something: a few pieces stay roughly where they were (tilted), the rest come down and lie on the floor around it."""
+    rng = np.random.default_rng(seed)
+    allv = np.vstack([q.V for q in P]); lo, hi = allv.min(0), allv.max(0); c = (lo + hi) / 2; ext = (hi - lo) / 2 * spread
+    for q in P:
+        if rng.random() < keep:
+            _rot_about([q], tuple(q.V.min(0)), (rng.uniform(-8, 8), 0, rng.uniform(-8, 8))); continue
+        qc = (q.V.min(0) + q.V.max(0)) / 2; q.at(tuple(-qc))
+        d = q.V.max(0) - q.V.min(0)
+        if d[1] > max(d[0], d[2]): q.at((0, 0, 0), (90 if d[2] < d[0] else 0, 0, 0 if d[2] < d[0] else 90))
+        q.at((0, 0, 0), (rng.uniform(-6, 6), rng.uniform(0, 360), rng.uniform(-6, 6)))
+        q.at((c[0] + rng.uniform(-ext[0], ext[0]), 0, c[2] + rng.uniform(-ext[2], ext[2])))
+        q.at((0, -q.V[:, 1].min() + rng.uniform(0, .03), 0))
+    for k in range(splinters):
+        P.append(B("Splinter %d" % (k + 1), rng.uniform(.06, .18), .01, .03, mat("Break", raw), (c[0] + rng.uniform(-ext[0], ext[0]), .005, c[2] + rng.uniform(-ext[2], ext[2])), (0, rng.uniform(0, 180), 0), 0))
+    return P
+
+def _stuffing(n, area, y, seed):
+    m = mat("Stuffing", "stuffing"); rng = np.random.default_rng(seed)
+    return [mk.blob("Stuffing %d" % (k + 1), rng.uniform(.05, .1), rng.uniform(.03, .06), rng.uniform(.05, .1), m, seed + k, 5, (0,), .3).at((rng.uniform(-area[0], area[0]), y + rng.uniform(0, .05), rng.uniform(-area[1], area[1]))) for k in range(n)]
+
+FURN_STATES = {}
+def furniture(key, sub, budget, coll, note, scale="uniform"):
+    return asset("furniture/" + sub, key, budget, coll, note, scale)
+
+# ------------------------------------------------------------------ seating
+def _chair(fin):
+    w = mat("Wood", "furn_wood_" + fin); P = [B("Seat", .44, .03, .42, w, (0, .45, 0))]
+    for x in (-.19, .19):
+        P.append(B("Front leg", .035, .45, .035, w, (x, .225, .18), vert=True)); P.append(B("Back leg", .035, 1.0, .035, w, (x, .5, -.19), vert=True))
+    for y in (.62, .77, .92): P.append(B("Back slat", .38, .06, .02, w, (0, y, -.19)))
+    for z in (.0,): P.append(B("Stretcher", .38, .025, .025, w, (0, .15, z)))
+    for x in (-.19, .19): P.append(B("Side stretcher", .025, .025, .36, w, (x, .18, 0)))
+    return P
+
+def _upholstered(col, wear, width=.8, seats=1):
+    fab = mat("Fabric", "fabric_%s%s" % (col, "_torn" if wear != "clean" else "")); leg = mat("Legs", "furn_wood_dark")
+    D = .82; P = [B("Base", width, .26, D, fab, (0, .3, 0), bev=.03), B("Back", width, .52, .2, fab, (0, .7, -D / 2 + .1), bev=.04)]
+    for s in (-1, 1): P.append(B("Arm", .15, .26, D - .04, fab, (s * (width / 2 - .075), .56, .02), bev=.04))
+    cw = (width - .3) / seats
+    for k in range(seats):
+        P.append(B("Cushion %d" % (k + 1), cw - .01, .12, D - .26, fab, (-(width - .3) / 2 + cw * (k + .5), .49, .08), bev=.03))
+    for x in (-width / 2 + .06, width / 2 - .06):
+        for z in (-D / 2 + .06, D / 2 - .06): P.append(B("Leg", .05, .17, .05, leg, (x, .085, z), vert=True))
+    return P
+
+def _seating(kind, col, state):
+    width, seats = (.8, 1) if kind == "armchair" else (2.0, 3)
+    P = _upholstered(col, "clean" if state == "clean" else "torn", width, seats)
+    if state == "clean": return P
+    if state == "torn":
+        cush = [q for q in P if q.name.startswith("Cushion")][0]
+        _rot_about([cush], (0, .49, 0), (0, 25, -12)); cush.at((.1, .04, .25))
+        return P + _stuffing(5, (width / 2, .3), .55, 7)
+    if state == "tipped": return _tip(P, (-90, 0, 0), 25)
+    cushions = [q for q in P if q.name.startswith("Cushion")]                       # destroyed: cushions torn off and thrown down, the frame slumped
+    for k, q in enumerate(cushions):
+        qc = (q.V.min(0) + q.V.max(0)) / 2; q.at(tuple(-qc)); q.at((0, 0, 0), (0, 40 * k + 15, 8)); q.at((-.8 + k * .8, .06, .9 + (k % 2) * .2))
+    base = [q for q in P if q.name == "Base"][0]; base.V[:, 1] = np.where(base.V[:, 1] > .3, base.V[:, 1] - .1 * np.exp(-(base.V[:, 0] / .5) ** 2), base.V[:, 1])
+    arm = [q for q in P if q.name == "Arm"][0]; _rot_about([arm], tuple(arm.V.min(0)), (0, 0, -35))
+    return P + _stuffing(8, (width / 2 + .2, .6), .02, 9)
+
+def _stool(state):
+    w = mat("Wood", "furn_wood_dark"); P = [_planar(lathe("Seat", [(0, 0), (.17, 0), (.17, .03), (0, .035)], 10, w, 'y', .2, False), .34, axes=(0, 2)).at((0, .6, 0))]
+    for k in range(3):
+        a = k * 2 * math.pi / 3
+        P.append(mk.branch("Leg %d" % (k + 1), (.1 * math.cos(a), .6, .1 * math.sin(a)), (.2 * math.cos(a), 0, .2 * math.sin(a)), .02, .016, w, 5, 0))
+    return P if state == "upright" else _tip(P, (0, 0, 72), 30)
+
+for _f in ("light", "dark"):
+    furniture("chair_%s" % _f, "seating", 320, ("box", .45, 1.0, .45), "A ladder-back dining chair, %s wood, 1.0 m high, seat at 0.45 m." % _f)(lambda f=_f: _chair(f))
+    furniture("chair_%s_tipped" % _f, "seating", 320, ("box", 1.0, .45, .45), "A dining chair knocked over onto its side.")(lambda f=_f: _tip(_chair(f)))
+    furniture("chair_%s_destroyed" % _f, "seating", 380, ("none",), "A dining chair smashed: legs and slats on the floor, splinters.")(lambda f=_f: _wreck(_chair(f), 11))
+for _c in ("green", "red"):
+    for _st in ("clean", "torn", "tipped"):
+        furniture("armchair_%s_%s" % (_c, _st), "seating", 420, ("box", .8, .96, .82), "An upholstered armchair in %s fabric: %s." % (_c, {"clean": "clean", "torn": "stained and ripped, stuffing out, the cushion half off", "tipped": "tipped over onto its back"}[_st]))(lambda c=_c, st=_st: _seating("armchair", c, st))
+for _c in ("brown", "blue"):
+    for _st in ("clean", "torn", "destroyed"):
+        furniture("sofa_%s_%s" % (_c, _st), "seating", 560, ("box", 2.0, .96, .82), "A three-seat sofa, 2.0 m, %s fabric: %s." % (_c, {"clean": "clean", "torn": "stained and ripped, stuffing out, a cushion pulled off", "destroyed": "wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere"}[_st]))(lambda c=_c, st=_st: _seating("sofa", c, st))
+furniture("stool_upright", "seating", 160, ("cylinder", .2, .63), "A round wooden stool, 0.63 m.")(lambda: _stool("upright"))
+furniture("stool_tipped", "seating", 160, ("none",), "A stool knocked over.")(lambda: _stool("tipped"))
+
+# ------------------------------------------------------------------ tables
+def _dining(fin):
+    w = mat("Wood", "furn_wood_" + fin); P = [B("Top", 1.6, .035, .9, w, (0, .74, 0))]
+    for x in (-.72, .72):
+        for z in (-.37, .37): P.append(B("Leg", .07, .72, .07, w, (x, .36, z), vert=True))
+    for z in (-.37, .37): P.append(B("Apron", 1.38, .1, .025, w, (0, .67, z)))
+    for x in (-.72, .72): P.append(B("Apron end", .025, .1, .68, w, (x, .67, 0)))
+    return P
+def _coffee():
+    w = mat("Wood", "furn_wood_dark"); P = [B("Top", 1.1, .03, .55, w, (0, .42, 0)), B("Shelf", 1.0, .02, .45, w, (0, .12, 0))]
+    for x in (-.5, .5):
+        for z in (-.23, .23): P.append(B("Leg", .05, .41, .05, w, (x, .205, z), vert=True))
+    return P
+for _f in ("light", "dark"):
+    furniture("dining_table_%s" % _f, "tables", 280, ("box", 1.6, .76, .9), "A dining table for four, 1.6 x 0.9 m, %s wood." % _f)(lambda f=_f: _dining(f))
+    furniture("dining_table_%s_tipped" % _f, "tables", 280, ("box", .76, .9, 1.6), "A dining table thrown over on its side, legs out.")(lambda f=_f: _tip(_dining(f), (90, 0, 0), 15))
+    furniture("dining_table_%s_destroyed" % _f, "tables", 320, ("none",), "A dining table smashed apart: top down, legs broken off and scattered.")(lambda f=_f: _wreck(_dining(f), 13, .25))
+furniture("coffee_table", "tables", 180, ("box", 1.1, .43, .55), "A low coffee table with a shelf, dark wood.")(_coffee)
+furniture("coffee_table_destroyed", "tables", 240, ("none",), "A coffee table stamped flat: boards and legs on the floor.")(lambda: _wreck(_coffee(), 14, .2))
+
+# ------------------------------------------------------------------ bedroom
+def _bed(state):
+    w = mat("Wood", "furn_wood_dark"); P = [B("Headboard", 1.6, 1.0, .06, w, (0, .5, -1.0)), B("Footboard", 1.6, .55, .06, w, (0, .275, 1.0))]
+    for s in (-1, 1): P.append(B("Side rail", .05, .18, 1.94, w, (s * .78, .3, 0)))
+    for x in (-.78, .78):
+        P.append(B("Post", .07, 1.1, .07, w, (x, .55, -1.0), vert=True)); P.append(B("Post", .07, .62, .07, w, (x, .31, 1.0), vert=True))
+    mt = B("Mattress", 1.46, .22, 1.92, mat("Mattress", "mattress" if state == "made" else "mattress_stained"), (0, .5, 0), bev=.04)
+    P.append(mt)
+    pil = mat("Pillow", "pillow")
+    if state == "made":
+        P.append(B("Quilt", 1.52, .07, 1.5, mat("Quilt", "quilt"), (0, .63, .25), bev=.03))
+        for x in (-.36, .36): P.append(mk.blob("Pillow", .3, .07, .18, pil, 3, 7, (-40, 0, 40), .1).at((x, .66, -.78)))
+        return P
+    if state == "stripped":
+        P.append(mk.blob("Pillow", .3, .06, .18, pil, 4, 7, (-40, 0, 40), .15).at((.3, .64, -.7)))
+        return P
+    _rot_about([mt], (0, .5, -1.0), (14, 0, 0)); mt.at((0, -.05, 0))            # collapsed: the slats gave out, the foot end of the mattress down on the floor
+    fb = P[1]; _all([fb], pos=(0, -.275, -1.0)); _all([fb], r=(-80, 15, 0)); _all([fb], pos=(.2, .04, 1.4))
+    return P + _stuffing(5, (.6, .8), .45, 12)
+for _st in ("made", "stripped", "collapsed"):
+    furniture("bed_double_%s" % _st, "bedroom", 420, ("box", 1.6, .65, 2.05), "A double bed in dark wood, 1.6 x 2.05 m: %s." % {"made": "made, with a patchwork quilt and two pillows", "stripped": "stripped to a stained mattress, one pillow", "collapsed": "collapsed: the mattress sagging to the floor at the foot, the footboard knocked off, stuffing torn out"}[_st])(lambda st=_st: _bed(st))
+
+def _dresser(fin, state):
+    w = mat("Wood", "furn_wood_" + fin); fr = mat("Drawer", "furn_wood_" + fin + "2"); knob = Mat("Knob", "#8a7444", None, "metal")
+    P = [B("Carcass", .9, .82, .45, w, (0, .43, 0)), B("Top", .94, .025, .48, w, (0, .855, .01))]
+    for k in range(4):
+        y = .14 + k * .19; out = 0.0
+        if state == "ransacked": out = [.3, .0, .18, .38][k]
+        dr = [B("Drawer %d" % (k + 1), .82, .17, .02, fr, (0, y, .235 + out))] + [B("Knob", .03, .03, .03, knob, (x, y, .255 + out), bev=0) for x in (-.22, .22)]
+        if out > 0: dr += [B("Drawer box", .8, .13, out, fr, (0, y - .01, .225 + out / 2), bev=0)]
+        P += dr
+    if state == "ransacked":
+        rng = np.random.default_rng(15); cloth = [mat("Fabric", "fabric_blue"), mat("Fabric", "fabric_red"), mat("Pillow", "pillow")]
+        for k in range(5): P.append(mk.blob("Clothes", rng.uniform(.15, .25), .03, rng.uniform(.1, .2), cloth[k % 3], 20 + k, 6, (0,), .3).at((rng.uniform(-.6, .6), .02, rng.uniform(.4, 1.0))))
+        dd = B("Drawer on the floor", .82, .17, .4, fr, (0, 0, 0)); dd.at((0, 0, 0), (0, 30, 0)); dd.at((.6, .085, .9)); P.append(dd)
+        return P
+    if state == "tipped": return _tip(P, (90, 0, 0), 10)
+    return P
+for _f in ("light", "dark"):
+    for _st in ("upright", "ransacked", "tipped"):
+        furniture("dresser_%s_%s" % (_f, _st), "bedroom", 420, ("box", .9, .87, .45), "A four-drawer dresser, %s wood, 0.9 m wide: %s." % (_f, {"upright": "drawers shut", "ransacked": "ransacked: drawers pulled out, one on the floor, clothes thrown around", "tipped": "pulled over onto its face"}[_st]))(lambda f=_f, st=_st: _dresser(f, st))
+
+def _wardrobe(state):
+    w = mat("Wood", "furn_wood_dark"); knob = Mat("Knob", "#8a7444", None, "metal"); dark = Mat("Inside", "#1c1612", None, "matte")
+    P = [B("Carcass", 1.0, 1.9, .55, w, (0, .98, 0)), B("Cornice", 1.06, .06, .6, w, (0, 1.96, 0)), B("Plinth", 1.04, .08, .58, w, (0, .04, 0))]
+    doors = []
+    for s in (-1, 1):
+        d = [B("Door", .49, 1.75, .02, w, (s * .25, .98, .285)), B("Knob", .03, .05, .03, knob, (s * .04, 1.0, .3), bev=0)]
+        if state == "open":
+            P.append(_quad3("Inside", (-.48, .1, .27), (.48, .1, .27), (.48, 1.86, .27), (-.48, 1.86, .27), dark, [(0, 0), (1, 0), (1, 1), (0, 1)]))
+            _rot_about(d, (s * .495, 0, .285), (0, s * 100, 0))
+        doors += d
+    P += doors
+    if state == "open":
+        P.append(sweep("Rail", [(-.45, 1.7, .05), (.45, 1.7, .05)], .012, knob, 5, .2, False, True))
+        for k in range(3): P.append(sweep("Hanger %d" % (k + 1), [(-.3 + k * .25, 1.7, .05), (-.3 + k * .25 - .18, 1.58, .05), (-.3 + k * .25 + .18, 1.58, .05), (-.3 + k * .25, 1.7, .05)], .005, knob, 3, .2, False, False))
+    return P if state != "tipped" else _tip(P, (0, 0, 90), 15)
+for _st in ("closed", "open", "tipped"):
+    furniture("wardrobe_%s" % _st, "bedroom", 300, ("box", 1.0, 2.0, .6), "A tall dark wardrobe, 1.0 x 2.0 m: %s." % {"closed": "doors shut", "open": "both doors standing open, empty inside but for a few hangers", "tipped": "fallen on its side"}[_st])(lambda st=_st: _wardrobe(st))
+
+# ------------------------------------------------------------------ storage
+def _books_block(name, w, h, d, pos):
+    q = box(name, w, h, d, mat("Books", "books"), 0, .5).at(pos)
+    q.UV = np.stack([(q.V[:, 0] - pos[0] + w / 2) / w, 1 - (q.V[:, 1] - pos[1] + h / 2) / h], 1); return q
+def _bookshelf(state):
+    w = mat("Wood", "furn_wood_dark"); P = [B("Side", .025, 1.8, .3, w, (-.44, .9, 0)), B("Side", .025, 1.8, .3, w, (.44, .9, 0)), B("Back", .88, 1.8, .01, w, (0, .9, -.145))]
+    for k, y in enumerate((.04, .45, .87, 1.29, 1.78)): P.append(B("Shelf", .86, .025, .29, w, (0, y, 0)))
+    gone = {1, 3} if state == "ransacked" else set()
+    for k, y in enumerate((.06, .47, .89, 1.31)):
+        if k in gone: continue
+        P.append(_books_block("Books", .84, .3, .22, (0, y + .15, .01)))
+    rng = np.random.default_rng(16)
+    if state != "full":
+        for k in range(12):
+            b = _books_block("Book", .03, .22, .16, (0, 0, 0)); b.at((0, 0, 0), (rng.choice([0, 90]), rng.uniform(0, 360), 90)); b.at((rng.uniform(-.7, .7), .02, rng.uniform(.3, 1.0))); P.append(b)
+    if state == "tipped": _tip(P[:-12], (90, 0, 0), 5)
+    return P
+for _st in ("full", "ransacked", "tipped"):
+    furniture("bookshelf_%s" % _st, "storage", 440, ("box", .9, 1.8, .3), "A dark wood bookshelf, 0.9 x 1.8 m: %s." % {"full": "full of books", "ransacked": "two shelves swept bare, books all over the floor", "tipped": "pulled over face down, books spilled out"}[_st])(lambda st=_st: _bookshelf(st))
+
+def _cabinet(state):
+    w = mat("Paint", "trim_white" if state == "closed" else "paint_grimy"); knob = Mat("Knob", "#8a7444", None, "metal")
+    P = [B("Carcass", .8, .82, .45, w, (0, .43, 0)), B("Top", .84, .025, .48, mat("Wood", "furn_wood_dark"), (0, .855, .01))]
+    for s in (-1, 1):
+        d = [B("Door", .39, .72, .02, w, (s * .2, .44, .235)), B("Knob", .025, .04, .025, knob, (s * .04, .5, .25), bev=0)]
+        if state == "broken" and s > 0:
+            _all(d, pos=(-.2, -.44, -.235)); _all(d, r=(-88, 35, 0)); _all(d, pos=(.55, .02, .65))
+        if state == "broken" and s < 0: _rot_about(d, (-.395, 0, .235), (0, -70, 8))
+        P += d
+    return P
+furniture("cabinet_closed", "storage", 140, ("box", .8, .87, .45), "A low painted cupboard, 0.8 m, doors shut.")(lambda: _cabinet("closed"))
+furniture("cabinet_broken", "storage", 200, ("box", .8, .87, .45), "The cupboard grimy and broken: one door torn off and on the floor, the other hanging open.")(lambda: _cabinet("broken"))
+
+# ------------------------------------------------------------------ kitchen
+def _counter(width, sink, state):
+    paint = mat("Paint", "trim_white" if state == "clean" else "paint_grimy"); top = mat("Counter", "counter_top"); knob = Mat("Knob", "#8a8a8e", None, "metal")
+    P = [B("Base", width, .84, .58, paint, (0, .46, -.01)), B("Kickboard", width - .04, .08, .5, mat("Dark", "trim_dark"), (0, .04, -.05)), B("Counter top", width + .02, .04, .62, top, (0, .9, 0))]
+    n = 2 if width > .9 else 1
+    for k in range(n):
+        x = -width / 2 + width / n * (k + .5); P += [B("Door", width / n - .03, .7, .02, paint, (x, .47, .285)), B("Knob", .025, .04, .025, knob, (x + (width / n / 2 - .06) * (1 if k else -1) * -1, .7, .3), bev=0)]
+    if sink:
+        por = mat("Porcelain", "porcelain" if state == "clean" else "porcelain_filthy"); steel = Mat("Tap", "#9a9ea4", None, "metal")
+        P.append(B("Sink rim", .6, .02, .44, por, (0, .925, .02), bev=.01))
+        P.append(_quad3("Basin", (-.26, .93, -.17), (.26, .93, -.17), (.26, .93, .21), (-.26, .93, .21), Mat("Basin", "#30302e" if state == "clean" else "#2a2418", None, "matte"), [(0, 0), (1, 0), (1, 1), (0, 1)]))
+        P.append(sweep("Tap", [(0, .92, -.25), (0, 1.15, -.25), (0, 1.17, -.14), (0, 1.06, -.06)], .015, steel, 5, .2, False, True))
+    return P
+for _st in ("clean", "dirty"):
+    furniture("kitchen_counter_sink_%s" % _st, "kitchen", 260, ("box", 1.2, .92, .62), "A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: %s." % ("clean" if _st == "clean" else "grimy, the paint peeling, the sink stained"))(lambda st=_st: _counter(1.2, True, st))
+    furniture("kitchen_counter_%s" % _st, "kitchen", 140, ("box", .6, .92, .62), "A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: %s." % ("clean" if _st == "clean" else "grimy"), "length")(lambda st=_st: _counter(.6, False, st))
+
+def _fridge(state):
+    en = mat("Enamel", "enamel" if state == "clean" else "enamel_rusty"); chrome = Mat("Chrome", "#b4b8bc", None, "metal"); dark = Mat("Inside", "#20201e", None, "matte")
+    P = [B("Body", .7, 1.55, .62, en, (0, .82, -.02), bev=.05), B("Foot", .66, .06, .58, mat("Dark", "trim_dark"), (0, .03, -.02), bev=0)]
+    door = [B("Door", .7, 1.1, .06, en, (0, .6, .32), bev=.03), B("Freezer door", .7, .4, .06, en, (0, 1.36, .32), bev=.03), B("Handle", .04, .3, .05, chrome, (.28, .9, .37), bev=.01), B("Handle", .04, .16, .05, chrome, (.28, 1.3, .37), bev=.01)]
+    if state != "clean":
+        P.append(_quad3("Inside", (-.32, .1, .29), (.32, .1, .29), (.32, 1.12, .29), (-.32, 1.12, .29), dark, [(0, 0), (1, 0), (1, 1), (0, 1)]))
+        _rot_about(door[:1] + door[2:3], (-.35, 0, .32), (0, -40 if state == "rusty" else -100, 0))
+    P += door
+    return P if state != "tipped" else _tip(P, (-90, 0, 0), 20)
+for _st in ("clean", "rusty", "tipped"):
+    furniture("fridge_%s" % _st, "kitchen", 240, ("box", .7, 1.6, .7), "An old rounded fridge, 1.6 m: %s." % {"clean": "clean white enamel", "rusty": "rusting through, the door hanging open on a dark inside", "tipped": "fallen on its back, the door swung open"}[_st])(lambda st=_st: _fridge(st))
+
+def _stove(state):
+    en = mat("Enamel", "enamel" if state == "clean" else "enamel_rusty"); chrome = Mat("Chrome", "#b4b8bc", None, "metal"); black = Mat("Burner", "#1e1e1e", None, "metal"); dark = Mat("Oven", "#141412", None, "matte")
+    P = [B("Body", .76, .88, .64, en, (0, .45, 0), bev=.02), B("Back panel", .76, .16, .06, en, (0, .97, -.29), bev=.015)]
+    for x in (-.18, .18):
+        for z in (-.12, .14): P.append(lathe("Burner", [(0, 0), (.09, 0), (.08, .015), (0, .018)], 8, black, 'y').at((x, .89, z)))
+    for k in range(4): P.append(lathe("Knob", [(0, 0), (.02, 0), (.02, .025), (0, .03)], 6, black, 'z').at((-.27 + k * .18, .97, -.26)))
+    door = [B("Oven door", .64, .45, .03, en, (0, .38, .33), bev=.01), _quad3("Oven window", (-.18, .3, .348), (.18, .3, .348), (.18, .46, .348), (-.18, .46, .348), dark, [(0, 0), (1, 0), (1, 1), (0, 1)]), B("Handle", .5, .03, .04, chrome, (0, .58, .36), bev=.008)]
+    if state == "grimy":
+        P.append(_quad3("Oven inside", (-.3, .16, .31), (.3, .16, .31), (.3, .6, .31), (-.3, .6, .31), dark, [(0, 0), (1, 0), (1, 1), (0, 1)]))
+        _rot_about(door, (0, .155, .33), (80, 0, 0))
+    return P + door
+for _st in ("clean", "grimy"):
+    furniture("stove_%s" % _st, "kitchen", 480, ("box", .76, 1.05, .64), "A gas stove with four burners and an oven: %s." % ("clean white enamel" if _st == "clean" else "rusted and greasy, the oven door dropped open"))(lambda st=_st: _stove(st))
+
+# ------------------------------------------------------------------ bathroom
+def _toilet(state):
+    por = mat("Porcelain", "porcelain" if state == "clean" else "porcelain_filthy"); water = Mat("Water", "#4a4a36" if state != "clean" else "#6a8a90", None, "glossy")
+    bowl = lathe("Bowl", [(0, 0), (.12, 0), (.11, .15), (.17, .34), (.19, .4), (.15, .41), (.12, .36)], 10, por, 'y', .3, True)
+    bowl.V[:, 2] *= 1.3; bowl.at((0, 0, .08))
+    P = [bowl, _quad3("Water", (-.1, .3, -.05), (.1, .3, -.05), (.1, .3, .22), (-.1, .3, .22), water, [(0, 0), (1, 0), (1, 1), (0, 1)])]
+    tank = B("Tank", .46, .36, .18, por, (0, .6, -.2), bev=.02); lid = B("Tank lid", .48, .03, .2, por, (0, .795, -.2), bev=.01)
+    seat = lathe("Seat", [(.11, 0), (.18, 0), (.18, .025), (.11, .025), (.11, 0)], 10, mat("Seat", "pillow" if state == "clean" else "paint_grimy"), 'y', .3, False, False).fix_winding()
+    seat.V[:, 2] *= 1.3; seat.at((0, .415, .08))
+    if state == "broken":
+        _all([lid], pos=(0, -.795, .2)); _all([lid], r=(0, 35, 6)); _all([lid], pos=(.45, .03, .35))
+        _rot_about([seat], (0, .415, -.13), (-100, 0, 0))
+        return P + [tank, lid, seat] + _rubble("Porcelain", por, 4, (.3, .3), 33, (.03, .07))
+    return P + [tank, lid, seat]
+for _st in ("clean", "filthy", "broken"):
+    furniture("toilet_%s" % _st, "bathroom", 420, ("box", .48, .8, .7), "A toilet: %s." % {"clean": "clean", "filthy": "filthy: stained porcelain, dark water", "broken": "filthy and broken: the seat up, the tank lid smashed on the floor, porcelain pieces"}[_st])(lambda st=_st: _toilet(st))
+
+def _bathtub(state):
+    por = mat("Porcelain", "porcelain" if state == "clean" else "porcelain_filthy"); foot = Mat("Feet", "#3a3836" if state != "clean" else "#a8a6a0", None, "metal")
+    prof = [(.25, .14), (.36, .2), (.39, .62), (.41, .64), (.40, .67), (.35, .66), (.33, .3), (.25, .24), (.0, .24)]
+    tub = lathe("Tub", [(0, .14)] + prof, 14, por, 'y', .4, True); tub.V[:, 0] *= 2.0
+    P = [tub]
+    for x in (-.55, .55):
+        for z in (-.22, .22): P.append(lathe("Claw foot", [(0, 0), (.05, 0), (.03, .08), (.04, .16), (0, .17)], 6, foot, 'y').at((x, 0, z)))
+    P.append(sweep("Tap", [(-.72, .62, 0), (-.72, .78, 0), (-.62, .8, 0)], .015, foot, 5, .2, False, True))
+    if state != "clean": P.append(_quad3("Grime", (-.6, .25, -.22), (.6, .25, -.22), (.6, .25, .22), (-.6, .25, .22), Mat("Sludge", "#3a3220", None, "matte"), [(0, 0), (1, 0), (1, 1), (0, 1)]))
+    return P
+for _st in ("clean", "grimy"):
+    furniture("bathtub_%s" % _st, "bathroom", 500, ("box", 1.6, .68, .8), "A clawfoot bathtub, 1.6 m: %s." % ("clean" if _st == "clean" else "stained, rusted feet, sludge in the bottom"))(lambda st=_st: _bathtub(st))
+
+def _washbasin(state):
+    por = mat("Porcelain", "porcelain" if state == "clean" else "porcelain_filthy"); steel = Mat("Tap", "#9a9ea4", None, "metal"); w = mat("Wood", "trim_white" if state == "clean" else "paint_grimy")
+    ped = lathe("Pedestal", [(0, 0), (.13, 0), (.09, .1), (.07, .6), (.12, .72), (0, .74)], 8, por, 'y', .3, True)
+    basin = lathe("Basin", [(0, .7), (.26, .7), (.28, .84), (.25, .85), (.22, .78), (0, .77)], 12, por, 'y', .3, True); basin.V[:, 2] *= .75
+    P = [ped, basin, sweep("Tap", [(0, .82, -.18), (0, .95, -.18), (0, .96, -.1)], .012, steel, 5, .2, False, True)]
+    P += [B("Mirror cabinet", .5, .62, .12, w, (0, 1.55, -.24), bev=.008)]
+    mir = _quad3("Mirror", (-.21, 1.27, -.177), (.21, 1.27, -.177), (.21, 1.83, -.177), (-.21, 1.83, -.177), mat("Mirror", "mirror" if state == "clean" else "mirror_cracked", kind="glossy"), [(0, 1), (1, 1), (1, 0), (0, 0)])
+    return P + [mir]
+for _st in ("clean", "cracked"):
+    furniture("washbasin_mirror_%s" % _st, "bathroom", 320, ("box", .56, .86, .45), "A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): %s." % ("clean" if _st == "clean" else "grimy, the mirror cracked"))(lambda st=_st: _washbasin(st))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -1351,7 +1648,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

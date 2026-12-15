@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://7jc3v7vra6kn"
+path="res://.godot/imported/bookshelf_ransacked_Books.png-11a5b8e994a4d3261c6b3a7d3647eaa4.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "7f42ec5a272726dd0798d9f01f6c0581"
+}
+
+[deps]
+
+source_file="res://assets/map models/furniture/storage/bookshelf_ransacked_Books.png"
+dest_files=["res://.godot/imported/bookshelf_ransacked_Books.png-11a5b8e994a4d3261c6b3a7d3647eaa4.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
