@@ -322,6 +322,7 @@ def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 
     for p in parts:
         tex = _load_tex(p.mat.tex, root)
         ta = np.asarray(tex, float)[..., :3] if tex else None
+        tal = np.asarray(tex, float)[..., 3] if (tex and getattr(p.mat, 'alpha', False)) else None      # cut-out materials: skip see-through texels
         col = np.array(hexrgb(p.mat.color)) * 255
         PV, PN, PUV = _geometry(p)
         v = PV @ R.T; nrm = PN @ R.T
@@ -349,7 +350,11 @@ def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 
             if ta is not None:
                 uv = w0[..., None] * PUV[t] + w1[..., None] * PUV[t + 1] + w2[..., None] * PUV[t + 2]
                 tw, th = ta.shape[1], ta.shape[0]
-                c = ta[(np.floor(uv[..., 1] * th) % th).astype(int), (np.floor(uv[..., 0] * tw) % tw).astype(int)] * (col / 255)
+                iy = (np.floor(uv[..., 1] * th) % th).astype(int); ix = (np.floor(uv[..., 0] * tw) % tw).astype(int)
+                c = ta[iy, ix] * (col / 255)
+                if tal is not None:
+                    m &= tal[iy, ix] >= 128
+                    if not m.any(): continue
             else:
                 c = np.broadcast_to(col, n.shape)
             out = c * sh[..., None] + spec[..., None] * 255

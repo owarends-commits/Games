@@ -30,12 +30,62 @@
   "parquet_dark": "assets/map models/textures/parts/parquet_dark.png",
   "stone_dark": "assets/map models/textures/parts/stone_dark.png",
   "raw_wood": "assets/map models/textures/parts/raw_wood.png",
-  "raw_stone": "assets/map models/textures/parts/raw_stone.png"
+  "raw_stone": "assets/map models/textures/parts/raw_stone.png",
+  "grass_green": "assets/map models/textures/parts/grass_green.png",
+  "grass_dry": "assets/map models/textures/parts/grass_dry.png",
+  "grass_dead": "assets/map models/textures/parts/grass_dead.png",
+  "grass_tall_green": "assets/map models/textures/parts/grass_tall_green.png",
+  "grass_tall_dry": "assets/map models/textures/parts/grass_tall_dry.png",
+  "grass_reed": "assets/map models/textures/parts/grass_reed.png",
+  "weeds_yellow": "assets/map models/textures/parts/weeds_yellow.png",
+  "weeds_white": "assets/map models/textures/parts/weeds_white.png",
+  "litter_autumn": "assets/map models/textures/parts/litter_autumn.png",
+  "litter_green": "assets/map models/textures/parts/litter_green.png",
+  "litter_brown": "assets/map models/textures/parts/litter_brown.png",
+  "ground_mud": "assets/map models/textures/ground_mud.png",
+  "ground_grass": "assets/map models/textures/ground_grass.png",
+  "ground_forest": "assets/map models/textures/ground_forest.png",
+  "ground_asphalt": "assets/map models/textures/ground_asphalt.png",
+  "ground_concrete": "assets/map models/textures/ground_concrete.png",
+  "rings_fresh": "assets/map models/textures/parts/rings_fresh.png",
+  "rings_old": "assets/map models/textures/parts/rings_old.png",
+  "rings_burnt": "assets/map models/textures/parts/rings_burnt.png",
+  "bark_mossy": "assets/map models/textures/parts/bark_mossy.png",
+  "bark_rotten": "assets/map models/textures/parts/bark_rotten.png",
+  "bark_dead": "assets/map models/textures/parts/bark_dead.png",
+  "bark_burnt": "assets/map models/textures/parts/bark_burnt.png",
+  "road_clean": "assets/map models/textures/road_clean.png",
+  "road_cracked": "assets/map models/textures/road_cracked.png",
+  "road_ruined": "assets/map models/textures/road_ruined.png",
+  "stop_clean": "assets/map models/textures/parts/stop_clean.png",
+  "stop_rusty": "assets/map models/textures/parts/stop_rusty.png",
+  "sign_green_clean": "assets/map models/textures/parts/sign_green_clean.png",
+  "sign_green_rusty": "assets/map models/textures/parts/sign_green_rusty.png",
+  "cone_new": "assets/map models/textures/parts/cone_new.png",
+  "cone_faded": "assets/map models/textures/parts/cone_faded.png",
+  "stripes_new": "assets/map models/textures/parts/stripes_new.png",
+  "stripes_faded": "assets/map models/textures/parts/stripes_faded.png",
+  "tread": "assets/map models/textures/parts/tread.png",
+  "burnt": "assets/map models/textures/parts/burnt.png",
+  "steel_rusty": "assets/map models/textures/parts/steel_rusty.png",
+  "paint_black": "assets/map models/textures/parts/paint_black.png",
+  "paint_blue_faded": "assets/map models/textures/parts/paint_blue_faded.png",
+  "paint_red_rusty": "assets/map models/textures/parts/paint_red_rusty.png",
+  "car_red": "assets/map models/textures/parts/car_red.png",
+  "car_blue": "assets/map models/textures/parts/car_blue.png"
  },
  "materials": {
-  "moss": "assets/map models/materials/moss.tres",
-  "gravel_road": "assets/map models/materials/gravel_road.tres",
   "dirt_road": "assets/map models/materials/dirt_road.tres",
+  "gravel_road": "assets/map models/materials/gravel_road.tres",
+  "ground_asphalt": "assets/map models/materials/ground_asphalt.tres",
+  "ground_concrete": "assets/map models/materials/ground_concrete.tres",
+  "ground_forest": "assets/map models/materials/ground_forest.tres",
+  "ground_grass": "assets/map models/materials/ground_grass.tres",
+  "ground_mud": "assets/map models/materials/ground_mud.tres",
+  "moss": "assets/map models/materials/moss.tres",
+  "road_clean": "assets/map models/materials/road_clean.tres",
+  "road_cracked": "assets/map models/materials/road_cracked.tres",
+  "road_ruined": "assets/map models/materials/road_ruined.tres",
   "vine_overlay": "assets/map models/materials/vine_overlay.tres"
  },
  "assets": [
@@ -1400,6 +1450,1844 @@
    ],
    "note": "Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble.",
    "parts": 10
+  },
+  {
+   "key": "grass_clump_green",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/grass_clump_green.glb",
+   "tris": 12,
+   "budget": 24,
+   "ok": true,
+   "size_m": [
+    0.6,
+    0.51,
+    0.57
+   ],
+   "height_vs_player": 0.29,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Grass"
+   ],
+   "note": "A clump of green grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x.",
+   "parts": 3
+  },
+  {
+   "key": "grass_clump_dry",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/grass_clump_dry.glb",
+   "tris": 12,
+   "budget": 24,
+   "ok": true,
+   "size_m": [
+    0.48,
+    0.5,
+    0.53
+   ],
+   "height_vs_player": 0.28,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Grass"
+   ],
+   "note": "A clump of dry grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x.",
+   "parts": 3
+  },
+  {
+   "key": "grass_clump_dead",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/grass_clump_dead.glb",
+   "tris": 12,
+   "budget": 24,
+   "ok": true,
+   "size_m": [
+    0.62,
+    0.49,
+    0.55
+   ],
+   "height_vs_player": 0.27,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Grass"
+   ],
+   "note": "A clump of dead grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x.",
+   "parts": 3
+  },
+  {
+   "key": "grass_tall_green",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/grass_tall_green.glb",
+   "tris": 16,
+   "budget": 32,
+   "ok": true,
+   "size_m": [
+    0.71,
+    1.06,
+    0.85
+   ],
+   "height_vs_player": 0.59,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tall grass"
+   ],
+   "note": "Tall green grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards.",
+   "parts": 4
+  },
+  {
+   "key": "grass_tall_dry",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/grass_tall_dry.glb",
+   "tris": 16,
+   "budget": 32,
+   "ok": true,
+   "size_m": [
+    0.76,
+    1.07,
+    0.92
+   ],
+   "height_vs_player": 0.6,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tall grass"
+   ],
+   "note": "Tall dry grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards.",
+   "parts": 4
+  },
+  {
+   "key": "weeds_yellow",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/weeds_yellow.glb",
+   "tris": 12,
+   "budget": 24,
+   "ok": true,
+   "size_m": [
+    0.45,
+    0.45,
+    0.43
+   ],
+   "height_vs_player": 0.25,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Weeds"
+   ],
+   "note": "Broad-leaved weeds with small yellow flowers, 0.5 m: three crossed cards.",
+   "parts": 3
+  },
+  {
+   "key": "weeds_white",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/weeds_white.glb",
+   "tris": 12,
+   "budget": 24,
+   "ok": true,
+   "size_m": [
+    0.57,
+    0.45,
+    0.47
+   ],
+   "height_vs_player": 0.26,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Weeds"
+   ],
+   "note": "Broad-leaved weeds with small white flowers, 0.5 m: three crossed cards.",
+   "parts": 3
+  },
+  {
+   "key": "reeds_cattail",
+   "sub": "ground/grass",
+   "path": "assets/map models/ground/grass/reeds_cattail.glb",
+   "tris": 296,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.78,
+    1.36,
+    0.81
+   ],
+   "height_vs_player": 0.76,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cattail",
+    "Reed blades",
+    "Reed stem"
+   ],
+   "note": "A clump of reeds with cattail heads, 1.3 m high: for ditches, ponds and wet ground.",
+   "parts": 15
+  },
+  {
+   "key": "leaf_litter_autumn",
+   "sub": "ground/litter",
+   "path": "assets/map models/ground/litter/leaf_litter_autumn.glb",
+   "tris": 26,
+   "budget": 40,
+   "ok": true,
+   "size_m": [
+    1.98,
+    0.03,
+    1.83
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Leaves"
+   ],
+   "note": "A 1.5 m patch of fallen autumn leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few.",
+   "parts": 2
+  },
+  {
+   "key": "leaf_litter_green",
+   "sub": "ground/litter",
+   "path": "assets/map models/ground/litter/leaf_litter_green.glb",
+   "tris": 26,
+   "budget": 40,
+   "ok": true,
+   "size_m": [
+    1.99,
+    0.03,
+    1.92
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Leaves"
+   ],
+   "note": "A 1.5 m patch of fallen green leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few.",
+   "parts": 2
+  },
+  {
+   "key": "leaf_litter_brown",
+   "sub": "ground/litter",
+   "path": "assets/map models/ground/litter/leaf_litter_brown.glb",
+   "tris": 26,
+   "budget": 40,
+   "ok": true,
+   "size_m": [
+    1.99,
+    0.03,
+    1.92
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Leaves"
+   ],
+   "note": "A 1.5 m patch of fallen brown leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few.",
+   "parts": 2
+  },
+  {
+   "key": "twig_scatter",
+   "sub": "ground/litter",
+   "path": "assets/map models/ground/litter/twig_scatter.glb",
+   "tris": 162,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    1.29,
+    0.04,
+    1.19
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Twigs"
+   ],
+   "note": "A scatter of dead twigs and sticks, about 1.2 m across.",
+   "parts": 9
+  },
+  {
+   "key": "log_fresh",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/log_fresh.glb",
+   "tris": 96,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    2.2,
+    0.44,
+    0.44
+   ],
+   "height_vs_player": 0.25,
+   "collider": [
+    "cylinder",
+    0.22,
+    2.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark",
+    "Cut end"
+   ],
+   "note": "A felled log, 2.2 m long, 0.44 m thick, freshly cut ends.",
+   "parts": 3
+  },
+  {
+   "key": "log_mossy",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/log_mossy.glb",
+   "tris": 96,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    2.2,
+    0.44,
+    0.44
+   ],
+   "height_vs_player": 0.25,
+   "collider": [
+    "cylinder",
+    0.22,
+    2.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark",
+    "Cut end"
+   ],
+   "note": "An old log gone green with moss, grey cut ends.",
+   "parts": 3
+  },
+  {
+   "key": "log_rotten_hollow",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/log_rotten_hollow.glb",
+   "tris": 128,
+   "budget": 160,
+   "ok": true,
+   "size_m": [
+    2.2,
+    0.44,
+    0.44
+   ],
+   "height_vs_player": 0.25,
+   "collider": [
+    "cylinder",
+    0.22,
+    2.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark",
+    "Cut end",
+    "Rot"
+   ],
+   "note": "A rotten, hollow log: soft dark bark with fungus, one end open.",
+   "parts": 3
+  },
+  {
+   "key": "stump_fresh",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/stump_fresh.glb",
+   "tris": 200,
+   "budget": 210,
+   "ok": true,
+   "size_m": [
+    0.99,
+    0.41,
+    0.99
+   ],
+   "height_vs_player": 0.23,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark",
+    "Rings"
+   ],
+   "note": "A sawn stump, 0.4 m high, pale fresh rings on top, roots spreading.",
+   "parts": 6
+  },
+  {
+   "key": "stump_mossy",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/stump_mossy.glb",
+   "tris": 200,
+   "budget": 210,
+   "ok": true,
+   "size_m": [
+    0.99,
+    0.41,
+    0.99
+   ],
+   "height_vs_player": 0.23,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark",
+    "Rings"
+   ],
+   "note": "An old, mossy stump with grey weathered rings.",
+   "parts": 6
+  },
+  {
+   "key": "stump_broken",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/stump_broken.glb",
+   "tris": 176,
+   "budget": 210,
+   "ok": true,
+   "size_m": [
+    0.99,
+    0.93,
+    0.99
+   ],
+   "height_vs_player": 0.52,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A dead trunk snapped off 0.75 to 0.95 m up: grey, splintered top.",
+   "parts": 5
+  },
+  {
+   "key": "branch_fallen_dead",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/branch_fallen_dead.glb",
+   "tris": 136,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    2.11,
+    0.32,
+    0.68
+   ],
+   "height_vs_player": 0.18,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A fallen dead branch, 2.1 m, grey with side twigs.",
+   "parts": 5
+  },
+  {
+   "key": "branch_fallen_mossy",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/branch_fallen_mossy.glb",
+   "tris": 136,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    2.11,
+    0.35,
+    0.62
+   ],
+   "height_vs_player": 0.19,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A fallen branch gone soft and mossy.",
+   "parts": 5
+  },
+  {
+   "key": "tree_dead_bare",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/tree_dead_bare.glb",
+   "tris": 528,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    4.19,
+    5.44,
+    4.24
+   ],
+   "height_vs_player": 3.06,
+   "collider": [
+    "cylinder",
+    0.26,
+    3.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A dead, bare tree, 6.5 m: grey weathered wood, no leaves.",
+   "parts": 19
+  },
+  {
+   "key": "tree_dead_dark",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/tree_dead_dark.glb",
+   "tris": 528,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    5.11,
+    5.04,
+    3.91
+   ],
+   "height_vs_player": 2.83,
+   "collider": [
+    "cylinder",
+    0.26,
+    3.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A dead tree with dark, rotting, mossy bark, 6.5 m.",
+   "parts": 19
+  },
+  {
+   "key": "tree_dead_burnt",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/tree_dead_burnt.glb",
+   "tris": 222,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    3.11,
+    5.1,
+    3.7
+   ],
+   "height_vs_player": 2.87,
+   "collider": [
+    "cylinder",
+    0.26,
+    4.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A burned tree, 6.5 m: charred black trunk with a glow of old embers in the cracks, few limbs left.",
+   "parts": 7
+  },
+  {
+   "key": "tree_dead_snapped",
+   "sub": "ground/deadwood",
+   "path": "assets/map models/ground/deadwood/tree_dead_snapped.glb",
+   "tris": 704,
+   "budget": 760,
+   "ok": true,
+   "size_m": [
+    3.85,
+    3.39,
+    3.05
+   ],
+   "height_vs_player": 1.9,
+   "collider": [
+    "cylinder",
+    0.3,
+    2.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bark"
+   ],
+   "note": "A dead tree snapped about 2 m up, the top lying on the ground beside it.",
+   "parts": 24
+  },
+  {
+   "key": "road_straight_clean",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_straight_clean.glb",
+   "tris": 272,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    8.0,
+    0.02,
+    9.2
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "box",
+    8.0,
+    0.1,
+    9.2
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder"
+   ],
+   "note": "Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; fresh paint, smooth. Chain along +X.",
+   "parts": 3
+  },
+  {
+   "key": "road_curve90_clean",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_curve90_clean.glb",
+   "tris": 304,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    14.6,
+    0.02,
+    14.6
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder"
+   ],
+   "note": "A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); fresh paint, smooth.",
+   "parts": 3
+  },
+  {
+   "key": "road_tjunction_clean",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_tjunction_clean.glb",
+   "tris": 380,
+   "budget": 460,
+   "ok": true,
+   "size_m": [
+    9.2,
+    0.03,
+    12.6
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Asphalt",
+    "Paint",
+    "Road",
+    "Shoulder"
+   ],
+   "note": "A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); fresh paint, smooth.",
+   "parts": 9
+  },
+  {
+   "key": "road_straight_cracked",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_straight_cracked.glb",
+   "tris": 288,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    8.0,
+    0.39,
+    9.2
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "box",
+    8.0,
+    0.1,
+    9.2
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; worn: cracks, patches, faded paint, a few weeds at the edge. Chain along +X.",
+   "parts": 7
+  },
+  {
+   "key": "road_curve90_cracked",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_curve90_cracked.glb",
+   "tris": 320,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    14.6,
+    0.39,
+    14.6
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); worn: cracks, patches, faded paint, a few weeds at the edge.",
+   "parts": 7
+  },
+  {
+   "key": "road_tjunction_cracked",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_tjunction_cracked.glb",
+   "tris": 396,
+   "budget": 460,
+   "ok": true,
+   "size_m": [
+    9.2,
+    0.39,
+    12.6
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Asphalt",
+    "Paint",
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); worn: cracks, patches, faded paint, a few weeds at the edge.",
+   "parts": 13
+  },
+  {
+   "key": "road_straight_ruined",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_straight_ruined.glb",
+   "tris": 312,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    8.0,
+    0.57,
+    9.2
+   ],
+   "height_vs_player": 0.32,
+   "collider": [
+    "box",
+    8.0,
+    0.1,
+    9.2
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. Chain along +X.",
+   "parts": 13
+  },
+  {
+   "key": "road_curve90_ruined",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_curve90_ruined.glb",
+   "tris": 336,
+   "budget": 380,
+   "ok": true,
+   "size_m": [
+    14.6,
+    0.57,
+    14.76
+   ],
+   "height_vs_player": 0.32,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds.",
+   "parts": 11
+  },
+  {
+   "key": "road_tjunction_ruined",
+   "sub": "roads",
+   "path": "assets/map models/roads/road_tjunction_ruined.glb",
+   "tris": 412,
+   "budget": 460,
+   "ok": true,
+   "size_m": [
+    9.2,
+    0.57,
+    12.6
+   ],
+   "height_vs_player": 0.32,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Asphalt",
+    "Paint",
+    "Road",
+    "Shoulder",
+    "Weeds"
+   ],
+   "note": "A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds.",
+   "parts": 17
+  },
+  {
+   "key": "curb_intact",
+   "sub": "roads",
+   "path": "assets/map models/roads/curb_intact.glb",
+   "tris": 40,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    2.0,
+    0.18,
+    0.54
+   ],
+   "height_vs_player": 0.1,
+   "collider": [
+    "box",
+    2.0,
+    0.18,
+    0.22
+   ],
+   "scale": "length",
+   "textures": [
+    "Concrete"
+   ],
+   "note": "A 2 m concrete curb with its gutter strip, for town streets. Chain along +X.",
+   "parts": 2
+  },
+  {
+   "key": "curb_broken",
+   "sub": "roads",
+   "path": "assets/map models/roads/curb_broken.glb",
+   "tris": 186,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    2.15,
+    0.4,
+    0.59
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "box",
+    2.0,
+    0.18,
+    0.22
+   ],
+   "scale": "length",
+   "textures": [
+    "Break",
+    "Concrete"
+   ],
+   "note": "A broken 2 m curb: a missing section, a chunk knocked loose, rubble.",
+   "parts": 7
+  },
+  {
+   "key": "stop_sign_clean",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/stop_sign_clean.glb",
+   "tris": 68,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.74,
+    2.42,
+    0.07
+   ],
+   "height_vs_player": 1.36,
+   "collider": [
+    "box",
+    0.1,
+    2.4,
+    0.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A stop sign on a galvanised post, 2.4 m: clean.",
+   "parts": 3
+  },
+  {
+   "key": "stop_sign_rusty",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/stop_sign_rusty.glb",
+   "tris": 68,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.77,
+    2.41,
+    0.28
+   ],
+   "height_vs_player": 1.36,
+   "collider": [
+    "box",
+    0.1,
+    2.4,
+    0.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A stop sign gone rusty and faded, bullet holes in it, leaning.",
+   "parts": 3
+  },
+  {
+   "key": "stop_sign_knocked",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/stop_sign_knocked.glb",
+   "tris": 80,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    1.86,
+    1.41,
+    0.07
+   ],
+   "height_vs_player": 0.79,
+   "collider": [
+    "box",
+    0.3,
+    1.0,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A stop sign hit by something: the post bent over, the sign near the ground.",
+   "parts": 4
+  },
+  {
+   "key": "road_sign_blank_clean",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/road_sign_blank_clean.glb",
+   "tris": 48,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.4,
+    0.07
+   ],
+   "height_vs_player": 1.35,
+   "collider": [
+    "box",
+    1.2,
+    2.4,
+    0.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture.",
+   "parts": 4
+  },
+  {
+   "key": "road_sign_blank_rusty",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/road_sign_blank_rusty.glb",
+   "tris": 48,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    1.24,
+    2.45,
+    0.23
+   ],
+   "height_vs_player": 1.38,
+   "collider": [
+    "box",
+    1.2,
+    2.4,
+    0.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A blank road sign gone rusty, faded and shot up, leaning.",
+   "parts": 4
+  },
+  {
+   "key": "road_sign_blank_fallen",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/road_sign_blank_fallen.glb",
+   "tris": 60,
+   "budget": 180,
+   "ok": true,
+   "size_m": [
+    2.61,
+    1.76,
+    0.07
+   ],
+   "height_vs_player": 0.99,
+   "collider": [
+    "box",
+    2.5,
+    0.8,
+    0.3
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Post",
+    "Sign",
+    "Sign back"
+   ],
+   "note": "A road sign that came down: one post snapped, the sign on the ground.",
+   "parts": 5
+  },
+  {
+   "key": "mailbox_black",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/mailbox_black.glb",
+   "tris": 160,
+   "budget": 180,
+   "ok": true,
+   "size_m": [
+    0.2,
+    1.31,
+    0.47
+   ],
+   "height_vs_player": 0.74,
+   "collider": [
+    "box",
+    0.2,
+    1.3,
+    0.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Flag",
+    "Mailbox",
+    "Post"
+   ],
+   "note": "A rural mailbox on a wooden post: black, flag up.",
+   "parts": 4
+  },
+  {
+   "key": "mailbox_blue_faded",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/mailbox_blue_faded.glb",
+   "tris": 160,
+   "budget": 180,
+   "ok": true,
+   "size_m": [
+    0.32,
+    1.25,
+    0.48
+   ],
+   "height_vs_player": 0.7,
+   "collider": [
+    "box",
+    0.2,
+    1.3,
+    0.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Flag",
+    "Mailbox",
+    "Post"
+   ],
+   "note": "A rural mailbox: faded blue, rust coming through, flag down, leaning.",
+   "parts": 4
+  },
+  {
+   "key": "mailbox_knocked",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/mailbox_knocked.glb",
+   "tris": 172,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    1.13,
+    0.32,
+    0.66
+   ],
+   "height_vs_player": 0.18,
+   "collider": [
+    "box",
+    1.3,
+    0.3,
+    0.5
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Flag",
+    "Mailbox",
+    "Post"
+   ],
+   "note": "A mailbox knocked over: post snapped, the rusty red box on the ground, door hanging open.",
+   "parts": 5
+  },
+  {
+   "key": "utility_pole_intact",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/utility_pole_intact.glb",
+   "tris": 484,
+   "budget": 500,
+   "ok": true,
+   "size_m": [
+    12.16,
+    9.13,
+    2.4
+   ],
+   "height_vs_player": 5.13,
+   "collider": [
+    "cylinder",
+    0.16,
+    9.0
+   ],
+   "scale": "none",
+   "textures": [
+    "Hardware",
+    "Insulator",
+    "Pole",
+    "Wire"
+   ],
+   "note": "A 9 m wooden utility pole: crossarm, three insulators, a transformer, three wires sagging to the next pole 12 m along +X. Chain poles every 12 m.",
+   "parts": 10
+  },
+  {
+   "key": "utility_pole_leaning",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/utility_pole_leaning.glb",
+   "tris": 408,
+   "budget": 460,
+   "ok": true,
+   "size_m": [
+    12.16,
+    9.16,
+    2.4
+   ],
+   "height_vs_player": 5.15,
+   "collider": [
+    "cylinder",
+    0.16,
+    9.0
+   ],
+   "scale": "none",
+   "textures": [
+    "Insulator",
+    "Pole",
+    "Wire"
+   ],
+   "note": "A utility pole leaning hard, its wires drooping low to the next pole.",
+   "parts": 8
+  },
+  {
+   "key": "utility_pole_snapped",
+   "sub": "outdoor/signs",
+   "path": "assets/map models/outdoor/signs/utility_pole_snapped.glb",
+   "tris": 336,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    12.16,
+    2.59,
+    3.01
+   ],
+   "height_vs_player": 1.46,
+   "collider": [
+    "cylinder",
+    0.16,
+    2.6
+   ],
+   "scale": "none",
+   "textures": [
+    "Insulator",
+    "Pole",
+    "Wire"
+   ],
+   "note": "A utility pole snapped at 2.4 m, the top lying in the road, the wires down on the ground.",
+   "parts": 9
+  },
+  {
+   "key": "guardrail_intact",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/guardrail_intact.glb",
+   "tris": 188,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    4.05,
+    0.75,
+    0.24
+   ],
+   "height_vs_player": 0.42,
+   "collider": [
+    "box",
+    4.0,
+    0.75,
+    0.3
+   ],
+   "scale": "length",
+   "textures": [
+    "Steel"
+   ],
+   "note": "A 4 m section of galvanised W-beam guardrail on two posts (2 m apart). Chain along +X.",
+   "parts": 5
+  },
+  {
+   "key": "guardrail_dented",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/guardrail_dented.glb",
+   "tris": 188,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    4.05,
+    0.76,
+    0.47
+   ],
+   "height_vs_player": 0.43,
+   "collider": [
+    "box",
+    4.0,
+    0.75,
+    0.4
+   ],
+   "scale": "length",
+   "textures": [
+    "Steel"
+   ],
+   "note": "Guardrail hit by a car: the rail caved in, a post pushed back, rusting.",
+   "parts": 5
+  },
+  {
+   "key": "guardrail_broken",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/guardrail_broken.glb",
+   "tris": 216,
+   "budget": 240,
+   "ok": true,
+   "size_m": [
+    3.75,
+    1.15,
+    0.97
+   ],
+   "height_vs_player": 0.65,
+   "collider": [
+    "box",
+    4.0,
+    0.75,
+    1.0
+   ],
+   "scale": "length",
+   "textures": [
+    "Steel"
+   ],
+   "note": "Guardrail torn open: the rail ripped, the loose end bent out to the ground, a post flattened.",
+   "parts": 6
+  },
+  {
+   "key": "traffic_cone_new",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/traffic_cone_new.glb",
+   "tris": 128,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.36,
+    0.72,
+    0.36
+   ],
+   "height_vs_player": 0.4,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.72
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Base",
+    "Cone"
+   ],
+   "note": "A 0.72 m traffic cone: bright orange, two white bands.",
+   "parts": 2
+  },
+  {
+   "key": "traffic_cone_faded",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/traffic_cone_faded.glb",
+   "tris": 128,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.36,
+    0.74,
+    0.36
+   ],
+   "height_vs_player": 0.42,
+   "collider": [
+    "cylinder",
+    0.16,
+    0.72
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Base",
+    "Cone"
+   ],
+   "note": "A traffic cone left out for years: faded, grimy, leaning.",
+   "parts": 2
+  },
+  {
+   "key": "traffic_cone_crushed",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/traffic_cone_crushed.glb",
+   "tris": 128,
+   "budget": 140,
+   "ok": true,
+   "size_m": [
+    0.78,
+    0.25,
+    0.82
+   ],
+   "height_vs_player": 0.14,
+   "collider": [
+    "box",
+    0.72,
+    0.3,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Base",
+    "Cone"
+   ],
+   "note": "A traffic cone run over: squashed and lying on its side.",
+   "parts": 2
+  },
+  {
+   "key": "sawhorse_barricade_new",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/sawhorse_barricade_new.glb",
+   "tris": 104,
+   "budget": 160,
+   "ok": true,
+   "size_m": [
+    1.3,
+    0.96,
+    0.49
+   ],
+   "height_vs_player": 0.54,
+   "collider": [
+    "box",
+    1.3,
+    0.95,
+    0.4
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Board",
+    "Legs"
+   ],
+   "note": "A road barricade, 1.3 m: two striped boards on steel A-frame legs.",
+   "parts": 6
+  },
+  {
+   "key": "sawhorse_barricade_broken",
+   "sub": "outdoor/barriers",
+   "path": "assets/map models/outdoor/barriers/sawhorse_barricade_broken.glb",
+   "tris": 132,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    1.61,
+    1.0,
+    1.01
+   ],
+   "height_vs_player": 0.56,
+   "collider": [
+    "box",
+    1.5,
+    0.95,
+    0.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Board",
+    "Legs"
+   ],
+   "note": "A barricade knocked apart: the top board snapped, one leg frame down, the low board on the ground; faded and rusty.",
+   "parts": 7
+  },
+  {
+   "key": "car_shell_burnt",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/car_shell_burnt.glb",
+   "tris": 300,
+   "budget": 460,
+   "ok": true,
+   "size_m": [
+    5.12,
+    1.28,
+    2.31
+   ],
+   "height_vs_player": 0.72,
+   "collider": [
+    "box",
+    4.4,
+    1.4,
+    1.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Metal",
+    "Windows"
+   ],
+   "note": "A burnt-out car shell, 4.3 m: charred black and rust, no glass, bare rims, the hood popped, a bumper on the ground.",
+   "parts": 8
+  },
+  {
+   "key": "car_shell_rusted_red",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/car_shell_rusted_red.glb",
+   "tris": 420,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    4.48,
+    1.33,
+    1.79
+   ],
+   "height_vs_player": 0.75,
+   "collider": [
+    "box",
+    4.4,
+    1.4,
+    1.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Lamp",
+    "Metal",
+    "Tyre",
+    "Windows"
+   ],
+   "note": "An abandoned car: faded red paint giving way to rust, grimy windows, flat tyres.",
+   "parts": 10
+  },
+  {
+   "key": "car_shell_rusted_blue",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/car_shell_rusted_blue.glb",
+   "tris": 420,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    4.48,
+    1.33,
+    1.79
+   ],
+   "height_vs_player": 0.75,
+   "collider": [
+    "box",
+    4.4,
+    1.4,
+    1.8
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Lamp",
+    "Metal",
+    "Tyre",
+    "Windows"
+   ],
+   "note": "An abandoned car: faded blue, heavily rusted, grimy windows, flat tyres.",
+   "parts": 10
+  },
+  {
+   "key": "tyre_single",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/tyre_single.glb",
+   "tris": 168,
+   "budget": 180,
+   "ok": true,
+   "size_m": [
+    0.64,
+    0.64,
+    0.3
+   ],
+   "height_vs_player": 0.36,
+   "collider": [
+    "cylinder",
+    0.33,
+    0.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tyre"
+   ],
+   "note": "A loose tyre leaning on its side.",
+   "parts": 1
+  },
+  {
+   "key": "tyre_stack",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/tyre_stack.glb",
+   "tris": 504,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    0.7,
+    0.61,
+    0.68
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "cylinder",
+    0.33,
+    0.62
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tyre"
+   ],
+   "note": "Three old tyres stacked, a little out of line.",
+   "parts": 3
+  },
+  {
+   "key": "tyre_flat",
+   "sub": "outdoor/wrecks",
+   "path": "assets/map models/outdoor/wrecks/tyre_flat.glb",
+   "tris": 168,
+   "budget": 180,
+   "ok": true,
+   "size_m": [
+    0.8,
+    0.14,
+    0.68
+   ],
+   "height_vs_player": 0.08,
+   "collider": [
+    "cylinder",
+    0.36,
+    0.15
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tyre"
+   ],
+   "note": "A flat, squashed tyre lying on the ground.",
+   "parts": 1
+  },
+  {
+   "key": "fence_wood_gate_closed",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_wood_gate_closed.glb",
+   "tris": 228,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    2.03,
+    1.3,
+    0.2
+   ],
+   "height_vs_player": 0.73,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Hinge",
+    "Wire",
+    "Wood"
+   ],
+   "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Shut.",
+   "parts": 14
+  },
+  {
+   "key": "fence_wood_gate_open",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_wood_gate_open.glb",
+   "tris": 228,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.53,
+    1.3,
+    1.96
+   ],
+   "height_vs_player": 0.73,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Hinge",
+    "Wire",
+    "Wood"
+   ],
+   "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Swung open 75 degrees.",
+   "parts": 14
+  },
+  {
+   "key": "fence_wood_gate_broken",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_wood_gate_broken.glb",
+   "tris": 216,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    1.89,
+    1.36,
+    1.05
+   ],
+   "height_vs_player": 0.76,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Hinge",
+    "Wire",
+    "Wood"
+   ],
+   "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
+   "parts": 13
+  },
+  {
+   "key": "fence_rust_gate_closed",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_rust_gate_closed.glb",
+   "tris": 348,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    2.03,
+    1.55,
+    0.14
+   ],
+   "height_vs_player": 0.87,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Hinge",
+    "Rust",
+    "Wire"
+   ],
+   "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Shut.",
+   "parts": 7
+  },
+  {
+   "key": "fence_rust_gate_open",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_rust_gate_open.glb",
+   "tris": 348,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    0.55,
+    1.55,
+    1.94
+   ],
+   "height_vs_player": 0.87,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Hinge",
+    "Rust",
+    "Wire"
+   ],
+   "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Swung open 75 degrees.",
+   "parts": 7
+  },
+  {
+   "key": "fence_rust_gate_broken",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_rust_gate_broken.glb",
+   "tris": 336,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.97,
+    1.61,
+    0.99
+   ],
+   "height_vs_player": 0.9,
+   "collider": [
+    "box",
+    2.0,
+    1.3,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Hinge",
+    "Rust",
+    "Wire"
+   ],
+   "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
+   "parts": 6
+  },
+  {
+   "key": "fence_steel_gate_closed",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_steel_gate_closed.glb",
+   "tris": 612,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    2.63,
+    3.16,
+    0.86
+   ],
+   "height_vs_player": 1.77,
+   "collider": [
+    "box",
+    2.5,
+    3.0,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Chain",
+    "Hinge",
+    "Padlock",
+    "Steel",
+    "Wire"
+   ],
+   "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Shut, chained and padlocked.",
+   "parts": 30
+  },
+  {
+   "key": "fence_steel_gate_open",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_steel_gate_open.glb",
+   "tris": 440,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    0.87,
+    3.16,
+    2.79
+   ],
+   "height_vs_player": 1.77,
+   "collider": [
+    "box",
+    2.5,
+    3.0,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Hinge",
+    "Steel",
+    "Wire"
+   ],
+   "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Swung open 75 degrees.",
+   "parts": 25
+  },
+  {
+   "key": "fence_steel_gate_broken",
+   "sub": "fences",
+   "path": "assets/map models/fences/fence_steel_gate_broken.glb",
+   "tris": 428,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    2.77,
+    3.2,
+    1.63
+   ],
+   "height_vs_player": 1.8,
+   "collider": [
+    "box",
+    2.5,
+    3.0,
+    0.2
+   ],
+   "scale": "length",
+   "textures": [
+    "Barbs",
+    "Hinge",
+    "Steel",
+    "Wire"
+   ],
+   "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
+   "parts": 24
   }
  ]
 }

@@ -471,6 +471,490 @@ for _st, _fin in FURN_SETS:
                                      "destroyed": "Smashed: broken legs and top, pieces on the floor" + (", the drawer in bits." if _st == "shaker" else (", the column in chunks with rubble." if _st == "stone" else "."))}[_state])
         asset("furniture/end_tables", _key, FURN_BUDGET[(_st, _state)], FURN_COLL[(_st, _state)], _note, "uniform")(lambda st=_st, fin=_fin, state=_state: _furn(st, fin, state))
 
+# ================================================================== ground and terrain: grass, weeds, reeds, litter, dead wood, dead trees
+TEXTURES.update({
+    "grass_green": lambda: mk.tex_grass("green", seed=21), "grass_dry": lambda: mk.tex_grass("dry", seed=22), "grass_dead": lambda: mk.tex_grass("dead", seed=23),
+    "grass_tall_green": lambda: mk.tex_grass("green", seed=24, n=40), "grass_tall_dry": lambda: mk.tex_grass("dry", seed=25, n=40), "grass_reed": lambda: mk.tex_grass("reed", seed=26, n=24),
+    "weeds_yellow": lambda: mk.tex_weeds("yellow", seed=27), "weeds_white": lambda: mk.tex_weeds("white", seed=28),
+    "litter_autumn": lambda: mk.tex_litter("autumn", seed=29), "litter_green": lambda: mk.tex_litter("green", seed=30), "litter_brown": lambda: mk.tex_litter("brown", seed=31),
+    "ground_mud": lambda: mk.tex_ground("mud", seed=32), "ground_grass": lambda: mk.tex_ground("grass", seed=33), "ground_forest": lambda: mk.tex_ground("forest", seed=34),
+    "ground_asphalt": lambda: mk.tex_ground("asphalt", seed=35), "ground_concrete": lambda: mk.tex_ground("concrete", seed=36),
+    "rings_fresh": lambda: mk.tex_rings("fresh", seed=37), "rings_old": lambda: mk.tex_rings("old", seed=38), "rings_burnt": lambda: mk.tex_rings("burnt", seed=39),
+    "bark_mossy": lambda: mk.tex_bark_variant("mossy", seed=40), "bark_rotten": lambda: mk.tex_bark_variant("rotten", seed=41),
+    "bark_dead": lambda: mk.tex_bark_variant("dead", seed=42), "bark_burnt": lambda: mk.tex_bark_variant("burnt", seed=43)})
+MAIN_TEXTURES = MAIN_TEXTURES + ("ground_mud", "ground_grass", "ground_forest", "ground_asphalt", "ground_concrete")
+
+def _cards(name, tex, w, h, n=3, tilt=7, seed=0, wid_var=.15):
+    """n alpha cards standing on the ground, crossed round the Y axis: a clump of grass or weeds. Cheap: 4 triangles a card."""
+    rng = np.random.default_rng(seed); m = mat(name, tex, alpha=True); P = []
+    for k in range(n):
+        ww = w * rng.uniform(1 - wid_var, 1 + wid_var)
+        c = card("%s %d" % (name, k + 1), ww, h, m, 1, 2, bend=lambda x, y: .05 * (y / h + .5) ** 2)
+        P.append(c.at((0, h / 2, 0)).at((0, 0, 0), (rng.uniform(-tilt, tilt), 180 / n * k + rng.uniform(-12, 12), 0)))
+    return P
+
+for _c in ("green", "dry", "dead"):
+    asset("ground/grass", "grass_clump_" + _c, 24, ("none",), "A clump of %s grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x." % _c)(lambda c=_c: _cards("Grass", "grass_" + c, .55, .45, 3, 8, len(c)))
+for _c in ("green", "dry"):
+    asset("ground/grass", "grass_tall_" + _c, 32, ("none",), "Tall %s grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards." % _c)(lambda c=_c: _cards("Tall grass", "grass_tall_" + c, .75, 1.0, 4, 10, len(c) + 3))
+for _c in ("yellow", "white"):
+    asset("ground/grass", "weeds_" + _c, 24, ("none",), "Broad-leaved weeds with small %s flowers, 0.5 m: three crossed cards." % _c)(lambda c=_c: _cards("Weeds", "weeds_" + c, .5, .42, 3, 6, len(c) + 5))
+
+@asset("ground/grass", "reeds_cattail", 300, ("none",), "A clump of reeds with cattail heads, 1.3 m high: for ditches, ponds and wet ground.")
+def reeds_cattail():
+    P = _cards("Reed blades", "grass_reed", .7, 1.1, 3, 6, 9)
+    stem = Mat("Reed stem", "#5a6e36", None, "matte"); head = Mat("Cattail", "#5a3a22", None, "matte")
+    rng = np.random.default_rng(12)
+    for k in range(7):
+        x, z = rng.uniform(-.2, .2, 2); h = rng.uniform(1.0, 1.35); lean = rng.uniform(-.12, .12, 2)
+        P.append(sweep("Stem %d" % (k + 1), [(x, 0, z), (x + lean[0] * .5, h * .5, z + lean[1] * .5), (x + lean[0], h, z + lean[1])], .006, stem, 3, 1.0, False, False))
+        if k < 5: P.append(lathe("Cattail %d" % (k + 1), [(0, 0), (.016, .01), (.018, .11), (.012, .13), (0, .14)], 5, head, 'y').at((x + lean[0] * .82, h * .82, z + lean[1] * .82)))
+    return P
+
+def _decal(name, tex, size, seed):
+    m = mat(name, tex, alpha=True); rng = np.random.default_rng(seed)
+    a = card(name, size, size, m, 3, 3, bend=lambda x, y: .015 * math.sin(x * 2.3 + y * 1.7)).at((0, 0, 0), (-90, 0, 0)).at((0, 0, 0), (0, rng.uniform(0, 360), 0)).at((0, .015, 0))
+    b = card(name + " 2", size * .6, size * .6, m, 2, 2, uv_rect=(.3, .2, .9, .8)).at((0, 0, 0), (-90, 0, 0)).at((0, 0, 0), (0, rng.uniform(0, 360), 0)).at((size * .3, .025, -size * .2))
+    return [a, b]
+for _c in ("autumn", "green", "brown"):
+    asset("ground/litter", "leaf_litter_" + _c, 40, ("none",), "A 1.5 m patch of fallen %s leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few." % _c)(lambda c=_c: _decal("Leaves", "litter_" + c, 1.5, len(c)))
+
+@asset("ground/litter", "twig_scatter", 200, ("none",), "A scatter of dead twigs and sticks, about 1.2 m across.")
+def twig_scatter():
+    bark = mat("Twigs", "bark_dead"); rng = np.random.default_rng(14); P = []
+    for k in range(9):
+        x, z = rng.uniform(-.6, .6, 2); a = rng.uniform(0, math.pi); L = rng.uniform(.25, .6)
+        d = np.array((math.cos(a), 0, math.sin(a))) * L / 2
+        P.append(sweep("Twig %d" % (k + 1), [(x - d[0], .012, z - d[2]), (x + rng.uniform(-.03, .03), .02, z + rng.uniform(-.03, .03)), (x + d[0], .012, z + d[2])], rng.uniform(.008, .016), bark, 3, .3, False, True))
+    return P
+
+def _log(name, kind, L=2.2, r=.22, hollow=False):
+    bark = mat("Bark", {"fresh": "bark_oak", "mossy": "bark_mossy", "rotten": "bark_rotten"}[kind])
+    ends = mat("Cut end", "rings_fresh" if kind == "fresh" else "rings_old")
+    P = [lathe(name, [(r * .96, -L / 2), (r, -L / 2 + .1), (r * .97, L / 2 - .1), (r * .93, L / 2)], 8, bark, 'x', .4, False, False)]
+    for sgn in (-1, 1):
+        if hollow and sgn > 0:                                               # an open, rotten end: a dark funnel into the log
+            hole = lathe("Hollow end", [(0, -.35), (r * .55, -.35), (r * .62, 0), (r * .93, 0)], 8, mat("Rot", "rings_old"), 'x', .3, False, True)
+            P.append(_planar(hole, r * 2, axes=(1, 2)).at((0, 0, 0), (0, 180, 0)).at((L / 2, 0, 0)))
+        else:
+            disc = _planar(lathe("End", [(0, 0), (r * .95, 0)], 8, ends, 'x', .3, False, True), r * 2, axes=(1, 2))
+            P.append(disc.at((0, 0, 0), (0, 0 if sgn < 0 else 180, 0)).at((sgn * L / 2, 0, 0)))
+    for p in P: p.at((0, r * .92, 0))
+    return P
+
+asset("ground/deadwood", "log_fresh", 120, ("cylinder", .22, 2.2), "A felled log, 2.2 m long, 0.44 m thick, freshly cut ends.")(lambda: _log("Log", "fresh"))
+asset("ground/deadwood", "log_mossy", 120, ("cylinder", .22, 2.2), "An old log gone green with moss, grey cut ends.")(lambda: _log("Log", "mossy"))
+asset("ground/deadwood", "log_rotten_hollow", 160, ("cylinder", .22, 2.2), "A rotten, hollow log: soft dark bark with fungus, one end open.")(lambda: _log("Log", "rotten", hollow=True))
+
+def _stump(kind):
+    bark = mat("Bark", {"fresh": "bark_oak", "mossy": "bark_mossy", "broken": "bark_dead"}[kind])
+    r, h = .26, (.38 if kind != "broken" else .75)
+    P = [lathe("Stump", [(0, 0), (r * 1.45, 0), (r * 1.1, .06), (r, .18), (r * .97, h), (0, h)], 8, bark, 'y', .4, False, True)]
+    st = P[0]
+    if kind == "broken":                                                     # a ragged, splintered top instead of a saw cut
+        rng = np.random.default_rng(17)
+        top = st.V[:, 1] > h - 1e-6
+        st.V[top, 1] += rng.uniform(-.18, .22, top.sum()) * (np.hypot(st.V[top, 0], st.V[top, 2]) > .01) + .05 * (np.hypot(st.V[top, 0], st.V[top, 2]) <= .01)
+    else:
+        disc = _planar(lathe("Cut top", [(0, 0), (r * .97, 0)], 8, mat("Rings", "rings_fresh" if kind == "fresh" else "rings_old"), 'y', .3, False, True), r * 2, axes=(0, 2))
+        P.append(disc.at((0, 0, 0), (180, 0, 0)).at((0, h + .002, 0)))
+    for k in range(4):                                                       # roots
+        a = k * math.pi / 2 + .4
+        P.append(sweep("Root %d" % (k + 1), [(r * .8 * math.cos(a), .12, r * .8 * math.sin(a)), (r * 1.6 * math.cos(a), .05, r * 1.6 * math.sin(a)), (r * 2.2 * math.cos(a + .2), 0.0, r * 2.2 * math.sin(a + .2))], [.07, .05, .025], bark, 4, .3, False, True))
+    return P
+asset("ground/deadwood", "stump_fresh", 210, ("cylinder", .3, .4), "A sawn stump, 0.4 m high, pale fresh rings on top, roots spreading.")(lambda: _stump("fresh"))
+asset("ground/deadwood", "stump_mossy", 210, ("cylinder", .3, .4), "An old, mossy stump with grey weathered rings.")(lambda: _stump("mossy"))
+asset("ground/deadwood", "stump_broken", 210, ("cylinder", .3, .9), "A dead trunk snapped off 0.75 to 0.95 m up: grey, splintered top.")(lambda: _stump("broken"))
+
+def _branch_fallen(kind, seed):
+    bark = mat("Bark", "bark_dead" if kind == "dead" else "bark_mossy"); rng = np.random.default_rng(seed)
+    path = [(-1.0, .06, 0), (-.3, .09, .08), (.4, .07, -.05), (1.1, .05, .06)]
+    P = [sweep("Branch", path, [.07, .06, .045, .025], bark, 5, .3, False, True)]
+    for k in range(4):
+        t = .2 + .2 * k; p0 = np.array(path[1]) * (1 - t) + np.array(path[2]) * t
+        a = rng.uniform(-1.2, 1.2) + (math.pi if k % 2 else 0); L = rng.uniform(.35, .7)
+        P.append(sweep("Twig %d" % (k + 1), [p0, p0 + np.array((math.cos(a) * L * .5, .05, math.sin(a) * L * .5)), p0 + np.array((math.cos(a) * L, .1 + rng.uniform(0, .15), math.sin(a) * L))], [.03, .018, .008], bark, 4, .3, False, True))
+    return P
+asset("ground/deadwood", "branch_fallen_dead", 220, ("none",), "A fallen dead branch, 2.1 m, grey with side twigs.")(lambda: _branch_fallen("dead", 3))
+asset("ground/deadwood", "branch_fallen_mossy", 220, ("none",), "A fallen branch gone soft and mossy.")(lambda: _branch_fallen("mossy", 4))
+
+def _dead_tree(kind, H=6.5, seed=5):
+    bark = mat("Bark", {"bare": "bark_dead", "dark": "bark_rotten", "burnt": "bark_burnt", "snapped": "bark_dead"}[kind])
+    rng = np.random.default_rng(seed); P = []
+    th = H * (.55 if kind != "burnt" else .7)
+    P.append(mk.trunk("Trunk", .24, .10, th, bark, (rng.uniform(-.2, .2), rng.uniform(-.2, .2)), 6, 4, 1.5, seed))
+    nb = 6 if kind != "burnt" else 3
+    for k in range(nb):
+        a = 2 * math.pi * k / nb + rng.uniform(-.3, .3); y0 = th * rng.uniform(.55, .95); L = H * rng.uniform(.25, .4)
+        p0 = np.array((0, y0, 0)); p1 = p0 + np.array((math.cos(a) * L * .7, L * .6, math.sin(a) * L * .7))
+        P.append(mk.branch("Limb %d" % (k + 1), p0, p1, .07, .02, bark, 5, .05 * H))
+        for j in range(2 if kind != "burnt" else 1):
+            q1 = p1 + np.array((math.cos(a + (j - .5) * 1.4) * L * .35, L * .3, math.sin(a + (j - .5) * 1.4) * L * .35))
+            P.append(mk.branch("Twig %d.%d" % (k + 1, j + 1), p1, q1, .02, .006, bark, 4, .02 * H))
+    return P
+
+def _dead_tree_snapped():
+    bark = mat("Bark", "bark_dead"); P = _stump("broken")
+    for p in P: p.V = p.V * np.array((1.0, 2.6, 1.0))                        # a taller broken trunk, about 2.2 m
+    top = _dead_tree("bare", 5.0, 8)
+    for p in top: p.at((0, -1.6, 0)).at((0, 0, 0), (0, 0, 82)).at((-.4, .25, .3))
+    return P + [p for p in top if p.V[:, 1].max() > -10]
+
+asset("ground/deadwood", "tree_dead_bare", 560, ("cylinder", .26, 3.5), "A dead, bare tree, 6.5 m: grey weathered wood, no leaves.")(lambda: _dead_tree("bare", 6.5, 5))
+asset("ground/deadwood", "tree_dead_dark", 560, ("cylinder", .26, 3.5), "A dead tree with dark, rotting, mossy bark, 6.5 m.")(lambda: _dead_tree("dark", 6.5, 6))
+asset("ground/deadwood", "tree_dead_burnt", 260, ("cylinder", .26, 4.5), "A burned tree, 6.5 m: charred black trunk with a glow of old embers in the cracks, few limbs left.")(lambda: _dead_tree("burnt", 6.5, 7))
+asset("ground/deadwood", "tree_dead_snapped", 760, ("cylinder", .3, 2.2), "A dead tree snapped about 2 m up, the top lying on the ground beside it.")(_dead_tree_snapped)
+
+# ================================================================== roads and outdoors
+TEXTURES.update({
+    "road_clean": lambda: mk.tex_road("clean", seed=55), "road_cracked": lambda: mk.tex_road("cracked", seed=55), "road_ruined": lambda: mk.tex_road("ruined", seed=55),
+    "stop_clean": lambda: mk.tex_stop("clean"), "stop_rusty": lambda: mk.tex_stop("rusty"),
+    "sign_green_clean": lambda: mk.tex_sign_blank("clean"), "sign_green_rusty": lambda: mk.tex_sign_blank("rusty"),
+    "cone_new": lambda: mk.tex_cone("new"), "cone_faded": lambda: mk.tex_cone("faded"), "stripes_new": lambda: mk.tex_stripes("new"), "stripes_faded": lambda: mk.tex_stripes("faded"),
+    "tread": lambda: mk.tex_tread(), "burnt": lambda: mk.tex_burnt(seed=65), "steel_rusty": lambda: mk.tex_paint((128, 132, 136), .5, seed=66),
+    "paint_black": lambda: mk.tex_paint((34, 34, 36), .04, seed=60), "paint_blue_faded": lambda: mk.tex_paint((70, 96, 132), .38, seed=61), "paint_red_rusty": lambda: mk.tex_paint((150, 40, 32), .6, seed=62),
+    "car_red": lambda: mk.tex_paint((150, 36, 30), .42, seed=63), "car_blue": lambda: mk.tex_paint((62, 86, 120), .55, seed=64)})
+MAIN_TEXTURES = MAIN_TEXTURES + ("road_clean", "road_cracked", "road_ruined")
+
+def _grid(name, nx, nz, pos, uvf, mat_):
+    V = []; UV = []; F = []
+    for i in range(nx + 1):
+        for j in range(nz + 1):
+            p_ = pos(i, j); V.append(p_); UV.append(uvf(i, j, p_))
+    for i in range(nx):
+        for j in range(nz):
+            a = i * (nz + 1) + j; b = a + nz + 1
+            F += [(a, a + 1, b + 1), (a, b + 1, b)]
+    g = Part(name, V, F, UV, mat_, False)
+    t = g.V[g.F[0]]
+    if np.cross(t[1] - t[0], t[2] - t[0])[1] < 0: g.F = g.F[:, ::-1]
+    return g
+
+def _quad(name, x0, x1, z0, z1, y, mat_, uvs=2.0):
+    return _grid(name, 1, 1, lambda i, j: (x0 + (x1 - x0) * i, y, z0 + (z1 - z0) * j), lambda i, j, p_: (p_[0] / uvs, p_[2] / uvs), mat_)
+
+def _img_planar(part, w, h):
+    part.UV = np.stack([part.V[:, 0] / w + .5, .5 - part.V[:, 1] / h], 1); return part
+
+def _rot_about(parts, pivot, r):
+    px, py, pz = pivot
+    for q in parts: q.at((-px, -py, -pz)); q.at((0, 0, 0), r); q.at((px, py, pz))
+    return parts
+
+# ------------------------------------------------------------------ roads: 7.2 m, two lanes, 1 m shoulders; pieces run along +X from x = 0, centred on z = 0
+RW, RSH, RL = 7.2, 1.0, 8.0
+def _dip(x, z):
+    d = 0.0
+    for u, v, r in mk.POTHOLES:
+        for k in range(-1, 3):
+            px, pz, rad = (v + k) * RW, u * RW - RW / 2, r * RW
+            d -= .09 * max(0.0, 1 - math.hypot(x - px, z - pz) / rad) ** .6
+    return d
+
+def _road_parts(state, centre, length, width_uv=True):
+    m = mat("Road", "road_" + state)
+    return m
+
+def _shoulders(state, segs):
+    sh = mat("Shoulder", "gravel_road" if state != "ruined" else "dirt_road")
+    return [_grid("Shoulder", nx, 1, f, lambda i, j, p_: (p_[0] / 2.0, p_[2] / 2.0), sh) for (nx, f) in segs]
+
+def _verge(state, spots, seed):
+    if state == "clean": return []
+    P = []; rng = np.random.default_rng(seed)
+    for k, (x, z) in enumerate(spots[: (2 if state == "cracked" else len(spots))]):
+        P += _all(_cards("Weeds", "grass_dry" if k % 2 else "grass_green", .5, .35 if state == "cracked" else .5, 2, 6, seed + k), pos=(x, .02, z))
+    return P
+
+def _road_straight(state):
+    m = mat("Road", "road_" + state); ru = state == "ruined"
+    road = _grid("Road", 16, 8, lambda i, j: (RL * i / 16, .02 + (_dip(RL * i / 16, -RW / 2 + RW * j / 8) if ru else 0), -RW / 2 + RW * j / 8),
+                 lambda i, j, p_: ((p_[2] + RW / 2) / RW, p_[0] / RW), m)
+    P = [road] + _shoulders(state, [(4, lambda i, j, s=s: (RL * i / 4, 0.0, s * (RW / 2 + RSH * j))) for s in (-1, 1)])
+    return P + _verge(state, [(1.5, RW / 2 + .4), (5.5, -RW / 2 - .5), (3.2, RW / 2 + .6), (6.8, RW / 2 + .3), (2.4, -.2)], 71)
+
+def _road_curve(state, R=10.0):
+    m = mat("Road", "road_" + state); ru = state == "ruined"; A = math.pi / 2
+    def at(th, s_): return (R * math.sin(th) - s_ * math.sin(th), R - R * math.cos(th) + s_ * math.cos(th))
+    def pos(i, j):
+        th = A * i / 16; s_ = -RW / 2 + RW * j / 8; x, z = at(th, s_)
+        return (x, .02 + (_dip(R * th, s_) if ru else 0), z)
+    road = _grid("Road", 16, 8, pos, lambda i, j, p_: (j / 8, R * A * (i / 16) / RW), m)
+    sh = []
+    for s0, s1 in ((RW / 2, RW / 2 + RSH), (-RW / 2 - RSH, -RW / 2)):
+        def f(i, j, s0=s0, s1=s1):
+            th = A * i / 12; x, z = at(th, s0 + (s1 - s0) * j); return (x, 0.0, z)
+        sh.append((12, f))
+    return [road] + _shoulders(state, sh) + _verge(state, [(3.0, 5.0), (8.6, 2.4), (6.0, -1.2), (1.0, -4.5)], 72)
+
+def _road_t(state):
+    """A T-junction: the main road along X (8 m), a side road leaving its +Z side in the middle, with a stop line."""
+    m = mat("Road", "road_" + state); ru = state == "ruined"; xc = RL / 2; BL = 4.4
+    road = _grid("Road", 16, 8, lambda i, j: (RL * i / 16, .02 + (_dip(RL * i / 16, -RW / 2 + RW * j / 8) if ru else 0), -RW / 2 + RW * j / 8), lambda i, j, p_: ((p_[2] + RW / 2) / RW, p_[0] / RW), m)
+    side = _grid("Side road", 8, 6, lambda i, j: (xc - RW / 2 + RW * i / 8, .021 + (_dip(BL * j / 6, RW * i / 8 - RW / 2) if ru else 0), RW / 2 - .02 + BL * j / 6), lambda i, j, p_: ((p_[0] - xc + RW / 2) / RW, (p_[2] - RW / 2) / RW), m)
+    patch = _quad("Junction", xc - RW / 2, xc + RW / 2, RW / 2 - .6, RW / 2 + .02, .023, mat("Asphalt", "ground_asphalt"), 7.2)
+    line = _quad("Stop line", xc + .2, xc + RW / 2 - .3, RW / 2 + .35, RW / 2 + .75, .025, Mat("Paint", "#e6e4da" if state == "clean" else ("#b4b0a4" if state == "cracked" else "#7c7a74"), None, "matte"))
+    sh = [(2, lambda i, j: (RL * i / 2, 0.0, -(RW / 2 + RSH * j))),
+          (2, lambda i, j: ((xc - RW / 2) * i / 2, 0.0, RW / 2 + RSH * j)), (2, lambda i, j: (xc + RW / 2 + (RL - xc - RW / 2) * i / 2, 0.0, RW / 2 + RSH * j)),
+          (3, lambda i, j: (xc - RW / 2 - RSH * j, 0.0, RW / 2 + RSH + (BL - RSH) * i / 3)), (3, lambda i, j: (xc + RW / 2 + RSH * j, 0.0, RW / 2 + RSH + (BL - RSH) * i / 3))]
+    return [road, side, patch, line] + _shoulders(state, sh) + _verge(state, [(1.2, RW / 2 + .5), (6.9, -RW / 2 - .5), (xc + RW / 2 + .5, RW / 2 + 2.5), (2.6, -RW / 2 - .4)], 73)
+
+for _state in ("clean", "cracked", "ruined"):
+    _d = {"clean": "fresh paint, smooth", "cracked": "worn: cracks, patches, faded paint, a few weeds at the edge", "ruined": "ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds"}[_state]
+    asset("roads", "road_straight_" + _state, 380, ("box", RL, .1, RW + 2 * RSH), "Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; %s. Chain along +X." % _d, "none")(lambda st=_state: _road_straight(st))
+    asset("roads", "road_curve90_" + _state, 380, ("none",), "A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); %s." % _d, "none")(lambda st=_state: _road_curve(st))
+    asset("roads", "road_tjunction_" + _state, 460, ("none",), "A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); %s." % _d, "none")(lambda st=_state: _road_t(st))
+
+def _curb(state):
+    conc = mat("Concrete", "ground_concrete")
+    if state == "intact":
+        return [_bm(box("Curb", 2.0, .18, .22, conc, .01, .5)).at((1.0, .09, 0)), _bm(box("Gutter", 2.0, .02, .32, conc, 0, .5)).at((1.0, .01, .27))]
+    P = [_bm(box("Curb", .85, .18, .22, conc, .01, .5)).at((.425, .09, 0)), _bm(box("Curb", .6, .16, .22, conc, .01, .5)).at((0, 0, 0), (0, 4, -3)).at((1.70, .08, .01)),
+         _bm(box("Chunk", .35, .14, .2, conc, .01, .5)).at((0, 0, 0), (12, 35, 70)).at((1.1, .1, .35)), _bm(box("Gutter", 2.0, .02, .32, conc, 0, .5)).at((1.0, .01, .27))]
+    return P + _rubble("Rubble", mat("Break", "raw_stone"), 3, (.5, .2), 75, (.04, .09))
+asset("roads", "curb_intact", 60, ("box", 2.0, .18, .22), "A 2 m concrete curb with its gutter strip, for town streets. Chain along +X.", "length")(lambda: _curb("intact"))
+asset("roads", "curb_broken", 220, ("box", 2.0, .18, .22), "A broken 2 m curb: a missing section, a chunk knocked loose, rubble.", "length")(lambda: _curb("broken"))
+
+# ------------------------------------------------------------------ signs, mailboxes, utility poles
+def _post(name, h, m, w=.06):
+    return _bm(box(name, w, h, w, m, 0, .3), .3, True).at((0, h / 2, 0))
+
+def _octagon(R):
+    return [(R * math.cos(math.radians(22.5 + 45 * k)), R * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
+
+def _plate(name, pts, w, h, face, back):
+    f = _img_planar(extrude(name, pts, .003, face, 0, .3), w, h).at((0, 0, .002))
+    b = extrude(name + " back", pts, .003, back, 0, .3).at((0, 0, -.0015))
+    return [f, b]
+
+def _stop_sign(state):
+    steel = mat("Post", "steel" if state == "clean" else "steel_rusty"); face = mat("Sign", "stop_clean" if state == "clean" else "stop_rusty"); back = Mat("Sign back", "#8a8c90", None, "metal")
+    plate = _all(_plate("Stop", _octagon(.40), .74, .74, face, back), pos=(0, 0, .04))
+    if state != "knocked":
+        P = [_post("Post", 2.4, steel)] + _all(plate, pos=(0, 2.05, 0))
+        return P if state == "clean" else _all(P, r=(5, 0, 7))
+    lower = [_post("Post", .55, steel)]
+    upper = [_post("Post bent", 1.85, steel)] + _all(plate, pos=(0, 1.5, 0))
+    return lower + _all(_all(upper, r=(0, 0, 72)), pos=(0, .55, 0))
+
+def _road_sign(state):
+    steel = mat("Post", "steel" if state == "clean" else "steel_rusty"); face = mat("Sign", "sign_green_clean" if state == "clean" else "sign_green_rusty"); back = Mat("Sign back", "#8a8c90", None, "metal")
+    rect = [(-.6, -.4), (.6, -.4), (.6, .4), (-.6, .4)]
+    plate = _all(_plate("Sign", rect, 1.2, .8, face, back), pos=(0, 0, .04))
+    if state == "fallen":
+        stump = _post("Post stump", .45, steel).at((-.4, 0, 0))
+        rest = [_post("Post", 2.4, steel).at((.4, 0, 0))] + _all(plate, pos=(0, 2.0, 0)) + [_post("Post broken", 1.9, steel).at((-.4, .5, 0))]
+        return [stump] + _all(_rot_about(rest, (.4, 0, 0), (0, 0, 64)), pos=(0, 0, 0))
+    P = [_post("Post", 2.4, steel).at((-.4, 0, 0)), _post("Post", 2.4, steel).at((.4, 0, 0))] + _all(plate, pos=(0, 2.0, 0))
+    return P if state == "clean" else _all(P, r=(-4, 0, 3))
+
+def _mailbox(state):
+    wood = mat("Post", "wood_rotten")
+    body_m = mat("Mailbox", {"black": "paint_black", "blue": "paint_blue_faded", "knocked": "paint_red_rusty"}[state])
+    flag_m = Mat("Flag", "#b8262a", None, "matte")
+    prof = [(-.09, 0), (.09, 0), (.09, .10)] + [(.09 * math.cos(math.radians(a)), .10 + .09 * math.sin(math.radians(a))) for a in range(30, 151, 30)] + [(-.09, .10)]
+    body = _bm(extrude("Mailbox", prof, .46, body_m, .006, .3), .3)
+    door = _bm(extrude("Door", prof, .012, body_m, .003, .3), .3)
+    flag = _bm(box("Flag", .015, .2, .05, flag_m, 0, .2))
+    box_parts = [body.at((0, 0, .05)), door.at((0, 0, .285))]
+    box_parts.append(flag.at((0, 0, 0), (0, 0, 0 if state == "black" else 90)).at((.1, .16 if state == "black" else .07, .12)))
+    if state == "knocked":
+        door.at((0, 0, -.285)); _rot_about([door], (0, 0, .006), (100, 0, 0)); door.at((0, 0, .285))
+        stump = _post("Post stump", .32, wood, .09)
+        rest = [_post("Post", .75, wood, .09)] + _all(box_parts, pos=(0, .75, 0))
+        return [stump] + _all(_all(rest, r=(0, 0, 86)), pos=(-.15, .05, 0))
+    P = [_post("Post", 1.05, wood, .09)] + _all(box_parts, pos=(0, 1.05, 0))
+    return P if state == "black" else _all(P, r=(3, 0, -4))
+
+asset("outdoor/signs", "stop_sign_clean", 120, ("box", .1, 2.4, .1), "A stop sign on a galvanised post, 2.4 m: clean.")(lambda: _stop_sign("clean"))
+asset("outdoor/signs", "stop_sign_rusty", 120, ("box", .1, 2.4, .1), "A stop sign gone rusty and faded, bullet holes in it, leaning.")(lambda: _stop_sign("rusty"))
+asset("outdoor/signs", "stop_sign_knocked", 140, ("box", .3, 1.0, 1.0), "A stop sign hit by something: the post bent over, the sign near the ground.")(lambda: _stop_sign("knocked"))
+asset("outdoor/signs", "road_sign_blank_clean", 140, ("box", 1.2, 2.4, .1), "A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture.")(lambda: _road_sign("clean"))
+asset("outdoor/signs", "road_sign_blank_rusty", 140, ("box", 1.2, 2.4, .1), "A blank road sign gone rusty, faded and shot up, leaning.")(lambda: _road_sign("rusty"))
+asset("outdoor/signs", "road_sign_blank_fallen", 180, ("box", 2.5, .8, .3), "A road sign that came down: one post snapped, the sign on the ground.")(lambda: _road_sign("fallen"))
+asset("outdoor/signs", "mailbox_black", 180, ("box", .2, 1.3, .5), "A rural mailbox on a wooden post: black, flag up.")(lambda: _mailbox("black"))
+asset("outdoor/signs", "mailbox_blue_faded", 180, ("box", .2, 1.3, .5), "A rural mailbox: faded blue, rust coming through, flag down, leaning.")(lambda: _mailbox("blue"))
+asset("outdoor/signs", "mailbox_knocked", 200, ("box", 1.3, .3, .5), "A mailbox knocked over: post snapped, the rusty red box on the ground, door hanging open.")(lambda: _mailbox("knocked"))
+
+POLE_GAP = 12.0
+def _pole_top(wood, metal, glass, transformer=True, H=9.0):
+    P = [lathe("Pole", [(0, 0), (.16, 0), (.13, H), (0, H)], 6, wood, 'y', .5, False)]
+    P[0].UV = P[0].UV[:, ::-1].copy()
+    P.append(_bm(box("Crossarm", .12, .1, 2.4, wood, 0, .5)).at((0, H - .6, 0)))
+    for z in (-1.0, 0.0, 1.0):
+        P.append(lathe("Insulator", [(0, 0), (.04, 0), (.05, .04), (.03, .1), (0, .12)], 6, glass, 'y').at((.0, H - .55, z) if z else (0, H + .0, 0)))
+    if transformer:
+        P.append(lathe("Transformer", [(0, 0), (.22, 0), (.22, .55), (.18, .6), (0, .6)], 8, metal, 'y').at((.32, H - 2.4, 0)))
+        P.append(_bm(box("Bracket", .3, .06, .06, metal, 0, .3)).at((.16, H - 2.1, 0)))
+    return P
+
+def _utility_pole(state):
+    wood = mat("Pole", "wood_rotten"); metal = Mat("Hardware", "#6a6c70", None, "metal"); glass = Mat("Insulator", "#5f8f78", None, "glossy"); wire_m = Mat("Wire", "#1c1c1e", None, "metal")
+    H = 9.0; tips = [(0, H - .45, -1.0), (0, H + .12, 0), (0, H - .45, 1.0)]
+    if state == "intact":
+        P = _pole_top(wood, metal, glass)
+        for k, t in enumerate(tips): P += mk.wire("Wire %d" % (k + 1), t, (POLE_GAP, t[1], t[2]), .9, wire_m, .012, 12)
+        return P
+    if state == "leaning":
+        P = _pole_top(wood, metal, glass, False)
+        R = rot(0, 0, -12)
+        _all(P, r=(0, 0, -12))
+        P[1].at((0, 0, 0))
+        for k, t in enumerate(tips):
+            tt = R @ np.array(t)
+            P += mk.wire("Wire %d" % (k + 1), tt, (POLE_GAP, t[1], t[2]), 2.6 + k * .4, wire_m, .012, 12)
+        return P
+    stump = lathe("Pole stump", [(0, 0), (.16, 0), (.15, 2.4), (0, 2.4)], 6, wood, 'y', .5, False)
+    top = stump.V[:, 1] > 2.39; stump.V[top, 1] += np.random.default_rng(3).uniform(-.25, .3, top.sum())
+    stump.UV = stump.UV[:, ::-1].copy()
+    fallen = _pole_top(wood, metal, glass, False)
+    for q in fallen: q.at((0, -2.4, 0)); q.at((0, 0, 0), (0, 0, -88)); q.at((2.6, .3, .4))
+    fallen = [q for q in fallen]
+    P = [stump] + fallen
+    for k, z in enumerate((-1.0, 0.0, 1.0)):
+        P += mk.wire("Wire %d" % (k + 1), (8.6, .3 + .1 * k, .4 + z), (POLE_GAP, .05, z * 1.4), .0, wire_m, .012, 6)
+    return P
+
+asset("outdoor/signs", "utility_pole_intact", 500, ("cylinder", .16, 9.0), "A 9 m wooden utility pole: crossarm, three insulators, a transformer, three wires sagging to the next pole 12 m along +X. Chain poles every 12 m.", "none")(lambda: _utility_pole("intact"))
+asset("outdoor/signs", "utility_pole_leaning", 460, ("cylinder", .16, 9.0), "A utility pole leaning hard, its wires drooping low to the next pole.", "none")(lambda: _utility_pole("leaning"))
+asset("outdoor/signs", "utility_pole_snapped", 360, ("cylinder", .16, 2.6), "A utility pole snapped at 2.4 m, the top lying in the road, the wires down on the ground.", "none")(lambda: _utility_pole("snapped"))
+
+# ------------------------------------------------------------------ barriers: guardrail, cones, sawhorses
+def _guardrail(state):
+    steel = mat("Steel", "steel" if state == "intact" else "steel_rusty"); L = 4.0
+    def bend(x, y, dent=0.0):
+        return .035 * math.sin((y / .31 + .5) * 2 * math.pi) - dent * math.exp(-((x - .4) / .55) ** 2)
+    P = []
+    for k, x in enumerate((0.0, 2.0)):
+        post = _bm(box("Post", .1, .75, .08, steel, 0, .4)).at((x, .375, 0)); blk = _bm(box("Block", .08, .14, .12, steel, 0, .4)).at((x, .56, .09))
+        if state == "dented" and k == 1: _rot_about([post, blk], (x, 0, 0), (-18, 0, 0))
+        if state == "broken" and k == 1: _rot_about([post, blk], (x, 0, 0), (-68, 0, 0))
+        P += [post, blk]
+    if state != "broken":
+        P.append(card("Rail", L, .31, steel, 8, 3, thick=.004, bend=lambda x, y: bend(x, y, .28 if state == "dented" else 0), uv_rect=(0, 0, 6, 1)).at((L / 2, .58, .17)))
+    else:
+        P.append(card("Rail", 2.3, .31, steel, 5, 3, thick=.004, bend=lambda x, y: bend(x, y), uv_rect=(0, 0, 3.4, 1)).at((1.15, .58, .17)))
+        torn = card("Rail torn", 1.7, .31, steel, 4, 3, thick=.004, bend=lambda x, y: bend(x, y) + .06 * (x / .85) ** 2, uv_rect=(0, 0, 2.6, 1)).at((.85, 0, 0))
+        _all([torn], r=(0, 28, -30)); torn.at((2.3, .58, .17))
+        P.append(torn)
+    return P
+
+def _cone(state):
+    m = mat("Cone", "cone_new" if state == "new" else "cone_faded"); rub = Mat("Base", "#1e1e20", None, "matte")
+    body = lathe("Cone", [(0, .03), (.15, .03), (.135, .08), (.04, .70), (.03, .72), (0, .72)], 10, m, 'y', 1.0, True)
+    body.UV[:, 1] = np.clip((.72 - body.V[:, 1]) / .69, 0, .999)
+    P = [_bm(box("Base", .36, .03, .36, rub, .004, .3)).at((0, .015, 0)), body]
+    if state == "new": return P
+    if state == "faded": return _all(P, r=(4, 0, -3))
+    body.V = body.V * np.array((1.0, .78, .82))                                    # crushed under a wheel: the cone lies on its side, torn off its base
+    _all([body], r=(90, 0, 0)); _all([body], r=(0, 30, 0)); body.at((.25, .12, .1))
+    P[0].at((0, 0, 0), (0, 15, 3))
+    return P
+
+def _sawhorse(state):
+    st = mat("Board", "stripes_new" if state == "new" else "stripes_faded"); legm = mat("Legs", "steel" if state == "new" else "steel_rusty")
+    def frame(x):
+        return [_bm(box("Leg", .04, .95, .04, legm, 0, .3), .3, True).at((0, 0, 0), (s * 14, 0, 0)).at((x, .46, s * .11)) for s in (-1, 1)]
+    top = _bm(box("Top board", 1.3, .2, .025, st, .003, .45)).at((0, .85, .03)); low = _bm(box("Low board", 1.3, .15, .025, st, .003, .45)).at((0, .45, .03))
+    if state == "new": return frame(-.5) + frame(.5) + [top, low]
+    a = _bm(box("Top board", .7, .2, .025, st, .003, .45)).at((-.3, .85, .03)); b = _bm(box("Top board half", .6, .2, .025, st, .003, .45))
+    b.at((.3, 0, 0)); _all([b], r=(0, 0, -38)); b.at((.05, .85, .03))
+    right = _all(frame(0), r=(0, 0, 80)); _all(right, pos=(.95, .04, .1))
+    low2 = low.at((0, -.44, 0)); _all([low2], r=(0, 25, 0)); low2.at((.1, .015, .45))
+    _all([low2], r=(0, 0, 0))
+    return frame(-.5) + right + [a, b, low2]
+
+asset("outdoor/barriers", "guardrail_intact", 220, ("box", 4.0, .75, .3), "A 4 m section of galvanised W-beam guardrail on two posts (2 m apart). Chain along +X.", "length")(lambda: _guardrail("intact"))
+asset("outdoor/barriers", "guardrail_dented", 220, ("box", 4.0, .75, .4), "Guardrail hit by a car: the rail caved in, a post pushed back, rusting.", "length")(lambda: _guardrail("dented"))
+asset("outdoor/barriers", "guardrail_broken", 240, ("box", 4.0, .75, 1.0), "Guardrail torn open: the rail ripped, the loose end bent out to the ground, a post flattened.", "length")(lambda: _guardrail("broken"))
+asset("outdoor/barriers", "traffic_cone_new", 140, ("cylinder", .16, .72), "A 0.72 m traffic cone: bright orange, two white bands.")(lambda: _cone("new"))
+asset("outdoor/barriers", "traffic_cone_faded", 140, ("cylinder", .16, .72), "A traffic cone left out for years: faded, grimy, leaning.")(lambda: _cone("faded"))
+asset("outdoor/barriers", "traffic_cone_crushed", 140, ("box", .72, .3, .4), "A traffic cone run over: squashed and lying on its side.")(lambda: _cone("crushed"))
+asset("outdoor/barriers", "sawhorse_barricade_new", 160, ("box", 1.3, .95, .4), "A road barricade, 1.3 m: two striped boards on steel A-frame legs.")(lambda: _sawhorse("new"))
+asset("outdoor/barriers", "sawhorse_barricade_broken", 200, ("box", 1.5, .95, .6), "A barricade knocked apart: the top board snapped, one leg frame down, the low board on the ground; faded and rusty.")(lambda: _sawhorse("broken"))
+
+# ------------------------------------------------------------------ wrecks: car shells and tyres
+def _tyre(name, m, r=.32, w=.2, squash=1.0, segs=12, simple=False):
+    prof = [(.2, -w * .4), (.25, -w * .5), (r - .01, -w * .45), (r, 0), (r - .01, w * .45), (.25, w * .5), (.2, w * .4), (.2, -w * .4)]
+    if simple: prof = [(.2, -w * .45), (r, -w * .4), (r, w * .4), (.2, w * .45), (.2, -w * .45)]
+    t = lathe(name, prof, segs, m, 'y', .3, False, False).fix_winding()
+    t.V[:, 0] *= squash
+    return t
+
+def _car(variant):
+    body_m = mat("Body", {"burnt": "burnt", "red": "car_red", "blue": "car_blue"}[variant])
+    glass = Mat("Windows", "#0c0c0c" if variant == "burnt" else "#2a3036", None, "matte" if variant == "burnt" else "glossy")
+    metal = Mat("Metal", "#3e3a38" if variant == "burnt" else "#7a7470", None, "metal"); tread = mat("Tyre", "tread")
+    side = [(-2.15, .30), (2.15, .30), (2.2, .55), (2.05, .82), (1.05, .92), (.62, 1.38), (-.95, 1.40), (-1.40, .95), (-2.15, .88)]
+    win = [(-.92, .98), (-1.30, .96), (-.92, 1.36), (.56, 1.34), (.95, .98)]
+    sink = -.12 if variant == "burnt" else -.05
+    P = [extrude("Body", side, 1.72, body_m, .06, .6).at((0, sink, 0)), extrude("Windows", win, 1.74, glass, 0, .6).at((0, sink, 0))]
+    for x in (-1.35, 1.35):
+        for z in (-.80, .80):
+            if variant == "burnt":
+                P.append(lathe("Rim", [(0, -.08), (.19, -.08), (.2, .08), (0, .08)], 8, metal, 'z').at((x, .2, z)))
+            else:
+                t = _tyre("Tyre", tread, .33, .21, 1.0, 8, True).at((0, 0, 0), (90, 0, 0)).at((x, .30, z))
+                t.V[:, 1] = np.maximum(t.V[:, 1], .02 + (t.V[:, 1] - .02) * .0) if False else np.where(t.V[:, 1] < .08, .02 + (t.V[:, 1] + .03) * .3, t.V[:, 1])   # flat: the bottom squashed onto the ground
+                P.append(t)
+    if variant == "burnt":
+        P.append(_bm(box("Hood", 1.05, .03, 1.6, body_m, 0, .6)).at((0, 0, 0), (0, 0, 14)).at((1.55, .93 + sink, 0)))
+        P.append(_bm(box("Bumper", .12, .14, 1.7, metal, 0, .6)).at((0, 0, 0), (0, 20, 80)).at((2.6, .08, .6)))
+    else:
+        for x in (-2.18, 2.2): P.append(_bm(box("Bumper", .1, .14, 1.76, metal, .01, .6)).at((x, .36 + sink, 0)))
+        for z in (-.6, .6): P.append(_bm(box("Light", .04, .08, .22, Mat("Lamp", "#c8c4a0", None, "glossy"), 0, .3)).at((2.2, .62 + sink, z)))
+    return P
+
+asset("outdoor/wrecks", "car_shell_burnt", 460, ("box", 4.4, 1.4, 1.8), "A burnt-out car shell, 4.3 m: charred black and rust, no glass, bare rims, the hood popped, a bumper on the ground.")(lambda: _car("burnt"))
+asset("outdoor/wrecks", "car_shell_rusted_red", 560, ("box", 4.4, 1.4, 1.8), "An abandoned car: faded red paint giving way to rust, grimy windows, flat tyres.")(lambda: _car("red"))
+asset("outdoor/wrecks", "car_shell_rusted_blue", 560, ("box", 4.4, 1.4, 1.8), "An abandoned car: faded blue, heavily rusted, grimy windows, flat tyres.")(lambda: _car("blue"))
+asset("outdoor/wrecks", "tyre_single", 180, ("cylinder", .33, .2), "A loose tyre leaning on its side.")(lambda: _all([_tyre("Tyre", mat("Tyre", "tread"))], r=(78, 0, 0)))
+asset("outdoor/wrecks", "tyre_stack", 520, ("cylinder", .33, .62), "Three old tyres stacked, a little out of line.")(lambda: [_tyre("Tyre %d" % (k + 1), mat("Tyre", "tread")).at((.03 * k, .1 + .205 * k, -.02 * k)) for k in range(3)])
+asset("outdoor/wrecks", "tyre_flat", 180, ("cylinder", .36, .15), "A flat, squashed tyre lying on the ground.")(lambda: [_tyre("Tyre", mat("Tyre", "tread"), .34, .14, 1.18)])
+
+# ------------------------------------------------------------------ gates for the three fences (each replaces one segment: hinge post at x = 0, the run's next post at the far end)
+def _gate(kind, state):
+    wire_m = Mat("Wire", "#4a4a50", None, "metal"); barb = Mat("Barbs", "#6c6c72", None, "metal"); hinge_m = Mat("Hinge", "#3c3a38", None, "metal")
+    if kind == "wood":
+        wood = mat("Wood", "wood_rotten"); L = 2.0; post = [_wood_post(wood)]
+        leaf = [_bm(box("Rail", 1.86, .09, .035, wood, 0, .5)).at((1.0, y, .09)) for y in (.30, .98)]
+        ang = math.degrees(math.atan2(.68, 1.8))
+        leaf.append(_bm(box("Brace", 1.9, .08, .03, wood, 0, .5)).at((0, 0, 0), (0, 0, ang)).at((1.0, .64, .11)))
+        for k in range(6): leaf.append(_bm(box("Picket %d" % (k + 1), .085, 1.05, .025, wood, 0, .5), .5, True).at((.18 + k * .32, .62, .125)))
+        leaf += mk.wire("Barbed wire", (.08, 1.16, .11), (1.94, 1.14, .11), .02, wire_m, .008, 8, 8, barb, 91)
+        top = 1.0
+    elif kind == "rust":
+        rust = mat("Rust", "rust"); L = 2.0; post = [_rust_post(rust)]
+        frame = [(.08, .1, .05), (1.94, .1, .05), (1.94, 1.38, .05), (.08, 1.38, .05), (.08, .1, .05)]
+        leaf = [sweep("Frame", frame, .022, rust, 5, .4, False, False)]
+        leaf.append(card("Sheet", 1.8, 1.22, rust, 10, 2, thick=.005, bend=lambda x, y: .03 * math.sin(x * 2 * math.pi / .2)).at((1.0, .74, .07)))
+        for y in (.25, 1.2): leaf.append(_loop("Tie", (.08, y, .05), .04, wire_m, .004, 8))
+        top = 1.3
+    else:
+        steel = mat("Steel", "steel"); L = 2.5; post = _steel_post(steel)
+        leaf = [_bm(box("Frame top", 2.36, .06, .06, steel, 0, .4)).at((1.25, 2.72, 0)), _bm(box("Frame bottom", 2.36, .06, .06, steel, 0, .4)).at((1.25, .14, 0)),
+                _bm(box("Frame side", .06, 2.6, .06, steel, 0, .4), .4, True).at((.10, 1.43, 0)), _bm(box("Frame side", .06, 2.6, .06, steel, 0, .4), .4, True).at((2.40, 1.43, 0))]
+        for k in range(11): leaf.append(_bm(box("Bar %d" % (k + 1), .022, 2.55, .022, steel, 0, .3), .3, True).at((.30 + k * .19, 1.43, 0)))
+        for k, z in enumerate((-.1, .1)): leaf += mk.wire("Barbed wire %d" % (k + 1), (.1, 2.86 + .08 * k, z), (2.4, 2.86 + .08 * k, z), .02, wire_m, .009, 9, 10, barb, 92 + k)
+        if state == "closed":
+            for k in range(4): leaf.append(_loop("Chain", (2.43, 1.3 - k * .06, 0), .03, Mat("Chain", "#5a5a5e", None, "metal"), .006, 6))
+            leaf.append(_bm(box("Padlock", .06, .07, .03, Mat("Padlock", "#8a7a40", None, "metal"), .005, .2)).at((2.45, 1.02, .05)))
+        top = 2.6
+    hinges = [_bm(box("Hinge", .1, .05, .05, hinge_m, 0, .2)).at((.05, y, .06)) for y in (.3, top)]
+    if state == "open":
+        _rot_about(leaf, (0, 0, 0), (0, -75, 0))
+    elif state == "broken":                                               # torn off its top hinge: hanging by the bottom one, the far end down in the dirt
+        _rot_about(leaf, (.05, .3, 0), (0, -28, 0)); _rot_about(leaf, (.05, .3, 0), (0, 0, -11))
+        lo = min(q.V[:, 1].min() for q in leaf)
+        if lo < 0: _all(leaf, pos=(0, -lo, 0))
+        hinges = hinges[:1]
+    return post + hinges + leaf
+
+for _kind, _L, _desc in (("wood", 2.0, "rotting wood gate, barbed wire along the top"), ("rust", 2.0, "pipe-framed gate of rusted sheet metal, wired together"), ("steel", 2.5, "tall steel gate with bars and barbed wire")):
+    for _gs in ("closed", "open", "broken"):
+        asset("fences", "fence_%s_gate_%s" % (_kind, _gs), {"wood": 300, "rust": 420, "steel": 700}[_kind], ("box", _L, 1.3 if _kind != "steel" else 3.0, .2),
+              "A %s, %.1f m: use it in place of a fence_%s_segment (hinge post at x = 0). %s" % (_desc, _L, _kind, {"closed": "Shut" + (", chained and padlocked." if _kind == "steel" else "."), "open": "Swung open 75 degrees.", "broken": "Torn off its top hinge, hanging, the far end down in the dirt."}[_gs]), "length")(lambda k=_kind, st=_gs: _gate(k, st))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -483,7 +967,7 @@ def _player_ref(x):
 def build(only=None):
     results = []
     for a in ASSETS:
-        if only and only not in (a["sub"], a["sub"].split("/")[-1], a["key"]): continue
+        if only and not (a["sub"].startswith(only) or only in a["sub"].split("/") or only == a["key"]): continue
         _TX.clear() if False else None
         parts = a["fn"](); _ground(parts)
         tris = sum(p.tris() for p in parts)
@@ -515,6 +999,10 @@ def write_materials(tex):
     tres("gravel_road", "gravel_road", "uv1_triplanar = true\nuv1_world_triplanar = true\nuv1_scale = Vector3(0.5, 0.5, 0.5)\n")
     tres("dirt_road", "dirt_road", "uv1_triplanar = true\nuv1_world_triplanar = true\nuv1_scale = Vector3(0.4, 0.4, 0.4)\n")
     tres("vine_overlay", "vine_overlay", "transparency = 2\nalpha_scissor_threshold = 0.5\ncull_mode = 2\nuv1_scale = Vector3(1, 1, 1)\n")
+    for g in ("mud", "grass", "forest", "asphalt", "concrete"):
+        if "ground_" + g in tex: tres("ground_" + g, "ground_" + g, "uv1_triplanar = true\nuv1_world_triplanar = true\nuv1_scale = Vector3(0.4, 0.4, 0.4)\n")
+    for st in ("clean", "cracked", "ruined"):
+        if "road_" + st in tex: tres("road_" + st, "road_" + st, "")
 
 def previews(results):
     os.makedirs(PREV, exist_ok=True)
@@ -543,12 +1031,12 @@ def previews(results):
 
 def write_index(results, tex):
     idx = {"about": "Map models for building levels (not inventory items). Built by tools/build_map_models.py. Metres, +Y up, pivot at the base; the player is %.2f m tall." % PLAYER_H,
-           "player_height_m": PLAYER_H, "textures": tex, "materials": {n: "assets/map models/materials/%s.tres" % n for n in ("moss", "gravel_road", "dirt_road", "vine_overlay")},
+           "player_height_m": PLAYER_H, "textures": tex, "materials": {os.path.splitext(n)[0]: "assets/map models/materials/" + n for n in sorted(os.listdir(os.path.join(OUT, "materials"))) if n.endswith(".tres")},
            "assets": results}
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("rocks", "Rocks"), ("fences", "Fences"), ("wall_decor", "Wall decor"), ("furniture/end_tables", "End tables (indoor)")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("furniture/end_tables", "End tables (indoor)")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

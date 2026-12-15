@@ -372,3 +372,231 @@ def boxmap(part, scale=0.25, vertical=False):
         else: u, v = (t[:, 1], t[:, 0]) if vertical else (t[:, 0], t[:, 1])
         UV[k, :, 0], UV[k, :, 1] = u / scale, v / scale
     return Part(part.name, tri.reshape(-1, 3), np.arange(len(F) * 3).reshape(-1, 3), UV.reshape(-1, 2), part.mat, False)
+
+# ------------------------------------------------------------------ ground and outdoor textures
+GRASS = {"green": ((40, 84, 26), (122, 164, 58)), "dry": ((126, 108, 52), (210, 190, 112)), "dead": ((86, 70, 46), (152, 130, 92)),
+         "reed": ((46, 74, 36), (112, 138, 70))}
+
+def tex_grass(kind, size=64, seed=1, n=30):
+    """Blades of grass on a transparent ground (RGBA), roots at the bottom edge: for crossed cards."""
+    rng = np.random.default_rng(seed); W = H = size
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    lo, hi = GRASS[kind]
+    for k in range(n):
+        x = rng.uniform(3, W - 3); ht = rng.uniform(.45, .98) * H; bend = rng.uniform(-.35, .35) * ht; w = rng.uniform(1.6, 3.2)
+        t = k / n; col = tuple(int(lo[i] + (hi[i] - lo[i]) * rng.uniform(.2, 1)) for i in range(3)) + (255,)
+        pts_l, pts_r = [], []
+        for s in range(7):
+            u = s / 6; y = H - u * ht; cx = x + bend * u * u
+            ww = w * (1 - u) + .4
+            pts_l.append((cx - ww, y)); pts_r.append((cx + ww, y))
+        d.polygon(pts_l + pts_r[::-1], fill=col)
+        d.line([pts_l[0], (x + bend * .5, H - ht * .7)], fill=tuple(int(c * .7) for c in col[:3]) + (255,), width=1)
+    if kind == "reed":
+        pass
+    a = np.asarray(im, float)
+    shade = np.linspace(1.08, .55, H)[::-1][:, None, None]                     # darker toward the roots
+    a[..., :3] *= np.clip(shade, .55, 1.1)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def tex_weeds(kind, size=64, seed=2):
+    """Broad-leaved weeds with small flowers (yellow or white), RGBA."""
+    rng = np.random.default_rng(seed); W = H = size
+    im = tex_grass("green", size, seed + 7, 10); d = ImageDraw.Draw(im)
+    for k in range(9):
+        x = rng.uniform(6, W - 6); y = rng.uniform(H * .35, H - 4); L = rng.uniform(7, 13); a = rng.uniform(-2.4, -.7)
+        dx, dy = math.cos(a) * L, math.sin(a) * L; nx, ny = -dy * .45, dx * .45
+        d.polygon([(x, y), (x + dx * .5 + nx, y + dy * .5 + ny), (x + dx, y + dy), (x + dx * .5 - nx, y + dy * .5 - ny)], fill=(54 + int(rng.integers(0, 40)), 98 + int(rng.integers(0, 40)), 34, 255))
+    fc = (238, 206, 40) if kind == "yellow" else (236, 234, 226)
+    for k in range(10):
+        x = rng.uniform(6, W - 6); y = rng.uniform(4, H * .55)
+        d.line([(x, y + 2), (x + rng.uniform(-2, 2), H - 6)], fill=(60, 100, 40, 255), width=1)
+        d.ellipse([x - 2.5, y - 2.5, x + 2.5, y + 2.5], fill=fc + (255,)); d.point((x, y), fill=(200, 150, 30, 255))
+    return im
+
+LITTER = {"autumn": [(176, 84, 30), (204, 140, 40), (150, 48, 28), (120, 84, 44), (190, 168, 64)], "green": [(70, 104, 36), (96, 130, 50), (58, 86, 34), (120, 140, 60)],
+          "brown": [(96, 70, 44), (120, 90, 56), (74, 56, 38), (140, 108, 70)]}
+def tex_litter(kind, size=128, seed=3, n=90, twigs=8):
+    """Fallen leaves and a few twigs on a transparent ground (RGBA): a decal for floors, roads and the forest."""
+    rng = np.random.default_rng(seed)
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k in range(twigs):
+        x, y = rng.uniform(0, size, 2); a = rng.uniform(0, 6.28); L = rng.uniform(14, 34)
+        d.line([(x, y), (x + math.cos(a) * L, y + math.sin(a) * L)], fill=(58, 44, 30, 255), width=2)
+        d.line([(x + math.cos(a) * L * .5, y + math.sin(a) * L * .5), (x + math.cos(a) * L * .5 + math.cos(a + .7) * 8, y + math.sin(a) * L * .5 + math.sin(a + .7) * 8)], fill=(66, 50, 34, 255), width=1)
+    pal = LITTER[kind]
+    for k in range(n):
+        x, y = rng.uniform(4, size - 4, 2); a = rng.uniform(0, 6.28); L = rng.uniform(3.5, 7)
+        dx, dy = math.cos(a) * L, math.sin(a) * L; nx, ny = -dy * .6, dx * .6
+        col = pal[int(rng.integers(0, len(pal)))]; col = tuple(int(c * rng.uniform(.8, 1.1)) for c in col)
+        poly = [(x - dx, y - dy), (x + nx, y + ny), (x + dx, y + dy), (x - nx, y - ny)]
+        d.polygon([(px + 1.5, py + 1.5) for px, py in poly], fill=(20, 16, 10, 120))
+        d.polygon(poly, fill=col + (255,)); d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=tuple(int(c * .65) for c in col) + (255,), width=1)
+    return im
+
+def tex_ground(kind, size=128, seed=4):
+    """Tileable ground: mud, grass, forest floor, asphalt, concrete."""
+    if kind == "mud":
+        h = fbm(size, 5, seed, 4); alb = _grad(h, (42, 30, 20), (104, 80, 54))
+        wet = fbm(size, 4, seed + 3, 2) < .38
+        alb[wet] = alb[wet] * .55 + np.array((70, 76, 82)) * .25                  # standing water in the low places
+        return _img(lit(h, alb, 1.3))
+    if kind == "grass":
+        h = fbm(size, 6, seed, 3); bl = (wrap_noise(size, (64, 16), seed + 5) > .55)
+        alb = _grad(h, (46, 72, 28), (112, 140, 56)); alb[bl] *= 1.15
+        dry = fbm(size, 3, seed + 8, 2) > .62; alb[dry] = alb[dry] * .5 + np.array((150, 134, 72)) * .5
+        dirt = fbm(size, 4, seed + 9, 2) < .28; alb[dirt] = alb[dirt] * .4 + np.array((96, 74, 50)) * .6
+        return _img(lit(h * .6 + bl * .2, alb, 1.2))
+    if kind == "forest":
+        h = fbm(size, 6, seed, 3); alb = _grad(h, (38, 28, 20), (92, 70, 46))
+        base = _img(lit(h, alb, 1.2)).convert("RGBA")
+        lit_ = tex_litter("brown", size, seed + 2, 140, 12); base.alpha_composite(lit_)
+        return base.convert("RGB")
+    if kind == "asphalt":
+        h = fbm(size, 10, seed, 3); alb = _grad(h, (44, 44, 46), (86, 84, 82))
+        sp = wrap_noise(size, 64, seed + 2) > .7; alb[sp] *= 1.35
+        return _img(lit(h * .3, alb, .8))
+    # concrete: slabs with joints, cracks and stains
+    h = fbm(size, 5, seed, 3); alb = _grad(h, (122, 120, 114), (176, 172, 164))
+    yy, xx = np.mgrid[0:size, 0:size]
+    joint = (xx % (size // 2) < 1) | (yy % (size // 2) < 1)
+    d1, d2, idx = cells(size, 6, seed + 3); crack = np.abs(d2 - d1) < 1.0
+    st = fbm(size, 3, seed + 5, 2) > .65
+    alb[st] *= .78; alb[joint] *= .45; alb[crack & (fbm(size, 4, seed + 6, 2) > .5)] *= .5
+    return _img(lit(h * .3 - joint * .3, alb, 1.0))
+
+def tex_road(state, size=128, seed=5):
+    """A two-lane road, tiling along its length (v): white edge lines, a dashed yellow centre line. state: clean / cracked / ruined."""
+    a = np.asarray(tex_ground("asphalt", size, seed), float).copy()
+    yy, xx = np.mgrid[0:size, 0:size]
+    paint = .95 if state == "clean" else (.6 if state == "cracked" else .28)
+    fade = fbm(size, 6, seed + 9, 2)
+    def stripe(mask, col):
+        m = mask & (fade < .45 + paint * .55)
+        a[m] = a[m] * (1 - paint) + np.array(col) * paint
+    stripe((np.abs(xx - size * .07) < 1.5), (226, 224, 214)); stripe((np.abs(xx - size * .93) < 1.5), (226, 224, 214))
+    stripe((np.abs(xx - size * .5) < 1.3) & ((yy % (size // 2)) < size // 4), (214, 170, 40))
+    if state != "clean":
+        d1, d2, idx = cells(size, 9 if state == "cracked" else 16, seed + 4)
+        crack = (np.abs(d2 - d1) < (0.9 if state == "cracked" else 1.4)) & (fbm(size, 4, seed + 6, 2) > (.45 if state == "cracked" else .3))
+        a[crack] *= .35
+        patch = (fbm(size, 3, seed + 7, 2) > .7); a[patch] = a[patch] * .7
+    if state == "ruined":
+        for k, (u, v, r) in enumerate(POTHOLES):
+            d = np.hypot(((xx - u * size + size / 2) % size) - size / 2, ((yy - v * size + size / 2) % size) - size / 2)
+            hole = d < r * size; rim = (d >= r * size) & (d < r * size + 2)
+            a[hole] = np.array((40, 34, 28)) * (0.8 + .4 * (d[hole] / (r * size))[:, None]); a[rim] *= .6
+            water = d < r * size * .5; a[water] = a[water] * .4 + np.array((70, 80, 90)) * .6
+        weeds = (fbm(size, 8, seed + 11, 2) > .72) & (a.sum(2) < 150)
+        a[weeds] = a[weeds] * .3 + np.array((70, 100, 40)) * .7
+    return _img(a)
+POTHOLES = [(.30, .22, .07), (.68, .63, .09), (.22, .80, .05)]                   # (u, v, radius): the ruined road dips its mesh at the same places
+
+def tex_paint(color, rust=0.0, size=64, seed=6, scratches=12, holes=0):
+    """Painted metal: a base colour, scratches, rust taking over by `rust` (0..1), and optional bullet holes."""
+    h = fbm(size, 5, seed, 3)
+    alb = np.zeros((size, size, 3)); alb[:] = color; alb *= (0.88 + .2 * h[..., None])
+    r = np.random.default_rng(seed)
+    for _ in range(scratches):
+        y, x, L = r.integers(0, size), r.integers(0, size), r.integers(4, 16)
+        for k in range(L): alb[(y + k // 3) % size, (x + k) % size] = alb[(y + k // 3) % size, (x + k) % size] * .6 + 100
+    if rust > 0:
+        rm = fbm(size, 4, seed + 3, 3) < rust * .75
+        rust_tex = np.asarray(tex_rust(size, seed + 4), float)
+        alb[rm] = rust_tex[rm]
+    for _ in range(holes):
+        y, x = r.integers(3, size - 3, 2)
+        yy, xx = np.mgrid[0:size, 0:size]; dd = np.hypot(yy - y, xx - x)
+        alb[dd < 3.5] = alb[dd < 3.5] * .5 + np.array((140, 70, 30)) * .5; alb[dd < 1.8] = (16, 14, 12)
+    return _img(lit(h * .2, alb, .6))
+
+def tex_burnt(size=64, seed=7):
+    h = fbm(size, 5, seed, 4)
+    alb = _grad(h, (16, 14, 14), (70, 64, 60))
+    rust = fbm(size, 4, seed + 2, 3) > .6; alb[rust] = alb[rust] * .4 + np.array((120, 62, 30)) * .6
+    ash = wrap_noise(size, 28, seed + 4) > .82; alb[ash] = np.array((128, 124, 118))
+    return _img(lit(h, alb, 1.0))
+
+def tex_rings(kind="fresh", size=32, seed=8):
+    """A cut log end: growth rings, a crack, and the bark at the edge."""
+    yy, xx = np.mgrid[0:size, 0:size] + .5; r = np.hypot(xx - size / 2, yy - size / 2) / (size / 2)
+    n = fbm(size, 4, seed, 2)
+    ring = np.sin((r + n * .08) * 38) * .5 + .5
+    lo, hi = {"fresh": ((176, 136, 86), (226, 190, 132)), "old": ((92, 84, 72), (140, 130, 112)), "burnt": ((20, 18, 16), (60, 46, 34))}[kind]
+    alb = _grad(ring * .6 + n * .4, lo, hi)
+    alb[r > .9] = (64, 48, 36); alb[(np.abs(np.arctan2(yy - size / 2, xx - size / 2) - .7) < .05) & (r < .8)] *= .5
+    return _img(alb)
+
+def tex_bark_variant(kind, size=(32, 64), seed=9):
+    """Bark that has seen weather: 'mossy', 'rotten', 'dead' (grey and bare) or 'burnt'."""
+    base = np.asarray(tex_bark("oak", size, seed), float)
+    if kind == "dead":
+        g = base.mean(2, keepdims=True); base = g * np.array((1.05, 1.02, 1.0)) * 1.12 + 18
+    elif kind == "burnt":
+        base = base * .28; ember = fbm(size, (3, 8), seed + 1, 2) > .78; base[ember] = base[ember] * .5 + np.array((120, 50, 20)) * .5
+    else:
+        moss = np.asarray(tex_moss(64, seed + 3), float)[:size[1], :size[0]]
+        m = fbm(size, (2, 5), seed + 4, 2) > (.5 if kind == "mossy" else .62)
+        base[m] = moss[m]
+        if kind == "rotten":
+            base *= .72; spots = wrap_noise(size, (10, 20), seed + 6) > .86; base[spots] = (196, 170, 120)
+    return _img(base)
+
+# ------------------------------------------------------------------ signs, cones, barricades, tyres
+def _font(size):
+    from PIL import ImageFont
+    try: return ImageFont.load_default(size=size)
+    except TypeError: return ImageFont.load_default()
+
+def _weather(im, state, seed):
+    """Age a painted sign: 'clean' leaves it, 'rusty' fades it, rusts the edges and adds bullet holes."""
+    if state == "clean": return im
+    a = np.asarray(im, float).copy(); size = a.shape[0]
+    a = a * .78 + np.array((120, 110, 96)) * .22                                   # sun-faded
+    rust = np.asarray(tex_rust(size, seed), float); yy, xx = np.mgrid[0:size, 0:size]
+    edge = np.minimum(np.minimum(xx, size - 1 - xx), np.minimum(yy, size - 1 - yy)) < size * .1
+    m = (fbm(size, 5, seed + 2, 2) > .55) & (edge | (fbm(size, 3, seed + 3, 2) > .72))
+    a[m] = rust[m]
+    r = np.random.default_rng(seed)
+    for _ in range(5):
+        y, x = r.integers(size * .2, size * .8, 2); dd = np.hypot(yy - y, xx - x)
+        a[dd < 3.2] = a[dd < 3.2] * .4 + np.array((150, 70, 30)) * .6; a[dd < 1.6] = (14, 12, 10)
+    return _img(a)
+
+def tex_stop(state="clean", size=64, seed=50):
+    im = Image.new("RGB", (size, size), (190, 190, 186)); d = ImageDraw.Draw(im)
+    oct_ = lambda r: [(size / 2 + r * math.cos(math.radians(22.5 + 45 * k)), size / 2 + r * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
+    d.polygon(oct_(size * .5), fill=(236, 234, 228)); d.polygon(oct_(size * .45), fill=(184, 26, 30))
+    d.text((size / 2, size / 2), "STOP", font=_font(size // 4), fill=(242, 240, 236), anchor="mm")
+    return _weather(im, state, seed)
+
+def tex_sign_blank(state="clean", size=64, seed=51, color=(30, 104, 62)):
+    im = Image.new("RGB", (size, size), color); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([3, 3, size - 4, size - 4], radius=5, outline=(232, 232, 226), width=2)
+    return _weather(im, state, seed)
+
+def tex_cone(state="new", size=32, seed=52):
+    """Orange with two white reflective bands (v: 0 at the top of the cone, 1 at the bottom)."""
+    orange = (232, 96, 24) if state == "new" else (198, 116, 70)
+    a = np.zeros((size, size, 3)); a[:] = orange
+    for v0, v1 in ((.30, .42), (.55, .64)): a[int(v0 * size):int(v1 * size)] = (236, 236, 230) if state == "new" else (190, 186, 172)
+    if state != "new":
+        g = fbm(size, 4, seed, 2); a *= (0.75 + .3 * g[..., None]); a[int(size * .8):] *= .7                      # grime, thickest at the bottom
+    return _img(a * (0.92 + .1 * wrap_noise(size, 8, seed + 1)[..., None]))
+
+def tex_stripes(state="new", size=64, seed=53):
+    """Diagonal orange and white barricade stripes."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    band = ((xx + yy) // (size // 4)) % 2 == 0
+    a = np.where(band[..., None], np.array((230, 104, 26) if state == "new" else (186, 112, 66)), np.array((238, 236, 228) if state == "new" else (186, 180, 164))).astype(float)
+    if state != "new":
+        a *= (0.72 + .35 * fbm(size, 4, seed, 2)[..., None])
+        chip = wrap_noise(size, 20, seed + 2) > .8; a[chip] = (120, 96, 70)
+    return _img(a)
+
+def tex_tread(size=32, seed=54):
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = (34, 34, 36)
+    a[(yy % 8 < 2) | ((xx + yy) % 11 < 1)] = (20, 20, 22)
+    a *= (0.9 + .2 * wrap_noise(size, 8, seed)[..., None])
+    return _img(a)

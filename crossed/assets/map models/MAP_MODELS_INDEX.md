@@ -32,6 +32,45 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `foliage/trees/tree_evergreen_grown.glb` | 140 (480) | 3.14 x 9.23 x 3.16 | 5.19x | cylinder 0.29 x 1.78 | evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player. |
 | `foliage/trees/tree_evergreen_tall.glb` | 172 (600) | 4.77 x 15.54 x 4.48 | 8.73x | cylinder 0.50 x 2.74 | evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player. |
 
+## Grass, weeds and reeds
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `ground/grass/grass_clump_green.glb` | 12 (24) | 0.60 x 0.51 x 0.57 | 0.29x | none | A clump of green grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_clump_dry.glb` | 12 (24) | 0.48 x 0.50 x 0.53 | 0.28x | none | A clump of dry grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_clump_dead.glb` | 12 (24) | 0.62 x 0.49 x 0.55 | 0.27x | none | A clump of dead grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_tall_green.glb` | 16 (32) | 0.71 x 1.06 x 0.85 | 0.59x | none | Tall green grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
+| `ground/grass/grass_tall_dry.glb` | 16 (32) | 0.76 x 1.07 x 0.92 | 0.60x | none | Tall dry grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
+| `ground/grass/weeds_yellow.glb` | 12 (24) | 0.45 x 0.45 x 0.43 | 0.25x | none | Broad-leaved weeds with small yellow flowers, 0.5 m: three crossed cards. |
+| `ground/grass/weeds_white.glb` | 12 (24) | 0.57 x 0.45 x 0.47 | 0.26x | none | Broad-leaved weeds with small white flowers, 0.5 m: three crossed cards. |
+| `ground/grass/reeds_cattail.glb` | 296 (300) | 0.78 x 1.36 x 0.81 | 0.76x | none | A clump of reeds with cattail heads, 1.3 m high: for ditches, ponds and wet ground. |
+
+## Leaf litter and twigs
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `ground/litter/leaf_litter_autumn.glb` | 26 (40) | 1.98 x 0.03 x 1.83 | 0.02x | none | A 1.5 m patch of fallen autumn leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/leaf_litter_green.glb` | 26 (40) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen green leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/leaf_litter_brown.glb` | 26 (40) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen brown leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/twig_scatter.glb` | 162 (200) | 1.29 x 0.04 x 1.19 | 0.02x | none | A scatter of dead twigs and sticks, about 1.2 m across. |
+
+## Dead wood: logs, stumps, branches, dead trees
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `ground/deadwood/log_fresh.glb` | 96 (120) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A felled log, 2.2 m long, 0.44 m thick, freshly cut ends. |
+| `ground/deadwood/log_mossy.glb` | 96 (120) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | An old log gone green with moss, grey cut ends. |
+| `ground/deadwood/log_rotten_hollow.glb` | 128 (160) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A rotten, hollow log: soft dark bark with fungus, one end open. |
+| `ground/deadwood/stump_fresh.glb` | 200 (210) | 0.99 x 0.41 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | A sawn stump, 0.4 m high, pale fresh rings on top, roots spreading. |
+| `ground/deadwood/stump_mossy.glb` | 200 (210) | 0.99 x 0.41 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | An old, mossy stump with grey weathered rings. |
+| `ground/deadwood/stump_broken.glb` | 176 (210) | 0.99 x 0.93 x 0.99 | 0.52x | cylinder 0.30 x 0.90 | A dead trunk snapped off 0.75 to 0.95 m up: grey, splintered top. |
+| `ground/deadwood/branch_fallen_dead.glb` | 136 (220) | 2.11 x 0.32 x 0.68 | 0.18x | none | A fallen dead branch, 2.1 m, grey with side twigs. |
+| `ground/deadwood/branch_fallen_mossy.glb` | 136 (220) | 2.11 x 0.35 x 0.62 | 0.19x | none | A fallen branch gone soft and mossy. |
+| `ground/deadwood/tree_dead_bare.glb` | 528 (560) | 4.19 x 5.44 x 4.24 | 3.06x | cylinder 0.26 x 3.50 | A dead, bare tree, 6.5 m: grey weathered wood, no leaves. |
+| `ground/deadwood/tree_dead_dark.glb` | 528 (560) | 5.11 x 5.04 x 3.91 | 2.83x | cylinder 0.26 x 3.50 | A dead tree with dark, rotting, mossy bark, 6.5 m. |
+| `ground/deadwood/tree_dead_burnt.glb` | 222 (260) | 3.11 x 5.10 x 3.70 | 2.87x | cylinder 0.26 x 4.50 | A burned tree, 6.5 m: charred black trunk with a glow of old embers in the cracks, few limbs left. |
+| `ground/deadwood/tree_dead_snapped.glb` | 704 (760) | 3.85 x 3.39 x 3.05 | 1.90x | cylinder 0.30 x 2.20 | A dead tree snapped about 2 m up, the top lying on the ground beside it. |
+
 ## Rocks
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
@@ -46,7 +85,64 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `rocks/rock_spire_m.glb` | 72 (90) | 0.61 x 1.57 x 0.75 | 0.88x | cylinder 0.41 x 1.45 | spire, medium: 0.9 x 1.4 x 0.9 m (81% of the player's height) |
 | `rocks/rock_spire_l.glb` | 100 (120) | 1.45 x 3.40 x 1.43 | 1.91x | cylinder 0.85 x 3.10 | spire, large: 1.9 x 3.1 x 1.9 m (174% of the player's height) |
 
-## Fences
+## Roads and curbs
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `roads/road_straight_clean.glb` | 272 (380) | 8.00 x 0.02 x 9.20 | 0.01x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; fresh paint, smooth. Chain along +X. |
+| `roads/road_curve90_clean.glb` | 304 (380) | 14.60 x 0.02 x 14.60 | 0.01x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); fresh paint, smooth. |
+| `roads/road_tjunction_clean.glb` | 380 (460) | 9.20 x 0.03 x 12.60 | 0.01x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); fresh paint, smooth. |
+| `roads/road_straight_cracked.glb` | 288 (380) | 8.00 x 0.39 x 9.20 | 0.22x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; worn: cracks, patches, faded paint, a few weeds at the edge. Chain along +X. |
+| `roads/road_curve90_cracked.glb` | 320 (380) | 14.60 x 0.39 x 14.60 | 0.22x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); worn: cracks, patches, faded paint, a few weeds at the edge. |
+| `roads/road_tjunction_cracked.glb` | 396 (460) | 9.20 x 0.39 x 12.60 | 0.22x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); worn: cracks, patches, faded paint, a few weeds at the edge. |
+| `roads/road_straight_ruined.glb` | 312 (380) | 8.00 x 0.57 x 9.20 | 0.32x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. Chain along +X. |
+| `roads/road_curve90_ruined.glb` | 336 (380) | 14.60 x 0.57 x 14.76 | 0.32x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
+| `roads/road_tjunction_ruined.glb` | 412 (460) | 9.20 x 0.57 x 12.60 | 0.32x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
+| `roads/curb_intact.glb` | 40 (60) | 2.00 x 0.18 x 0.54 | 0.10x | box 2.00 x 0.18 x 0.22 | A 2 m concrete curb with its gutter strip, for town streets. Chain along +X. |
+| `roads/curb_broken.glb` | 186 (220) | 2.15 x 0.40 x 0.59 | 0.22x | box 2.00 x 0.18 x 0.22 | A broken 2 m curb: a missing section, a chunk knocked loose, rubble. |
+
+## Signs, mailboxes and utility poles
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `outdoor/signs/stop_sign_clean.glb` | 68 (120) | 0.74 x 2.42 x 0.07 | 1.36x | box 0.10 x 2.40 x 0.10 | A stop sign on a galvanised post, 2.4 m: clean. |
+| `outdoor/signs/stop_sign_rusty.glb` | 68 (120) | 0.77 x 2.41 x 0.28 | 1.36x | box 0.10 x 2.40 x 0.10 | A stop sign gone rusty and faded, bullet holes in it, leaning. |
+| `outdoor/signs/stop_sign_knocked.glb` | 80 (140) | 1.86 x 1.41 x 0.07 | 0.79x | box 0.30 x 1.00 x 1.00 | A stop sign hit by something: the post bent over, the sign near the ground. |
+| `outdoor/signs/road_sign_blank_clean.glb` | 48 (140) | 1.20 x 2.40 x 0.07 | 1.35x | box 1.20 x 2.40 x 0.10 | A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture. |
+| `outdoor/signs/road_sign_blank_rusty.glb` | 48 (140) | 1.24 x 2.45 x 0.23 | 1.38x | box 1.20 x 2.40 x 0.10 | A blank road sign gone rusty, faded and shot up, leaning. |
+| `outdoor/signs/road_sign_blank_fallen.glb` | 60 (180) | 2.61 x 1.76 x 0.07 | 0.99x | box 2.50 x 0.80 x 0.30 | A road sign that came down: one post snapped, the sign on the ground. |
+| `outdoor/signs/mailbox_black.glb` | 160 (180) | 0.20 x 1.31 x 0.47 | 0.74x | box 0.20 x 1.30 x 0.50 | A rural mailbox on a wooden post: black, flag up. |
+| `outdoor/signs/mailbox_blue_faded.glb` | 160 (180) | 0.32 x 1.25 x 0.48 | 0.70x | box 0.20 x 1.30 x 0.50 | A rural mailbox: faded blue, rust coming through, flag down, leaning. |
+| `outdoor/signs/mailbox_knocked.glb` | 172 (200) | 1.13 x 0.32 x 0.66 | 0.18x | box 1.30 x 0.30 x 0.50 | A mailbox knocked over: post snapped, the rusty red box on the ground, door hanging open. |
+| `outdoor/signs/utility_pole_intact.glb` | 484 (500) | 12.16 x 9.13 x 2.40 | 5.13x | cylinder 0.16 x 9.00 | A 9 m wooden utility pole: crossarm, three insulators, a transformer, three wires sagging to the next pole 12 m along +X. Chain poles every 12 m. |
+| `outdoor/signs/utility_pole_leaning.glb` | 408 (460) | 12.16 x 9.16 x 2.40 | 5.15x | cylinder 0.16 x 9.00 | A utility pole leaning hard, its wires drooping low to the next pole. |
+| `outdoor/signs/utility_pole_snapped.glb` | 336 (360) | 12.16 x 2.59 x 3.01 | 1.46x | cylinder 0.16 x 2.60 | A utility pole snapped at 2.4 m, the top lying in the road, the wires down on the ground. |
+
+## Barriers
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `outdoor/barriers/guardrail_intact.glb` | 188 (220) | 4.05 x 0.75 x 0.24 | 0.42x | box 4.00 x 0.75 x 0.30 | A 4 m section of galvanised W-beam guardrail on two posts (2 m apart). Chain along +X. |
+| `outdoor/barriers/guardrail_dented.glb` | 188 (220) | 4.05 x 0.76 x 0.47 | 0.43x | box 4.00 x 0.75 x 0.40 | Guardrail hit by a car: the rail caved in, a post pushed back, rusting. |
+| `outdoor/barriers/guardrail_broken.glb` | 216 (240) | 3.75 x 1.15 x 0.97 | 0.65x | box 4.00 x 0.75 x 1.00 | Guardrail torn open: the rail ripped, the loose end bent out to the ground, a post flattened. |
+| `outdoor/barriers/traffic_cone_new.glb` | 128 (140) | 0.36 x 0.72 x 0.36 | 0.40x | cylinder 0.16 x 0.72 | A 0.72 m traffic cone: bright orange, two white bands. |
+| `outdoor/barriers/traffic_cone_faded.glb` | 128 (140) | 0.36 x 0.74 x 0.36 | 0.42x | cylinder 0.16 x 0.72 | A traffic cone left out for years: faded, grimy, leaning. |
+| `outdoor/barriers/traffic_cone_crushed.glb` | 128 (140) | 0.78 x 0.25 x 0.82 | 0.14x | box 0.72 x 0.30 x 0.40 | A traffic cone run over: squashed and lying on its side. |
+| `outdoor/barriers/sawhorse_barricade_new.glb` | 104 (160) | 1.30 x 0.96 x 0.49 | 0.54x | box 1.30 x 0.95 x 0.40 | A road barricade, 1.3 m: two striped boards on steel A-frame legs. |
+| `outdoor/barriers/sawhorse_barricade_broken.glb` | 132 (200) | 1.61 x 1.00 x 1.01 | 0.56x | box 1.50 x 0.95 x 0.60 | A barricade knocked apart: the top board snapped, one leg frame down, the low board on the ground; faded and rusty. |
+
+## Wrecks
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `outdoor/wrecks/car_shell_burnt.glb` | 300 (460) | 5.12 x 1.28 x 2.31 | 0.72x | box 4.40 x 1.40 x 1.80 | A burnt-out car shell, 4.3 m: charred black and rust, no glass, bare rims, the hood popped, a bumper on the ground. |
+| `outdoor/wrecks/car_shell_rusted_red.glb` | 420 (560) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded red paint giving way to rust, grimy windows, flat tyres. |
+| `outdoor/wrecks/car_shell_rusted_blue.glb` | 420 (560) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded blue, heavily rusted, grimy windows, flat tyres. |
+| `outdoor/wrecks/tyre_single.glb` | 168 (180) | 0.64 x 0.64 x 0.30 | 0.36x | cylinder 0.33 x 0.20 | A loose tyre leaning on its side. |
+| `outdoor/wrecks/tyre_stack.glb` | 504 (520) | 0.70 x 0.61 x 0.68 | 0.34x | cylinder 0.33 x 0.62 | Three old tyres stacked, a little out of line. |
+| `outdoor/wrecks/tyre_flat.glb` | 168 (180) | 0.80 x 0.14 x 0.68 | 0.08x | cylinder 0.36 x 0.15 | A flat, squashed tyre lying on the ground. |
+
+## Fences and gates
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
@@ -59,6 +155,15 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `fences/fence_steel_segment.glb` | 656 (800) | 2.65 x 3.32 x 0.86 | 1.87x | box 2.50 x 3.30 x 0.35 | Tall steel fence, 2.5 m per segment and about 3.1 m high (1.7x the player): bars, barbed wire on top, thick cables between the posts. Repeat along +X; end with fence_steel_post. |
 | `fences/fence_steel_post.glb` | 224 (260) | 0.65 x 3.29 x 0.86 | 1.85x | box 0.30 x 3.10 x 0.30 | The end or corner post of the tall steel fence, with its barbed wire and cables left hanging. |
 | `fences/fence_steel_broken.glb` | 492 (640) | 2.60 x 3.29 x 0.94 | 1.85x | box 2.50 x 3.10 x 0.50 | A cut and bent section of the tall steel fence: bars pulled apart, cables and wire hanging. |
+| `fences/fence_wood_gate_closed.glb` | 228 (300) | 2.03 x 1.30 x 0.20 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Shut. |
+| `fences/fence_wood_gate_open.glb` | 228 (300) | 0.53 x 1.30 x 1.96 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_wood_gate_broken.glb` | 216 (300) | 1.89 x 1.36 x 1.05 | 0.76x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
+| `fences/fence_rust_gate_closed.glb` | 348 (420) | 2.03 x 1.55 x 0.14 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Shut. |
+| `fences/fence_rust_gate_open.glb` | 348 (420) | 0.55 x 1.55 x 1.94 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_rust_gate_broken.glb` | 336 (420) | 1.97 x 1.61 x 0.99 | 0.90x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
+| `fences/fence_steel_gate_closed.glb` | 612 (700) | 2.63 x 3.16 x 0.86 | 1.77x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Shut, chained and padlocked. |
+| `fences/fence_steel_gate_open.glb` | 440 (700) | 0.87 x 3.16 x 2.79 | 1.77x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_steel_gate_broken.glb` | 428 (700) | 2.77 x 3.20 x 1.63 | 1.80x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
 
 ## Wall decor
 

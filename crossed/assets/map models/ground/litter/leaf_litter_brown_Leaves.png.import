@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dntroa5b7n3y4"
+path="res://.godot/imported/leaf_litter_brown_Leaves.png-f28da9a46f6a1655d258a33846e6454f.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "cd82eb5bafebde4c7919f603ab18c632"
+}
+
+[deps]
+
+source_file="res://assets/map models/ground/litter/leaf_litter_brown_Leaves.png"
+dest_files=["res://.godot/imported/leaf_litter_brown_Leaves.png-f28da9a46f6a1655d258a33846e6454f.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
