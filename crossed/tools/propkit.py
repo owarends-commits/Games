@@ -217,8 +217,8 @@ def mirror_z(p, name=None):
 # ------------------------------------------------------------------ materials and textures
 class Mat:
     """kind: matte / metal / glossy (the PS1 item shader's finishes). tex: a PIL image or a res:// png path."""
-    def __init__(self, name, color="#ffffff", tex=None, kind="matte"):
-        self.name, self.color, self.tex, self.kind = name, color, tex, kind
+    def __init__(self, name, color="#ffffff", tex=None, kind="matte", alpha=False):
+        self.name, self.color, self.tex, self.kind, self.alpha = name, color, tex, kind, alpha
 
 def hexrgb(h):
     h = h.lstrip('#'); return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -279,6 +279,7 @@ def write_glb(path, name, parts, root, extras=None):
                 textures.append({'source': len(images) - 1, 'sampler': 0}); ti[key] = len(textures) - 1
             pm['pbrMetallicRoughness']['baseColorTexture'] = {'index': ti[key]}
         if m.kind == 'glossy': pm['extras'] = {'finish': 'glossy'}
+        if getattr(m, 'alpha', False): pm['alphaMode'] = 'MASK'; pm['alphaCutoff'] = 0.5; pm['doubleSided'] = True
         mats.append(pm); mi[m.name] = len(mats) - 1
     meshes = []; nodes = []
     for p in parts:
