@@ -34,8 +34,9 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 
 ## v0.4 changes: the face
 
-- Softer and rounder: a fuller, rounder skull and face, full soft cheek pads instead of hard cheekbone ridges,
-  barely any hollow under the cheekbones or at the temples, a rounded nose tip and chin, softer brow and jaw line.
+- The face is the most natural, intact part of the body: a lean human face with a natural cheekbone line
+  and only a light shadow beneath it (the Hannibal Wendigo's face is lean, not hollowed out). Rounder skull,
+  soft brow and jaw line, faint temples, a rounded nose tip and chin, softer brow and jaw line.
 - Smoother skin on the face: fewer ridges and pores, and the dark vein specks on the face are gone.
 - The game mesh keeps the head dense (about 3,000 triangles of the 16,000), so the soft forms hold up.
 - The expression is unchanged: relaxed, lids half lowered, lips resting together. The parting between the lips
@@ -60,7 +61,7 @@ gives each ACROSS a torso width and two to four deformations.
 | `deform_shoulder_hitch` | the left shoulder hitched up |
 | `deform_knee_knob` | a knob on the inside of the right knee |
 | `deform_elbow_spur` | a bone spur at the back of the left elbow |
-| `face_full` / `face_gaunt` | softer, fuller cheeks / hollow cheeks and temples |
+| `face_full` / `face_gaunt` | softer, fuller cheeks / leaner cheeks and temples (never fully hollow) |
 | `face_wide` / `face_long` | a broader head / a longer, narrower head |
 | `face_nose_long` / `face_nose_flat` | a longer nose / a short, flattened nose |
 | `face_brow_heavy` | a heavier, lower brow |

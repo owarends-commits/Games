@@ -239,10 +239,10 @@ def build_body():
         chain([H(s * 0.052, -0.008, -0.035), H(s * 0.046, -0.022, -0.095), H(s * 0.022, -0.068, -0.118), H(0, -0.082, -0.117)],
               [0.005, 0.006, 0.006, 0.006], 'jaw', 0.030, tag='bone')                   # mandible, under soft skin
         chain([H(s * 0.054, -0.010, -0.010), H(s * 0.050, -0.050, -0.006), H(s * 0.038, -0.078, -0.010)],
-              [0.003, 0.004, 0.004], 'head', 0.030, tag='bone')                         # cheekbone, barely there
-        ell(H(s * 0.040, -0.078, -0.028), (0.023, 0.018, 0.026), 'head', 0.032)          # soft, round cheek, full
+              [0.004, 0.0045, 0.004], 'head', 0.030, tag='bone')                        # cheekbone, a natural line
+        ell(H(s * 0.040, -0.078, -0.028), (0.019, 0.015, 0.022), 'head', 0.030)          # natural cheek, neither puffed nor sunken
         ell(H(s * 0.076, -0.018, 0.040), (0.008, 0.022, 0.022), 'head', 0.045, 'sub')   # temple, a faint dip
-        ell(H(s * 0.052, -0.078, -0.064), (0.009, 0.012, 0.013), 'head', 0.040, 'sub')  # the barest hollow under the cheek
+        ell(H(s * 0.052, -0.078, -0.064), (0.011, 0.013, 0.015), 'head', 0.040, 'sub')  # a lean, natural shadow under the cheekbone
         ell(H(s * 0.033, -0.094, 0.020), (0.020, 0.020, 0.017), 'head', 0.020, 'sub')   # eye socket, rounded
         ell(H(s * 0.033, -0.073, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
         ell(H(s * 0.033, -0.077, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
@@ -517,11 +517,11 @@ NOSE = Hp(0, -0.100, 0.008)
 NOSE_TIP = Hp(0, -0.106, -0.020)
 
 def _face_full(prims):                     # fuller, softer cheeks: the cheek pads grow, the hollows fill in
-    return _edit_head(prims, [(c, _scale_r(1.30)) for c in CHEEK] + [(c, _scale_r(0.55)) for c in UNDER_CHEEK])
+    return _edit_head(prims, [(c, _scale_r(1.20)) for c in CHEEK] + [(c, _scale_r(0.60)) for c in UNDER_CHEEK])
 
 def _face_gaunt(prims):                    # hollower cheeks and temples: the pads shrink, the hollows deepen
-    return _edit_head(prims, [(c, _scale_r(0.70)) for c in CHEEK] + [(c, _scale_r(1.35)) for c in UNDER_CHEEK]
-                      + [(c, _scale_r(1.35)) for c in TEMPLE])
+    return _edit_head(prims, [(c, _scale_r(0.85)) for c in CHEEK] + [(c, _scale_r(1.20)) for c in UNDER_CHEEK]
+                      + [(c, _scale_r(1.15)) for c in TEMPLE])
 
 def _nose_long(prims):                     # a longer nose: the tip drops and comes forward
     d = np.array([0, -0.005, -0.012])
@@ -766,6 +766,11 @@ def body_detail(v, f, prims):
     rr = np.where(ok, vr[np.minimum(j, len(vr) - 1)], 1.0)
     vein = np.where(ok, np.clip(1 - dist / rr, 0, 1), 0.0) ** 0.8
     vein[np.isin(tags, ['eye', 'nail', 'lid', 'lip'])] = 0
+    # the face stays the most natural, intact part of the body: no veins from the hairline to under the jaw,
+    # back to the ears (veins remain on the crown, the back of the skull and the neck)
+    on_face = np.clip((v[:, 2] - 2.30) / 0.02, 0, 1) * np.clip((-0.125 - v[:, 1]) / 0.02, 0, 1) \
+        * np.clip((2.49 - v[:, 2]) / 0.02, 0, 1)
+    vein = vein * (1 - on_face)
     # leathery, fibrous skin: fine ridges stretched along the body, plus pores
     ridges = noise3(v * np.array([1.0, 1.0, 0.35]), [55, 110], [0.35, 0.18], 3)
     pores = noise3(v, [260], [0.12], 9)
@@ -784,6 +789,7 @@ def body_detail(v, f, prims):
     col = SKIN[None, :] + blot[:, None] * np.array([-0.020, -0.012, 0.020])
     col += noise3(v, [40], [1.0], 27)[:, None] * 0.012
     halo = np.where(ok, np.clip(1 - dist / (rr * 2.6), 0, 1), 0.0)                    # faint bruise-like spread around each vein
+    halo = halo * (1 - on_face)
     col = col * (1 - 0.18 * halo[:, None]) + VEIN[None, :] * (0.18 * halo[:, None])
     col = col * (1 - 0.70 * vein[:, None]) + VEIN[None, :] * (0.70 * vein[:, None])
     col *= (1 + 0.05 * ridges)[:, None]                                                 # ridges catch a little tone
