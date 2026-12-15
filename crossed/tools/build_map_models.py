@@ -10,6 +10,7 @@ collider). It is picked up by the build, the index (index.json and MAP_MODELS_IN
 Conventions: metres; +Y up; the pivot is the base (trees and bushes at the middle of the trunk, rocks centred, fences at the foot
 of the first post with the run going along +X); the player is 1.78 m tall (the capsule in scenes/characters/player.tscn).
 """
+import zlib
 import json
 import math
 import os
@@ -1027,7 +1028,7 @@ WALL_OPEN = {"plain": [], "doorway": [(.5, 1.5, 0.0, 2.2)], "window": [(.5, 1.5,
 def _wall(kind, fin, wear):
     nx, ny = int(WALL_W / CELL + .5), int(WALL_H / CELL + .5)
     inside = lambda i, j: any(x0 - 1e-6 <= (i + .5) * CELL <= x1 + 1e-6 and y0 - 1e-6 <= (j + .5) * CELL <= y1 + 1e-6 for x0, x1, y0, y1 in WALL_OPEN[kind])
-    rng = np.random.default_rng(hash((kind, fin)) % 1000)
+    rng = np.random.default_rng(zlib.crc32(("%s|%s" % (kind, fin)).encode()) % 1000)
     holes = []
     if wear == "holed":
         for k in range(2 if kind == "plain" else 1):
@@ -1052,7 +1053,7 @@ def _wall(kind, fin, wear):
 for _kind in ("plain", "doorway", "window"):
     for _fin, (_a, _b, _outname) in WALL_FIN.items():
         for _wear in ("clean", "peeling", "holed"):
-            asset("building/walls", "wall_%s_%s_%s" % (_kind, _fin, _wear), 420, ("box", WALL_W, WALL_H, WALL_T) if _kind == "plain" else ("custom",),
+            asset("building/walls", "wall_%s_%s_%s" % (_kind, _fin, _wear), 500, ("box", WALL_W, WALL_H, WALL_T) if _kind == "plain" else ("custom",),
                   "%s wall, 2.0 x 2.8 m, 0.15 m thick: %s inside, %s outside; %s.%s" % ({"plain": "Plain", "doorway": "Doorway (1.0 x 2.2 m opening)", "window": "Window (1.0 x 1.2 m opening, sill at 0.9 m)"}[_kind],
                   {"cream": "cream paint", "green": "green flowered wallpaper", "blue": "faded blue paint"}[_fin], _outname,
                   {"clean": "clean", "peeling": "peeling: paint flaking to the plaster, water stains, grime at the floor", "holed": "peeling and broken through: holes showing the lath, plaster and lath on the floor"}[_wear],
@@ -1470,7 +1471,7 @@ for _st in ("full", "ransacked", "tipped"):
     furniture("bookshelf_%s" % _st, "storage", 440, ("box", .9, 1.8, .3), "A dark wood bookshelf, 0.9 x 1.8 m: %s." % {"full": "full of books", "ransacked": "two shelves swept bare, books all over the floor", "tipped": "pulled over face down, books spilled out"}[_st])(lambda st=_st: _bookshelf(st))
 
 def _cabinet(state):
-    w = mat("Paint", "trim_white" if state == "closed" else "paint_grimy"); knob = Mat("Knob", "#8a7444", None, "metal")
+    w = mat("Paint", "enamel" if state == "closed" else "enamel_rusty"); knob = Mat("Knob", "#8a7444", None, "metal")
     P = [B("Carcass", .8, .82, .45, w, (0, .43, 0)), B("Top", .84, .025, .48, mat("Wood", "furn_wood_dark"), (0, .855, .01))]
     for s in (-1, 1):
         d = [B("Door", .39, .72, .02, w, (s * .2, .44, .235)), B("Knob", .025, .04, .025, knob, (s * .04, .5, .25), bev=0)]
@@ -1752,6 +1753,236 @@ asset("clutter/decals", "broken_glass", 30, ("none",), "Broken glass on the floo
 for _k, _sz, _d in (("pool", 1.4, "a dark pool of blood, 1.4 m"), ("smear", 2.0, "a smear of blood where something was dragged, 2 m"), ("splatter", 1.4, "blood spattered in drops round a splash, 1.4 m")):
     asset("clutter/decals", "blood_%s" % _k, 30, ("none",), "A flat cut-out decal: %s. Lay it on floors (or stand it against a wall)." % _d)(lambda k=_k, sz=_sz: _flat_decal("Blood", "blood_" + k, sz, sz * (.6 if k == "smear" else 1), 1))
 
+# ================================================================== wall-mounted furniture (backs at z = 0 facing +Z; pivot at the bottom-centre of the back)
+TEXTURES.update({
+    "ad_drink": lambda: mk.tex_ad("drink"), "ad_drink_torn": lambda: mk.tex_ad("drink", True), "ad_motel": lambda: mk.tex_ad("motel", seed=144), "ad_motel_torn": lambda: mk.tex_ad("motel", True, seed=144),
+    "ad_diner": lambda: mk.tex_ad("diner", seed=145), "ad_diner_torn": lambda: mk.tex_ad("diner", True, seed=145),
+    "cork": lambda: mk.tex_cork(), "cork_torn": lambda: mk.tex_cork(True), "crosswalk": lambda: mk.tex_crosswalk(), "crosswalk_faded": lambda: mk.tex_crosswalk(True),
+    "sidewalk": lambda: mk.tex_sidewalk(), "sidewalk_cracked": lambda: mk.tex_sidewalk("cracked"),
+    "paint_green_iron": lambda: mk.tex_paint((44, 74, 52), .1, seed=146), "paint_green_iron_rusty": lambda: mk.tex_paint((44, 74, 52), .55, seed=147),
+    "paint_black_iron": lambda: mk.tex_paint((34, 34, 36), .08, seed=148), "paint_yellow": lambda: mk.tex_paint((210, 170, 40), .1, seed=149), "paint_yellow_rusty": lambda: mk.tex_paint((190, 156, 50), .5, seed=150),
+    "paint_red": lambda: mk.tex_paint((176, 34, 30), .05, seed=151), "paint_red_rusty2": lambda: mk.tex_paint((160, 44, 34), .55, seed=152), "plastic_beige": lambda: mk.tex_paint((214, 198, 166), 0, seed=153, scratches=4),
+    "paint_grey": lambda: mk.tex_paint((112, 116, 120), .1, seed=154)})
+
+def _wall_shelf(fin, state):
+    w = mat("Wood", "furn_wood_" + fin); iron = Mat("Bracket", "#2a2826", None, "metal")
+    P = [B("Shelf", .9, .025, .22, w, (0, .25, .11))] + [_bm(box("Bracket", .02, .18, .18, iron, 0, .2)).at((x, .16, .09)) for x in (-.33, .33)]
+    rng = np.random.default_rng(3)
+    items = [_books_block("Books", .3, .22, .16, (-.18, .375, .1)), lathe("Jar", [(0, 0), (.04, 0), (.04, .12), (.03, .14), (0, .14)], 6, Mat("Glass", "#6a8070", None, "glossy"), 'y').at((.2, .262, .1)),
+             lathe("Jar", [(0, 0), (.035, 0), (.035, .1), (0, .1)], 6, mat("Label", "can_red"), 'y').at((.32, .262, .1))]
+    if state == "stocked": return P + items
+    if state == "empty": return P
+    _rot_about(P[:2], (.33, .25, 0), (0, 0, 32)); P.pop(1)                      # one bracket torn out: the shelf hangs from the other
+    for q in items: q.at((0, -q.V[:, 1].min(), 0)); q.at((rng.uniform(-.4, .4), 0, rng.uniform(.3, .6)))
+    return P + items
+for _f in ("light", "dark"):
+    asset("furniture/wall_mounted", "wall_shelf_%s_stocked" % _f, 220, ("none",), "A 0.9 m %s wood wall shelf on iron brackets, with books and jars, hung 0.25 m above its pivot." % _f, "uniform", ground=False)(lambda f=_f: _wall_shelf(f, "stocked"))
+    asset("furniture/wall_mounted", "wall_shelf_%s_empty" % _f, 120, ("none",), "The %s wall shelf, bare." % _f, "uniform", ground=False)(lambda f=_f: _wall_shelf(f, "empty"))
+asset("furniture/wall_mounted", "wall_shelf_broken", 220, ("none",), "A wall shelf torn half off the wall, hanging from one bracket, its things fallen to the floor below (0.25 m below the pivot's shelf height... place the pivot on the floor).", "uniform", ground=False)(lambda: _wall_shelf("dark", "broken"))
+
+def _kitchen_wall_cabinet(state):
+    paint = mat("Paint", "enamel" if state == "closed" else "enamel_rusty"); knob = Mat("Knob", "#8a8a8e", None, "metal"); dark = Mat("Inside", "#2a2420", None, "matte")
+    P = [B("Cabinet", .8, .7, .32, paint, (0, .35, .16))]
+    doors = []
+    for sgn in (-1, 1):
+        d = [B("Door", .39, .66, .02, paint, (sgn * .2, .35, .33)), B("Knob", .025, .04, .025, knob, (sgn * .04, .12, .35), bev=0)]
+        if state != "closed": _rot_about(d, (sgn * .395, 0, .33), (0, sgn * (95 if state == "open" else 70), 0))
+        doors += d
+    if state != "closed": P.append(_quad3("Inside", (-.38, .02, .31), (.38, .02, .31), (.38, .68, .31), (-.38, .68, .31), dark, [(0, 0), (1, 0), (1, 1), (0, 1)]))
+    P += doors
+    if state == "fallen":
+        _all(P, r=(-75, 0, 0)); _all(P, r=(0, 15, 0))
+        P += _rubble("Plates", mat("Porcelain", "porcelain"), 5, (.5, .5), 22, (.04, .1))
+    return P
+for _st in ("closed", "open", "fallen"):
+    asset("furniture/wall_mounted", "kitchen_wall_cabinet_%s" % _st, 260, ("box", .8, .7, .34), "A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): %s." % {"closed": "white, shut", "open": "grimy, both doors open, empty", "fallen": "torn off the wall and on the floor, broken plates around it"}[_st], "uniform", ground=(_st == "fallen"))(lambda st=_st: _kitchen_wall_cabinet(st))
+
+def _coat_rack(state):
+    w = mat("Wood", "furn_wood_dark"); brass = Mat("Hook", "#9a8040", None, "metal"); coat = [mat("Coat", "fabric_brown"), mat("Coat", "fabric_blue")]
+    P = [B("Rail", .8, .12, .025, w, (0, 0, .0125))] + [sweep("Hook %d" % (k + 1), [(-.3 + k * .2, .02, .02), (-.3 + k * .2, .02, .07), (-.3 + k * .2, .06, .09)], .008, brass, 4, .2, False, True) for k in range(4)]
+    P += [mk.blob("Coat %d" % (k + 1), .18, .45, .08, coat[k], 30 + k, 7, (-50, 0, 50), .15).at((-.3 + k * .4, -.42, .1)) for k in range(2)]
+    if state == "broken":
+        _rot_about(P[:5], (-.4, 0, 0), (0, 0, -28))
+        P[-1] = mk.blob("Coat", .4, .06, .3, coat[1], 34, 7, (0,), .2).at((.2, -1.55, .3))
+    return P
+asset("furniture/wall_mounted", "coat_rack", 260, ("none",), "A wall coat rack with four brass hooks and two coats hanging (pivot on the rail: hang it about 1.6 m up).", "uniform", ground=False)(lambda: _coat_rack("ok"))
+asset("furniture/wall_mounted", "coat_rack_broken", 260, ("none",), "The coat rack pulled loose at one end, a coat fallen to the floor below.", "uniform", ground=False)(lambda: _coat_rack("broken"))
+
+def _wall_phone(state):
+    pl = mat("Plastic", "plastic_beige"); cord = Mat("Cord", "#cbb894", None, "matte"); dial = Mat("Dial", "#3a3836", None, "matte")
+    P = [B("Phone body", .16, .22, .07, pl, (0, 0, .035), bev=.015), lathe("Dial", [(0, 0), (.045, 0), (.045, .008), (0, .01)], 10, dial, 'z').at((0, -.03, .07))]
+    if state == "ok":
+        P += [B("Receiver", .05, .22, .05, pl, (-.11, 0, .06), bev=.015)]
+        P.append(sweep("Cord", [(-.11, -.11, .06), (-.13, -.18, .06), (-.1, -.25, .05), (-.06, -.16, .05), (0, -.11, .04)], .006, cord, 4, .2, False, False))
+    else:
+        P += [B("Receiver", .05, .22, .05, pl, (-.05, -.85, .1), (0, 0, 70), .015)]
+        P.append(sweep("Cord", [(0, -.11, .04), (-.05, -.3, .06), (.03, -.5, .05), (-.04, -.7, .07), (-.05, -.82, .1)], .006, cord, 4, .2, False, False))
+    return P
+asset("furniture/wall_mounted", "wall_phone", 180, ("none",), "A beige rotary wall telephone, receiver on its hook (hang about 1.4 m up).", "uniform", ground=False)(lambda: _wall_phone("ok"))
+asset("furniture/wall_mounted", "wall_phone_off_hook", 180, ("none",), "The wall telephone with its receiver dangling off the hook on its cord.", "uniform", ground=False)(lambda: _wall_phone("off"))
+
+def _sconce(state):
+    brass = Mat("Brass", "#9a8040", None, "metal"); on = state == "on"
+    P = [B("Plate", .1, .16, .02, brass, (0, 0, .01), bev=.005), sweep("Arm", [(0, 0, .02), (0, .03, .1), (0, .08, .12)], .01, brass, 5, .2, False, True)]
+    if state == "broken":
+        P.append(lathe("Shade broken", [(.03, 0), (.08, .05), (.06, .07), (.03, .02)], 8, Mat("Glass", "#c8c0a8", None, "glossy"), 'y', .2, False, False).at((0, .08, .12)))
+        return P + _all(_flat_decal("Glass", "glass_shards", .4, .4, 7), pos=(0, -1.6, .25))
+    P.append(_bulb(on, .025).at((0, .11, .12)))
+    P.append(lathe("Shade", [(.03, 0), (.08, .1), (.075, .11)], 8, Mat("Shade", "#ffe6b4" if on else "#d8d0b8", None, "glow" if on else "glossy"), 'y', .2, False, False).at((0, .08, .12)))
+    return P
+for _st in ("on", "off", "broken"):
+    asset("furniture/wall_mounted", "wall_sconce_%s" % _st, 140, ("none",), "A brass wall lamp with a glass shade (hang about 1.7 m up): %s." % {"on": "lit (it glows; add a light)", "off": "off", "broken": "the shade smashed, glass on the floor 1.6 m below"}[_st], "uniform", ground=False)(lambda st=_st: _sconce(st))
+
+def _notice_board(state):
+    w = mat("Frame", "furn_wood_dark"); board = mat("Cork", "cork" if state == "ok" else "cork_torn")
+    P = [B("Frame top", 1.0, .04, .03, w, (0, .35, .015)), B("Frame bottom", 1.0, .04, .03, w, (0, -.35, .015)), B("Frame side", .04, .66, .03, w, (-.48, 0, .015), vert=True), B("Frame side", .04, .66, .03, w, (.48, 0, .015), vert=True)]
+    P.append(_quad3("Board", (-.46, -.33, .01), (.46, -.33, .01), (.46, .33, .01), (-.46, .33, .01), board, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    if state != "ok": _all(P, r=(0, 0, -7)); P += _all(_flat_decal("Papers", "papers", .8, .8, 3), pos=(0, -1.5, .3))
+    return P
+asset("furniture/wall_mounted", "notice_board", 140, ("none",), "A 1.0 x 0.7 m cork notice board with pinned notes (blank lines, no words; hang its centre about 1.5 m up).", "uniform", ground=False)(lambda: _notice_board("ok"))
+asset("furniture/wall_mounted", "notice_board_torn", 160, ("none",), "The notice board hanging crooked, notes torn down and scattered on the floor below.", "uniform", ground=False)(lambda: _notice_board("torn"))
+
+# ================================================================== street decor
+def _street_lamp(state):
+    iron = mat("Iron", "paint_black_iron" if state in ("on", "off") else "steel_rusty"); on = state == "on"
+    H = 5.5
+    P = [lathe("Base", [(0, 0), (.2, 0), (.18, .3), (.1, .42), (0, .45)], 8, iron, 'y'), sweep("Pole", [(0, .4, 0), (0, H, 0)], [.07, .045], iron, 6, .4, False, True),
+         sweep("Arm", [(0, H - .1, 0), (.3, H + .12, 0), (.85, H + .1, 0)], .035, iron, 5, .4, False, True),
+         _bm(box("Lamp head", .5, .14, .28, iron, .02, .3)).at((.95, H + .06, 0)),
+         _quad3("Lens", (.72, H - .015, -.12), (1.18, H - .015, -.12), (1.18, H - .015, .12), (.72, H - .015, .12), Mat("Lens", "#fff0c4" if on else "#8a8a80", None, "glow" if on else "glossy"), [(0, 0), (1, 0), (1, 1), (0, 1)])]
+    P[-1].F = P[-1].F[:, ::-1]
+    if state == "bent": _rot_about(P[1:], (0, 1.1, 0), (0, 0, -24))
+    if state == "knocked": _rot_about(P, (0, 0, 0), (0, 0, -86)); P += _flat_decal("Glass", "glass_shards", .8, .8, 8)
+    return P
+for _st in ("on", "off", "bent", "knocked"):
+    asset("outdoor/street", "street_lamp_%s" % _st, 300, ("cylinder", .2, 5.6), "A 5.5 m black iron street lamp with an arm and a lamp head: %s." % {"on": "lit (the lens glows; add a light)", "off": "dark", "bent": "rusting, the pole bent over by a crash", "knocked": "knocked flat, glass from its lens on the road"}[_st])(lambda st=_st: _street_lamp(st))
+
+def _bench(col, state):
+    wood = mat("Slats", "furn_wood_light" if state == "ok" else "wood_rotten"); iron = mat("Iron", "paint_%s_iron" % col if state == "ok" else "paint_green_iron_rusty")
+    P = []
+    for x in (-.75, .75):
+        P.append(sweep("Frame", [(x, 0, .22), (x, .44, .2), (x, .44, -.2), (x, .9, -.28)], .025, iron, 4, .3, False, True))
+        P.append(sweep("Leg", [(x, 0, -.2), (x, .44, -.18)], .025, iron, 4, .3, False, True))
+    gone = {1, 4} if state == "broken" else set()
+    for k, z in enumerate((-.15, -.05, .05, .15)):
+        if k in gone: continue
+        P.append(B("Seat slat %d" % (k + 1), 1.7, .03, .08, wood, (0, .46, z), bev=.006))
+    for k, y in enumerate((.62, .76)):
+        if k + 4 in gone: continue
+        P.append(B("Back slat %d" % (k + 1), 1.7, .1, .03, wood, (0, y, -.23 - (y - .62) * .1), (-12, 0, 0), .006))
+    if state == "broken":
+        rng = np.random.default_rng(6)
+        for k in range(2): P.append(B("Slat on the ground", .9, .03, .08, wood, (rng.uniform(-.6, .6), .015, rng.uniform(.4, .7)), (0, rng.uniform(-30, 30), 0), .006))
+        _rot_about(P, (-.75, 0, 0), (0, 0, 5))
+    return P
+for _c in ("green", "black"):
+    asset("outdoor/street", "bench_%s" % _c, 340, ("box", 1.7, .9, .5), "A park bench, 1.7 m, wooden slats on %s cast-iron ends." % _c)(lambda c=_c: _bench(c, "ok"))
+asset("outdoor/street", "bench_broken", 340, ("box", 1.7, .9, .7), "A park bench gone grey and rusty: slats missing, two on the ground, leaning.")(lambda: _bench("green", "broken"))
+
+def _billboard(kind, torn):
+    steel = mat("Steel", "steel_rusty" if torn else "steel"); face = mat("Advert", "ad_%s%s" % (kind, "_torn" if torn else ""))
+    W, H = 6.0, 3.0; y0 = 3.0
+    P = [_bm(box("Post", .25, y0 + H, .25, steel, 0, .5), .5, True).at((x, (y0 + H) / 2, 0)) for x in (-2, 2)]
+    P += [_bm(box("Board back", W + .2, H + .2, .1, steel, 0, .5)).at((0, y0 + H / 2, 0)), _quad3("Advert", (-W / 2, y0, .055), (W / 2, y0, .055), (W / 2, y0 + H, .055), (-W / 2, y0 + H, .055), face, [(0, 1), (1, 1), (1, 0), (0, 0)])]
+    P += [_bm(box("Catwalk", W, .05, .6, steel, 0, .5)).at((0, y0 - .1, .35))] + [sweep("Lamp arm", [(x, y0 - .1, .3), (x, y0 - .3, 1.0), (x, y0 - .1, 1.2)], .02, steel, 4, .3, False, True) for x in (-1.5, 1.5)]
+    return P
+for _k in ("drink", "motel", "diner"):
+    asset("outdoor/street", "billboard_%s" % _k, 360, ("box", 6.2, 6.0, .3), "A 6 x 3 m roadside billboard on two posts, 3 m up, made-up '%s' advert (placeholder copy, no real brand)." % {"drink": "ICE COLD SODA", "motel": "MOTEL VACANCY", "diner": "EAT, OPEN 24 HRS"}[_k])(lambda k=_k: _billboard(k, False))
+asset("outdoor/street", "billboard_torn", 360, ("box", 6.2, 6.0, .3), "A billboard left for years: the advert peeling off in strips, the frame rusting.")(lambda: _billboard("motel", True))
+
+def _poster_pillar(torn):
+    m = mat("Posters", "ad_diner_torn" if torn else "ad_drink"); cap = mat("Cap", "paint_green_iron" if not torn else "paint_green_iron_rusty")
+    col = lathe("Pillar", [(0, 0), (.45, 0), (.45, 2.4), (0, 2.4)], 12, m, 'y', 1.0, False)
+    col.UV = np.stack([np.arange(len(col.V)) * 0 + (np.arctan2(col.V[:, 2], col.V[:, 0]) / math.pi + 1) * 1.0, 1 - col.V[:, 1] / 2.4], 1)
+    return [col, lathe("Cap", [(0, 2.4), (.52, 2.4), (.5, 2.55), (.2, 2.75), (0, 2.8)], 12, cap, 'y'), lathe("Plinth", [(0, 0), (.5, 0), (.5, .2), (0, .2)], 12, cap, 'y')]
+asset("outdoor/street", "poster_pillar", 260, ("cylinder", .5, 2.8), "A round advertising pillar, 2.8 m, pasted with posters.")(lambda: _poster_pillar(False))
+asset("outdoor/street", "poster_pillar_torn", 260, ("cylinder", .5, 2.8), "The advertising pillar, its posters peeling and torn.")(lambda: _poster_pillar(True))
+
+def _bus_shelter(state):
+    steel = mat("Steel", "paint_grey" if state == "ok" else "steel_rusty"); gl = mat("Glass", "glass_clean" if state == "ok" else "glass_dirty", alpha="blend"); ad = mat("Advert", "ad_drink" if state == "ok" else "ad_drink_torn")
+    W, D, H = 3.0, 1.3, 2.4
+    P = [_bm(box("Post", .08, H, .08, steel, 0, .5), .5, True).at((x, H / 2, z)) for x in (-W / 2, W / 2) for z in (-D / 2, D / 2)]
+    P.append(_bm(box("Roof", W + .2, .08, D + .2, steel, 0, .5)).at((0, H + .04, 0)))
+    if state == "ok": P.append(_quad3("Back glass", (-W / 2, .2, -D / 2), (W / 2, .2, -D / 2), (W / 2, H - .1, -D / 2), (-W / 2, H - .1, -D / 2), gl, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    else:
+        for k, (x0, x1) in enumerate(((-W / 2, -.3), (.4, W / 2))):
+            P.append(_quad3("Back glass", (x0, .2, -D / 2), (x1, .2, -D / 2), (x1, .9 + k * .5, -D / 2), (x0, 1.2 - k * .3, -D / 2), gl, [(0, 1), (1, 1), (1, .4), (0, .3)]))
+        P += _all(_flat_decal("Glass", "glass_shards", 1.6, 1.0, 9), pos=(0, 0, -.1))
+    P.append(_quad3("Advert", (W / 2 + .01, .3, -D / 2 + .1), (W / 2 + .01, .3, D / 2 - .1), (W / 2 + .01, 2.0, D / 2 - .1), (W / 2 + .01, 2.0, -D / 2 + .1), ad, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    P.append(_quad3("Advert back", (W / 2 - .01, .3, D / 2 - .1), (W / 2 - .01, .3, -D / 2 + .1), (W / 2 - .01, 2.0, -D / 2 + .1), (W / 2 - .01, 2.0, D / 2 - .1), ad, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    P += [B("Seat", 2.0, .04, .35, mat("Seat", "steel" if state == "ok" else "steel_rusty"), (0, .45, -D / 2 + .25))] + [B("Seat leg", .04, .45, .04, steel, (x, .225, -D / 2 + .25)) for x in (-.9, .9)]
+    return P
+asset("outdoor/street", "bus_shelter", 380, ("box", 3.2, 2.5, 1.5), "A bus shelter, 3 m: steel frame, glass back, bench, an advert panel at one end.")(lambda: _bus_shelter("ok"))
+asset("outdoor/street", "bus_shelter_smashed", 420, ("box", 3.2, 2.5, 1.5), "The bus shelter rusting, its glass smashed out (glass on the ground), the advert peeling.")(lambda: _bus_shelter("smashed"))
+
+def _crosswalk(faded):
+    m = mat("Crosswalk", "crosswalk_faded" if faded else "crosswalk", alpha=True)
+    q = _quad3("Crosswalk", (0, .026, -RW / 2), (3.0, .026, -RW / 2), (3.0, .026, RW / 2), (0, .026, RW / 2), m, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    q.F = q.F[:, ::-1]
+    stop = [_quad3("Stop line", (-.5, .026, -RW / 2), (-.1, .026, -RW / 2), (-.1, .026, 0), (-.5, .026, 0), Mat("Paint", "#d8d6cc" if not faded else "#8a8880", None, "matte"), [(0, 0), (1, 0), (1, 1), (0, 1)])]
+    stop[0].F = stop[0].F[:, ::-1]
+    return [q] + stop
+asset("roads", "crosswalk", 10, ("none",), "Zebra crossing stripes 3 m wide across the full 7.2 m road, with a stop line: lay over any road piece (its pivot at the road's centre line, stripes running along +X).", "none", ground=False)(lambda: _crosswalk(False))
+asset("roads", "crosswalk_faded", 10, ("none",), "The zebra crossing, worn half away.", "none", ground=False)(lambda: _crosswalk(True))
+
+def _sidewalk(state, corner=False):
+    m = mat("Pavement", "sidewalk" if state == "intact" else "sidewalk_cracked"); conc = mat("Concrete", "ground_concrete")
+    P = []
+    if state == "broken":
+        rng = np.random.default_rng(3)
+        for k in range(2):
+            slab = _bm(box("Slab", 1.0, .1, 2.0, m, .01, 1.0)).at((.5 + k, .05, -1.0))
+            if k == 1: _rot_about([slab], (1.0, .1, -1.0), (0, 0, -9)); _rot_about([slab], (1.0, .1, -1.0), (6, 0, 0))
+            P.append(slab)
+        P += _all(_cards("Weeds", "grass_dry", .4, .3, 2, 6, 3), pos=(1.0, .1, -1.4))
+    else:
+        top = B("Pavement", 2.0, .1, 2.0, m, (1.0, .05, -1.0), bev=.01)
+        top.UV = np.stack([top.V[:, 0], top.V[:, 2]], 1) if True else top.UV
+        P.append(top)
+    P.append(B("Curb", 2.0, .18, .2, conc, (1.0, .07, .1), bev=.012))
+    if corner:
+        P.append(B("Curb", .2, .18, 2.0, conc, (2.1, .07, -1.0), bev=.012))
+    return P
+asset("roads", "sidewalk_2m", 120, ("box", 2.0, .16, 2.2), "A 2 x 2 m concrete pavement section with its curb along the road side (+Z). Chain along +X beside a road.", "length")(lambda: _sidewalk("intact"))
+asset("roads", "sidewalk_2m_cracked", 120, ("box", 2.0, .16, 2.2), "The pavement cracked and stained, weeds in the joints.", "length")(lambda: _sidewalk("cracked"))
+asset("roads", "sidewalk_2m_broken", 220, ("box", 2.0, .25, 2.2), "The pavement broken: one slab heaved up by roots, dry weeds.", "length")(lambda: _sidewalk("broken"))
+asset("roads", "sidewalk_corner", 160, ("box", 2.2, .16, 2.2), "A pavement corner: curbs on two sides, for a street corner.")(lambda: _sidewalk("intact", True))
+
+def _traffic_light(state):
+    pole_m = mat("Pole", "paint_grey" if state != "knocked" else "steel_rusty"); housing = mat("Housing", "paint_yellow" if state in ("red", "green") else "paint_yellow_rusty")
+    H = 3.2
+    P = [sweep("Pole", [(0, 0, 0), (0, H, 0)], .07, pole_m, 6, .4, False, True), lathe("Base", [(0, 0), (.16, 0), (.12, .15), (0, .16)], 8, pole_m, 'y'),
+         _bm(box("Housing", .34, .95, .26, housing, .02, .3)).at((0, H + .45, .05))]
+    for k, (col, lit_) in enumerate((("#d0201a", state == "red"), ("#e0a020", False), ("#20c060", state == "green"))):
+        y = H + .76 - k * .31
+        lens = lathe("Lamp %d" % (k + 1), [(0, 0), (.11, 0), (.1, .02), (0, .03)], 10, Mat("Lens %d" % (k + 1), col if lit_ else "#2a2a28", None, "glow" if lit_ else "glossy"), 'z')
+        P += [lens.at((0, y, .185)), _bm(box("Visor", .26, .02, .12, housing, 0, .2)).at((0, y + .13, .23))]
+    if state == "knocked": _rot_about(P, (0, 0, 0), (0, 0, 84)); _all(P, r=(0, 20, 0))
+    return P
+for _st in ("red", "green", "dead", "knocked"):
+    asset("outdoor/street", "traffic_light_%s" % _st, 340, ("cylinder", .16, 4.2), "A traffic light on a 3.2 m pole, three lamps facing +Z: %s." % {"red": "showing red (glowing)", "green": "showing green (glowing)", "dead": "dead: no power, housing faded and rusty", "knocked": "knocked flat, rusting"}[_st])(lambda st=_st: _traffic_light(st))
+
+def _hydrant(state):
+    m = mat("Paint", "paint_red" if state == "ok" else "paint_red_rusty2")
+    P = [lathe("Hydrant", [(0, 0), (.16, 0), (.15, .06), (.11, .1), (.11, .55), (.13, .58), (.09, .68), (.04, .75), (0, .76)], 8, m, 'y')]
+    for s in (-1, 1): P.append(lathe("Outlet", [(0, 0), (.05, 0), (.05, .1), (0, .1)], 6, m, 'x').at((0, 0, 0), (0, 0 if s > 0 else 180, 0)).at((s * .16, .45, 0)))
+    if state == "broken":
+        _rot_about(P, (0, 0, 0), (0, 0, 80)); P += _all(_flat_decal("Water", "blood_pool", 1.2, 1.2, 2), pos=(0, 0, 0))
+        P[-1].mat = Mat("Puddle", "#2a3036", None, "glossy")
+    return P
+asset("outdoor/street", "fire_hydrant", 220, ("cylinder", .16, .76), "A red fire hydrant, 0.76 m.")(lambda: _hydrant("ok"))
+asset("outdoor/street", "fire_hydrant_broken", 220, ("none",), "A fire hydrant knocked off its base, rusting, lying in a dark puddle.")(lambda: _hydrant("broken"))
+
+def _street_bin(state):
+    m = mat("Bin", "paint_green_iron" if state == "ok" else "paint_green_iron_rusty")
+    P = [lathe("Bin", [(0, 0), (.24, 0), (.27, .85), (.25, .9), (0, .9)], 10, m, 'y'), lathe("Lid", [(0, 0), (.28, 0), (.27, .05), (.12, .12), (0, .13)], 10, m, 'y').at((0, .9, 0))]
+    if state == "knocked":
+        _rot_about(P[:1], (0, 0, 0), (0, 0, 90)); P[1].at((0, -.9, 0)); P[1].at((0, 0, 0), (0, 0, 120)); P[1].at((-.6, .15, .5))
+        P += _trash_bag(9, True)[2:]
+    return P
+asset("outdoor/street", "street_bin", 180, ("cylinder", .28, 1.0), "A green metal street litter bin with a domed lid, 1 m.")(lambda: _street_bin("ok"))
+asset("outdoor/street", "street_bin_knocked", 380, ("none",), "A street bin knocked over, lid off, rubbish spilled.")(lambda: _street_bin("knocked"))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -1834,7 +2065,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

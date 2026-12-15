@@ -918,3 +918,53 @@ def tex_glass_shards(size=64, seed=118, n=26):
         pts = [(cx + math.cos(a + t) * r * rng.uniform(.5, 1.2), cy + math.sin(a + t) * r * rng.uniform(.5, 1.2)) for t in (0, 2.1, 4.0)]
         d.polygon(pts, fill=(200, 222, 228, 200)); d.line(pts[:2], fill=(250, 252, 252, 255), width=1)
     return im
+
+# ------------------------------------------------------------------ street: adverts, notice board, crosswalk, sidewalk
+AD_COPY = {"drink": ("ICE COLD", "SODA", (200, 40, 36), (250, 236, 200)), "motel": ("MOTEL", "VACANCY", (30, 60, 110), (240, 210, 80)),
+           "diner": ("EAT", "OPEN 24 HRS", (40, 110, 80), (246, 240, 220))}
+def tex_ad(kind, torn=False, size=(128, 64), seed=140):
+    """A made-up roadside advert (placeholder copy, no real brands); torn=True: weathered, peeling and ripped in strips."""
+    w, h = size; top, bottom, bg, fg = *AD_COPY[kind][:2], *AD_COPY[kind][2:]
+    im = Image.new("RGB", size, bg); d = ImageDraw.Draw(im)
+    d.rectangle([3, 3, w - 4, h - 4], outline=fg, width=2)
+    if kind == "drink": d.ellipse([w * .7, h * .2, w * .9, h * .8], fill=(236, 236, 236)); d.rectangle([w * .74, h * .32, w * .86, h * .7], fill=(150, 30, 26))
+    if kind == "motel": d.polygon([(w * .76, h * .75), (w * .82, h * .25), (w * .88, h * .75)], fill=fg)
+    if kind == "diner": d.ellipse([w * .72, h * .25, w * .9, h * .7], fill=(236, 230, 210)); d.ellipse([w * .77, h * .37, w * .85, h * .58], fill=(170, 120, 60))
+    d.text((w * .36, h * .36), top, font=_font(h // 4), fill=fg, anchor="mm"); d.text((w * .36, h * .68), bottom, font=_font(h // 6), fill=fg, anchor="mm")
+    if not torn: return im
+    a = np.asarray(im, float) * .8 + np.array((120, 112, 96)) * .2
+    strips = wrap_noise((w, h), (12, 2), seed) > .62; a[strips] = (176, 166, 140)
+    edge = (wrap_noise((w, h), (12, 2), seed) > .58) & ~strips; a[edge] *= .6
+    stain = fbm((w, h), (4, 2), seed + 1, 2) > .6; a[stain] *= np.array((.75, .7, .6))
+    return _img(a)
+
+def tex_cork(torn=False, size=64, seed=141):
+    a = np.zeros((size, size, 3)); a[:] = (176, 132, 86); a *= (0.85 + .3 * wrap_noise(size, 32, seed)[..., None])
+    im = _img(a); d = ImageDraw.Draw(im); r = np.random.default_rng(seed)
+    for k in range(7):
+        x, y = r.integers(4, size - 20, 2); ww, hh = r.integers(10, 18), r.integers(12, 20)
+        if torn and k % 2: hh = hh // 2
+        tone = int(r.integers(200, 240)); d.rectangle([x, y, x + ww, y + hh], fill=(tone, tone, tone - 14))
+        for j in range(3): d.line([(x + 2, y + 4 + j * 4), (x + ww - 2, y + 4 + j * 4)], fill=(120, 120, 130))
+        d.ellipse([x + ww / 2 - 1.5, y - 1, x + ww / 2 + 1.5, y + 2], fill=(190, 40, 40))
+    return im
+
+def tex_crosswalk(faded=False, size=128, seed=142):
+    """Zebra stripes running across the road (RGBA): u along the road, v across it."""
+    a = np.zeros((size, size, 4)); yy, xx = np.mgrid[0:size, 0:size]
+    stripe = ((xx // 8) % 2 == 0) & (yy > 2) & (yy < size - 3)
+    a[..., :3] = (232, 230, 220); a[..., 3] = stripe * 255
+    if faded:
+        f = fbm(size, 6, seed, 3) > .42; a[..., 3] *= f; a[..., :3] *= .82
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+def tex_sidewalk(state="intact", size=64, seed=143):
+    """Concrete pavement slabs, 1 m square, joints and a brushed finish; 'cracked' adds cracks and weeds in the joints."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = (164, 160, 152); a *= (0.92 + .1 * fbm(size, (2, 16), seed, 2)[..., None])
+    joint = (xx % 64 < 1) | (yy % 64 < 1) | (xx % 32 == 0) & False; a[joint] = (90, 88, 84)
+    if state != "intact":
+        d1, d2, idx = cells(size, 5, seed + 1); cr = np.abs(d2 - d1) < .9; a[cr] *= .45
+        st = fbm(size, 3, seed + 2, 2) > .6; a[st] *= .8
+        weed = (joint | cr) & (wrap_noise(size, 16, seed + 3) > .55); a[weed] = (70, 100, 44)
+    return _img(lit(fbm(size, 8, seed + 4, 2) * .2, a, .5))
