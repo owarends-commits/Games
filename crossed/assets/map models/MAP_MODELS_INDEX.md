@@ -171,6 +171,113 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 |---|---|---|---|---|---|
 | `wall_decor/vine_panel_1x2.glb` | 128 (180) | 1.02 x 2.00 x 0.07 | 1.12x | none | A 1 x 2 m panel of 3D-looking vines (two layers, cut-out leaves) to stand flush against a wall or an abandoned thing: back of the panel at z = 0, front 0.06 m out. Tile it, or scale it. |
 
+## Walls
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/walls/wall_plain_cream_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. |
+| `building/walls/wall_plain_cream_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_cream_holed.glb` | 338 (420) | 2.00 x 2.80 x 0.86 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_green_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. |
+| `building/walls/wall_plain_green_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_green_holed.glb` | 390 (420) | 2.00 x 2.80 x 0.95 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_blue_clean.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. |
+| `building/walls/wall_plain_blue_peeling.glb` | 64 (420) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_blue_holed.glb` | 402 (420) | 2.00 x 2.80 x 0.94 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_doorway_cream_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_holed.glb` | 326 (420) | 2.00 x 2.80 x 1.01 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_clean.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_peeling.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_holed.glb` | 116 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_window_cream_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_holed.glb` | 330 (420) | 2.00 x 2.80 x 0.90 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_holed.glb` | 320 (420) | 2.00 x 2.80 x 0.93 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_clean.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_peeling.glb` | 100 (420) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_holed.glb` | 322 (420) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+
+## Doors
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/doors/door_white_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; shut. |
+| `building/doors/door_white_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; standing open 38 degrees. |
+| `building/doors/door_white_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+| `building/doors/door_dark_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; shut. |
+| `building/doors/door_dark_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; standing open 38 degrees. |
+| `building/doors/door_dark_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+| `building/doors/door_green_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; shut. |
+| `building/doors/door_green_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; standing open 38 degrees. |
+| `building/doors/door_green_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+
+## Windows
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/windows/window_white_intact.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; clean glass. |
+| `building/windows/window_white_cracked.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; glass with a spider-web crack. |
+| `building/windows/window_white_boarded.glb` | 144 (320) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; dirty glass, boarded up from outside with nailed planks. |
+| `building/windows/window_white_shattered.glb` | 264 (320) | 1.12 x 1.24 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
+| `building/windows/window_dark_intact.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; clean glass. |
+| `building/windows/window_dark_cracked.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; glass with a spider-web crack. |
+| `building/windows/window_dark_boarded.glb` | 144 (320) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; dirty glass, boarded up from outside with nailed planks. |
+| `building/windows/window_dark_shattered.glb` | 264 (320) | 1.12 x 1.25 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
+
+## Floors
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/floors/floor_planks_light_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_planks_light_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_planks_light_broken.glb` | 170 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_planks_dark_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_planks_dark_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_planks_dark_broken.glb` | 206 (520) | 2.00 x 0.25 x 2.00 | 0.14x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_lino_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_lino_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_lino_broken.glb` | 206 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_carpet_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_carpet_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_carpet_broken.glb` | 174 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+
+## Ceilings
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/ceilings/ceiling_plaster_clean.glb` | 48 (520) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): clean. |
+| `building/ceilings/ceiling_plaster_stained.glb` | 48 (520) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): water-stained, with mould. |
+| `building/ceilings/ceiling_plaster_collapsed.glb` | 236 (520) | 2.00 x 0.66 x 2.00 | 0.37x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): stained, with a hole fallen through, lath and plaster hanging into the room. |
+
+## Stairs and railings
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/stairs/stairs_flight_intact.glb` | 592 (640) | 3.53 x 2.80 x 1.00 | 1.57x | custom | A straight flight of 14 steps rising one 2.8 m storey over 3.5 m, 1.0 m wide: dark wood treads, risers and stringers. The stairs climb along +X; the side at z = 0 takes stair_railing_*. |
+| `building/stairs/stairs_flight_worn.glb` | 592 (640) | 3.53 x 2.80 x 1.00 | 1.57x | custom | The same flight of stairs, worn and stained. |
+| `building/stairs/stairs_flight_broken.glb` | 568 (640) | 4.53 x 3.01 x 1.09 | 1.69x | custom | The flight of stairs, broken: two treads gone (lying at the foot), one collapsed at an angle. |
+| `building/stairs/stair_railing_intact.glb` | 252 (300) | 3.54 x 3.80 x 0.10 | 2.13x | none | The banister for a stair flight: newel posts, a sloping handrail and a baluster on every step (along z = 0). |
+| `building/stairs/stair_railing_broken.glb` | 232 (300) | 3.50 x 3.80 x 0.19 | 2.13x | none | A broken banister: the handrail snapped, balusters missing. |
+| `building/stairs/railing_white_intact.glb` | 224 (260) | 2.06 x 1.08 x 0.10 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing for landings and balconies, white: newel post, handrail, ten balusters. Chain along +X. |
+| `building/stairs/railing_dark_intact.glb` | 224 (260) | 2.06 x 1.08 x 0.10 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing in dark wood. |
+| `building/stairs/railing_white_broken.glb` | 240 (280) | 2.06 x 1.08 x 0.93 | 0.61x | box 2.00 x 1.00 x 0.50 | A broken 2 m railing: handrail snapped and hanging, three balusters gone, two on the floor. |
+
+## Trim
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `building/trim/skirting_white.glb` | 16 (40) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m white skirting board, 13 cm high, along the bottom of a wall's inside face (place with the wall). |
+| `building/trim/skirting_dark.glb` | 16 (40) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m dark-wood skirting board. |
+| `building/trim/skirting_white_broken.glb` | 32 (80) | 1.95 x 0.32 x 0.34 | 0.18x | none | A skirting board half pulled away from the wall. |
+| `building/trim/crown_white.glb` | 24 (50) | 2.00 x 0.10 x 0.07 | 0.06x | none | A 2 m white crown moulding for the top of a wall's inside face, at 2.7 to 2.8 m (place with the wall). |
+| `building/trim/crown_white_broken.glb` | 48 (100) | 1.90 x 0.84 x 0.07 | 0.47x | none | A crown moulding with a length fallen loose and hanging. |
+
 ## End tables (indoor)
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |

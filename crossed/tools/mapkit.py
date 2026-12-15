@@ -600,3 +600,143 @@ def tex_tread(size=32, seed=54):
     a[(yy % 8 < 2) | ((xx + yy) % 11 < 1)] = (20, 20, 22)
     a *= (0.9 + .2 * wrap_noise(size, 8, seed)[..., None])
     return _img(a)
+
+# ------------------------------------------------------------------ building surfaces (64 px per metre; wear: clean / peeling (or worn) / holed)
+def _age_wall(a, wear, seed, size):
+    """Peeling paint, water stains running down from the top, grime along the bottom."""
+    if wear == "clean": return a
+    plaster = np.zeros_like(a); plaster[:] = (196, 190, 176); plaster *= (0.85 + .2 * fbm(size, 8, seed + 1, 2)[..., None])
+    flake = fbm(size, 6, seed + 2, 3) > .62
+    a[flake] = plaster[flake]
+    edge = (fbm(size, 6, seed + 2, 3) > .58) & ~flake; a[edge] *= .7                        # the curled edge of the flakes
+    yy, xx = np.mgrid[0:size, 0:size]
+    drip = (wrap_noise((size, size), (12, 2), seed + 3) > .62)
+    a[drip] = a[drip] * np.array((.78, .70, .56))
+    a *= (1 - .25 * np.clip((yy / size - .75) * 4, 0, 1))[..., None]                     # grime toward the floor
+    return a
+
+def tex_wall_paint(color, wear="clean", size=64, seed=60):
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.93 + .1 * fbm(size, (3, 12), seed, 2)[..., None])
+    return _img(lit(fbm(size, 10, seed + 9, 2) * .1, _age_wall(a, wear, seed, size), .5))
+
+def tex_wallpaper(color, accent, wear="clean", size=64, seed=61):
+    a = np.zeros((size, size, 3)); a[:] = color
+    yy, xx = np.mgrid[0:size, 0:size]
+    a[(xx % 16) < 2] = np.array(color) * .82                                                # stripes
+    im = _img(a); d = ImageDraw.Draw(im)
+    for cx, cy in ((8, 8), (8, 40), (24, 24), (24, 56), (40, 8), (40, 40), (56, 24), (56, 56)):     # a small flower motif on a diamond grid
+        for k in range(5):
+            ang = k * 2 * math.pi / 5; d.ellipse([cx + 3 * math.cos(ang) - 1.6, cy + 3 * math.sin(ang) - 1.6, cx + 3 * math.cos(ang) + 1.6, cy + 3 * math.sin(ang) + 1.6], fill=accent)
+        d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], fill=(220, 196, 120))
+    a = np.asarray(im, float).copy()
+    if wear != "clean":                                                                      # torn, hanging strips show the plaster
+        torn = (wrap_noise((size, size), (4, 1), seed + 5) > .7) & (yy > size * .25)
+        a[torn] = (190, 184, 170)
+    return _img(lit(fbm(size, 10, seed + 9, 2) * .1, _age_wall(a, wear, seed, size), .5))
+
+def tex_siding(color, wear="clean", size=64, seed=62):
+    """Clapboard siding: horizontal boards with a shadow under each lap (8 boards a metre)."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.9 + .12 * fbm(size, (2, 16), seed, 2)[..., None])
+    lap = yy % 8; a[lap == 7] *= .55; a[lap == 0] *= 1.08
+    if wear != "clean":
+        bare = fbm(size, 5, seed + 2, 3) > .58; a[bare] = (142, 132, 116)
+        a *= (1 - .3 * np.clip((yy / size - .7) * 3, 0, 1))[..., None]
+        moss = (fbm(size, 4, seed + 4, 2) > .62) & (yy > size * .65); a[moss] = a[moss] * .5 + np.array((70, 92, 40)) * .5
+    return _img(a)
+
+def tex_brick(wear="clean", size=64, seed=63):
+    yy, xx = np.mgrid[0:size, 0:size]
+    row = yy // 8; off = (row % 2) * 8
+    mortar = (yy % 8 == 0) | (((xx + off) % 16) == 0)
+    r = np.random.default_rng(seed); tone = r.uniform(.8, 1.15, (size // 8 + 1, size // 16 + 2))
+    a = np.zeros((size, size, 3)); a[:] = (150, 66, 48)
+    a *= tone[row, (xx + off) // 16][..., None]
+    a *= (0.9 + .15 * wrap_noise(size, 32, seed + 1)[..., None])
+    a[mortar] = (176, 170, 156)
+    if wear != "clean":
+        soot = fbm(size, 4, seed + 2, 2) > .55; a[soot] *= .6
+        gone = mortar & (wrap_noise(size, 20, seed + 3) > .6); a[gone] = (60, 52, 46)
+        moss = (fbm(size, 4, seed + 4, 2) > .65); a[moss] = a[moss] * .5 + np.array((70, 92, 40)) * .5
+    return _img(lit(1 - mortar * 1.0, a, .5))
+
+def tex_lath(size=32, seed=64):
+    """What's inside a broken plaster wall: wooden lath strips with crumbling plaster between them."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.zeros((size, size, 3)); a[:] = (196, 188, 170)
+    strip = (yy % 6) < 4
+    a[strip] = (140, 108, 70); a[strip] *= (0.85 + .3 * fbm(size, (2, 8), seed, 2)[strip][:, None])
+    chunks = fbm(size, 6, seed + 2, 2) > .62; a[chunks] = (210, 204, 190)
+    return _img(lit(strip * .6, a, .8))
+
+def tex_door(kind, wear="clean", size=64, seed=65):
+    """A four-panel door, mapped once across the leaf (u across, v down)."""
+    if kind == "dark": a = np.asarray(tex_furn_wood("dark", (size, size), seed), float).copy()
+    else:
+        a = np.zeros((size, size, 3)); a[:] = {"white": (226, 222, 210), "green": (92, 120, 96)}[kind]
+        a *= (0.94 + .08 * fbm(size, (2, 8), seed, 2)[..., None])
+    sh = np.zeros((size, size))
+    for (x0, y0, x1, y1) in ((8, 6, 29, 28), (35, 6, 56, 28), (8, 34, 29, 58), (35, 34, 56, 58)):
+        sh[y0:y1, x0:x1] = .5; sh[y0:y0 + 2, x0:x1] = 0; sh[y0:y1, x0:x0 + 2] = 0; sh[y1 - 2:y1, x0:x1] = 1; sh[y0:y1, x1 - 2:x1] = 1
+    a[sh == .5] *= .93; a[sh == 0] *= .68; a[sh == 1] = np.minimum(255, a[sh == 1] * 1.12)
+    if wear != "clean":
+        chip = fbm(size, 7, seed + 3, 2) > .66; a[chip] = a[chip] * .5 + np.array((120, 96, 70)) * .5
+        a *= (0.8 + .2 * fbm(size, 3, seed + 4, 2)[..., None])
+        hand = (np.hypot(np.arange(size)[None, :] - 52, np.arange(size)[:, None] - 32) < 7); a[hand] *= .75   # grime round the handle
+    return _img(a)
+
+def tex_glass(state="clean", size=32, seed=66):
+    """Window glass (RGBA, see-through): a pale tint and streaks; 'dirty' is greyer; 'cracked' adds a spider-web crack."""
+    a = np.zeros((size, size, 4)); a[..., :3] = (170, 196, 206); a[..., 3] = 70
+    streak = fbm(size, (2, 6), seed, 2); a[..., :3] *= (0.9 + .2 * streak[..., None]); a[..., 3] += streak * 40
+    if state in ("dirty", "cracked"): a[..., :3] = a[..., :3] * .7 + np.array((110, 104, 90)) * .3; a[..., 3] += 50
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    if state == "cracked":
+        d = ImageDraw.Draw(im); cx, cy = size * .6, size * .4; r = np.random.default_rng(seed)
+        for k in range(9):
+            ang = k * 2 * math.pi / 9 + r.uniform(-.2, .2); L = r.uniform(.4, .9) * size
+            d.line([(cx, cy), (cx + math.cos(ang) * L, cy + math.sin(ang) * L)], fill=(236, 240, 240, 230), width=1)
+        for rr in (4, 9): d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(230, 236, 236, 200))
+    return im
+
+def tex_planks(kind, wear="clean", size=64, seed=67):
+    """Floorboards, running along x: 8 boards a metre, butt joints staggered."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    a = np.asarray(tex_furn_wood("light" if kind == "light" else "dark", (size, size), seed), float).copy()
+    board = yy // 8; r = np.random.default_rng(seed); tone = r.uniform(.85, 1.12, size // 8 + 1); a *= tone[board][..., None]
+    a[(yy % 8) == 7] *= .5
+    joint = ((xx + board * 23) % 64) == 0; a[joint] *= .55
+    if wear != "clean":
+        scuff = fbm(size, (3, 8), seed + 2, 2); a *= (0.75 + .3 * scuff[..., None])
+        stain = fbm(size, 3, seed + 3, 2) > .66; a[stain] *= np.array((.7, .62, .5))
+    return _img(a)
+
+def tex_lino(wear="clean", size=64, seed=68):
+    yy, xx = np.mgrid[0:size, 0:size]
+    chk = ((xx // 16) + (yy // 16)) % 2 == 0
+    a = np.where(chk[..., None], np.array((214, 210, 196), float), np.array((44, 44, 48), float))
+    a *= (0.94 + .1 * fbm(size, 6, seed, 2)[..., None])
+    if wear != "clean":
+        yel = fbm(size, 3, seed + 2, 2); a = a * (1 - .25 * yel[..., None]) + np.array((150, 120, 60)) * .25 * yel[..., None]
+        torn = fbm(size, 5, seed + 3, 3) > .7; a[torn] = (120, 104, 84)
+    return _img(a)
+
+def tex_carpet(color, wear="clean", size=64, seed=69):
+    a = np.zeros((size, size, 3)); a[:] = color
+    a *= (0.82 + .3 * wrap_noise(size, 32, seed)[..., None])
+    if wear != "clean":
+        st = fbm(size, 3, seed + 2, 2) > .6; a[st] *= np.array((.62, .5, .42))
+        worn = fbm(size, 4, seed + 3, 2) > .66; a[worn] = a[worn] * .6 + np.array((150, 140, 120)) * .4
+    return _img(a)
+
+def tex_ceiling(wear="clean", size=64, seed=70):
+    a = np.zeros((size, size, 3)); a[:] = (218, 214, 204); a *= (0.92 + .1 * fbm(size, 8, seed, 2)[..., None])
+    if wear != "clean":
+        yy, xx = np.mgrid[0:size, 0:size]
+        for cx, cy, rr in ((20, 26, 15), (46, 44, 11)):                                     # water stains: brown rings
+            d = np.hypot(xx - cx, yy - cy) + fbm(size, 6, seed + 3, 2) * 6
+            a[d < rr] *= np.array((.86, .78, .62)); a[np.abs(d - rr) < 1.5] *= np.array((.6, .48, .32))
+        mold = fbm(size, 6, seed + 4, 2) > .7; a[mold] *= .55
+    return _img(a)

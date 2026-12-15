@@ -279,7 +279,8 @@ def write_glb(path, name, parts, root, extras=None):
                 textures.append({'source': len(images) - 1, 'sampler': 0}); ti[key] = len(textures) - 1
             pm['pbrMetallicRoughness']['baseColorTexture'] = {'index': ti[key]}
         if m.kind == 'glossy': pm['extras'] = {'finish': 'glossy'}
-        if getattr(m, 'alpha', False): pm['alphaMode'] = 'MASK'; pm['alphaCutoff'] = 0.5; pm['doubleSided'] = True
+        if getattr(m, 'alpha', False) == 'blend': pm['alphaMode'] = 'BLEND'; pm['doubleSided'] = True
+        elif getattr(m, 'alpha', False): pm['alphaMode'] = 'MASK'; pm['alphaCutoff'] = 0.5; pm['doubleSided'] = True
         mats.append(pm); mi[m.name] = len(mats) - 1
     meshes = []; nodes = []
     for p in parts:
@@ -323,6 +324,7 @@ def render_preview(parts, root, size=(360, 260), yaw=-30, pitch=22, bg=(24, 22, 
         tex = _load_tex(p.mat.tex, root)
         ta = np.asarray(tex, float)[..., :3] if tex else None
         tal = np.asarray(tex, float)[..., 3] if (tex and getattr(p.mat, 'alpha', False)) else None      # cut-out materials: skip see-through texels
+        if tal is not None and getattr(p.mat, 'alpha', False) == 'blend': tal = np.where(tal > 0, 255.0, 0.0)
         col = np.array(hexrgb(p.mat.color)) * 255
         PV, PN, PUV = _geometry(p)
         v = PV @ R.T; nrm = PN @ R.T

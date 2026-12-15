@@ -46,9 +46,9 @@ def mat(name, tex=None, color="#ffffff", kind="matte", alpha=False):
 
 # ------------------------------------------------------------------ the registry
 ASSETS = []
-def asset(sub, key, budget, collider, note="", scale="uniform"):
+def asset(sub, key, budget, collider, note="", scale="uniform", ground=True):
     def deco(fn):
-        ASSETS.append(dict(sub=sub, key=key, budget=budget, collider=collider, note=note, scale=scale, fn=fn)); return fn
+        ASSETS.append(dict(sub=sub, key=key, budget=budget, collider=collider, note=note, scale=scale, fn=fn, ground=ground)); return fn
     return deco
 
 def _p(part, pos=(0, 0, 0), r=(0, 0, 0)): return part.at((0, 0, 0), r).at(pos)
@@ -955,6 +955,320 @@ for _kind, _L, _desc in (("wood", 2.0, "rotting wood gate, barbed wire along the
         asset("fences", "fence_%s_gate_%s" % (_kind, _gs), {"wood": 300, "rust": 420, "steel": 700}[_kind], ("box", _L, 1.3 if _kind != "steel" else 3.0, .2),
               "A %s, %.1f m: use it in place of a fence_%s_segment (hinge post at x = 0). %s" % (_desc, _L, _kind, {"closed": "Shut" + (", chained and padlocked." if _kind == "steel" else "."), "open": "Swung open 75 degrees.", "broken": "Torn off its top hinge, hanging, the far end down in the dirt."}[_gs]), "length")(lambda k=_kind, st=_gs: _gate(k, st))
 
+# ================================================================== building kit: walls, doors, windows, floors, ceilings, stairs, railings, trim
+# Walls are 2.0 m wide, 2.8 m high, 0.15 m thick. Pivot: the bottom of the wall's left end, on the floor; the wall runs along +X,
+# its inside face looks toward +Z and its outside face toward -Z. Openings: a doorway 1.0 x 2.2 m and a window 1.0 x 1.2 m (sill at 0.9 m),
+# both 0.5 m in from the left end, so the doors and windows below drop straight into them at x = 0.5.
+WALL_W, WALL_H, WALL_T, CELL = 2.0, 2.8, .15, .2
+WALL_FIN = {   # interior finish, its outside
+    "cream":  (lambda w: mk.tex_wall_paint((222, 210, 178), w, seed=71), lambda w: mk.tex_siding((226, 224, 214), w, seed=72), "white siding"),
+    "green":  (lambda w: mk.tex_wallpaper((112, 138, 104), (204, 172, 150), w, seed=73), lambda w: mk.tex_brick(w, seed=74), "red brick"),
+    "blue":   (lambda w: mk.tex_wall_paint((118, 142, 170), w, seed=75), lambda w: mk.tex_siding((132, 140, 146), w, seed=76), "grey siding")}
+for _f, (_in, _out, _) in WALL_FIN.items():
+    for _w in ("clean", "peeling"):
+        TEXTURES["wall_%s_%s" % (_f, _w)] = (lambda fn=_in, w=_w: fn(w)); TEXTURES["wallout_%s_%s" % (_f, _w)] = (lambda fn=_out, w=_w: fn(w))
+TEXTURES.update({"lath": lambda: mk.tex_lath(), "plaster_edge": lambda: mk.tex_wall_paint((200, 194, 182), "clean", seed=77),
+    "door_white": lambda: mk.tex_door("white", seed=78), "door_dark": lambda: mk.tex_door("dark", seed=79), "door_green": lambda: mk.tex_door("green", "worn", seed=80),
+    "door_white_worn": lambda: mk.tex_door("white", "worn", seed=81), "door_dark_worn": lambda: mk.tex_door("dark", "worn", seed=82),
+    "glass_clean": lambda: mk.tex_glass("clean"), "glass_dirty": lambda: mk.tex_glass("dirty"), "glass_cracked": lambda: mk.tex_glass("cracked"),
+    "trim_white": lambda: mk.tex_wall_paint((232, 228, 218), "clean", seed=83), "trim_dark": lambda: mk.tex_furn_wood("dark", seed=84), "trim_green": lambda: mk.tex_wall_paint((84, 110, 88), "clean", seed=85),
+    "planks_light": lambda: mk.tex_planks("light"), "planks_light_worn": lambda: mk.tex_planks("light", "worn"), "planks_dark": lambda: mk.tex_planks("dark", seed=86), "planks_dark_worn": lambda: mk.tex_planks("dark", "worn", seed=86),
+    "lino": lambda: mk.tex_lino(), "lino_worn": lambda: mk.tex_lino("worn"), "carpet": lambda: mk.tex_carpet((122, 42, 40)), "carpet_worn": lambda: mk.tex_carpet((122, 42, 40), "worn"),
+    "ceiling": lambda: mk.tex_ceiling(), "ceiling_stained": lambda: mk.tex_ceiling("stained"), "joist": lambda: mk.tex_wood(seed=87)})
+
+def _quad3(name, p0, p1, p2, p3, mat_, uv):
+    return Part(name, [p0, p1, p2, p3], [(0, 1, 2), (0, 2, 3)], uv, mat_, False)
+
+def _cells_wall(keep, nx, ny, cell, thick, m_in, m_out, m_edge, m_open, m_break, opening, uvs=1.0):
+    """Build a wall from a grid of cells: faces in merged runs on both sides, and edge faces wherever a cell borders air.
+    opening(i, j) says whether an empty cell is a doorway/window (clean edge) or a hole (broken edge)."""
+    P = []; zi, zo = thick / 2, -thick / 2
+    for j in range(ny):
+        i = 0
+        while i < nx:
+            if not keep[i][j]: i += 1; continue
+            k = i
+            while k < nx and keep[k][j]: k += 1
+            x0, x1, y0, y1 = i * cell, k * cell, j * cell, (j + 1) * cell
+            P.append(_quad3("Inside", (x0, y0, zi), (x1, y0, zi), (x1, y1, zi), (x0, y1, zi), m_in, [(x0 / uvs, 1 - y0 / uvs), (x1 / uvs, 1 - y0 / uvs), (x1 / uvs, 1 - y1 / uvs), (x0 / uvs, 1 - y1 / uvs)]))
+            P.append(_quad3("Outside", (x1, y0, zo), (x0, y0, zo), (x0, y1, zo), (x1, y1, zo), m_out, [(x1 / uvs, 1 - y0 / uvs), (x0 / uvs, 1 - y0 / uvs), (x0 / uvs, 1 - y1 / uvs), (x1 / uvs, 1 - y1 / uvs)]))
+            i = k
+    edges = {}                                                         # (dir, line, mat) -> list of spans, merged below
+    for i in range(nx):
+        for j in range(ny):
+            if not keep[i][j]: continue
+            for d, (di, dj) in enumerate(((-1, 0), (1, 0), (0, -1), (0, 1))):
+                a, b = i + di, j + dj
+                if 0 <= a < nx and 0 <= b < ny and keep[a][b]: continue
+                if not (0 <= a < nx and 0 <= b < ny): m = m_edge
+                else: m = m_open if opening(a, b) else m_break
+                line = (i + (1 if di > 0 else 0)) if di else (j + (1 if dj > 0 else 0))
+                span = j if di else i
+                edges.setdefault((d, line, m.name), (m, []))[1].append(span)
+    for (d, line, _), (m, spans) in edges.items():
+        spans.sort(); runs = []; st = spans[0]; pr = spans[0]
+        for s_ in spans[1:]:
+            if s_ == pr + 1: pr = s_; continue
+            runs.append((st, pr + 1)); st = pr = s_
+        runs.append((st, pr + 1))
+        for a, b in runs:
+            if d < 2:
+                x = line * cell; y0, y1 = a * cell, b * cell
+                pts = [(x, y0, zo), (x, y0, zi), (x, y1, zi), (x, y1, zo)] if d == 0 else [(x, y0, zi), (x, y0, zo), (x, y1, zo), (x, y1, zi)]
+                uv = [(0, y0 / uvs), (thick / uvs, y0 / uvs), (thick / uvs, y1 / uvs), (0, y1 / uvs)]
+            else:
+                y = line * cell; x0, x1 = a * cell, b * cell
+                pts = [(x0, y, zi), (x1, y, zi), (x1, y, zo), (x0, y, zo)] if d == 2 else [(x0, y, zo), (x1, y, zo), (x1, y, zi), (x0, y, zi)]
+                uv = [(x0 / uvs, 0), (x1 / uvs, 0), (x1 / uvs, thick / uvs), (x0 / uvs, thick / uvs)]
+            P.append(_quad3("Edge", *pts, m, uv))
+    return P
+
+WALL_OPEN = {"plain": [], "doorway": [(.5, 1.5, 0.0, 2.2)], "window": [(.5, 1.5, .9, 2.1)]}
+def _wall(kind, fin, wear):
+    nx, ny = int(WALL_W / CELL + .5), int(WALL_H / CELL + .5)
+    inside = lambda i, j: any(x0 - 1e-6 <= (i + .5) * CELL <= x1 + 1e-6 and y0 - 1e-6 <= (j + .5) * CELL <= y1 + 1e-6 for x0, x1, y0, y1 in WALL_OPEN[kind])
+    rng = np.random.default_rng(hash((kind, fin)) % 1000)
+    holes = []
+    if wear == "holed":
+        for k in range(2 if kind == "plain" else 1):
+            for _try in range(80):                                     # as big a hole as fits beside the opening
+                r = max(.2, .5 - _try * .005)
+                cx, cy = rng.uniform(.2 + r * .5, 1.8 - r * .5), rng.uniform(.4, 2.5)
+                if not any(x0 - r < cx < x1 + r and y0 - r < cy < y1 + r for x0, x1, y0, y1 in WALL_OPEN[kind]): holes.append((cx, cy, r)); break
+    def is_hole(i, j):
+        x, y = (i + .5) * CELL, (j + .5) * CELL
+        return any(math.hypot(x - cx, (y - cy) * .8) < r * (1 + .35 * math.sin(i * 2.1 + j * 1.7)) for cx, cy, r in holes)
+    keep = [[not inside(i, j) and not is_hole(i, j) for j in range(ny)] for i in range(nx)]
+    w = "clean" if wear == "clean" else "peeling"
+    m_in = mat("Inside", "wall_%s_%s" % (fin, w)); m_out = mat("Outside", "wallout_%s_%s" % (fin, w))
+    P = _cells_wall(keep, nx, ny, CELL, WALL_T, m_in, m_out, mat("Wall edge", "plaster_edge"), mat("Opening", "plaster_edge"), mat("Broken", "lath"), inside)
+    if holes:                                                          # plaster and lath fallen out of the holes, on the inside floor
+        P += _rubble("Plaster", mat("Plaster", "plaster_edge"), 5, (.7, .25), 77, (.05, .12))
+        _all(P[-5:], pos=(1.0, 0, .45))
+        for k in range(3):
+            P.append(_bm(box("Lath %d" % (k + 1), rng.uniform(.3, .6), .012, .035, mat("Broken", "lath"), 0, .2)).at((0, 0, 0), (0, rng.uniform(0, 180), 0)).at((rng.uniform(.4, 1.6), .006, rng.uniform(.25, .7))))
+    return P
+
+for _kind in ("plain", "doorway", "window"):
+    for _fin, (_a, _b, _outname) in WALL_FIN.items():
+        for _wear in ("clean", "peeling", "holed"):
+            asset("building/walls", "wall_%s_%s_%s" % (_kind, _fin, _wear), 420, ("box", WALL_W, WALL_H, WALL_T) if _kind == "plain" else ("custom",),
+                  "%s wall, 2.0 x 2.8 m, 0.15 m thick: %s inside, %s outside; %s.%s" % ({"plain": "Plain", "doorway": "Doorway (1.0 x 2.2 m opening)", "window": "Window (1.0 x 1.2 m opening, sill at 0.9 m)"}[_kind],
+                  {"cream": "cream paint", "green": "green flowered wallpaper", "blue": "faded blue paint"}[_fin], _outname,
+                  {"clean": "clean", "peeling": "peeling: paint flaking to the plaster, water stains, grime at the floor", "holed": "peeling and broken through: holes showing the lath, plaster and lath on the floor"}[_wear],
+                  " Fits doors at x = 0.5." if _kind == "doorway" else (" Fits windows at x = 0.5." if _kind == "window" else "")), "none", True)(lambda k=_kind, f=_fin, w=_wear: _wall(k, f, w))
+
+# ------------------------------------------------------------------ doors: frame + leaf for the 1.0 x 2.2 m doorway; pivot = the opening's bottom-left, so place at the wall's x = 0.5
+def _leaf_uv(part, x0, w, h):
+    part.UV = np.stack([(part.V[:, 0] - x0) / w, 1 - part.V[:, 1] / h], 1); return part
+
+def _door_frame(trim):
+    return [_bm(box("Jamb", .06, 2.2, .17, trim, 0, .5), .5, True).at((.03, 1.1, 0)), _bm(box("Jamb", .06, 2.2, .17, trim, 0, .5), .5, True).at((.97, 1.1, 0)),
+            _bm(box("Head", 1.0, .06, .17, trim, 0, .5)).at((.5, 2.17, 0))] + \
+           [_bm(box("Casing", .08, 2.24, .02, trim, 0, .5), .5, True).at((x, 1.12, s * .095)) for x in (-.02, 1.02) for s in (-1, 1)] + \
+           [_bm(box("Casing head", 1.2, .08, .02, trim, 0, .5)).at((.5, 2.24, s * .095)) for s in (-1, 1)]
+
+def _door(col, state):
+    trim = mat("Frame", "trim_" + ("white" if col == "white" else ("dark" if col == "dark" else "green")))
+    leaf_m = mat("Door", "door_" + col + ("_worn" if state != "closed" and col != "green" else ""))
+    brass = Mat("Brass", "#a8883e", None, "metal"); hinge_m = Mat("Hinge", "#3c3a38", None, "metal")
+    P = _door_frame(trim)
+    W, H, T = .9, 2.12, .045
+    leaf = [_leaf_uv(_bm(box("Door", W, H, T, leaf_m, .004, .5)), .0, W, H).at((.05 + W / 2, H / 2 + .02, 0))]
+    leaf[0].V; leaf[0].UV = np.stack([(leaf[0].V[:, 0] - .05) / W, 1 - (leaf[0].V[:, 1] - .02) / H], 1)
+    for s in (-1, 1): leaf.append(lathe("Knob", [(0, 0), (.012, 0), (.012, .03), (.028, .045), (.02, .065), (0, .068)], 6, brass, 'z').at((0, 0, 0), (0, 0 if s > 0 else 180, 0)).at((.83, 1.0, s * T / 2)))
+    hinges = [_bm(box("Hinge", .03, .1, .05, hinge_m, 0, .2)).at((.06, y, 0)) for y in (.3, 1.9)]
+    if state == "ajar": _rot_about(leaf, (.05, 0, 0), (0, -38, 0))
+    if state == "broken":                                             # kicked in: the lock side split away, the leaf hanging off its bottom hinge
+        top = [(0, 1.18), (.25, 1.05), (.5, 1.2), (.72, 1.0), (.9, 1.12), (.9, H), (0, H)]
+        bot = [(0, 0), (.9, 0), (.9, 1.12), (.72, 1.0), (.5, 1.2), (.25, 1.05), (0, 1.18)]
+        lo = extrude("Door lower", bot, T, leaf_m, .003, .5); lo.at((.05, .02, 0))
+        hi = extrude("Door upper", top, T, leaf_m, .003, .5); hi.at((.05, .02, 0))
+        for q in (lo, hi): q.UV = np.stack([(q.V[:, 0] - .05) / W, 1 - (q.V[:, 1] - .02) / H], 1)
+        _rot_about([lo], (.05, .3, 0), (0, -62, 0)); _rot_about([lo], (.05, .3, 0), (0, 0, -6))
+        _all([hi], r=(-90, 0, 0)); _all([hi], r=(0, 70, 0)); hi.at((.6, .03, 1.4))
+        knob = leaf[1]; _all([knob], pos=(0, 0, 0)); knob.at((-.83, -1.0, 0)); knob.at((0, 0, 0), (90, 0, 0)); knob.at((.4, .02, .9))
+        P += [lo, hi, knob, hinges[0]]
+        rng = np.random.default_rng(9)
+        for k in range(4): P.append(_bm(box("Splinter %d" % (k + 1), rng.uniform(.08, .2), .01, .03, mat("Break", "raw_wood"), 0, .2)).at((0, 0, 0), (0, rng.uniform(0, 180), 0)).at((rng.uniform(.1, .9), .005, rng.uniform(.2, 1.0))))
+        return P
+    return P + leaf + hinges
+
+for _col in ("white", "dark", "green"):
+    for _st in ("closed", "ajar", "broken"):
+        asset("building/doors", "door_%s_%s" % (_col, _st), 360, ("box", 1.0, 2.2, .17) if _st == "closed" else ("custom",),
+              "A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): %s; %s." % ({"white": "white paint", "dark": "dark stained wood", "green": "worn green paint"}[_col],
+              {"closed": "shut", "ajar": "standing open 38 degrees", "broken": "kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters"}[_st]), "none")(lambda c=_col, st=_st: _door(c, st))
+
+# ------------------------------------------------------------------ windows: frame, cross bars and four panes for the 1.0 x 1.2 m opening; pivot = the opening's bottom-left (place at x = 0.5, y = 0.9)
+def _window(col, state):
+    trim = mat("Frame", "trim_" + col); glass_tex = {"intact": "glass_clean", "cracked": "glass_cracked", "boarded": "glass_dirty", "shattered": "glass_dirty"}[state]
+    gl = mat("Glass", glass_tex, alpha="blend"); W, H = 1.0, 1.2; P = []
+    P += [_bm(box("Frame side", .06, H, .14, trim, 0, .5), .5, True).at((x, H / 2, 0)) for x in (.03, W - .03)]
+    P += [_bm(box("Frame top", W, .06, .14, trim, 0, .5)).at((W / 2, H - .03, 0)), _bm(box("Sill", W + .12, .045, .24, trim, .004, .5)).at((W / 2, .0, .05))]
+    P += [_bm(box("Bar", .035, H - .1, .05, trim, 0, .5), .5, True).at((W / 2, H / 2, 0)), _bm(box("Bar", W - .1, .035, .05, trim, 0, .5)).at((W / 2, H / 2, 0))]
+    panes = [(.06, .5, .03, .6), (.5, .94, .03, .6), (.06, .5, .6, 1.17), (.5, .94, .6, 1.17)]
+    rng = np.random.default_rng(len(col) + len(state))
+    for k, (x0, x1, y0, y1) in enumerate(panes):
+        if state == "shattered":                                       # jagged teeth of glass left in the frame
+            cx = (x0 + x1) / 2
+            for edge in range(2):
+                yb = y0 if edge == 0 else y1; sgn = 1 if edge == 0 else -1
+                pts = [(x0, yb), (x1, yb)] + [(x1 - (x1 - x0) * t, yb + sgn * rng.uniform(.04, .22)) for t in np.linspace(.15, .85, 3)]
+                pts = [pts[0], pts[1]] + pts[2:] if edge == 0 else [pts[1], pts[0]] + pts[2:][::-1]
+                try:
+                    sh = extrude("Glass shard", pts, .004, gl, 0, .4)
+                    sh.UV = np.stack([(sh.V[:, 0] - x0) / (x1 - x0), (sh.V[:, 1] - y0) / (y1 - y0)], 1); P.append(sh)
+                except Exception:
+                    pass
+            continue
+        P.append(_quad3("Glass", (x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0), gl, [(0, 1), (1, 1), (1, 0), (0, 0)]))
+    if state == "boarded":
+        wood = mat("Boards", "wood_rotten"); nail = Mat("Nail", "#4a4644", None, "metal")
+        for k, (y, rz) in enumerate(((.25, 4), (.62, -7), (.98, 3))):
+            P.append(_bm(box("Board %d" % (k + 1), W + .3, .16, .025, wood, 0, .5)).at((0, 0, 0), (0, 0, rz)).at((W / 2, y, -.09)))
+        P.append(_bm(box("Board diagonal", 1.35, .14, .025, wood, 0, .5)).at((0, 0, 0), (0, 0, 42)).at((W / 2, .6, -.115)))
+    if state == "shattered":
+        for k in range(6):
+            s_ = rng.uniform(.04, .1)
+            sh = extrude("Glass on the sill", [(0, 0), (s_, .01), (s_ * .4, s_ * .9)], .004, gl, 0, .4)
+            sh.UV = sh.V[:, :2] / .2
+            P.append(sh.at((0, 0, 0), (-90, rng.uniform(0, 180), 0)).at((rng.uniform(.1, .9), .028, rng.uniform(.0, .15))))
+    return P
+
+for _col in ("white", "dark"):
+    for _st in ("intact", "cracked", "boarded", "shattered"):
+        asset("building/windows", "window_%s_%s" % (_col, _st), 320, ("custom",),
+              "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): %s frame; %s." % ({"white": "white painted", "dark": "dark wood"}[_col],
+              {"intact": "clean glass", "cracked": "glass with a spider-web crack", "boarded": "dirty glass, boarded up from outside with nailed planks", "shattered": "the glass smashed out, teeth left in the frame, pieces on the sill"}[_st]), "none")(lambda c=_col, st=_st: _window(c, st))
+
+# ------------------------------------------------------------------ floors (2 x 2 m, top surface at y = 0) and ceilings (2 x 2 m, underside at y = 0)
+FLOORS = {"planks_light": "light floorboards", "planks_dark": "dark floorboards", "lino": "checked linoleum", "carpet": "red carpet"}
+def _floor(fin, state):
+    tex = fin + ("_worn" if state != "clean" else "")
+    top = mat("Floor", tex); edge = mat("Floor edge", "joist"); brk = mat("Broken", "raw_wood" if fin.startswith("planks") else "joist")
+    n = 10; cell = .2; rng = np.random.default_rng(len(fin))
+    holes = [(rng.uniform(.6, 1.4), rng.uniform(.6, 1.4), rng.uniform(.4, .55))] if state == "broken" else []
+    keep = [[not any(math.hypot((i + .5) * cell - cx, (j + .5) * cell - cy) < r * (1 + .3 * math.sin(i * 1.9 + j * 2.3)) for cx, cy, r in holes) for j in range(n)] for i in range(n)]
+    wall = _cells_wall(keep, n, n, cell, .05, top, Mat("Underside", "#2a2420", None, "matte"), edge, edge, brk, lambda a, b: False, 1.0)
+    P = _all(wall, r=(-90, 0, 0)); _all(P, pos=(0, -.025, 2.0))                # the wall builder's 'inside' becomes the top; the tile spans x, z = 0..2
+    for q in P:
+        if q.name == "Inside": q.UV = np.stack([q.V[:, 0], q.V[:, 2]], 1)
+    if holes:                                                         # joists and the dark under the floor, seen through the hole
+        for k in range(3): P.append(_bm(box("Joist", .05, .2, 2.0, mat("Joist", "joist"), 0, .5)).at((.4 + k * .6, -.13, 1.0)))
+        P.append(_quad3("Void", (0, -.24, 0), (0, -.24, 2), (2, -.24, 2), (2, -.24, 0), Mat("Void", "#0c0a08", None, "matte"), [(0, 0), (0, 1), (1, 1), (1, 0)]))
+        for k in range(3): P.append(_bm(box("Board end", rng.uniform(.3, .6), .02, .12, brk, 0, .3)).at((0, 0, 0), (rng.uniform(-25, 10), rng.uniform(0, 180), 0)).at((holes[0][0] + rng.uniform(-.3, .3), -.06, holes[0][1] + rng.uniform(-.3, .3))))
+    return P
+
+for _fin, _fd in FLOORS.items():
+    for _st in ("clean", "worn", "broken"):
+        asset("building/floors", "floor_%s_%s" % (_fin, _st), 520, ("box", 2.0, .05, 2.0), "A 2 x 2 m floor tile of %s, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): %s." % (_fd,
+              {"clean": "clean", "worn": "worn and stained", "broken": "worn, with a hole broken through to the joists and the dark beneath"}[_st]), "none", ground=False)(lambda f=_fin, st=_st: _floor(f, st))
+
+def _ceiling(state):
+    m = mat("Ceiling", "ceiling" if state == "clean" else "ceiling_stained"); lath = mat("Broken", "lath")
+    n = 10; cell = .2
+    holes = [(1.1, .9, .55)] if state == "collapsed" else []
+    keep = [[not any(math.hypot((i + .5) * cell - cx, (j + .5) * cell - cy) < r * (1 + .3 * math.sin(i * 1.7 + j * 2.9)) for cx, cy, r in holes) for j in range(n)] for i in range(n)]
+    P = _all(_cells_wall(keep, n, n, cell, .04, Mat("Ceiling top", "#3a342c", None, "matte"), m, lath, lath, lath, lambda a, b: False, 1.0), r=(-90, 0, 0))
+    _all(P, pos=(0, .02, 2.0))
+    for q in P:
+        if q.name == "Outside": q.UV = np.stack([q.V[:, 0], q.V[:, 2]], 1)
+    if holes:                                                         # lath strips and plaster hanging down into the room
+        rng = np.random.default_rng(4)
+        for k in range(6):
+            L = rng.uniform(.3, .7); x = 1.1 + rng.uniform(-.45, .45); z = .9 + rng.uniform(-.4, .4)
+            P.append(_bm(box("Hanging lath %d" % (k + 1), .03, L, .01, lath, 0, .2)).at((0, -L / 2, 0)).at((0, 0, 0), (rng.uniform(-25, 25), rng.uniform(0, 180), rng.uniform(-20, 20))).at((x, 0, z)))
+        for k in range(3):
+            P.append(_bm(box("Hanging plaster %d" % (k + 1), rng.uniform(.15, .3), .03, rng.uniform(.12, .25), m, 0, .5)).at((0, 0, 0), (rng.uniform(30, 70), rng.uniform(0, 180), 0)).at((1.1 + rng.uniform(-.4, .4), -.12, .9 + rng.uniform(-.4, .4))))
+    return P
+
+for _st in ("clean", "stained", "collapsed"):
+    asset("building/ceilings", "ceiling_plaster_" + _st, 520, ("none",), "A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): %s." % {"clean": "clean", "stained": "water-stained, with mould", "collapsed": "stained, with a hole fallen through, lath and plaster hanging into the room"}[_st], "none", ground=False)(lambda st=_st: _ceiling(st))
+
+# ------------------------------------------------------------------ stairs and railings
+def _stairs(state):
+    wood = mat("Wood", "planks_dark" if state == "intact" else "planks_dark_worn"); side = mat("Stringer", "trim_dark")
+    n, rise, run, W = 14, .2, .25, 1.0; P = []
+    rng = np.random.default_rng(6); missing = {4, 9} if state == "broken" else set()
+    for k in range(n):
+        y = (k + 1) * rise; x = k * run
+        if k in missing: continue
+        tread = _bm(box("Tread %d" % (k + 1), run + .03, .035, W, wood, .004, .5)).at((x + run / 2, y - .0175, W / 2))
+        if state == "broken" and k == 7: _rot_about([tread], (x, y, 0), (0, 0, -22))
+        P.append(tread)
+        P.append(_bm(box("Riser %d" % (k + 1), .02, rise, W - .02, side, 0, .5)).at((x + .01, y - rise / 2, W / 2)))
+    for z in (0.02, W - .02):
+        prof = [(0, 0), (.35, 0), (n * run, n * rise - .45), (n * run, n * rise - .16), (0, .05)]      # kept below the treads, so the steps stand clear of it
+        P.append(_bm(extrude("Stringer", prof, .04, side, 0, .5)).at((0, 0, z)))
+    if state == "broken":
+        for k in (4, 9):
+            P.append(_bm(box("Fallen tread", run + .03, .035, W, wood, .004, .5)).at((0, 0, 0), (rng.uniform(-30, 30), rng.uniform(-40, 40), rng.uniform(40, 80))).at((-.4 - k * .05, .15, rng.uniform(.2, .8))))
+    return P
+
+def _railing(col, state, L=2.0):
+    m = mat("Wood", "trim_" + col); P = [_bm(box("Newel post", .09, 1.0, .09, m, .006, .5), .5, True).at((0, .5, 0)), lathe("Newel cap", [(0, 0), (.06, 0), (.05, .06), (0, .08)], 6, m, 'y').at((0, 1.0, 0))]
+    rail_ok = state == "intact"
+    if rail_ok:
+        P.append(_bm(box("Handrail", L, .06, .08, m, .008, .5)).at((L / 2, .92, 0)))
+    else:
+        P.append(_bm(box("Handrail", 1.1, .06, .08, m, .008, .5)).at((.55, .92, 0)))
+        hang = _bm(box("Handrail broken", .9, .06, .08, m, .008, .5)).at((.45, 0, 0)); _all([hang], r=(0, 0, -48)); hang.at((1.1, .92, 0)); P.append(hang)
+    P.append(_bm(box("Bottom rail", L, .04, .06, m, 0, .5)).at((L / 2, .06, 0)))
+    gone = {3, 4, 7} if not rail_ok else set()
+    for k in range(10):
+        if k in gone: continue
+        P.append(_bm(box("Baluster %d" % (k + 1), .03, .82, .03, m, 0, .5), .5, True).at((.18 + k * .19, .49, 0)))
+    if not rail_ok:
+        rng = np.random.default_rng(3)
+        for k in range(2): P.append(_bm(box("Baluster down", .03, .82, .03, m, 0, .5), .5, True).at((0, 0, 0), (90, rng.uniform(0, 180), 0)).at((rng.uniform(.4, 1.6), .016, rng.uniform(.2, .5))))
+    return P
+
+def _stair_rail(state):
+    m = mat("Wood", "trim_dark"); n, rise, run = 14, .2, .25; L = math.hypot(n * run, n * rise); ang = math.degrees(math.atan2(n * rise, n * run))
+    P = [_bm(box("Newel post", .1, 1.1, .1, m, .006, .5), .5, True).at((.05, .55, 0)), _bm(box("Newel post", .1, 1.0, .1, m, .006, .5), .5, True).at((n * run - .05, n * rise + .5, 0))]
+    if state == "intact":
+        P.append(_bm(box("Handrail", L, .06, .08, m, .008, .5)).at((0, 0, 0), (0, 0, ang)).at((n * run / 2, n * rise / 2 + .92, 0)))
+    else:
+        P.append(_bm(box("Handrail", L * .45, .06, .08, m, .008, .5)).at((L * .225, 0, 0)).at((0, 0, 0), (0, 0, ang)).at((.05, .97, 0)))
+        P.append(_bm(box("Handrail broken", L * .5, .06, .08, m, .008, .5)).at((0, 0, 0), (0, 0, ang - 40)).at((n * run * .62, n * rise * .5 + .2, .1)))
+    for k in range(n):
+        if state == "broken" and k in (5, 6, 7, 11): continue
+        h = .92 - .03
+        P.append(_bm(box("Baluster %d" % (k + 1), .03, h, .03, m, 0, .5), .5, True).at((k * run + run / 2, (k + 1) * rise + h / 2, 0)))
+    return P
+
+asset("building/stairs", "stairs_flight_intact", 640, ("custom",), "A straight flight of 14 steps rising one 2.8 m storey over 3.5 m, 1.0 m wide: dark wood treads, risers and stringers. The stairs climb along +X; the side at z = 0 takes stair_railing_*.")(lambda: _stairs("intact"))
+asset("building/stairs", "stairs_flight_worn", 640, ("custom",), "The same flight of stairs, worn and stained.")(lambda: _stairs("worn"))
+asset("building/stairs", "stairs_flight_broken", 640, ("custom",), "The flight of stairs, broken: two treads gone (lying at the foot), one collapsed at an angle.")(lambda: _stairs("broken"))
+asset("building/stairs", "stair_railing_intact", 300, ("none",), "The banister for a stair flight: newel posts, a sloping handrail and a baluster on every step (along z = 0).")(lambda: _stair_rail("intact"))
+asset("building/stairs", "stair_railing_broken", 300, ("none",), "A broken banister: the handrail snapped, balusters missing.")(lambda: _stair_rail("broken"))
+asset("building/stairs", "railing_white_intact", 260, ("box", 2.0, 1.0, .1), "A 2 m railing for landings and balconies, white: newel post, handrail, ten balusters. Chain along +X.", "length")(lambda: _railing("white", "intact"))
+asset("building/stairs", "railing_dark_intact", 260, ("box", 2.0, 1.0, .1), "A 2 m railing in dark wood.", "length")(lambda: _railing("dark", "intact"))
+asset("building/stairs", "railing_white_broken", 280, ("box", 2.0, 1.0, .5), "A broken 2 m railing: handrail snapped and hanging, three balusters gone, two on the floor.", "length")(lambda: _railing("white", "broken"))
+
+# ------------------------------------------------------------------ trim: skirting along the floor, crown moulding at the ceiling (both 2 m, along +X, on the wall's inside face z = 0.075)
+def _trim(kind, col, state):
+    m = mat("Trim", "trim_" + col)
+    if kind == "skirting": prof = [(0, 0), (.02, 0), (.02, .1), (.012, .125), (0, .13)]; y0 = 0.0
+    else: prof = [(0, 0), (.01, 0), (.012, .02), (.05, .07), (.07, .085), (.07, .1), (0, .1)]; y0 = WALL_H - .1
+    def piece(name, L):
+        p_ = extrude(name, prof, L, m, 0, .5)
+        return _bm(p_).at((0, 0, 0), (0, 90, 0)).at((L / 2, 0, 0))
+    if state == "intact": P = [piece("Trim", 2.0)]
+    else:
+        a = piece("Trim", 1.1); b = piece("Trim loose", .85)
+        if kind == "skirting": _all([b], r=(0, 0, 12)); _all([b], r=(0, -18, 0)); b.at((1.15, .02, .06))
+        else: _all([b], r=(0, 0, -35)); b.at((1.15, -.25, 0))
+        P = [a, b]
+    return _all(P, pos=(0, y0, WALL_T / 2))
+
+asset("building/trim", "skirting_white", 40, ("none",), "A 2 m white skirting board, 13 cm high, along the bottom of a wall's inside face (place with the wall).", "length", ground=False)(lambda: _trim("skirting", "white", "intact"))
+asset("building/trim", "skirting_dark", 40, ("none",), "A 2 m dark-wood skirting board.", "length", ground=False)(lambda: _trim("skirting", "dark", "intact"))
+asset("building/trim", "skirting_white_broken", 80, ("none",), "A skirting board half pulled away from the wall.", "length", ground=False)(lambda: _trim("skirting", "white", "broken"))
+asset("building/trim", "crown_white", 50, ("none",), "A 2 m white crown moulding for the top of a wall's inside face, at 2.7 to 2.8 m (place with the wall).", "length", ground=False)(lambda: _trim("crown", "white", "intact"))
+asset("building/trim", "crown_white_broken", 100, ("none",), "A crown moulding with a length fallen loose and hanging.", "length", ground=False)(lambda: _trim("crown", "white", "broken"))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -969,7 +1283,8 @@ def build(only=None):
     for a in ASSETS:
         if only and not (a["sub"].startswith(only) or only in a["sub"].split("/") or only == a["key"]): continue
         _TX.clear() if False else None
-        parts = a["fn"](); _ground(parts)
+        parts = a["fn"]()
+        if a.get("ground", True): _ground(parts)
         tris = sum(p.tris() for p in parts)
         allv = np.vstack([p.V for p in parts]); size = allv.max(0) - allv.min(0)
         d = os.path.join(OUT, a["sub"]); os.makedirs(d, exist_ok=True)
@@ -1036,7 +1351,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("furniture/end_tables", "End tables (indoor)")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "
