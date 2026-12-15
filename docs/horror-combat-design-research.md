@@ -113,7 +113,73 @@ Sources: [Evil Resource on Crimson Heads](https://www.evilresource.com/resident-
 
 **Silent Hill note. [Corrected]:** my first draft said Silent Hill's combat is deliberately clumsy. No source supports that framing. What the searches found: Bloober made the Pyramid Head fight faster and more aggressive because the original "will not work with the new perspectives and systems"; a developer said he feared there might be "no good way" to rebuild the game without archaic mechanics; a PC Gamer review said arena-style monster clear-outs highlighted how unsuited the protagonist is for all-out combat; and a GamesRadar opinion piece praised the combat as simple yet punchy. Sources: [GamesRadar on the Pyramid Head fight](https://gamesradar.com/games/survival-horror/silent-hill-2-remake-director-had-no-choice-but-to-make-pyramid-head-more-aggressive-and-faster-during-his-iconic-fight-weve-been-losing-something-but-weve-been-gaining-something-too), [GamesRadar on archaic mechanics](https://gamesradar.com/games/silent-hill/silent-hill-2-remake-dev-says-he-was-afraid-there-might-be-no-good-way-to-rebuild-the-classic-game-without-archaic-solutions-and-mechanics), [PC Gamer review](https://pcgamer.com/games/horror/silent-hill-2-review), [PC Gamer on rebuilding the combat](https://pcgamer.com/silent-hill-2-remake-rebuilding-the-combat-wont-have-fixed-camera). Remake-era combat differs from the original's, so do not extrapolate between them.
 
-**Not searched, so [Unverified]:** The Last of Us (crafting while exposed, noise), the Evil Within, Resident Evil 7 and Village, classic RE inventory limits, and Silent Hill's original combat. Add sources before relying on claims about these.
+**Still [Unverified]:** classic RE inventory limits (the six-slot case) and RE1's original ammo and ink-ribbon scarcity as a design rule. The games from my first pass that I had not searched are covered in section 6a below.
+
+---
+
+## 6a. Additional titles (second research pass)
+
+These titles were searched after the first version of this document. The same verification tags apply. Most evidence here is reviews, previews and retrospectives, so design intent is thinner than in the sections above.
+
+### The Last of Us
+
+- **Sound as a combat mechanic.** Clickers find the player by echolocation, and Listen mode lets the player perceive Clickers through the noise they make. [Confirmed]: [Engadget](https://www.engadget.com/2013/05/17/the-last-of-us-bricks-bottles-and-a-few-bullets/), [Naughty Dog blog on Clicker sound design](https://naughtydog.com/blog/the_last_of_us_part_i_hbo_tv_show_clickers). Combined with the noise-draws-enemies pattern from Mr. X and the Alien, this is the same principle: loud weapon use costs the player.
+- **Crafting as a scarcity loop.** An analysis describes collecting supplies, converting them into items in the crafting menu, then spending them to overcome situations, with scavenging as the reason to explore. [Partly confirmed]: [Medium analysis](https://medium.com/super-jump/the-brilliant-crafting-system-in-the-last-of-us-bb33f221f2c1), which is a critic's analysis, not a developer statement. The same piece speculates that supply and ammo spawns adjust to inventory and difficulty. I found no developer source, so treat that as [Unverified].
+- **Real-time crafting.** The claim that crafting happens while the world keeps moving, so it exposes the player, is general knowledge about the game. [Unverified]: no source pulled in this pass.
+- **Enemy tempo and strategy.** Game director Bruce Straley framed enemy pace as what shapes the player's strategy. [Partly confirmed]: [GamesBeat interview](https://gamesbeat.com/flamethrowers-and-super-hearing-the-gameplay-decisions-in-the-last-of-us-interview/); only a paraphrase of the interview was visible, so check the original wording.
+- **Engineering constraint.** A combat designer said the original game's engine could handle only eight AI "brains" at once, even in larger fights. [Partly confirmed]: [Engadget interview](https://www.engadget.com/the-last-of-us-part-1-gameplay-design-interview-160017228.html), seen only via a search summary.
+- **Further reading:** [Engadget on the creators defending the game's reliance on combat](https://www.engadget.com/2014/02/14/the-last-of-us-interview-dice-2014/) surfaced but was not read.
+
+### The Evil Within
+
+- **Designed to feel powerless.** Mikami said he designed the game so the player feels powerless: ammo is hard to find, enemies don't go down easily and corridors are narrow. [Confirmed] via press coverage: [Engadget on the protagonist having no extraordinary powers](https://www.engadget.com/2013-04-22-the-evil-within-protagonist-makes-do-without-extraordinary-powers.html), [PC Gamer hands-on](https://pcgamer.com/the-evil-within-hands-on-a-bloody-spiritual-successor-to-resident-evil-4). I am quoting the search summary, not the original wording.
+- **Fire as a force multiplier.** Players can stun enemies and set them on fire with matches to conserve resources. [Confirmed]: [Giant Bomb review](https://www.giantbomb.com/reviews/the-evil-within-review/1900-681/) and an Edge preview excerpt on [Pressreader](https://www.pressreader.com/australia/edge/20141120/282286728560054). This resembles REmake's burn-the-body rule but serves a different purpose, because here fire saves ammo instead of preventing revival. That comparison is my interpretation.
+- **Stealth kills as an alternative to gunfire.** Reviewers describe one-hit executions that require an unseen approach, and one says the lantern must be unlit. [Confirmed]: [GamesRadar review](https://gamesradar.com/the-evil-within-info). A Giant Bomb review calls the stealth cumbersome and shallow, so quality is disputed.
+- **Mixed reception on horror versus action.** One review says it feels more like action than survival horror. [Destructoid review](https://www.destructoid.com/reviews/review-the-evil-within/). Useful as a warning that scarcity alone does not guarantee fear.
+- **Tools.** Traps, flash bombs and freeze arrows are described as a tactical layer in reviews. [Partly confirmed], with no primary source.
+
+### Resident Evil 7
+
+- **Deliberate reset toward horror.** Producer Masachika Kawata said the game emphasizes horror and returns to the roots of survival horror. [Confirmed] via [GamingBolt interview](https://gamingbolt.com/?p=285073), [PC Gamer on how fan complaints led Capcom back to its roots](https://www.pcgamer.com/how-fan-complaints-led-to-capcom-taking-resident-evil-back-to-its-roots).
+- **Enemies as threats, not fodder.** Director Koshi Nakanishi said enemies are not just fodder and are almost always stronger than you. [Confirmed] via [Wccftech](https://wccftech.com/capcom-enemies-resident-evil-7-arent-just-fodder-theyre-almost-always-stronger/), secondhand reporting of the interview.
+- **Combat still exists.** A producer said the game definitely has combat, and a review calls it weighty with scarce ammo and enemies that take a lot of punishment. [Confirmed]: [GamesRadar](https://www.gamesradar.com/dont-worry-resident-evil-7-definitely-has-combat-says-producer), [God Is a Geek review](https://godisageek.com/reviews/resident-evil-7-biohazard-review/).
+- **Baker encounters.** The team gave each family member a horror subgenre, and Jack is the slasher. Each Baker encounter was meant to create excitement through new mechanics, not just shooting. [Partly confirmed]: [Waypoint](https://waypoint.vice.com/en_us/article/family-matters-how-humans-became-the-real-horrors-of-resident-evil-7), seen via summary. I found no direct source for Jack's stalking behavior, so the "stalker" description from my first draft remains [Unverified].
+- **A candid retrospective** surfaced but was not read: [GamesRadar on flaws present during development](https://www.gamesradar.com/au/games/resident-evil/resident-evil-7-dev-says-a-lot-of-the-horror-games-flaws-were-vividly-present-during-development-and-roundly-ignored/).
+
+### Resident Evil Village
+
+- **Theme-park structure.** Director Morimasa Sato said the game was built as a diverse "theme park" of horror, with distinct styles per area. [Confirmed]: [GamesRadar](https://www.gamesradar.com/with-resident-evil-village-capcom-is-mixing-the-old-and-new-to-tell-a-tall-tale-of-eastern-european-vampirism).
+- **Combat as a pillar, with RE7 sanded down.** Sato named horror, combat, exploration and resource management as the series' pillars, and reporting says the team smoothed the sharp edges of RE7's combat system. [Partly confirmed]: [GamesRadar on balancing around RE7 being "too scary to play"](https://gamesradar.com/resident-evil-village-was-balanced-around-resident-evil-7-being-too-scary-to-play).
+- **RE4 as the fun target.** Sato called recreating the fun of Resident Evil 4 a hidden theme. [Confirmed]: [GameSpot](https://www.gamespot.com/articles/resident-evil-village-is-heavily-inspired-by-re4/1100-6487539/).
+- **Lesson (interpretation).** Village shows the dial between dread and power fantasy is a deliberate choice, and that scarier is not automatically better for players.
+- **Villain design.** Dimitrescu's size was chosen as the "most simple yet powerful" idea. [Confirmed]: [Game Developer](https://www.gamedeveloper.com/design/-i-resident-evil-village-i-director-shares-the-process-behind-creating-its-imposing-antagonist).
+
+### Original Silent Hill
+
+- **Fog, darkness and static.** A retrospective says the game concealed PlayStation hardware limits with darkness and fog, and used radio static as a warning of nearby enemies. [Confirmed] as retrospective claims, not developer statements: [GameSpot 15th anniversary retrospective](https://www.gamespot.com/articles/silent-hill-15th-anniversary-retrospective/1100-6419889/), [Relyonhorror 20th anniversary retrospective](https://www.relyonhorror.com/articles/silent-hill-20th-anniversary-retrospective).
+- **Ordinary protagonist.** The same retrospective says Harry Mason was a regular person, so each fight felt dangerous. [Confirmed] as commentary.
+- **Clunky melee.** Described as clunky by one feature. [Partly confirmed]: [GamesRadar on Shattered Memories](https://gamesradar.com/making-silent-hill-shattered-memories). **[Corrected]/[Unverified]:** I found no Team Silent interview saying whether the clunkiness was deliberate or a result of PS1 limits. Do not claim intent.
+- **Later series.** Silent Hill f's developers describe melee-only combat built around tension and anticipation, saying "the real fear lives in the anticipation and build-up". [Confirmed]: [PlayStation Blog](https://blog.playstation.com/?p=416547).
+
+### Alien: Isolation tool details (follow-up to section 3)
+
+Player guides and forum posts, so these are community findings and not official design documentation.
+
+- **Fire tools deter for about the same time.** The flamethrower, pipe bomb and Molotov scare the alien off for similar durations, and a Molotov works as a last-ditch fuel substitute. [Partly confirmed]: [Prima Games](https://primagames.com/tips/alien-isolation-how-survive-alien), [Game Revolution crafting guide](https://www.gamerevolution.com/guides/65748-alien-isolation-crafting-guide).
+- **Fuel is limited and wasteful use is punished.** Players report that spraying from a distance wastes fuel without scaring it, and a short burn at close range works better. [Partly confirmed] (forum reports).
+- **Noisemakers and flares.** A flare distracts the alien but must be in its line of sight first, while a noisemaker draws it from anywhere. Repeated use has a cost: the alien eventually learns the noisemaker is a distraction and ignores it. [Partly confirmed] (guides and forums). This is a good example of a tool that loses value when overused.
+- **Caveat.** One player reports the alien does not always back off from the flamethrower, and the flame's glow may attract enemies. Treat deterrence as probabilistic.
+
+### Resident Evil 4's aiming restriction (follow-up to section 1)
+
+No direct Mikami statement on why Leon cannot move while shooting turned up. What did surface: Mikami said the team simply chose a moving third-person view and that the camera was never meant to be groundbreaking ([VGC](https://videogameschronicle.com/news/shinji-mikami-says-resident-evil-4s-camera-wasnt-meant-to-be-groundbreaking)); fans and an Engadget essay argue the restriction was deliberate, but those are opinions; and the 2023 remake added movement while aiming. [Partly confirmed]. A [Game Developer postmortem of RE4](https://gamedeveloper.com/design/postmortem-i-resident-evil-4-i-) surfaced in the results but was not read, and is the best next lead. A GamesRadar piece title suggests Mikami tested action mechanics like charged attacks and sidesteps in RE1 and found they made killing zombies look silly and not scary. I saw only its headline, so read it before citing: [GamesRadar](https://www.gamesradar.com/games/resident-evil/resident-evil-1-devs-were-so-insistent-on-having-action-mechanics-like-charged-attacks-and-sidesteps-that-director-shinji-mikami-let-them-do-a-test-run-but-it-just-made-killing-zombies-look-silly-and-not-scary).
+
+### What the added titles change
+
+- **Fear can be tuned.** RE7 and Village show the same franchise moving the dial in both directions. [Interpretation]
+- **Scarcity alone is not enough.** The Evil Within had scarce ammo yet drew criticism for feeling like action. Fear also depends on enemies and pacing. [Interpretation, supported by reviews]
+- **Noise recurs as a cost** across Mr. X, the Alien, Clickers and Silent Hill's radio, which suggests a reusable pattern: make loud weapon use attract the threat. [Interpretation]
+- **Tools that decay with overuse** (Alien noisemakers, knife durability) keep defensive options from becoming the new solution. [Interpretation]
 
 ---
 
@@ -138,6 +204,9 @@ Sources: [Evil Resource on Crimson Heads](https://www.evilresource.com/resident-
 - What RE4's Game Rank actually changes (enemy behavior versus drops), from a developer source.
 - Whether gunfire can stagger Mr. X, and whether he can be permanently killed.
 - Original Resident Evil 3 dodge mechanics.
-- Alien: Isolation flamethrower fuel and flare/noisemaker details.
-- Developer statements on RE4's can't-move-while-aiming decision.
-- Games listed under "Not searched" in section 6.
+- Alien: Isolation tool behavior from a developer source (section 6a rests on player guides).
+- Developer statements on RE4's can't-move-while-aiming decision. Start with the Game Developer RE4 postmortem and the GamesRadar RE1 charged-attack piece, both linked in section 6a.
+- A developer source for The Last of Us's ammo and supply spawn adjustment, and for real-time crafting as a design choice.
+- Jack Baker's stalking behavior in RE7 from a primary source.
+- Whether Silent Hill's original combat clunkiness was intentional (Team Silent interviews, for example with Akira Yamaoka or Keiichiro Toyama).
+- Classic RE inventory limits and the original ammo-scarcity rule (the Mikami ammo formula article is linked in section 1 but was not read).
