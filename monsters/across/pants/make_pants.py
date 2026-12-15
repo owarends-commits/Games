@@ -50,9 +50,11 @@ def make(name, o, pos, inside):
     col[seam] *= 1 - o.get('seam', 0)
     band = (z > waist - 0.035)
     col[band] *= 1 - o.get('waistband', 0)
-    edge = cover & ~((z > o['hem'] + rag + 0.012))
+    flat = name.startswith('test_')       # test_* outfits are one flat colour, to check the slot works
+    edge = cover & ~((z > o['hem'] + rag + 0.012)) & ~flat
     col[edge] = col[edge] * 0.6 + 0.4 * np.minimum(base * 1.5, 1)       # frayed threads at the hem
-    col *= (1 + 0.04 * noise3(pos, [140], [1.0], seed + 1))[..., None]  # weave
+    if not flat:
+        col *= (1 + 0.04 * noise3(pos, [140], [1.0], seed + 1))[..., None]  # weave
     a = cover.astype(float)
     rgba = np.concatenate([np.clip(col, 0, 1), a[..., None]], -1)
     rgba[~inside, 3] = a[~inside]       # padding keeps the coverage so filtering doesn't fringe the edges
