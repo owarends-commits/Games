@@ -21,7 +21,16 @@
   "bark_maple": "assets/map models/textures/parts/bark_maple.png",
   "bark_birch": "assets/map models/textures/parts/bark_birch.png",
   "bark_evergreen": "assets/map models/textures/parts/bark_evergreen.png",
-  "bark_sycamore": "assets/map models/textures/parts/bark_sycamore.png"
+  "bark_sycamore": "assets/map models/textures/parts/bark_sycamore.png",
+  "furn_wood_light": "assets/map models/textures/parts/furn_wood_light.png",
+  "furn_wood_light2": "assets/map models/textures/parts/furn_wood_light2.png",
+  "furn_wood_dark": "assets/map models/textures/parts/furn_wood_dark.png",
+  "furn_wood_dark2": "assets/map models/textures/parts/furn_wood_dark2.png",
+  "parquet_light": "assets/map models/textures/parts/parquet_light.png",
+  "parquet_dark": "assets/map models/textures/parts/parquet_dark.png",
+  "stone_dark": "assets/map models/textures/parts/stone_dark.png",
+  "raw_wood": "assets/map models/textures/parts/raw_wood.png",
+  "raw_stone": "assets/map models/textures/parts/raw_stone.png"
  },
  "materials": {
   "moss": "assets/map models/materials/moss.tres",
@@ -1004,6 +1013,393 @@
    ],
    "note": "A 1 x 2 m panel of 3D-looking vines (two layers, cut-out leaves) to stand flush against a wall or an abandoned thing: back of the panel at z = 0, front 0.06 m out. Tile it, or scale it.",
    "parts": 2
+  },
+  {
+   "key": "endtable_shaker_light",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_light.glb",
+   "tris": 356,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    0.6,
+    0.64,
+    0.43
+   ],
+   "height_vs_player": 0.36,
+   "collider": [
+    "box",
+    0.6,
+    0.64,
+    0.42
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Standing.",
+   "parts": 11
+  },
+  {
+   "key": "endtable_shaker_light_tipped",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_light_tipped.glb",
+   "tris": 404,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    0.73,
+    0.6,
+    0.7
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "box",
+    0.64,
+    0.6,
+    0.42
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Tipped over on its side, the drawer slid half out.",
+   "parts": 15
+  },
+  {
+   "key": "endtable_shaker_light_destroyed",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_light_destroyed.glb",
+   "tris": 464,
+   "budget": 480,
+   "ok": true,
+   "size_m": [
+    0.9,
+    0.69,
+    1.02
+   ],
+   "height_vs_player": 0.39,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Break",
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits.",
+   "parts": 16
+  },
+  {
+   "key": "endtable_shaker_dark",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_dark.glb",
+   "tris": 356,
+   "budget": 360,
+   "ok": true,
+   "size_m": [
+    0.6,
+    0.64,
+    0.43
+   ],
+   "height_vs_player": 0.36,
+   "collider": [
+    "box",
+    0.6,
+    0.64,
+    0.42
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Standing.",
+   "parts": 11
+  },
+  {
+   "key": "endtable_shaker_dark_tipped",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_dark_tipped.glb",
+   "tris": 404,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    0.73,
+    0.6,
+    0.7
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "box",
+    0.64,
+    0.6,
+    0.42
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Tipped over on its side, the drawer slid half out.",
+   "parts": 15
+  },
+  {
+   "key": "endtable_shaker_dark_destroyed",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_shaker_dark_destroyed.glb",
+   "tris": 464,
+   "budget": 480,
+   "ok": true,
+   "size_m": [
+    0.9,
+    0.69,
+    1.02
+   ],
+   "height_vs_player": 0.39,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Break",
+    "Drawer front",
+    "Wood"
+   ],
+   "note": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits.",
+   "parts": 16
+  },
+  {
+   "key": "endtable_turned_light",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_light.glb",
+   "tris": 768,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.56,
+    0.62,
+    0.56
+   ],
+   "height_vs_player": 0.35,
+   "collider": [
+    "cylinder",
+    0.28,
+    0.62
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Standing.",
+   "parts": 8
+  },
+  {
+   "key": "endtable_turned_light_tipped",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_light_tipped.glb",
+   "tris": 768,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.75,
+    0.56,
+    0.67
+   ],
+   "height_vs_player": 0.31,
+   "collider": [
+    "box",
+    0.62,
+    0.56,
+    0.56
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Tipped over on its side.",
+   "parts": 8
+  },
+  {
+   "key": "endtable_turned_light_destroyed",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_light_destroyed.glb",
+   "tris": 776,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.98,
+    0.25,
+    0.89
+   ],
+   "height_vs_player": 0.14,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Smashed: broken legs and top, pieces on the floor.",
+   "parts": 10
+  },
+  {
+   "key": "endtable_turned_dark",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_dark.glb",
+   "tris": 768,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.56,
+    0.62,
+    0.56
+   ],
+   "height_vs_player": 0.35,
+   "collider": [
+    "cylinder",
+    0.28,
+    0.62
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Standing.",
+   "parts": 8
+  },
+  {
+   "key": "endtable_turned_dark_tipped",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_dark_tipped.glb",
+   "tris": 768,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.75,
+    0.56,
+    0.67
+   ],
+   "height_vs_player": 0.31,
+   "collider": [
+    "box",
+    0.62,
+    0.56,
+    0.56
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Tipped over on its side.",
+   "parts": 8
+  },
+  {
+   "key": "endtable_turned_dark_destroyed",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_turned_dark_destroyed.glb",
+   "tris": 776,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    0.98,
+    0.25,
+    0.89
+   ],
+   "height_vs_player": 0.14,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Top",
+    "Wood"
+   ],
+   "note": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Smashed: broken legs and top, pieces on the floor.",
+   "parts": 10
+  },
+  {
+   "key": "endtable_stone_dark",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_stone_dark.glb",
+   "tris": 320,
+   "budget": 340,
+   "ok": true,
+   "size_m": [
+    0.52,
+    0.62,
+    0.52
+   ],
+   "height_vs_player": 0.35,
+   "collider": [
+    "cylinder",
+    0.26,
+    0.62
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Stone"
+   ],
+   "note": "Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Standing.",
+   "parts": 2
+  },
+  {
+   "key": "endtable_stone_dark_tipped",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_stone_dark_tipped.glb",
+   "tris": 320,
+   "budget": 340,
+   "ok": true,
+   "size_m": [
+    0.74,
+    0.52,
+    0.66
+   ],
+   "height_vs_player": 0.29,
+   "collider": [
+    "box",
+    0.62,
+    0.52,
+    0.52
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Stone"
+   ],
+   "note": "Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Tipped over on its side.",
+   "parts": 2
+  },
+  {
+   "key": "endtable_stone_dark_destroyed",
+   "sub": "furniture/end_tables",
+   "path": "assets/map models/furniture/end_tables/endtable_stone_dark_destroyed.glb",
+   "tris": 616,
+   "budget": 620,
+   "ok": true,
+   "size_m": [
+    0.86,
+    0.25,
+    1.07
+   ],
+   "height_vs_player": 0.14,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Break",
+    "Stone"
+   ],
+   "note": "Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble.",
+   "parts": 10
   }
  ]
 }

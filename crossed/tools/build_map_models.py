@@ -289,6 +289,188 @@ def vine_panel():
     P.append(_p(card("Vines front", 1.0, 2.0, v1, 4, 8, uv_rect=(.37, .21, 1.37, 2.21), bend=lambda x, y: .02 * math.sin(y * 2.6 + x * 2) + .055), (0.02, 1.0, 0)))
     return P
 
+# ================================================================== furniture: end tables (3 styles; light / dark wood, dark stone; upright, tipped over, destroyed)
+TEXTURES.update({
+    "furn_wood_light": lambda: mk.tex_furn_wood("light", seed=11), "furn_wood_light2": lambda: mk.tex_furn_wood("light2", seed=12),
+    "furn_wood_dark": lambda: mk.tex_furn_wood("dark", seed=13), "furn_wood_dark2": lambda: mk.tex_furn_wood("dark2", seed=14),
+    "parquet_light": lambda: mk.tex_parquet("light", seed=15), "parquet_dark": lambda: mk.tex_parquet("dark", seed=16),
+    "stone_dark": lambda: mk.tex_stone_dark(seed=17), "raw_wood": lambda: mk.tex_raw("wood", seed=18), "raw_stone": lambda: mk.tex_raw("stone", seed=19)})
+
+def _bm(p, scale=.25, vertical=False): return mk.boxmap(p, scale, vertical)
+def _all(parts, pos=(0, 0, 0), r=(0, 0, 0)):
+    for p in parts: p.at((0, 0, 0), r).at(pos)
+    return parts
+def _flat(part):                                    # an extruded plan shape (x, y) with its thickness along z, laid flat: thickness up
+    return part.at((0, 0, 0), (-90, 0, 0))
+def _planar(part, d, cx=0.0, cy=0.0, axes=(0, 2)):
+    part.UV = np.stack([(part.V[:, axes[0]] - cx) / d + .5, (part.V[:, axes[1]] - cy) / d + .5], 1); return part
+def _rubble(name, mat_, n, area, seed, size=(.05, .11)):
+    rng = np.random.default_rng(seed); P = []
+    for k in range(n):
+        s = rng.uniform(*size)
+        P.append(mk.rock("%s %d" % (name, k + 1), "boulder", s, s * .7, s * .9, mat_, seed + k, 5, 3, .15).at((0, 0, 0), (0, rng.uniform(0, 360), 0)).at((rng.uniform(-area[0], area[0]), 0, rng.uniform(-area[1], area[1]))))
+    return P
+
+# ------------------------------------------------------------------ 1. the Shaker table: tapered legs, arched aprons, one drawer
+def _taper_leg(name, h, wood, rt=.032, rb=.019):
+    return _bm(lathe(name, [(0, 0), (rb, 0), (rt, h), (0, h)], 4, wood, 'y', .25, False, True, math.pi / 4), .2, True)
+
+def _leg_piece(name, L, r0, r1, wood, top=True, bottom=False):
+    """A length of tapered leg with splintered ends: the break comes to a ragged point."""
+    pts = ([(0, -.02), (r0 * .5, -.034)] if bottom else [(0, 0)]) + [(r0, 0), (r1, L)] + ([(r1 * .45, L + .035), (0, L + .02)] if top else [(0, L)])
+    return _bm(lathe(name, pts, 4, wood, 'y', .25, False, True, math.pi / 4), .2, True)
+
+def _apron(name, length, h, t, wood, arch=.03, n=8):
+    xs = np.linspace(-length / 2, length / 2, n)
+    pts = [(x, -h + arch * (1 - (2 * x / length) ** 2)) for x in xs] + [(length / 2, 0), (-length / 2, 0)]
+    return _bm(extrude(name, pts, t, wood, 0.0, .25), .25)
+
+def _knob(wood):
+    return lathe("Knob", [(0, 0), (.007, 0), (.007, .01), (.015, .018), (.010, .03), (0, .03)], 6, wood, 'z', .05)
+
+SH_W, SH_D, SH_H, SH_T, SH_LX, SH_LZ = .60, .42, .64, .025, .255, .165
+def _shaker(fin, drawer_out=0.0, with_box=False):
+    wood = mat("Wood", "furn_wood_" + fin); front = mat("Drawer front", "furn_wood_" + fin + "2")
+    P = [_bm(box("Top", SH_W, SH_T, SH_D, wood, .004, .25)).at((0, SH_H - SH_T / 2, 0))]
+    for sx in (-1, 1):
+        for sz in (-1, 1): P.append(_taper_leg("Leg", SH_H - SH_T, wood).at((sx * SH_LX, 0, sz * SH_LZ)))
+    ay = SH_H - SH_T
+    P.append(_apron("Apron back", 2 * SH_LX, .085, .02, wood).at((0, ay, -SH_LZ)))
+    P.append(_apron("Apron front", 2 * SH_LX, .085, .02, wood).at((0, ay, SH_LZ)))
+    for sx in (-1, 1): P.append(_apron("Apron end", 2 * SH_LZ, .085, .02, wood).at((0, 0, 0), (0, 90, 0)).at((sx * SH_LX, ay, 0)))
+    fz = SH_LZ + .019 + drawer_out
+    P.append(_bm(box("Drawer front", .34, .066, .016, front, .002, .25)).at((0, ay - .042, fz)))
+    P.append(_knob(front).at((0, ay - .042, fz + .008)))
+    if with_box:                                     # the drawer itself, slid half out
+        for sx in (-1, 1): P.append(_bm(box("Drawer side", .012, .058, .30, front, 0, .25)).at((sx * .155, ay - .046, fz - .158)))
+        P.append(_bm(box("Drawer back", .30, .058, .012, front, 0, .25)).at((0, ay - .046, fz - .302)))
+        P.append(_bm(box("Drawer bottom", .30, .008, .29, front, 0, .25)).at((0, ay - .072, fz - .155)))
+    return P
+
+def _shaker_destroyed(fin):
+    wood = mat("Wood", "furn_wood_" + fin); front = mat("Drawer front", "furn_wood_" + fin + "2"); raw = mat("Break", "raw_wood")
+    L = SH_H - SH_T; P = []
+    P.append(_taper_leg("Leg standing", L, wood).at((0, 0, 0), (0, 0, -7)).at((-.24, 0, -.15)))
+    P.append(_leg_piece("Leg stump", .25, .019, .025, wood).at((.25, 0, -.16)))
+    P.append(_leg_piece("Leg broken off", .33, .025, .032, wood, top=False, bottom=True).at((0, 0, 0), (0, 0, 84)).at((.42, .03, -.02)))
+    P.append(_taper_leg("Leg fallen", L, wood).at((0, 0, 0), (90, 35, 0)).at((-.36, .03, .05)))
+    a = [(-.30, -.21), (.03, -.21), (-.01, -.10), (.04, -.02), (.0, .08), (.035, .21), (-.30, .21)]
+    b = [(.03, -.21), (.30, -.21), (.30, .21), (.035, .21), (0, .08), (.04, -.02), (-.01, -.10)]
+    P.append(_bm(_flat(extrude("Top half", a, SH_T, wood, .003, .25))).at((0, 0, 0), (0, 0, 52)).at((-.13, .17, -.05)))
+    P.append(_bm(_flat(extrude("Top half", b, SH_T, wood, .003, .25))).at((0, 0, 0), (5, 28, 0)).at((.08, .03, .18)))
+    P.append(_flat(_apron("Apron piece", .30, .085, .02, wood)).at((0, 0, 0), (0, 22, 0)).at((-.02, .012, -.30)))
+    P.append(_apron("Apron piece", .22, .085, .02, wood).at((0, 0, 0), (0, -30, 12)).at((.17, .10, -.24)))
+    P.append(_bm(box("Drawer front piece", .19, .016, .066, front, .002, .25)).at((0, 0, 0), (0, 35, 0)).at((.36, .008, .30)))
+    P.append(_bm(box("Drawer front piece", .15, .016, .066, front, .002, .25)).at((0, 0, 0), (0, -50, 4)).at((.18, .012, .42)))
+    P.append(_bm(box("Drawer side", .30, .012, .058, front, 0, .25)).at((0, 0, 0), (0, 70, 0)).at((-.10, .006, .40)))
+    P.append(_knob(front).at((0, 0, 0), (0, 40, 0)).at((.48, .015, .14)))
+    rng = np.random.default_rng(5)
+    for k in range(4):
+        P.append(_bm(box("Splinter %d" % (k + 1), rng.uniform(.06, .14), .008, .012, raw, 0, .1)).at((0, 0, 0), (0, rng.uniform(0, 180), 0)).at((rng.uniform(-.3, .4), .004, rng.uniform(-.2, .4))))
+    return P
+
+# ------------------------------------------------------------------ 2. the round table: sunburst top, apron ring, turned legs, an X stretcher
+TL = [(0, 0), (.026, 0), (.026, .035), (.017, .045), (.028, .11), (.017, .17), (.030, .27), (.017, .37), (.027, .45), (.031, .47), (.031, .55), (0, .55)]
+TT_R, TT_H, TT_T = .28, .62, .035
+def _turned_leg(name, wood, y0=0.0, y1=.55, jag_top=False, jag_bot=False):
+    rad = lambda y: float(np.interp(y, [p[1] for p in TL[1:-1]], [p[0] for p in TL[1:-1]]))
+    inner = [p for p in TL[1:-1] if y0 < p[1] < y1]
+    pts = ([(0, y0 - .02), (rad(y0) * .5, y0 - .03)] if jag_bot else [(0, y0)]) + [(rad(y0), y0)] + inner + [(rad(y1), y1)] + ([(rad(y1) * .45, y1 + .03), (0, y1 + .02)] if jag_top else [(0, y1)])
+    p = lathe(name, pts, 6, wood, 'y', .15, True, True)
+    p.UV = p.UV[:, ::-1].copy(); return p
+
+def _sunburst_disc(name, top_mat, r=TT_R, t=TT_T, segs=12):
+    p = lathe(name, [(0, 0), (r - .006, 0), (r, .006), (r, t - .006), (r - .006, t), (0, t)], segs, top_mat, 'y', .2, False)
+    return _planar(p, 2 * r)
+
+def _turned(fin):
+    wood = mat("Wood", "furn_wood_" + fin); top = mat("Top", "parquet_" + fin)
+    P = [_sunburst_disc("Top", top).at((0, TT_H - TT_T, 0))]
+    P.append(lathe("Apron", [(.235, -.065), (.248, -.065), (.248, 0), (.235, 0), (.235, -.065)], 12, wood, 'y', .2, False, False).fix_winding().at((0, TT_H - TT_T, 0)))
+    for sx in (-1, 1):
+        for sz in (-1, 1): P.append(_turned_leg("Leg", wood).at((sx * .172, 0, sz * .172)))
+    P.append(_bm(box("Stretcher", .50, .024, .024, wood, 0, .25)).at((0, 0, 0), (0, 45, 0)).at((0, .125, 0)))
+    P.append(_bm(box("Stretcher", .50, .024, .024, wood, 0, .25)).at((0, 0, 0), (0, -45, 0)).at((0, .149, 0)))
+    return P
+
+def _half_disc(name, top_mat, side, r=TT_R, t=TT_T, n=9):
+    arc = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in np.linspace(-90, 90, n)] if side > 0 else \
+          [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in np.linspace(90, 270, n)]
+    zig = [(.012 * side, r * .5), (-.02 * side, r * .15), (.015 * side, -r * .2), (-.01 * side, -r * .55)]
+    pts = arc + (zig if side > 0 else zig[::-1])
+    p = extrude(name, pts, t, top_mat, .003, .2)
+    _planar(p, 2 * r, axes=(0, 1))
+    return _flat(p)
+
+def _turned_destroyed(fin):
+    wood = mat("Wood", "furn_wood_" + fin); top = mat("Top", "parquet_" + fin); P = []
+    P.append(_half_disc("Top half", top, 1).at((.04, .0, -.06)))
+    P.append(_half_disc("Top half", top, -1).at((0, 0, 0), (0, 0, -24)).at((-.12, .10, -.04)))
+    P.append(_turned_leg("Leg", wood).at((0, 0, 0), (0, 0, 90)).at((.30, .03, .22)))
+    P.append(_turned_leg("Leg", wood).at((0, 0, 0), (90, 0, 0)).at((0, 0, 0), (0, 60, 0)).at((-.25, .03, .12)))
+    P.append(_turned_leg("Leg lower", wood, 0, .29, jag_top=True).at((0, 0, 0), (0, 0, 88)).at((.08, .03, .36)))
+    P.append(_turned_leg("Leg upper", wood, .29, .55, jag_bot=True).at((0, 0, 0), (0, 0, -84)).at((-.36, .03, -.24)))
+    P.append(_bm(box("Stretcher", .50, .024, .024, wood, 0, .25)).at((0, 0, 0), (0, 20, 0)).at((.0, .012, .26)))
+    P.append(_bm(box("Stretcher piece", .22, .024, .024, wood, 0, .25)).at((0, 0, 0), (0, -35, 0)).at((.30, .012, -.18)))
+    for k, (a0, a1, pos, yaw) in enumerate([(0, 120, (.05, .02, -.26), 0), (150, 250, (-.32, .02, .30), 40)]):
+        pts = [(.242 * math.cos(math.radians(a)), 0, .242 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 6)]
+        P.append(sweep("Apron piece %d" % (k + 1), pts, .03, wood, 4, .2, False, True).at((0, 0, 0), (0, yaw, 0)).at(pos))
+    return P
+
+# ------------------------------------------------------------------ 3. the stone pedestal: a round top on a tapering column
+ST_R, ST_H, ST_T = .26, .62, .03
+COL = [(0, 0), (.150, 0), (.150, .022), (.135, .027), (.088, ST_H - ST_T), (0, ST_H - ST_T)]
+def _stone(fin="dark"):
+    st = mat("Stone", "stone_" + fin)
+    P = [_planar(lathe("Top", [(0, 0), (ST_R - .005, 0), (ST_R, .005), (ST_R, ST_T - .005), (ST_R - .005, ST_T), (0, ST_T)], 16, st, 'y', .3, False), 2 * ST_R * 1.2).at((0, ST_H - ST_T, 0))]
+    P.append(lathe("Column", COL, 16, st, 'y', .35, True))
+    return P
+
+def _col_r(y): return float(np.interp(y, [.027, ST_H - ST_T], [.135, .088]))
+def _stone_destroyed(fin="dark"):
+    st = mat("Stone", "stone_" + fin); raw = mat("Break", "raw_stone"); P = []
+    P.append(lathe("Column stump", [(0, 0), (.150, 0), (.150, .022), (.135, .027), (_col_r(.20), .20), (_col_r(.20) * .55, .245), (.03, .215), (0, .23)], 10, st, 'y', .35, True))
+    for k, (y0, y1, pos, yaw, roll) in enumerate([(.21, .40, (.30, 0, .10), 30, 90), (.40, .59, (-.05, 0, .38), -65, 92)]):
+        r0, r1 = _col_r(y0), _col_r(y1)
+        ch = lathe("Column piece %d" % (k + 1), [(0, -.01), (r0 * .5, -.03), (r0, 0), (r1, y1 - y0), (r1 * .5, y1 - y0 + .03), (0, y1 - y0 + .01)], 10, st, 'y', .35, True)
+        P.append(ch.at((0, -(y1 - y0) / 2, 0)).at((0, 0, 0), (0, 0, roll)).at((0, 0, 0), (0, yaw, 0)).at((pos[0], r0, pos[2])))
+    cuts = [(-15, 105), (105, 220), (220, 345)]
+    for k, (a0, a1) in enumerate(cuts):
+        c = (.02 * math.cos(math.radians((a0 + a1) / 2)), .02 * math.sin(math.radians((a0 + a1) / 2)))
+        pts = [c] + [(ST_R * math.cos(math.radians(a)), ST_R * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 6)]
+        piece = _planar(extrude("Top piece %d" % (k + 1), pts, ST_T, st, .003, .3), 2 * ST_R * 1.2, axes=(0, 1))
+        _flat(piece)
+        place = [((-.22, .0, -.18), (0, 20, 0)), ((.12, .06, -.30), (14, -40, 0)), ((-.40, .0, .22), (180, 75, 0))][k]
+        P.append(piece.at((0, 0, 0), place[1]).at((place[0][0], place[0][1] + ST_T / 2, place[0][2])))
+    P += _rubble("Rubble", raw, 4, (.42, .40), 31)
+    return P
+
+FURN_SETS = [("shaker", "light"), ("shaker", "dark"), ("turned", "light"), ("turned", "dark"), ("stone", "dark")]
+FURN_DESC = {"shaker": "Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m",
+             "turned": "Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high",
+             "stone": "Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high"}
+FURN_BUDGET = {("shaker", "upright"): 360, ("shaker", "tipped"): 420, ("shaker", "destroyed"): 480,
+               ("turned", "upright"): 800, ("turned", "tipped"): 800, ("turned", "destroyed"): 800,
+               ("stone", "upright"): 340, ("stone", "tipped"): 340, ("stone", "destroyed"): 620}
+FURN_COLL = {("shaker", "upright"): ("box", .60, .64, .42), ("shaker", "tipped"): ("box", .64, .60, .42), ("shaker", "destroyed"): ("none",),
+             ("turned", "upright"): ("cylinder", .28, .62), ("turned", "tipped"): ("box", .62, .56, .56), ("turned", "destroyed"): ("none",),
+             ("stone", "upright"): ("cylinder", .26, .62), ("stone", "tipped"): ("box", .62, .52, .52), ("stone", "destroyed"): ("none",)}
+def _furn(style, fin, state):
+    if state == "upright": return {"shaker": lambda: _shaker(fin), "turned": lambda: _turned(fin), "stone": lambda: _stone(fin)}[style]()
+    if state == "tipped":
+        if style == "shaker": return _all(_all(_shaker(fin, .15, True), r=(0, 0, 90)), r=(0, 18, 0))
+        if style == "turned": return _all(_all(_turned(fin), r=(0, 0, 90)), r=(0, -22, 0))
+        return _all(_all(_stone(fin), r=(0, 0, 79)), r=(0, 30, 0))
+    return {"shaker": lambda: _shaker_destroyed(fin), "turned": lambda: _turned_destroyed(fin), "stone": lambda: _stone_destroyed(fin)}[style]()
+
+for _st, _fin in FURN_SETS:
+    for _state in ("upright", "tipped", "destroyed"):
+        _key = "endtable_%s_%s%s" % (_st, _fin, "" if _state == "upright" else "_" + _state)
+        _note = "%s, %s %s. %s" % (FURN_DESC[_st], _fin, "stone" if _st == "stone" else "wood",
+                                    {"upright": "Standing.", "tipped": "Tipped over on its side" + (", the drawer slid half out." if _st == "shaker" else "."),
+                                     "destroyed": "Smashed: broken legs and top, pieces on the floor" + (", the drawer in bits." if _st == "shaker" else (", the column in chunks with rubble." if _st == "stone" else "."))}[_state])
+        asset("furniture/end_tables", _key, FURN_BUDGET[(_st, _state)], FURN_COLL[(_st, _state)], _note, "uniform")(lambda st=_st, fin=_fin, state=_state: _furn(st, fin, state))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -341,7 +523,7 @@ def previews(results):
         if "parts_cache" not in a: continue
         groups.setdefault(a["sub"].split("/")[-1], []).append(a)
     for gname, items in groups.items():
-        cols = 4 if len(items) > 6 else 3; rows = (len(items) + cols - 1) // cols
+        cols = 3 if gname == "end_tables" else (4 if len(items) > 6 else 3); rows = (len(items) + cols - 1) // cols
         W, H = 300, 300; sheet = Image.new("RGB", (W * cols, H * rows), (26, 30, 28))
         for i, a in enumerate(items):
             parts = [p.copy() for p in a["parts_cache"]]
@@ -366,7 +548,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("rocks", "Rocks"), ("fences", "Fences"), ("wall_decor", "Wall decor")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("rocks", "Rocks"), ("fences", "Fences"), ("wall_decor", "Wall decor"), ("furniture/end_tables", "End tables (indoor)")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

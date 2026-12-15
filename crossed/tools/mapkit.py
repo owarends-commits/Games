@@ -306,3 +306,69 @@ def wire(name, p0, p1, sag, mat, r=0.004, n=9, barbs=0, barb_mat=None, seed=0, s
                 F += [(i0, i0 + 1, i0 + 2), (i0, i0 + 2, i0 + 1)]
         parts.append(Part(name + " barbs", V, F, UV, barb_mat or mat, False))
     return parts
+
+# ------------------------------------------------------------------ furniture: finished wood, a sunburst top, dark marble, fresh breaks
+FURN = {"light": ((188, 140, 88), (232, 194, 134)), "light2": ((212, 172, 112), (244, 214, 160)),
+        "dark": ((48, 30, 20), (104, 66, 42)), "dark2": ((72, 46, 30), (132, 92, 58))}
+
+def tex_furn_wood(kind, size=(64, 64), seed=1):
+    """Planed, oiled wood: grain running along x, fine pores, a soft sheen."""
+    w, h = size
+    g = fbm(size, (2, 10), seed, 3)
+    yy = np.arange(h)[:, None] * np.ones((1, w))
+    stripe = np.sin(yy * .9 + g * 9) * .5 + .5
+    alb = _grad(stripe * .55 + g * .45, *FURN[kind])
+    alb *= (0.94 + .12 * wrap_noise(size, (24, 48), seed + 3)[..., None])
+    return _img(lit(g * .25, alb, .6))
+
+def tex_parquet(kind, size=64, seed=2):
+    """A round top laid as a sunburst: 16 wedges of planks from the centre, each a slightly different tone, and a border band."""
+    c0, c1 = FURN[kind]
+    yy, xx = np.mgrid[0:size, 0:size] + .5
+    dx, dy = xx - size / 2, yy - size / 2
+    r = np.hypot(dx, dy) / (size / 2); th = (np.arctan2(dy, dx) + math.pi) / (2 * math.pi)
+    wedge = np.floor(th * 16).astype(int)
+    rng = np.random.default_rng(seed); tone = rng.uniform(.25, .9, 16)
+    within = th * 16 - wedge                                                           # 0..1 across each wedge: the grain runs along it, out from the centre
+    grain = (np.sin(within * 2 * math.pi * 2.5 + fbm(size, 6, seed, 2) * 5 + r * 3) * .5 + .5)
+    t = tone[wedge] * .7 + grain * .3
+    alb = _grad(t, c0, c1)
+    edge = np.abs((th * 16) - np.round(th * 16)) < .05 * np.maximum(1, 1 / (r + .05))
+    alb[edge & (r < .86)] *= .62                                                       # the seams between wedges
+    band = (r > .86)
+    alb[band] = _grad(np.full(band.sum(), .45), c0, c1) * (0.9 + .1 * grain[band][:, None])
+    alb[(r > .84) & (r < .88)] *= .6
+    alb[r < .07] *= .8
+    return _img(lit(grain * .15, alb, .5))
+
+def tex_stone_dark(size=64, seed=3):
+    """Dark marble: charcoal with pale and tan veins, polished."""
+    a = fbm(size, 3, seed, 4)
+    v1 = 1 - np.abs(2 * fbm(size, 3, seed + 5, 3) - 1)                                 # ridged noise makes the veins
+    v2 = 1 - np.abs(2 * fbm(size, 6, seed + 9, 2) - 1)
+    alb = _grad(a, (30, 30, 34), (76, 72, 74))
+    alb = np.where((v1 > .965)[..., None], _grad((v1 - .965) / .035, (128, 124, 120), (214, 210, 204)), alb)
+    alb = np.where(((v2 > .975) & (v1 <= .965))[..., None], alb * .55 + np.array((150, 120, 92)) * .45, alb)
+    return _img(lit(a * .2, alb, .5))
+
+def tex_raw(kind, size=32, seed=4):
+    """The inside of a break: fresh, pale wood fibres, or rough pale stone."""
+    if kind == "wood":
+        g = fbm(size, (2, 10), seed, 3); alb = _grad(g, (176, 140, 96), (232, 204, 156))
+    else:
+        g = fbm(size, 6, seed, 3); alb = _grad(g, (96, 94, 96), (160, 156, 152))
+    return _img(lit(g, alb, 1.4))
+
+def boxmap(part, scale=0.25, vertical=False):
+    """Give a part per-face UVs: each face takes the texture along its own plane, so the grain runs along the piece.
+    vertical=True puts the grain up the part (legs); otherwise along x (tops, aprons)."""
+    V, F = part.V, part.F
+    tri = V[F]; n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); ax = np.abs(n).argmax(1)
+    UV = np.zeros((len(F), 3, 2))
+    for k in range(len(F)):
+        t = tri[k]; a = int(ax[k])
+        if a == 1: u, v = t[:, 0], t[:, 2]
+        elif a == 0: u, v = (t[:, 1], t[:, 2]) if vertical else (t[:, 2], t[:, 1])
+        else: u, v = (t[:, 1], t[:, 0]) if vertical else (t[:, 0], t[:, 1])
+        UV[k, :, 0], UV[k, :, 1] = u / scale, v / scale
+    return Part(part.name, tri.reshape(-1, 3), np.arange(len(F) * 3).reshape(-1, 3), UV.reshape(-1, 2), part.mat, False)

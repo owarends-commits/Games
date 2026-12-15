@@ -66,6 +66,26 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 |---|---|---|---|---|---|
 | `wall_decor/vine_panel_1x2.glb` | 128 (180) | 1.02 x 2.00 x 0.07 | 1.12x | none | A 1 x 2 m panel of 3D-looking vines (two layers, cut-out leaves) to stand flush against a wall or an abandoned thing: back of the panel at z = 0, front 0.06 m out. Tile it, or scale it. |
 
+## End tables (indoor)
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `furniture/end_tables/endtable_shaker_light.glb` | 356 (360) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Standing. |
+| `furniture/end_tables/endtable_shaker_light_tipped.glb` | 404 (420) | 0.73 x 0.60 x 0.70 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Tipped over on its side, the drawer slid half out. |
+| `furniture/end_tables/endtable_shaker_light_destroyed.glb` | 464 (480) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
+| `furniture/end_tables/endtable_shaker_dark.glb` | 356 (360) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Standing. |
+| `furniture/end_tables/endtable_shaker_dark_tipped.glb` | 404 (420) | 0.73 x 0.60 x 0.70 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Tipped over on its side, the drawer slid half out. |
+| `furniture/end_tables/endtable_shaker_dark_destroyed.glb` | 464 (480) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
+| `furniture/end_tables/endtable_turned_light.glb` | 768 (800) | 0.56 x 0.62 x 0.56 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Standing. |
+| `furniture/end_tables/endtable_turned_light_tipped.glb` | 768 (800) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Tipped over on its side. |
+| `furniture/end_tables/endtable_turned_light_destroyed.glb` | 776 (800) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Smashed: broken legs and top, pieces on the floor. |
+| `furniture/end_tables/endtable_turned_dark.glb` | 768 (800) | 0.56 x 0.62 x 0.56 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Standing. |
+| `furniture/end_tables/endtable_turned_dark_tipped.glb` | 768 (800) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Tipped over on its side. |
+| `furniture/end_tables/endtable_turned_dark_destroyed.glb` | 776 (800) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Smashed: broken legs and top, pieces on the floor. |
+| `furniture/end_tables/endtable_stone_dark.glb` | 320 (340) | 0.52 x 0.62 x 0.52 | 0.35x | cylinder 0.26 x 0.62 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Standing. |
+| `furniture/end_tables/endtable_stone_dark_tipped.glb` | 320 (340) | 0.74 x 0.52 x 0.66 | 0.29x | box 0.62 x 0.52 x 0.52 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Tipped over on its side. |
+| `furniture/end_tables/endtable_stone_dark_destroyed.glb` | 616 (620) | 0.86 x 0.25 x 1.07 | 0.14x | none | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble. |
+
 ## Textures and materials
 
 Tileable, low resolution, with the 3D look painted in (light from the top left). In `textures/`:
