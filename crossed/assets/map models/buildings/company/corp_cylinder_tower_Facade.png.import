@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cbgi0b4iaqc1t"
+path="res://.godot/imported/corp_cylinder_tower_Facade.png-717937686afdb5d9791eb8a2f33e51fd.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "e31346b9557531fe815ae4bcf7456459"
+}
+
+[deps]
+
+source_file="res://assets/map models/buildings/company/corp_cylinder_tower_Facade.png"
+dest_files=["res://.godot/imported/corp_cylinder_tower_Facade.png-717937686afdb5d9791eb8a2f33e51fd.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

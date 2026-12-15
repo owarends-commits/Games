@@ -1020,7 +1020,8 @@ def tex_stone_wall(color=(140, 132, 118), size=64, seed=173):
 def _wall_base(kind, color, wear, seed):
     if kind == "brick":
         a = _tile2(tex_brick("clean" if wear == "clean" else "peeling", seed=seed))
-        a *= np.array(color) / np.array((150, 66, 48)) * .95
+        g = a.mean(2, keepdims=True) / 88.0                                      # brick pattern as light/dark, recoloured
+        a = np.clip(g, .4, 1.6) * np.array(color, float)
     elif kind == "siding": a = _tile2(tex_siding(color, wear, seed=seed))
     elif kind == "stucco": a = _tile2(tex_wall_paint(color, "clean", seed=seed))
     elif kind == "concrete":

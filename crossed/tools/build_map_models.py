@@ -2159,8 +2159,8 @@ def _barn(name, col, roofk, worn):
         pts = [(-W / 2, H), (-W / 2 + 1.0, H + 2.2), (0, H + 3.4), (W / 2 - 1.0, H + 2.2), (W / 2, H)]
         for a, b in zip(pts[:-1], pts[1:]):
             t = Part("Gable", [(a[0], a[1], z), (b[0], b[1], z), (0, H, z)], [(0, 0)] * 3, [((a[0] + 5) / 6, 1 - (a[1]) / 6.4), ((b[0] + 5) / 6, 1 - b[1] / 6.4), (5 / 6, 1 - H / 6.4)], fm, False)
-            if np.dot(np.cross(t.V[1] - t.V[0], t.V[2] - t.V[0]), (0, 0, sgn)) < 0: t.F = t.F[:, ::-1]
-            P.append(t)
+            P += [t, Part("Gable back", t.V.copy(), t.F[:, ::-1].copy(), t.UV.copy(), fm, False)]   # two-sided: the gable reads from inside and out
+        P.append(B("Gable beam", W + .1, .25, .2, Mat("Beam", "#3a2a20", None, "matte"), (0, H, z + sgn * .1), bev=0))
     trim = Mat("Trim", "#e8e4da" if not worn else "#a8a49a", None, "matte")
     P += [B("Barn door", 3.6, 3.8, .12, Mat("Door", "#%02x%02x%02x" % tuple(int(c * .8) for c in col), None, "matte"), (0, 1.9, D / 2 + .06), (0, 0, 0) if not worn else (0, 0, 0), 0)]
     P += [B("Door X", 5.2, .2, .05, trim, (0, 1.9, D / 2 + .14), (0, 0, a), 0) for a in (46, -46)]
@@ -2457,6 +2457,340 @@ SITES = {"site_foundation": "A 40 x 30 m site at the dig stage: a pit with rebar
 for _k, _n in SITES.items():
     asset("buildings/construction", _k, 3200, ("custom",), _n + " Cosmetic.")(lambda k=_k: _site(k))
 
+# ------------------------------------------------------------------ more downtown and company variety
+def fcyl(name, r, y0, y1, segs, m, us=6.0, vs=7.2, a0=0.0, a1=2 * math.pi, top=None):
+    """A round (or part-round) facade: u runs around the wall in metres / us."""
+    P = []; arc = 0.0
+    for k in range(segs):
+        t0 = a0 + (a1 - a0) * k / segs; t1 = a0 + (a1 - a0) * (k + 1) / segs; L = r * (t1 - t0)
+        p0 = (r * math.cos(t0), y0, r * math.sin(t0)); p1 = (r * math.cos(t1), y0, r * math.sin(t1))
+        mid = ((math.cos(t0) + math.cos(t1)) / 2, 0, (math.sin(t0) + math.sin(t1)) / 2)
+        P.append(_q(name, [p0, p1, (p1[0], y1, p1[2]), (p0[0], y1, p0[2])], [(arc / us, 1), ((arc + L) / us, 1), ((arc + L) / us, 1 - (y1 - y0) / vs), (arc / us, 1 - (y1 - y0) / vs)], m, mid))
+        arc += L
+    if top is not None:
+        pts = [(r * math.cos(a0 + (a1 - a0) * k / segs), y1, r * math.sin(a0 + (a1 - a0) * k / segs)) for k in range(segs + 1)]
+        cap = Part(name + " roof", [(0, y1, 0)] + pts, [(0, k + 1, k + 2) for k in range(segs)], [(0, 0)] + [(p[0] / 4, p[2] / 4) for p in pts], top, False)
+        if cap.V[cap.F[0]][1][0] * 0 == 0 and np.cross(cap.V[cap.F[0][1]] - cap.V[cap.F[0][0]], cap.V[cap.F[0][2]] - cap.V[cap.F[0][0]])[1] < 0: cap.F = cap.F[:, ::-1]
+        P.append(cap)
+    return P
+
+def _fm(key, *a, **k):
+    return _fac("fac_" + key, lambda: mk.tex_facade(*a, seed=zlib.crc32(key.encode()) % 997, **k))
+
+def _art_deco():
+    fm = _fm("downtown_art_deco", "stone", (196, 182, 150), "tall", "worn", .12)
+    tar = mat("Roof", "roof_tar"); P = []
+    for (w, d, y0, y1) in ((18, 16, 0, 22), (14, 12, 22, 31), (9, 8, 31, 38), (5, 5, 38, 42)):
+        P += fbox("Setback", -w / 2, w / 2, y0, y1, -d / 2, d / 2, fm, 6, 7.2, tar)
+    stone = Mat("Piers", "#c8bc9c", None, "matte")
+    P += [B("Pier", .6, 22, .4, stone, (x, 11, 8.1), bev=0) for x in (-8.7, -3, 3, 8.7)]
+    P += [lathe("Spire", [(0, 0), (.8, 0), (.1, 9), (0, 9.2)], 8, Mat("Spire", "#a8a090", None, "metal"), 'y').at((0, 42, 0))]
+    P += _awning(-3, 3, 4.2, 8, Mat("Canopy", "#2a2a28", None, "metal"), 1.8)
+    return P
+asset("buildings/downtown", "downtown_art_deco", 1400, ("box",), "A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style.")(_art_deco)
+
+def _l_block():
+    fa = _fm("downtown_l_block_a", "brick", (170, 120, 80), "pair", "clean", .15)
+    sm = _fac("shop_downtown_l_block", lambda: mk.tex_shopfront((40, 60, 70), (40, 90, 140), seed=511))
+    tar = mat("Roof", "roof_tar")
+    P = fbox("Wing A upper", -12, 0, 4, 16.8, -6, 6, fa, 6, 6.4, tar) + fbox("Wing A shops", -12, 0, 0, 4, -6, 6, sm, 6, 4)
+    P += fbox("Wing B upper", 0, 8, 4, 10.4, -6, 14, fa, 6, 6.4, tar) + fbox("Wing B shops", 0, 8, 0, 4, -6, 14, sm, 6, 4)
+    P += _awning(-11.5, -.5, 3.7, 6, Mat("Awning", "#285a8c", None, "matte")) + _rooftop(-12, 0, -6, 6, 16.8, 5, True, 2, 0, None)
+    return P
+asset("buildings/downtown", "downtown_l_block", 1400, ("box",), "An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank.")(_l_block)
+
+def _row_shops():
+    P = []; x = -9.0
+    for k, (w, fl, wall, col, win, sign) in enumerate(((5, 3, "brick", (150, 66, 48), "punched", (40, 110, 60)), (4, 2, "stucco", (200, 170, 120), "pair", (140, 40, 40)),
+                                                   (6, 4, "brick", (90, 90, 96), "tall", (200, 160, 40)), (4, 3, "stucco", (120, 150, 170), "shutters", (60, 50, 90)))):
+        fm = _fm("downtown_row_%d" % k, wall, col, win, "worn", .12)
+        sm = _fac("shop_downtown_row_%d" % k, lambda s=sign, k=k: mk.tex_shopfront((50, 44, 40), s, "worn", seed=520 + k))
+        H = 3.8 + (fl - 1) * 3.2
+        P += fbox("Shop %d upper" % (k + 1), x, x + w, 3.8, H, -5, 5, fm, 6, 6.4, mat("Roof", "roof_tar")) + fbox("Shop %d front" % (k + 1), x, x + w, 0, 3.8, -5, 5, sm, w, 3.8)
+        P.append(B("Cornice", w + .2, .4, 10.4, Mat("Cornice", "#%02x%02x%02x" % tuple(int(c * .7) for c in col), None, "matte"), (x + w / 2, H + .2, 0), bev=0))
+        x += w
+    return P
+asset("buildings/downtown", "downtown_row_shops", 1400, ("box",), "A row of four attached shops, 19 m long, each a different height, material and colour.")(_row_shops)
+
+def _glass_corner():
+    fm = _fm("downtown_glass_corner", "glass", (30, 40, 44), "curtain", "clean", .3, frame=(90, 96, 100), tint=(60, 80, 90))
+    cm = _fm("downtown_glass_corner_c", "concrete", (200, 196, 186), "ribbon", "clean", .2, tint=(50, 70, 80))
+    P = fbox("Block", -10, 4, 0, 18, -8, 8, cm, 6, 7.2, mat("Roof", "roof_tar"))
+    P += _all(fcyl("Round corner", 5, 0, 21, 10, fm, 6, 7.2, -math.pi / 2, math.pi, mat("Roof", "roof_tar")), pos=(4, 0, 3))
+    P += _rooftop(-10, 4, -8, 8, 18, 9, False, 3, 0, None)
+    return P
+asset("buildings/downtown", "downtown_glass_corner", 1400, ("box",), "A 1960s-style concrete block with a round glass corner tower.")(_glass_corner)
+
+def _warehouse_loft():
+    fm = _fm("downtown_warehouse_loft", "brick", (130, 56, 40), "pair", "broken", .05)
+    P = fbox("Loft", -14, 14, 0, 19.2, -9, 9, fm, 6, 6.4, mat("Roof", "roof_tar"))
+    P += [B("Painted sign band", 20, 2.0, .05, Mat("Faded sign", "#c8c0a4", None, "matte"), (0, 17.2, 9.03), bev=0)]
+    P += [B("Loading bay", 4, 4, .1, mat("Door", "garage_rusty"), (x, 2, 9.05), bev=0) for x in (-8, 8)]
+    P += [lathe("Smokestack", [(0, 0), (.9, 0), (.7, 10), (0, 10.1)], 8, mat("Brick", "rock"), 'y').at((10, 19.2, -5))]
+    return P
+asset("buildings/downtown", "downtown_warehouse_loft", 1400, ("box",), "A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays.")(_warehouse_loft)
+
+def _cyl_tower():
+    fm = _fm("corp_cylinder_tower", "glass", (40, 50, 60), "curtain", "clean", .25, frame=(170, 176, 180), tint=(80, 100, 120))
+    P = _all(fcyl("Tower", 11, 4, 74, 16, fm, 6, 7.2, top=mat("Roof", "roof_tar")))
+    P += _all(fcyl("Lobby", 13, 0, 4, 16, _fm("corp_cyl_lobby", "glass", (30, 34, 38), "curtain", "clean", .5, tint=(36, 46, 54)), 6, 8.0))
+    P += [lathe("Crown", [(0, 0), (11.2, 0), (9, 3), (0, 3.2)], 16, Mat("Crown", "#c8ccd0", None, "metal"), 'y').at((0, 74, 0))]
+    P += [lathe("Antenna", [(0, 0), (.3, 0), (.05, 14), (0, 14.1)], 6, Mat("Mast", "#b0b4b8", None, "metal"), 'y').at((0, 77, 0))]
+    return P
+asset("buildings/company", "corp_cylinder_tower", 1200, ("cylinder", 13, 91), "A round 20-storey silver-glass tower with a metal crown and an antenna.")(_cyl_tower)
+
+def _twin():
+    fm = _fm("corp_twin_towers", "concrete", (190, 186, 176), "ribbon", "clean", .2, tint=(46, 60, 72))
+    P = []
+    for x, h in ((-11, 60), (11, 52)):
+        P += fbox("Tower", x - 7, x + 7, 0, h, -7, 7, fm, 6, 7.2, mat("Roof", "roof_tar")) + _rooftop(x - 7, x + 7, -7, 7, h, int(h), False, 2, 0, None)
+    P += fbox("Skybridge", -4, 4, 30, 34, -3, 3, _fm("corp_twin_bridge", "glass", (40, 60, 80), "curtain", "clean", .3, tint=(60, 90, 120)), 6, 8, mat("Roof", "roof_tar"))
+    P += fbox("Podium", -18, 18, 0, 6, -9, 9, _fm("corp_twin_podium", "glass", (30, 34, 38), "curtain", "clean", .4, tint=(36, 46, 54)), 6, 12, mat("Roof", "roof_tar"))
+    return P
+asset("buildings/company", "corp_twin_towers", 1200, ("box",), "Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge.")(_twin)
+
+def _brutal():
+    fm = _fm("corp_brutalist", "concrete", (130, 128, 120), "punched", "worn", .1, frame=(110, 108, 100))
+    P = fbox("Core", -8, 8, 0, 8, -8, 8, _fm("corp_brutal_core", "concrete", (110, 108, 102), "none", "worn", 0), 6, 7.2)
+    for k, (w, y0, y1) in enumerate(((22, 8, 14), (28, 14, 22), (34, 22, 32))):
+        P += fbox("Tier", -w / 2, w / 2, y0, y1, -w / 2 + 4, w / 2 - 4, fm, 6, 7.2, mat("Roof", "roof_tar"))
+    P += [B("Pilotis", 1.2, 8, 1.2, Mat("Concrete", "#7a7872", None, "matte"), (x, 4, z), bev=0) for x in (-10, 10) for z in (-6, 6)]
+    return P
+asset("buildings/company", "corp_brutalist", 1200, ("box",), "A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars.")(_brutal)
+
+def _campus():
+    fm = _fm("corp_campus", "concrete", (226, 222, 212), "ribbon", "clean", .25, frame=(200, 200, 196), tint=(60, 84, 96))
+    tar = mat("Roof", "roof_tar"); P = []
+    for (x0, x1, z0, z1) in ((-30, 30, 10, 20), (-30, -20, -20, 10), (20, 30, -20, 10)):
+        P += fbox("Wing", x0, x1, 0, 11, z0, z1, fm, 6, 7.4, tar)
+    P += _all(fcyl("Atrium", 8, 0, 14, 12, _fm("corp_campus_atrium", "glass", (40, 60, 70), "curtain", "clean", .3, tint=(60, 100, 110)), 6, 9.0, top=tar), pos=(0, 0, 4))
+    P += _flat_decal("Lawn", "ground_grass", 36, 26, 4, .02)
+    P[-1].at((0, 0, -6)); P.append(B("Blank company sign", 8, 1.4, .5, Mat("Sign", "#d8d8d4", None, "matte"), (0, .7, -24), bev=0))
+    return P
+asset("buildings/company", "corp_campus", 1200, ("box",), "A low white three-storey office campus in a U around a lawn, with a round glass atrium.")(_campus)
+
+def _wedge_top():
+    fm = _fm("corp_wedge_top", "glass", (20, 24, 30), "curtain", "clean", .15, frame=(40, 44, 50), tint=(28, 34, 44))
+    P = fbox("Tower", -12, 12, 0, 66, -10, 10, fm, 6, 7.2)
+    rm = _fm("corp_wedge_roof", "glass", (20, 24, 30), "curtain", "clean", .05, frame=(40, 44, 50), tint=(28, 34, 44))
+    P += [_q("Slanted crown", [(-12, 66, 10), (12, 66, 10), (12, 82, -10), (-12, 82, -10)], [(0, 1), (4, 1), (4, -2), (0, -2)], rm, (0, 1, 1))]
+    for x, s in ((-12, -1), (12, 1)):
+        t = Part("Crown side", [(x, 66, 10), (x, 66, -10), (x, 82, -10)], [(0, 1, 2)], [(0, 1), (3.3, 1), (3.3, -1.2)], rm, False)
+        if np.cross(t.V[1] - t.V[0], t.V[2] - t.V[0])[0] * s < 0: t.F = t.F[:, ::-1]
+        P.append(t)
+    P += fbox("Crown back", -12, 12, 66, 82, -10, -10, rm, 6, 7.2, None, "n")
+    P.append(B("Canopy", 10, .3, 3.0, Mat("Canopy", "#1a1c1e", None, "metal"), (0, 4.0, 11.5), bev=0))
+    return P
+asset("buildings/company", "corp_wedge_top", 1200, ("box",), "An 82 m dark-glass tower with a sharply slanted crown.")(_wedge_top)
+
+# ================================================================== cars: 12 types x 3 colours. Front at +X, pivot on the ground at the centre.
+def _loft(name, stations, ring, m, cap=True, uscale=1.0):
+    """Join cross-sections: stations [(x, params)], ring(params) -> [(y, z), ...] the same count each time."""
+    R = [ring(*s[1:]) for s in stations]; n = len(R[0]); V = []; UV = []; F = []
+    for i, (s, r) in enumerate(zip(stations, R)):
+        for j, (y, z) in enumerate(r):
+            V.append((s[0], y, z)); UV.append((s[0] / uscale, j / (n - 1) if n > 1 else 0))
+    for i in range(len(R) - 1):
+        for j in range(n):
+            a, b, c, d = i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j
+            F += [(a, b, c), (a, c, d)]
+    if cap:
+        for i, flip in ((0, True), (len(R) - 1, False)):
+            ctr = len(V); cy = np.mean([p[0] for p in R[i]]); V.append((stations[i][0], cy, 0)); UV.append((.5, .5))
+            for j in range(n):
+                f = (ctr, i * n + j, i * n + (j + 1) % n); F.append(f[::-1] if flip else f)
+    p = Part(name, V, F, UV, m, False); return p.fix_winding()
+
+def _body_ring(yb, yt, hw, tuck=.1, crown=.04):
+    """Lower-body section: chamfered sill, straight side, rounded shoulder."""
+    return [(yb, -hw * .86), (yb + tuck, -hw), (yt - crown * 2, -hw), (yt, -hw * .9), (yt + crown * .5, 0) if False else (yt, hw * .9), (yt - crown * 2, hw), (yb + tuck, hw), (yb, hw * .86)]
+
+def _gh_ring(y0, y1, hw0, hw1):
+    return [(y0, -hw0), (y1, -hw1), (y1, hw1), (y0, hw0)]
+
+def _wheel(tm, rim, r, w, x, z, hub=None):
+    t = lathe("Tyre", [(r * .62, -w / 2), (r * .97, -w / 2), (r, 0), (r * .97, w / 2), (r * .62, w / 2)], 10, tm, 'z', .3, False, False)
+    face = lathe("Rim", [(0, w / 2 - .01), (r * .4, w / 2 + .004), (r * .62, w / 2 - .005)], 10, rim, 'z', .3, False, False)
+    if z < 0: face.at((0, 0, 0), (0, 180, 0))
+    P = [t.at((x, r, z)), face.at((x, r, z))]
+    if hub is not None: P.append(lathe("Hub", [(0, w / 2 + .01), (r * .18, w / 2 + .01), (r * .18, w / 2 - .01)], 6, hub, 'z', .3, False, False).at((0, 0, 0), (0, 180 if z < 0 else 0, 0)).at((x, r, z)))
+    return P
+
+CHROME = Mat("Chrome", "#c8ccd0", None, "metal"); BLACK = Mat("Black trim", "#1c1c1e", None, "matte"); GLASS = Mat("Car glass", "#1e262e", None, "glossy")
+HEAD = Mat("Headlights", "#e8e4c8", None, "glossy"); TAIL = Mat("Taillights", "#a01c18", None, "glossy"); PLATE = Mat("Plate", "#d8d6c8", None, "matte")
+
+def _car_base(c, paint):
+    """Shared car builder. c: dict with L, W, wheels (xr, xf), r, body [(x, yb, yt, hw)], gh [(x, y0, y1, hw0, hw1)] (or None), pillars, extras."""
+    pm = mat("Paint", paint); tm = mat("Tyre", "tread"); rim = c.get("rim", CHROME); hw = c["W"] / 2
+    P = [_loft("Body", c["body"], lambda yb, yt, w: _body_ring(yb, yt, w, c.get("tuck", .1)), pm, uscale=1.0)]
+    if c.get("gh"):
+        P.append(_loft("Windows", c["gh"], _gh_ring, GLASS))
+        g = c["gh"]; rt = [(s[0], s[2] + .012, s[4] + .012) for s in g[c.get("roof_from", 1):c.get("roof_to", len(g) - 1) + 1]]
+        if len(rt) >= 2:
+            V = []; F = []
+            for i, (x, y, w) in enumerate(rt): V += [(x, y, -w), (x, y, w)]
+            for i in range(len(rt) - 1): F += [(2 * i, 2 * i + 2, 2 * i + 3), (2 * i, 2 * i + 3, 2 * i + 1)]
+            roof = Part("Roof", V, F, [(v[0], v[2]) for v in V], c.get("roof_mat", pm), False)
+            if np.cross(roof.V[F[0][1]] - roof.V[F[0][0]], roof.V[F[0][2]] - roof.V[F[0][0]])[1] < 0: roof.F = roof.F[:, ::-1]
+            P.append(roof)
+        for idx in c.get("pillars", range(len(g))):
+            x, y0, y1, w0, w1 = g[idx]
+            nx = g[min(idx + 1, len(g) - 1)][0] - g[max(idx - 1, 0)][0]
+            for s in (-1, 1):
+                P.append(sweep("Pillar", [(x, y0 - .02, s * (w0 + .012)), (x, y1 + .01, s * (w1 + .012))], .035, pm, 4, .2, False, True))
+    for x in c["wheels"]:
+        for s in (-1, 1):
+            zz = s * (hw - c.get("track_in", .12))
+            P.append(lathe("Arch", [(0, 0), (c["r"] + .07, 0)], 10, BLACK, 'z', .3, False, False).at((0, 0, 0), (0, 0 if s > 0 else 180, 0)).at((x, c["r"] + .02, s * (hw + .004))))
+            P += _wheel(tm, rim, c["r"], c.get("tw", .22), x, zz + s * (c.get("tw", .22) / 2 - .06), c.get("hub"))
+    L = c["L"]; fb = c["body"][-1]; rb = c["body"][0]
+    bm = c.get("bumper", CHROME)
+    P += [B("Front bumper", .14, .16, 2 * fb[3] + .06, bm, (fb[0] + .03, fb[1] + .16, 0), bev=.02), B("Rear bumper", .14, .16, 2 * rb[3] + .06, bm, (rb[0] - .03, rb[1] + .16, 0), bev=.02)]
+    hy = c.get("head_y", fb[2] - .14)
+    if c.get("round_lights"):
+        P += [lathe("Headlight", [(0, 0), (.1, 0), (.1, .03), (0, .04)], 8, HEAD, 'x').at((fb[0] + .005, hy, s * fb[3] * .7)) for s in (-1, 1)]
+    else:
+        P += [B("Headlight", .04, c.get("head_h", .12), c.get("head_w", .32), HEAD, (fb[0] + .01, hy, s * fb[3] * .68), bev=0) for s in (-1, 1)]
+    P += [B("Grille", .04, c.get("grille_h", .14), fb[3] * c.get("grille_w", .8), c.get("grille", CHROME), (fb[0] + .012, hy - .01, 0), bev=0)]
+    P += [B("Taillight", .04, .12, c.get("tail_w", .3), TAIL, (rb[0] - .01, rb[2] - .14, s * rb[3] * .7), bev=0) for s in (-1, 1)]
+    P += [B("Plate", .02, .12, .3, PLATE, (rb[0] - .07, rb[1] + .32, 0), bev=0)]
+    if c.get("gh"):
+        mx = c["gh"][0][0] + .1
+        P += [B("Mirror", .1, .08, .14, BLACK, (mx, c["gh"][0][1] + .05, s * (c["gh"][0][3] + .1)), bev=.01) for s in (-1, 1)]
+    return P, pm
+
+def _sedan_full(paint):
+    c = dict(L=5.4, W=2.0, r=.36, wheels=(-1.45, 1.6), tw=.23,
+             body=[(-2.7, .3, .82, .96), (-2.55, .28, .9, 1.0), (-1.0, .27, .92, 1.0), (1.2, .27, .92, 1.0), (2.55, .3, .86, .98), (2.7, .34, .8, .94)],
+             gh=[(1.1, .92, .94, .94, .9), (.35, .92, 1.42, .92, .8), (-.9, .92, 1.43, .92, .8), (-1.55, .92, .95, .94, .9)], pillars=(1, 2), head_w=.4, grille_w=1.0)
+    P, pm = _car_base(c, paint)
+    P += [B("Vinyl roof", 1.3, .02, 1.62, Mat("Vinyl roof", "#2c2a28", None, "matte"), (-.3, 1.445, 0), bev=0)]
+    return P
+def _muscle(paint):
+    c = dict(L=4.8, W=1.9, r=.36, wheels=(-1.3, 1.45), tw=.28, rim=Mat("Mag rims", "#8a8c90", None, "metal"),
+             body=[(-2.4, .3, .84, .9), (-2.2, .28, .9, .95), (-.6, .27, .86, .95), (1.4, .27, .86, .93), (2.3, .3, .82, .9), (2.4, .34, .76, .86)],
+             gh=[(.95, .86, .88, .86, .82), (.2, .86, 1.3, .84, .7), (-.6, .86, 1.3, .84, .7), (-1.9, .88, .9, .88, .86)], pillars=(1,), grille=BLACK, head_w=.24, round_lights=True, grille_w=.9)
+    P, pm = _car_base(c, paint)
+    P += [B("Hood scoop", .7, .08, .4, pm, (1.6, .91, 0), bev=.02), B("Spoiler", .12, .06, 1.6, BLACK, (-2.3, .98, 0), bev=0)] + [B("Spoiler post", .04, .08, .04, BLACK, (-2.3, .92, s * .7), bev=0) for s in (-1, 1)]
+    P += [B("Racing stripe", 4.0, .005, .3, Mat("Stripes", "#f0ece0", None, "matte"), (-.1, .905, 0), bev=0)]
+    return P
+def _hatch(paint):
+    c = dict(L=3.9, W=1.65, r=.3, wheels=(-1.2, 1.25), tw=.18, rim=Mat("Steel wheels", "#9a9a98", None, "metal"),
+             body=[(-1.95, .3, .86, .8), (-1.85, .28, .9, .82), (1.4, .27, .86, .82), (1.9, .3, .78, .8), (1.95, .34, .72, .76)],
+             gh=[(1.35, .86, .88, .8, .76), (.55, .86, 1.36, .79, .68), (-1.2, .88, 1.37, .8, .68), (-1.9, .9, .96, .82, .78)], pillars=(1, 2), bumper=BLACK, grille=BLACK, head_w=.26, round_lights=False)
+    return _car_base(c, paint)[0]
+def _wagon(paint):
+    c = dict(L=4.8, W=1.75, r=.32, wheels=(-1.4, 1.35), tw=.2,
+             body=[(-2.4, .3, .86, .85), (-2.3, .28, .9, .87), (1.5, .27, .9, .87), (2.35, .3, .82, .86), (2.4, .34, .76, .82)],
+             gh=[(1.35, .9, .92, .85, .8), (.65, .9, 1.42, .84, .72), (-.4, .9, 1.43, .84, .72), (-2.25, .9, 1.42, .85, .74), (-2.35, .9, .95, .86, .82)], pillars=(1, 2, 3), head_w=.36, grille_w=.95, roof_to=3)
+    P, pm = _car_base(c, paint)
+    P += [B("Roof rail", 2.6, .05, .04, CHROME, (-.8, 1.47, s * .66), bev=0) for s in (-1, 1)]
+    return P
+def _pickup2(paint):
+    c = dict(L=5.3, W=2.0, r=.4, wheels=(-1.75, 1.55), tw=.26, rim=Mat("Steel wheels", "#a0a09c", None, "metal"),
+             body=[(-.6, .45, 1.06, .98), (1.6, .45, 1.06, 1.0), (2.55, .45, 1.0, .98), (2.65, .5, .95, .94)],
+             gh=[(1.45, 1.06, 1.08, .96, .92), (.85, 1.06, 1.72, .95, .84), (-.45, 1.06, 1.73, .95, .84), (-.55, 1.06, 1.08, .96, .92)], pillars=(1, 2), head_w=.4, grille_w=1.1, head_y=.88)
+    P, pm = _car_base(c, paint)
+    P = [p for p in P if p.name not in ("Rear bumper", "Taillight", "Plate")]
+    P += [B("Bed side", 2.05, .55, .06, pm, (-1.65, .8, s * .97), bev=.01) for s in (-1, 1)]
+    P += [B("Bed floor", 2.05, .05, 1.9, BLACK, (-1.65, .55, 0), bev=0), B("Tailgate", .06, .55, 1.94, pm, (-2.66, .8, 0), bev=.01), B("Rear bumper", .14, .16, 2.0, CHROME, (-2.72, .5, 0), bev=.02)]
+    P += [B("Taillight", .04, .3, .1, TAIL, (-2.68, .85, s * .92), bev=0) for s in (-1, 1)] + [B("Bed under", 2.05, .3, 1.9, pm, (-1.65, .4, 0), bev=0)]
+    return P
+def _suv(paint):
+    c = dict(L=4.5, W=1.95, r=.4, wheels=(-1.3, 1.3), tw=.28, rim=Mat("Steel wheels", "#d0d0cc", None, "metal"), bumper=Mat("Bumper", "#2a2a2a", None, "matte"),
+             body=[(-2.25, .5, 1.12, .94), (1.85, .5, 1.12, .96), (2.25, .52, 1.06, .94)],
+             gh=[(1.25, 1.12, 1.14, .94, .9), (.75, 1.12, 1.85, .93, .86), (-2.1, 1.12, 1.86, .93, .86), (-2.2, 1.12, 1.15, .94, .9)], pillars=(1, 2), round_lights=True, grille=BLACK, head_y=.92, grille_h=.22, roof_mat=Mat("White top", "#e8e6de", None, "matte"))
+    P, pm = _car_base(c, paint)
+    P += _wheel(mat("Tyre", "tread"), Mat("Spare cover", "#2a2a2a", None, "matte"), .38, .26, 0, 0)
+    for p in P[-2:]: p.at((0, -.38, 0), (0, 90, 0)).at((-2.42, .95, 0))
+    return P
+def _minivan(paint):
+    c = dict(L=4.9, W=1.9, r=.33, wheels=(-1.45, 1.45), tw=.21, bumper=Mat("Bumper", "#5a5a5c", None, "matte"), grille=Mat("Grille", "#5a5a5c", None, "matte"),
+             body=[(-2.45, .32, .98, .93), (-2.3, .3, 1.0, .94), (1.7, .3, .98, .94), (2.45, .34, .8, .9)],
+             gh=[(1.9, .82, .86, .9, .86), (.7, .98, 1.72, .92, .82), (-2.3, 1.0, 1.75, .93, .82), (-2.42, .98, 1.1, .93, .88)], pillars=(1, 2), head_y=.66, head_w=.34)
+    P, pm = _car_base(c, paint)
+    P += [B("Sliding door track", 1.4, .03, .02, BLACK, (-.1, 1.0, .95), bev=0)]
+    if paint.endswith("_c"): P += [B("Wood-look side trim", 4.0, .16, .02, Mat("Woodgrain", "#7a4e2c", None, "matte"), (-.2, .62, s * .955), bev=0) for s in (-1, 1)]
+    return P
+def _bug(paint):
+    def ring(yb, yt, w, *_):
+        return [(yb, -w * .8), (yb + .15, -w), (yt - .2, -w * .96), (yt - .05, -w * .75), (yt, -w * .3), (yt, w * .3), (yt - .05, w * .75), (yt - .2, w * .96), (yb + .15, w), (yb, w * .8)]
+    pm = mat("Paint", paint); tm = mat("Tyre", "tread")
+    body = [(-2.0, .4, .7, .5), (-1.85, .32, .98, .7), (-1.3, .3, 1.1, .76), (-.3, .3, 1.12, .76), (.9, .3, .98, .76), (1.6, .34, .86, .7), (2.0, .42, .7, .5)]
+    P = [_loft("Body", body, lambda yb, yt, w: ring(yb, yt, w), pm)]
+    gh = [(-1.4, 1.02, 1.08, .7, .66), (-1.05, 1.02, 1.42, .7, .5), (.0, 1.04, 1.5, .7, .52), (.55, 1.04, 1.1, .72, .66)]
+    P.append(_loft("Windows", gh, _gh_ring, GLASS))
+    P.append(_loft("Roof", [(-1.0, 1.4, 1.43, .52, .44), (-.05, 1.47, 1.52, .53, .45)], _gh_ring, pm))
+    for x in (-1.2, 1.2):
+        for s in (-1, 1):
+            arc = [(.46 * math.cos(math.radians(a)), .42 * math.sin(math.radians(a))) for a in range(0, 181, 30)]
+            P.append(extrude("Fender", arc + [(-.3, -.02), (.3, -.02)][::-1] if False else arc, .3, pm, .03, .3).at((x, .34, s * .7)))
+            P += _wheel(tm, Mat("Hubcaps", "#d0d4d8", None, "metal"), .32, .18, x, s * .7)
+    P += [lathe("Headlight", [(0, 0), (.09, 0), (.08, .05), (0, .06)], 8, HEAD, 'x').at((1.72, .78, s * .55)) for s in (-1, 1)]
+    P += [B("Bumper", .06, .08, 1.5, CHROME, (x, .45, 0), bev=.01) for x in (2.02, -2.02)] + [B("Taillight", .05, .14, .08, TAIL, (-1.75, .86, s * .6), bev=0) for s in (-1, 1)]
+    P += [B("Engine lid vents", .2, .02, .3, BLACK, (-1.7, .97, 0), (0, 0, 35), 0)]
+    return P
+def _van(paint):
+    c = dict(L=5.4, W=2.0, r=.38, wheels=(-1.6, 1.75), tw=.24, rim=Mat("Steel wheels", "#a0a09c", None, "metal"),
+             body=[(-2.7, .4, 2.05, .98), (1.45, .4, 2.05, .99), (1.6, .42, 2.0, .99), (2.55, .42, 1.05, .98), (2.7, .46, .98, .94)],
+             gh=[(2.45, 1.05, 1.08, .97, .94), (1.62, 1.05, 1.82, .97, .9), (1.4, 1.05, 1.83, .98, .9), (1.3, 1.05, 1.1, .99, .96)], pillars=(), head_y=.84, head_w=.3, grille_w=1.0)
+    P, pm = _car_base(c, paint)
+    for s in (-1, 1):
+        P += [B("Side door seam", .02, 1.5, .01, BLACK, (x, 1.15, s * .99), bev=0) for x in (-.4, .8)] + [B("Side door seam", 1.2, .02, .01, BLACK, (.2, y, s * .99), bev=0) for y in (.4, 1.9)]
+        P.append(B("Door handle", .12, .03, .02, CHROME, (.65, 1.15, s * 1.0), bev=0))
+    P += [B("Rear door seam", .01, 1.5, .02, BLACK, (-2.71, 1.15, 0), bev=0)]
+    P += [B("Rear window", .02, .4, .7, GLASS, (-2.71, 1.62, s * .4), bev=0) for s in (-1, 1)]
+    return P
+def _sports(paint):
+    c = dict(L=4.4, W=1.85, r=.33, wheels=(-1.3, 1.25), tw=.27, rim=Mat("Alloys", "#b0b4b8", None, "metal"), bumper=Mat("Bumper", "#26262a", None, "matte"),
+             body=[(-2.2, .25, .78, .92), (-1.9, .24, .82, .93), (.0, .24, .76, .93), (1.6, .25, .62, .92), (2.2, .26, .52, .86)],
+             gh=[(.75, .74, .76, .84, .8), (-.05, .77, 1.18, .82, .64), (-.85, .78, 1.18, .82, .64), (-1.75, .8, .84, .86, .82)], pillars=(1,), grille=BLACK, head_y=.48, head_w=.5, head_h=.05, grille_h=.06)
+    P, pm = _car_base(c, paint)
+    P += [B("Pop-up light", .3, .05, .3, pm, (1.7, .62, s * .55), (0, 0, -8), 0) for s in (-1, 1)] + [B("Side vent", .4, .1, .01, BLACK, (.65, .55, s * .935), bev=0) for s in (-1, 1)]
+    return P
+def _jeep(paint):
+    pm = mat("Paint", paint); tm = mat("Tyre", "tread")
+    P = [B("Tub", 2.6, .7, 1.5, pm, (-.45, .95, 0), bev=.03), B("Hood", 1.4, .5, 1.3, pm, (1.5, 1.05, 0), bev=.04), B("Grille", .05, .55, 1.0, pm, (2.21, 1.02, 0), bev=0)]
+    P += [B("Grille slot", .02, .38, .05, BLACK, (2.24, 1.04, z), bev=0) for z in np.arange(-.32, .33, .13)]
+    P += [lathe("Headlight", [(0, 0), (.1, 0), (.1, .03), (0, .04)], 8, HEAD, 'x').at((2.235, 1.05, s * .43)) for s in (-1, 1)]
+    P += [B("Fender", 1.0, .06, .36, BLACK if False else pm, (x, 1.08, s * .92), bev=.01) for x in (1.45, -1.2) for s in (-1, 1)]
+    P += [B("Windscreen frame", .05, .55, 1.4, pm, (.75, 1.6, 0), (0, 0, 12), 0), B("Windscreen", .02, .45, 1.3, GLASS, (.76, 1.6, 0), (0, 0, 12), 0)]
+    P += [sweep("Roll bar", [(-.2, 1.25, s * .68), (-.2, 1.85, s * .68)], .04, BLACK, 4, .3, False, True) for s in (-1, 1)] + [sweep("Roll bar", [(-.2, 1.85, -.68), (-.2, 1.85, .68)], .04, BLACK, 4, .3, False, True)]
+    P += [B("Seat", .5, .6, .5, BLACK, (-.1, 1.4, s * .35), bev=.03) for s in (-1, 1)]
+    for x in (-1.2, 1.45):
+        for s in (-1, 1): P += _wheel(tm, Mat("Steel wheels", "#2a2a2a", None, "metal"), .4, .3, x, s * .8)
+    sp = _wheel(tm, Mat("Steel wheels", "#2a2a2a", None, "metal"), .38, .26, 0, 0)
+    for p in sp: p.at((0, -.38, 0), (0, 90, 0)).at((-1.92, 1.05, 0))
+    P += sp + [B("Bumper", .14, .14, 1.7, BLACK, (x, .6, 0), bev=0) for x in (2.28, -1.82)] + [B("Taillight", .03, .1, .08, TAIL, (-1.76, 1.0, s * .68), bev=0) for s in (-1, 1)]
+    return P
+def _compact(paint):
+    c = dict(L=4.4, W=1.7, r=.3, wheels=(-1.3, 1.3), tw=.19, rim=Mat("Hubcaps", "#b8bcc0", None, "metal"), bumper=None,
+             body=[(-2.2, .28, .82, .82), (-2.05, .26, .86, .84), (1.3, .25, .82, .85), (2.1, .27, .7, .83), (2.2, .32, .64, .78)],
+             gh=[(1.2, .8, .82, .82, .78), (.45, .84, 1.36, .81, .66), (-.85, .85, 1.37, .81, .66), (-1.55, .86, .88, .83, .8)], pillars=(1, 2), grille=BLACK, head_w=.38, head_h=.1)
+    c["bumper"] = Mat("Bumper", "#3a3a3c", None, "matte")
+    return _car_base(c, paint)[0]
+
+CARS = {  # key: (builder, colours (rgb, dirt), budget, note)
+    "car_sedan_fullsize": (_sedan_full, (((22, 30, 60), .2), ((210, 206, 196), .3), ((110, 26, 30), .25)), 1200, "A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans)."),
+    "car_muscle_coupe": (_muscle, (((200, 120, 20), .1), ((30, 80, 50), .15), ((20, 20, 22), .1)), 1200, "A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres."),
+    "car_hatchback": (_hatch, (((220, 210, 60), .2), ((60, 110, 150), .2), ((180, 40, 30), .25)), 1200, "A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels."),
+    "car_station_wagon": (_wagon, (((150, 130, 90), .25), ((90, 40, 34), .3), ((70, 100, 90), .2)), 1200, "A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons)."),
+    "car_pickup": (_pickup2, (((180, 30, 28), .35), ((40, 60, 110), .35), ((230, 228, 220), .4)), 1200, "A full-size 90s pickup with an open bed, tailgate and chrome grille."),
+    "car_suv_boxy": (_suv, (((30, 60, 40), .4), ((200, 120, 40), .35), ((90, 30, 34), .35)), 1200, "A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s)."),
+    "car_minivan": (_minivan, (((80, 30, 40), .25), ((170, 170, 166), .25), ((40, 60, 80), .25)), 1200, "A 90s one-box minivan with a sliding door; the third colour has wood-look side trim."),
+    "car_beetle": (_bug, (((140, 190, 200), .2), ((220, 200, 120), .2), ((150, 30, 26), .25)), 1200, "A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug)."),
+    "car_panel_van": (_van, (((230, 228, 220), .4), ((60, 70, 80), .35), ((120, 90, 50), .4)), 1200, "A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans)."),
+    "car_sports_wedge": (_sports, (((200, 20, 20), .1), ((230, 230, 226), .1), ((20, 20, 22), .1)), 1200, "A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars)."),
+    "car_jeep": (_jeep, (((60, 80, 50), .45), ((200, 180, 120), .4), ((30, 30, 34), .4)), 1200, "An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s)."),
+    "car_compact_sedan": (_compact, (((160, 160, 166), .2), ((40, 90, 70), .2), ((150, 40, 60), .2)), 1200, "A 90s compact four-door sedan with smooth body-coloured lines and hubcaps."),
+}
+for _k, (_fn, _cols, _bud, _note) in CARS.items():
+    for _i, ((_rgb, _dirt), _suffix) in enumerate(zip(_cols, "abc")):
+        _tk = "paint_%s_%s" % (_k, _suffix)
+        TEXTURES[_tk] = (lambda rgb=_rgb, d=_dirt, s=_i: mk.tex_vehicle_paint(rgb, d, 0.0, seed=600 + s))
+        _cname = "#%02x%02x%02x" % _rgb
+        asset("vehicles/cars", "%s_%s" % (_k, _suffix), _bud, ("box",), _note + " Colour %s (%s)." % (_suffix.upper(), _cname))(lambda fn=_fn, tk=_tk: fn(tk))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -2539,7 +2873,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

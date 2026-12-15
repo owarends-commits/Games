@@ -207,6 +207,42 @@
   "lattice_rusty": "assets/map models/textures/parts/lattice_rusty.png",
   "lumber": "assets/map models/textures/parts/lumber.png",
   "concrete_bare": "assets/map models/textures/parts/concrete_bare.png",
+  "paint_car_sedan_fullsize_a": "assets/map models/textures/parts/paint_car_sedan_fullsize_a.png",
+  "paint_car_sedan_fullsize_b": "assets/map models/textures/parts/paint_car_sedan_fullsize_b.png",
+  "paint_car_sedan_fullsize_c": "assets/map models/textures/parts/paint_car_sedan_fullsize_c.png",
+  "paint_car_muscle_coupe_a": "assets/map models/textures/parts/paint_car_muscle_coupe_a.png",
+  "paint_car_muscle_coupe_b": "assets/map models/textures/parts/paint_car_muscle_coupe_b.png",
+  "paint_car_muscle_coupe_c": "assets/map models/textures/parts/paint_car_muscle_coupe_c.png",
+  "paint_car_hatchback_a": "assets/map models/textures/parts/paint_car_hatchback_a.png",
+  "paint_car_hatchback_b": "assets/map models/textures/parts/paint_car_hatchback_b.png",
+  "paint_car_hatchback_c": "assets/map models/textures/parts/paint_car_hatchback_c.png",
+  "paint_car_station_wagon_a": "assets/map models/textures/parts/paint_car_station_wagon_a.png",
+  "paint_car_station_wagon_b": "assets/map models/textures/parts/paint_car_station_wagon_b.png",
+  "paint_car_station_wagon_c": "assets/map models/textures/parts/paint_car_station_wagon_c.png",
+  "paint_car_pickup_a": "assets/map models/textures/parts/paint_car_pickup_a.png",
+  "paint_car_pickup_b": "assets/map models/textures/parts/paint_car_pickup_b.png",
+  "paint_car_pickup_c": "assets/map models/textures/parts/paint_car_pickup_c.png",
+  "paint_car_suv_boxy_a": "assets/map models/textures/parts/paint_car_suv_boxy_a.png",
+  "paint_car_suv_boxy_b": "assets/map models/textures/parts/paint_car_suv_boxy_b.png",
+  "paint_car_suv_boxy_c": "assets/map models/textures/parts/paint_car_suv_boxy_c.png",
+  "paint_car_minivan_a": "assets/map models/textures/parts/paint_car_minivan_a.png",
+  "paint_car_minivan_b": "assets/map models/textures/parts/paint_car_minivan_b.png",
+  "paint_car_minivan_c": "assets/map models/textures/parts/paint_car_minivan_c.png",
+  "paint_car_beetle_a": "assets/map models/textures/parts/paint_car_beetle_a.png",
+  "paint_car_beetle_b": "assets/map models/textures/parts/paint_car_beetle_b.png",
+  "paint_car_beetle_c": "assets/map models/textures/parts/paint_car_beetle_c.png",
+  "paint_car_panel_van_a": "assets/map models/textures/parts/paint_car_panel_van_a.png",
+  "paint_car_panel_van_b": "assets/map models/textures/parts/paint_car_panel_van_b.png",
+  "paint_car_panel_van_c": "assets/map models/textures/parts/paint_car_panel_van_c.png",
+  "paint_car_sports_wedge_a": "assets/map models/textures/parts/paint_car_sports_wedge_a.png",
+  "paint_car_sports_wedge_b": "assets/map models/textures/parts/paint_car_sports_wedge_b.png",
+  "paint_car_sports_wedge_c": "assets/map models/textures/parts/paint_car_sports_wedge_c.png",
+  "paint_car_jeep_a": "assets/map models/textures/parts/paint_car_jeep_a.png",
+  "paint_car_jeep_b": "assets/map models/textures/parts/paint_car_jeep_b.png",
+  "paint_car_jeep_c": "assets/map models/textures/parts/paint_car_jeep_c.png",
+  "paint_car_compact_sedan_a": "assets/map models/textures/parts/paint_car_compact_sedan_a.png",
+  "paint_car_compact_sedan_b": "assets/map models/textures/parts/paint_car_compact_sedan_b.png",
+  "paint_car_compact_sedan_c": "assets/map models/textures/parts/paint_car_compact_sedan_c.png",
   "fac_downtown_brick_shops": "assets/map models/textures/parts/fac_downtown_brick_shops.png",
   "shop_downtown_brick_shops": "assets/map models/textures/parts/shop_downtown_brick_shops.png",
   "fac_downtown_stucco_tower": "assets/map models/textures/parts/fac_downtown_stucco_tower.png",
@@ -243,7 +279,32 @@
   "fac_corp_brown_tower": "assets/map models/textures/parts/fac_corp_brown_tower.png",
   "base_corp_brown_tower": "assets/map models/textures/parts/base_corp_brown_tower.png",
   "fac_warehouse_grey": "assets/map models/textures/parts/fac_warehouse_grey.png",
-  "fac_factory_sawtooth": "assets/map models/textures/parts/fac_factory_sawtooth.png"
+  "fac_factory_sawtooth": "assets/map models/textures/parts/fac_factory_sawtooth.png",
+  "fac_downtown_art_deco": "assets/map models/textures/parts/fac_downtown_art_deco.png",
+  "fac_downtown_l_block_a": "assets/map models/textures/parts/fac_downtown_l_block_a.png",
+  "shop_downtown_l_block": "assets/map models/textures/parts/shop_downtown_l_block.png",
+  "fac_downtown_row_0": "assets/map models/textures/parts/fac_downtown_row_0.png",
+  "shop_downtown_row_0": "assets/map models/textures/parts/shop_downtown_row_0.png",
+  "fac_downtown_row_1": "assets/map models/textures/parts/fac_downtown_row_1.png",
+  "shop_downtown_row_1": "assets/map models/textures/parts/shop_downtown_row_1.png",
+  "fac_downtown_row_2": "assets/map models/textures/parts/fac_downtown_row_2.png",
+  "shop_downtown_row_2": "assets/map models/textures/parts/shop_downtown_row_2.png",
+  "fac_downtown_row_3": "assets/map models/textures/parts/fac_downtown_row_3.png",
+  "shop_downtown_row_3": "assets/map models/textures/parts/shop_downtown_row_3.png",
+  "fac_downtown_glass_corner": "assets/map models/textures/parts/fac_downtown_glass_corner.png",
+  "fac_downtown_glass_corner_c": "assets/map models/textures/parts/fac_downtown_glass_corner_c.png",
+  "fac_downtown_warehouse_loft": "assets/map models/textures/parts/fac_downtown_warehouse_loft.png",
+  "fac_corp_cylinder_tower": "assets/map models/textures/parts/fac_corp_cylinder_tower.png",
+  "fac_corp_cyl_lobby": "assets/map models/textures/parts/fac_corp_cyl_lobby.png",
+  "fac_corp_twin_towers": "assets/map models/textures/parts/fac_corp_twin_towers.png",
+  "fac_corp_twin_bridge": "assets/map models/textures/parts/fac_corp_twin_bridge.png",
+  "fac_corp_twin_podium": "assets/map models/textures/parts/fac_corp_twin_podium.png",
+  "fac_corp_brutalist": "assets/map models/textures/parts/fac_corp_brutalist.png",
+  "fac_corp_brutal_core": "assets/map models/textures/parts/fac_corp_brutal_core.png",
+  "fac_corp_campus": "assets/map models/textures/parts/fac_corp_campus.png",
+  "fac_corp_campus_atrium": "assets/map models/textures/parts/fac_corp_campus_atrium.png",
+  "fac_corp_wedge_top": "assets/map models/textures/parts/fac_corp_wedge_top.png",
+  "fac_corp_wedge_roof": "assets/map models/textures/parts/fac_corp_wedge_roof.png"
  },
  "materials": {
   "dirt_road": "assets/map models/materials/dirt_road.tres",
@@ -9817,7 +9878,7 @@
    "key": "barn_red",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/barn_red.glb",
-   "tris": 88,
+   "tris": 128,
    "budget": 400,
    "ok": true,
    "size_m": [
@@ -9831,19 +9892,20 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beam",
     "Door",
     "Facade",
     "Roof",
     "Trim"
    ],
    "note": "A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door.",
-   "parts": 24
+   "parts": 34
   },
   {
    "key": "barn_weathered",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/barn_weathered.glb",
-   "tris": 88,
+   "tris": 128,
    "budget": 400,
    "ok": true,
    "size_m": [
@@ -9857,13 +9919,14 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beam",
     "Door",
     "Facade",
     "Roof",
     "Trim"
    ],
    "note": "An old grey weathered barn, rusting tin roof, a door hanging open.",
-   "parts": 24
+   "parts": 34
   },
   {
    "key": "shack_wood",
@@ -10824,6 +10887,1379 @@
    ],
    "note": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic.",
    "parts": 92
+  },
+  {
+   "key": "downtown_art_deco",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_art_deco.glb",
+   "tris": 140,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    18.0,
+    51.2,
+    17.8
+   ],
+   "height_vs_player": 28.76,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Facade",
+    "Piers",
+    "Roof",
+    "Spire"
+   ],
+   "note": "A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style.",
+   "parts": 27
+  },
+  {
+   "key": "downtown_l_block",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_l_block.glb",
+   "tris": 240,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    20.0,
+    22.7,
+    20.0
+   ],
+   "height_vs_player": 12.75,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Awning",
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units",
+    "Tank"
+   ],
+   "note": "An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank.",
+   "parts": 28
+  },
+  {
+   "key": "downtown_row_shops",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_row_shops.glb",
+   "tris": 120,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    19.2,
+    13.8,
+    10.4
+   ],
+   "height_vs_player": 7.75,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cornice",
+    "Facade",
+    "Roof"
+   ],
+   "note": "A row of four attached shops, 19 m long, each a different height, material and colour.",
+   "parts": 40
+  },
+  {
+   "key": "downtown_glass_corner",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_glass_corner.glb",
+   "tris": 88,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    18.94,
+    21.0,
+    16.0
+   ],
+   "height_vs_player": 11.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "A 1960s-style concrete block with a round glass corner tower.",
+   "parts": 20
+  },
+  {
+   "key": "downtown_warehouse_loft",
+   "sub": "buildings/downtown",
+   "path": "assets/map models/buildings/downtown/downtown_warehouse_loft.glb",
+   "tris": 94,
+   "budget": 1400,
+   "ok": true,
+   "size_m": [
+    28.0,
+    29.3,
+    18.1
+   ],
+   "height_vs_player": 16.46,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brick",
+    "Door",
+    "Facade",
+    "Faded sign",
+    "Roof"
+   ],
+   "note": "A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays.",
+   "parts": 9
+  },
+  {
+   "key": "corp_cylinder_tower",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_cylinder_tower.glb",
+   "tris": 212,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    26.0,
+    91.1,
+    26.0
+   ],
+   "height_vs_player": 51.18,
+   "collider": [
+    "cylinder",
+    13,
+    91
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Crown",
+    "Facade",
+    "Mast",
+    "Roof"
+   ],
+   "note": "A round 20-storey silver-glass tower with a metal crown and an antenna.",
+   "parts": 35
+  },
+  {
+   "key": "corp_twin_towers",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_twin_towers.glb",
+   "tris": 112,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    36.0,
+    62.4,
+    18.0
+   ],
+   "height_vs_player": 35.06,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Facade",
+    "Hut",
+    "Roof",
+    "Rooftop units"
+   ],
+   "note": "Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge.",
+   "parts": 26
+  },
+  {
+   "key": "corp_brutalist",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_brutalist.glb",
+   "tris": 86,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    34.0,
+    32.0,
+    26.0
+   ],
+   "height_vs_player": 17.98,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Concrete",
+    "Facade",
+    "Roof"
+   ],
+   "note": "A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars.",
+   "parts": 23
+  },
+  {
+   "key": "corp_campus",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_campus.glb",
+   "tris": 86,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    60.0,
+    14.0,
+    46.56
+   ],
+   "height_vs_player": 7.87,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Facade",
+    "Lawn",
+    "Roof",
+    "Sign"
+   ],
+   "note": "A low white three-storey office campus in a U around a lawn, with a round glass atrium.",
+   "parts": 30
+  },
+  {
+   "key": "corp_wedge_top",
+   "sub": "buildings/company",
+   "path": "assets/map models/buildings/company/corp_wedge_top.glb",
+   "tris": 26,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    24.0,
+    82.0,
+    23.0
+   ],
+   "height_vs_player": 46.07,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Canopy",
+    "Facade"
+   ],
+   "note": "An 82 m dark-glass tower with a sharply slanted crown.",
+   "parts": 9
+  },
+  {
+   "key": "car_sedan_fullsize_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sedan_fullsize_a.glb",
+   "tris": 952,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    1.48,
+    2.22
+   ],
+   "height_vs_player": 0.83,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre",
+    "Vinyl roof"
+   ],
+   "note": "A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour A (#161e3c).",
+   "parts": 30
+  },
+  {
+   "key": "car_sedan_fullsize_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sedan_fullsize_b.glb",
+   "tris": 952,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    1.48,
+    2.22
+   ],
+   "height_vs_player": 0.83,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre",
+    "Vinyl roof"
+   ],
+   "note": "A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour B (#d2cec4).",
+   "parts": 30
+  },
+  {
+   "key": "car_sedan_fullsize_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sedan_fullsize_c.glb",
+   "tris": 952,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    1.48,
+    2.22
+   ],
+   "height_vs_player": 0.83,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre",
+    "Vinyl roof"
+   ],
+   "note": "A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour C (#6e1a1e).",
+   "parts": 30
+  },
+  {
+   "key": "car_muscle_coupe_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_muscle_coupe_a.glb",
+   "tris": 1056,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.35,
+    2.11
+   ],
+   "height_vs_player": 0.76,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Mag rims",
+    "Paint",
+    "Plate",
+    "Stripes",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour A (#c87814).",
+   "parts": 32
+  },
+  {
+   "key": "car_muscle_coupe_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_muscle_coupe_b.glb",
+   "tris": 1056,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.35,
+    2.11
+   ],
+   "height_vs_player": 0.76,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Mag rims",
+    "Paint",
+    "Plate",
+    "Stripes",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour B (#1e5032).",
+   "parts": 32
+  },
+  {
+   "key": "car_muscle_coupe_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_muscle_coupe_c.glb",
+   "tris": 1056,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.35,
+    2.11
+   ],
+   "height_vs_player": 0.76,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Mag rims",
+    "Paint",
+    "Plate",
+    "Stripes",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour C (#141416).",
+   "parts": 32
+  },
+  {
+   "key": "car_hatchback_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_hatchback_a.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.42,
+    1.94
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour A (#dcd23c).",
+   "parts": 29
+  },
+  {
+   "key": "car_hatchback_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_hatchback_b.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.42,
+    1.94
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour B (#3c6e96).",
+   "parts": 29
+  },
+  {
+   "key": "car_hatchback_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_hatchback_c.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.42,
+    1.94
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour C (#b4281e).",
+   "parts": 29
+  },
+  {
+   "key": "car_station_wagon_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_station_wagon_a.glb",
+   "tris": 988,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.53,
+    2.04
+   ],
+   "height_vs_player": 0.86,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour A (#96825a).",
+   "parts": 33
+  },
+  {
+   "key": "car_station_wagon_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_station_wagon_b.glb",
+   "tris": 988,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.53,
+    2.04
+   ],
+   "height_vs_player": 0.86,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour B (#5a2822).",
+   "parts": 33
+  },
+  {
+   "key": "car_station_wagon_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_station_wagon_c.glb",
+   "tris": 988,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.0,
+    1.53,
+    2.04
+   ],
+   "height_vs_player": 0.86,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour C (#46645a).",
+   "parts": 33
+  },
+  {
+   "key": "car_pickup_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_pickup_a.glb",
+   "tris": 1004,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.54,
+    1.77,
+    2.26
+   ],
+   "height_vs_player": 1.0,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour A (#b41e1c).",
+   "parts": 33
+  },
+  {
+   "key": "car_pickup_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_pickup_b.glb",
+   "tris": 1004,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.54,
+    1.77,
+    2.26
+   ],
+   "height_vs_player": 1.0,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour B (#283c6e).",
+   "parts": 33
+  },
+  {
+   "key": "car_pickup_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_pickup_c.glb",
+   "tris": 1004,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.54,
+    1.77,
+    2.26
+   ],
+   "height_vs_player": 1.0,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour C (#e6e4dc).",
+   "parts": 33
+  },
+  {
+   "key": "car_suv_boxy_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_suv_boxy_a.glb",
+   "tris": 1084,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.9,
+    1.9,
+    2.22
+   ],
+   "height_vs_player": 1.07,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Spare cover",
+    "Steel wheels",
+    "Taillights",
+    "Tyre",
+    "White top"
+   ],
+   "note": "A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour A (#1e3c28).",
+   "parts": 31
+  },
+  {
+   "key": "car_suv_boxy_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_suv_boxy_b.glb",
+   "tris": 1084,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.9,
+    1.9,
+    2.22
+   ],
+   "height_vs_player": 1.07,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Spare cover",
+    "Steel wheels",
+    "Taillights",
+    "Tyre",
+    "White top"
+   ],
+   "note": "A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour B (#c87828).",
+   "parts": 31
+  },
+  {
+   "key": "car_suv_boxy_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_suv_boxy_c.glb",
+   "tris": 1084,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.9,
+    1.9,
+    2.22
+   ],
+   "height_vs_player": 1.07,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Spare cover",
+    "Steel wheels",
+    "Taillights",
+    "Tyre",
+    "White top"
+   ],
+   "note": "A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour C (#5a1e22).",
+   "parts": 31
+  },
+  {
+   "key": "car_minivan_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_minivan_a.glb",
+   "tris": 920,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.1,
+    1.8,
+    2.14
+   ],
+   "height_vs_player": 1.01,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Chrome",
+    "Grille",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour A (#501e28).",
+   "parts": 30
+  },
+  {
+   "key": "car_minivan_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_minivan_b.glb",
+   "tris": 920,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.1,
+    1.8,
+    2.14
+   ],
+   "height_vs_player": 1.01,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Chrome",
+    "Grille",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour B (#aaaaa6).",
+   "parts": 30
+  },
+  {
+   "key": "car_minivan_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_minivan_c.glb",
+   "tris": 944,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.1,
+    1.8,
+    2.14
+   ],
+   "height_vs_player": 1.01,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Chrome",
+    "Grille",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre",
+    "Woodgrain"
+   ],
+   "note": "A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour C (#283c50).",
+   "parts": 32
+  },
+  {
+   "key": "car_beetle_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_beetle_a.glb",
+   "tris": 1064,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.5,
+    1.7
+   ],
+   "height_vs_player": 0.85,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour A (#8cbec8).",
+   "parts": 22
+  },
+  {
+   "key": "car_beetle_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_beetle_b.glb",
+   "tris": 1064,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.5,
+    1.7
+   ],
+   "height_vs_player": 0.85,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour B (#dcc878).",
+   "parts": 22
+  },
+  {
+   "key": "car_beetle_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_beetle_c.glb",
+   "tris": 1064,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.1,
+    1.5,
+    1.7
+   ],
+   "height_vs_player": 0.85,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour C (#961e1a).",
+   "parts": 22
+  },
+  {
+   "key": "car_panel_van_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_panel_van_a.glb",
+   "tris": 1016,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    2.08,
+    2.28
+   ],
+   "height_vs_player": 1.17,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour A (#e6e4dc).",
+   "parts": 38
+  },
+  {
+   "key": "car_panel_van_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_panel_van_b.glb",
+   "tris": 1016,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    2.08,
+    2.28
+   ],
+   "height_vs_player": 1.17,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour B (#3c4650).",
+   "parts": 38
+  },
+  {
+   "key": "car_panel_van_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_panel_van_c.glb",
+   "tris": 1016,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    5.6,
+    2.08,
+    2.28
+   ],
+   "height_vs_player": 1.17,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Chrome",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour C (#785a32).",
+   "parts": 38
+  },
+  {
+   "key": "car_sports_wedge_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sports_wedge_a.glb",
+   "tris": 940,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.23,
+    2.04
+   ],
+   "height_vs_player": 0.69,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Alloys",
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour A (#c81414).",
+   "parts": 31
+  },
+  {
+   "key": "car_sports_wedge_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sports_wedge_b.glb",
+   "tris": 940,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.23,
+    2.04
+   ],
+   "height_vs_player": 0.69,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Alloys",
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour B (#e6e6e2).",
+   "parts": 31
+  },
+  {
+   "key": "car_sports_wedge_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_sports_wedge_c.glb",
+   "tris": 940,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.23,
+    2.04
+   ],
+   "height_vs_player": 0.69,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Alloys",
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour C (#141416).",
+   "parts": 31
+  },
+  {
+   "key": "car_jeep_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_jeep_a.glb",
+   "tris": 1112,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.4,
+    1.87,
+    2.2
+   ],
+   "height_vs_player": 1.05,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour A (#3c5032).",
+   "parts": 35
+  },
+  {
+   "key": "car_jeep_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_jeep_b.glb",
+   "tris": 1112,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.4,
+    1.87,
+    2.2
+   ],
+   "height_vs_player": 1.05,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour B (#c8b478).",
+   "parts": 35
+  },
+  {
+   "key": "car_jeep_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_jeep_c.glb",
+   "tris": 1112,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.4,
+    1.87,
+    2.2
+   ],
+   "height_vs_player": 1.05,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Car glass",
+    "Headlights",
+    "Paint",
+    "Steel wheels",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour C (#1e1e22).",
+   "parts": 35
+  },
+  {
+   "key": "car_compact_sedan_a",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_compact_sedan_a.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.42,
+    1.98
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour A (#a0a0a6).",
+   "parts": 29
+  },
+  {
+   "key": "car_compact_sedan_b",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_compact_sedan_b.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.42,
+    1.98
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour B (#285a46).",
+   "parts": 29
+  },
+  {
+   "key": "car_compact_sedan_c",
+   "sub": "vehicles/cars",
+   "path": "assets/map models/vehicles/cars/car_compact_sedan_c.glb",
+   "tris": 924,
+   "budget": 1200,
+   "ok": true,
+   "size_m": [
+    4.6,
+    1.42,
+    1.98
+   ],
+   "height_vs_player": 0.8,
+   "collider": [
+    "box"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Bumper",
+    "Car glass",
+    "Headlights",
+    "Hubcaps",
+    "Paint",
+    "Plate",
+    "Taillights",
+    "Tyre"
+   ],
+   "note": "A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c).",
+   "parts": 29
   }
  ]
 }

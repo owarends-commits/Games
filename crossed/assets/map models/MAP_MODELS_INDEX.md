@@ -534,13 +534,18 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `buildings/downtown/downtown_corner_hotel.glb` | 330 (1400) | 14.60 x 29.45 x 15.70 | 16.54x | box | A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior. |
 | `buildings/downtown/downtown_abandoned.glb` | 358 (1400) | 10.60 x 16.35 x 15.53 | 9.19x | box | A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior. |
 | `buildings/downtown/downtown_stone_bank.glb` | 606 (1400) | 16.60 x 16.35 x 17.30 | 9.19x | box | A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_art_deco.glb` | 140 (1400) | 18.00 x 51.20 x 17.80 | 28.76x | box | A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style. |
+| `buildings/downtown/downtown_l_block.glb` | 240 (1400) | 20.00 x 22.70 x 20.00 | 12.75x | box | An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank. |
+| `buildings/downtown/downtown_row_shops.glb` | 120 (1400) | 19.20 x 13.80 x 10.40 | 7.75x | box | A row of four attached shops, 19 m long, each a different height, material and colour. |
+| `buildings/downtown/downtown_glass_corner.glb` | 88 (1400) | 18.94 x 21.00 x 16.00 | 11.80x | box | A 1960s-style concrete block with a round glass corner tower. |
+| `buildings/downtown/downtown_warehouse_loft.glb` | 94 (1400) | 28.00 x 29.30 x 18.10 | 16.46x | box | A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays. |
 
 ## Rural buildings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/rural/barn_red.glb` | 88 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door. |
-| `buildings/rural/barn_weathered.glb` | 88 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | An old grey weathered barn, rusting tin roof, a door hanging open. |
+| `buildings/rural/barn_red.glb` | 128 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door. |
+| `buildings/rural/barn_weathered.glb` | 128 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | An old grey weathered barn, rusting tin roof, a door hanging open. |
 | `buildings/rural/shack_wood.glb` | 98 (260) | 6.80 x 3.45 x 6.15 | 1.94x | box | A small wooden shack on stilts, rusting tin lean-to roof, two windows. |
 | `buildings/rural/shack_leaning.glb` | 174 (320) | 7.93 x 3.88 x 6.15 | 2.18x | box | A grey shack leaning off true, with a woodpile and an old barrel. |
 | `buildings/rural/farmhouse_white.glb` | 138 (900) | 12.00 x 9.08 x 11.97 | 5.10x | box | A two-storey white farmhouse with a deep porch, chimney and green roof. |
@@ -572,6 +577,11 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `buildings/company/warehouse_grey.glb` | 42 (600) | 50.00 x 9.00 x 27.00 | 5.06x | box | A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office. |
 | `buildings/company/factory_sawtooth.glb` | 210 (900) | 57.00 x 26.60 x 27.00 | 14.94x | box | A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank. |
 | `buildings/company/parking_garage.glb` | 420 (900) | 40.00 x 14.18 x 20.20 | 7.96x | box | A four-deck open concrete parking garage with a ramp and stair tower. |
+| `buildings/company/corp_cylinder_tower.glb` | 212 (1200) | 26.00 x 91.10 x 26.00 | 51.18x | cylinder 13.00 x 91.00 | A round 20-storey silver-glass tower with a metal crown and an antenna. |
+| `buildings/company/corp_twin_towers.glb` | 112 (1200) | 36.00 x 62.40 x 18.00 | 35.06x | box | Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge. |
+| `buildings/company/corp_brutalist.glb` | 86 (1200) | 34.00 x 32.00 x 26.00 | 17.98x | box | A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars. |
+| `buildings/company/corp_campus.glb` | 86 (1200) | 60.00 x 14.00 x 46.56 | 7.87x | box | A low white three-storey office campus in a U around a lawn, with a round glass atrium. |
+| `buildings/company/corp_wedge_top.glb` | 26 (1200) | 24.00 x 82.00 x 23.00 | 46.07x | box | An 82 m dark-glass tower with a sharply slanted crown. |
 
 ## Construction sites
 
@@ -600,6 +610,47 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `vehicles/construction/tower_crane_rusted.glb` | 124 (220) | 25.76 x 37.00 x 22.00 | 20.79x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
 | `vehicles/construction/portable_toilet_blue.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A blue portable site toilet. |
 | `vehicles/construction/portable_toilet_green.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A green portable site toilet. |
+
+## Cars
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `vehicles/cars/car_sedan_fullsize_a.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour A (#161e3c). |
+| `vehicles/cars/car_sedan_fullsize_b.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour B (#d2cec4). |
+| `vehicles/cars/car_sedan_fullsize_c.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour C (#6e1a1e). |
+| `vehicles/cars/car_muscle_coupe_a.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour A (#c87814). |
+| `vehicles/cars/car_muscle_coupe_b.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour B (#1e5032). |
+| `vehicles/cars/car_muscle_coupe_c.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour C (#141416). |
+| `vehicles/cars/car_hatchback_a.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour A (#dcd23c). |
+| `vehicles/cars/car_hatchback_b.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour B (#3c6e96). |
+| `vehicles/cars/car_hatchback_c.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour C (#b4281e). |
+| `vehicles/cars/car_station_wagon_a.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour A (#96825a). |
+| `vehicles/cars/car_station_wagon_b.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour B (#5a2822). |
+| `vehicles/cars/car_station_wagon_c.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour C (#46645a). |
+| `vehicles/cars/car_pickup_a.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour A (#b41e1c). |
+| `vehicles/cars/car_pickup_b.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour B (#283c6e). |
+| `vehicles/cars/car_pickup_c.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour C (#e6e4dc). |
+| `vehicles/cars/car_suv_boxy_a.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour A (#1e3c28). |
+| `vehicles/cars/car_suv_boxy_b.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour B (#c87828). |
+| `vehicles/cars/car_suv_boxy_c.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour C (#5a1e22). |
+| `vehicles/cars/car_minivan_a.glb` | 920 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour A (#501e28). |
+| `vehicles/cars/car_minivan_b.glb` | 920 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour B (#aaaaa6). |
+| `vehicles/cars/car_minivan_c.glb` | 944 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour C (#283c50). |
+| `vehicles/cars/car_beetle_a.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour A (#8cbec8). |
+| `vehicles/cars/car_beetle_b.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour B (#dcc878). |
+| `vehicles/cars/car_beetle_c.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour C (#961e1a). |
+| `vehicles/cars/car_panel_van_a.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour A (#e6e4dc). |
+| `vehicles/cars/car_panel_van_b.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour B (#3c4650). |
+| `vehicles/cars/car_panel_van_c.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour C (#785a32). |
+| `vehicles/cars/car_sports_wedge_a.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour A (#c81414). |
+| `vehicles/cars/car_sports_wedge_b.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour B (#e6e6e2). |
+| `vehicles/cars/car_sports_wedge_c.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour C (#141416). |
+| `vehicles/cars/car_jeep_a.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour A (#3c5032). |
+| `vehicles/cars/car_jeep_b.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour B (#c8b478). |
+| `vehicles/cars/car_jeep_c.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour C (#1e1e22). |
+| `vehicles/cars/car_compact_sedan_a.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour A (#a0a0a6). |
+| `vehicles/cars/car_compact_sedan_b.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour B (#285a46). |
+| `vehicles/cars/car_compact_sedan_c.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c). |
 
 ## Textures and materials
 
