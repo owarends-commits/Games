@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FACE = os.environ.get('ACROSS_FACE', 'wendigo')
 SUF = '' if FACE == 'wendigo' else '_' + FACE
 GRIN_DARK = []      # the grin face's cavities (mouth, nose holes): their surfaces are painted dark
+GRIN_EYES = []      # the grin face's eye centres: the dilated pupils are painted onto the eyeballs
 VOX = 0.002
 rng = np.random.default_rng(11)
 
@@ -147,7 +148,7 @@ def _grin_head(H):
     """the 'grin' face type: a flat, rounded, mask-like face. A wide grin full of teeth that never goes away,
     a jutting chin, almond eyes slanted up toward the middle with a blank, dilated stare, no nose (two upright
     oval holes), and skin in folds as if stretched and dragged upward."""
-    GRIN_DARK.clear()
+    GRIN_DARK.clear(); GRIN_EYES.clear()
     ell(H(0, 0.010, 0.045), (0.074, 0.096, 0.100), 'head', 0.02)                         # cranium, round
     ell(H(0, -0.040, -0.012), (0.062, 0.062, 0.088), 'head', 0.050)                      # broad face
     ell(H(0, -0.072, -0.010), (0.058, 0.030, 0.080), 'head', 0.030)                      # flat front, like a mask
@@ -160,7 +161,7 @@ def _grin_head(H):
         rot = rot_y(30 * s)
         ell(H(s * 0.032, -0.099, 0.022), (0.022, 0.014, 0.0080), 'head', 0.004, 'sub', rot=rot)
         ell(H(s * 0.032, -0.0895, 0.022), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')    # nearly flush: the almond lid opening shapes it
-        ell(H(s * 0.032, -0.1020, 0.021), (0.0078, 0.0020, 0.0072), 'head', 0.001, tag='pupil')   # dilated
+        GRIN_EYES.append(np.array(H(s * 0.032, -0.0895, 0.022)))                       # pupils are painted on (body_detail)
         # folds of stretched skin: under each eye, from the grin's corners up the cheeks, beside the nose holes
         chain([H(s * 0.010, -0.101, 0.006), H(s * 0.030, -0.102, -0.002), H(s * 0.052, -0.093, 0.006)],
               [0.0030, 0.0034, 0.0026], 'head', 0.008, tag='fold')
@@ -915,7 +916,14 @@ def body_detail(v, f, prims):
     col[tags == 'nail'] = np.array([0.30, 0.27, 0.21])
     if FACE == 'grin':
         col[tags == 'eye'] = np.array([0.62, 0.62, 0.57])          # a blank, dull stare
-        col[tags == 'pupil'] = np.array([0.012, 0.011, 0.011])     # dilated
+        # dilated pupils, painted onto the front of each eyeball (a separate pupil shape smeared dark
+        # splotches around the eyes when baked onto the game mesh)
+        for ec in GRIN_EYES:
+            d = v2 - ec
+            front = (tags == 'eye') & (d[:, 1] < -0.006)
+            r = np.sqrt(d[:, 0] ** 2 + (d[:, 2] + 0.001) ** 2)
+            pup = front * np.clip((0.0074 - r) / 0.0012, 0, 1)
+            col = col * (1 - pup[:, None]) + np.array([0.02, 0.018, 0.018]) * pup[:, None]
         col[tags == 'tooth'] = np.array([0.58, 0.52, 0.38])        # stained, yellowed
     else:
         col[tags == 'eye'] = SKIN * np.array([1.06, 1.05, 1.06])   # dim, just above the skin: the eyes stay hidden under the lids
@@ -926,6 +934,9 @@ def body_detail(v, f, prims):
     shade = 1 - 0.85 * occ ** 1.4 - 0.45 * np.clip(cav, 0, 1) ** 1.2 + 0.06 * np.clip(-cav, 0, 1)   # open skin stays pale, only deep places go dark
     if FACE == 'grin':
         shade[np.isin(tags, ['eye', 'pupil', 'tooth'])] = np.maximum(shade[np.isin(tags, ['eye', 'pupil', 'tooth'])], 0.9)
+        for ec in GRIN_EYES:
+            near = np.clip((0.034 - np.linalg.norm(v - ec, axis=1)) / 0.008, 0, 1)
+            shade = shade * (1 - near) + np.maximum(shade, 0.72) * near
     col = col * np.clip(shade, 0.25, 1.08)[:, None]
     # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
     M = _vertex_avg(f, len(v))
