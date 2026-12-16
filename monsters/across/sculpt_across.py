@@ -149,11 +149,41 @@ def _grin_head(H):
     a jutting chin, almond eyes slanted up toward the middle with a blank, dilated stare, no nose (two upright
     oval holes), and skin in folds as if stretched and dragged upward."""
     GRIN_DARK.clear(); GRIN_EYES.clear()
+    centre = np.array(H(0, -0.010, 0.000))
+    K = 0.012
+    def skin_fold(pts, rise=0.0018, width=0.0065):
+        """a soft swell of bunched skin, not a tube: a wide, low ridge set into the face, its ends tapering and
+        sinking away so it blends into the face on all sides. pts lie on the skin surface."""
+        pts = [np.array(q) for q in pts]
+        dense = []
+        for a, b in zip(pts[:-1], pts[1:]):                   # a smoother path: more, shorter segments
+            for t in np.linspace(0, 1, 4)[:-1]:
+                dense.append(a + (b - a) * t)
+        dense.append(pts[-1])
+        n = len(dense); out, radii = [], []
+        for i, q in enumerate(dense):
+            prof = math.sin(math.pi * (i + 0.5) / n) ** 0.8    # 0 at the ends, 1 in the middle
+            r = width * (0.55 + 0.45 * prof)
+            h = 1.4 * rise * prof - 0.0008 * (1 - prof) - 0.10 * K   # the ends sink; minus part of the swell the blend adds
+            inward = (centre - q) / (np.linalg.norm(centre - q) + 1e-9)
+            out.append(tuple(q + inward * (r - h))); radii.append(r)
+        chain(out, radii, 'head', K, tag='fold')
     ell(H(0, 0.010, 0.045), (0.074, 0.096, 0.100), 'head', 0.02)                         # cranium, round
     ell(H(0, -0.040, -0.012), (0.062, 0.062, 0.088), 'head', 0.050)                      # broad face
     ell(H(0, -0.072, -0.010), (0.058, 0.030, 0.080), 'head', 0.030)                      # flat front, like a mask
     ell(H(0, -0.080, -0.088), (0.044, 0.032, 0.036), 'jaw', 0.030)                       # lower face, pushed forward
     ell(H(0, -0.098, -0.114), (0.024, 0.017, 0.019), 'jaw', 0.020)                       # jutting chin
+    # folds of stretched skin first, so the eye sockets and nose holes below cut cleanly through them
+    for s in (-1, 1):
+        # under each eye
+        skin_fold([H(s * 0.010, -0.101, 0.004), H(s * 0.030, -0.102, -0.004), H(s * 0.052, -0.093, 0.004)], 0.0016, 0.0070)
+        skin_fold([H(s * 0.016, -0.100, -0.010), H(s * 0.036, -0.101, -0.018), H(s * 0.056, -0.090, -0.012)], 0.0012, 0.0060)
+        # above each eye, curving down toward the nose
+        skin_fold([H(s * 0.054, -0.086, 0.040), H(s * 0.036, -0.094, 0.050), H(s * 0.018, -0.097, 0.044),
+                   H(s * 0.010, -0.099, 0.024), H(s * 0.009, -0.101, 0.004)], 0.0020, 0.0075)
+    for i, z in enumerate((0.052, 0.064, 0.077)):                                        # the forehead, bunched up
+        w = 0.040 - 0.006 * i
+        skin_fold([H(-w, -0.079, z - 0.004), H(0, -0.090, z + 0.002), H(w, -0.079, z - 0.004)], 0.0014, 0.0065)
     for s in (-1, 1):
         ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)          # small ears
         ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
@@ -162,22 +192,9 @@ def _grin_head(H):
         ell(H(s * 0.032, -0.099, 0.022), (0.022, 0.014, 0.0080), 'head', 0.004, 'sub', rot=rot)
         ell(H(s * 0.032, -0.0895, 0.022), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')    # nearly flush: the almond lid opening shapes it
         GRIN_EYES.append(np.array(H(s * 0.032, -0.0895, 0.022)))                       # pupils are painted on (body_detail)
-        # folds of stretched skin: under each eye, from the grin's corners up the cheeks, beside the nose holes
-        chain([H(s * 0.010, -0.101, 0.006), H(s * 0.030, -0.102, -0.002), H(s * 0.052, -0.093, 0.006)],
-              [0.0030, 0.0034, 0.0026], 'head', 0.008, tag='fold')
-        chain([H(s * 0.016, -0.100, -0.006), H(s * 0.036, -0.101, -0.014), H(s * 0.056, -0.090, -0.008)],
-              [0.0022, 0.0026, 0.0020], 'head', 0.007, tag='fold')
-        # a raised fold of skin above each eye, curving down toward the nose
-        chain([H(s * 0.054, -0.086, 0.040), H(s * 0.036, -0.094, 0.050), H(s * 0.018, -0.097, 0.044),
-               H(s * 0.010, -0.099, 0.024), H(s * 0.009, -0.101, 0.004)],
-              [0.0026, 0.0036, 0.0036, 0.0032, 0.0022], 'head', 0.009, tag='fold')
         # no nose: two upright oval openings
         cav = ell(H(s * 0.011, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub', rot=rot_y(-16 * s))   # bottom leans outward
         GRIN_DARK.append(PRIMS[-1])
-    for i, z in enumerate((0.052, 0.064, 0.077)):                                        # the forehead, bunched up
-        w = 0.040 - 0.006 * i
-        chain([H(-w, -0.079, z - 0.004), H(0, -0.090, z + 0.002), H(w, -0.079, z - 0.004)],
-              [0.0024, 0.0030, 0.0024], 'head', 0.008, tag='fold')
     # the grin: a wide, curved opening, corners pulled up, lips drawn back off the teeth
     xs = np.linspace(-0.046, 0.046, 11)
     def curve(x, dz=0.0, dy=0.0):
