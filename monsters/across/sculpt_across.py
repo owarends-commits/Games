@@ -195,31 +195,41 @@ def _grin_head(H):
         # no nose: two upright oval openings
         cav = ell(H(s * 0.011, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub', rot=rot_y(-16 * s))   # bottom leans outward
         GRIN_DARK.append(PRIMS[-1])
-    # the grin: a wide, nearly straight opening, lips drawn back off the teeth
-    xs = np.linspace(-0.046, 0.046, 11)
+    # the grin: very wide, wrapping around toward the cheeks and curving up the face, lips drawn back off the teeth
+    W = 0.054
     def curve(x, dz=0.0, dy=0.0):
-        t = x / 0.046
-        return H(x, -0.106 + 0.016 * t * t + dy, -0.060 + 0.007 * t * t + dz)   # a straighter smile, corners barely up
-    for x in np.linspace(-0.031, 0.031, 11):        # the opening tapers shut just past the outer teeth
-        t = x / 0.046
-        ell(curve(x, dy=0.012), (0.0070, 0.022, 0.011 * (1 - 0.80 * t * t)), 'head', 0.004, 'sub', tag='mouthcav')
+        t = x / W
+        return H(x, -0.107 + 0.0255 * t * t + dy, -0.060 + 0.012 * t * t + 0.014 * t ** 4 + dz)   # follows the face, corners swept up
+    def tangent(x):
+        e = 1e-4
+        d = np.array(curve(x + e)) - np.array(curve(x - e))
+        return d / np.linalg.norm(d)
+    for x in np.linspace(-0.038, 0.038, 13):        # the opening tapers shut just past the outer teeth
+        t = x / W
+        ell(curve(x, dy=0.012), (0.0070, 0.022, 0.011 * (1 - 0.75 * t * t)), 'head', 0.004, 'sub', tag='mouthcav')
         GRIN_DARK.append(PRIMS[-1])
-    chain([curve(x, dz=0.0115 * (1 - 0.40 * (x / 0.046) ** 2) + 0.002, dy=-0.001) for x in xs],
+    xs = np.linspace(-W, W, 15)
+    chain([curve(x, dz=0.0115 * (1 - 0.45 * (x / W) ** 2) + 0.002, dy=-0.001) for x in xs],
           [0.0022] * len(xs), 'head', 0.008, tag='lip')                                  # upper lip, a subtle edge
-    chain([curve(x, dz=-0.0115 * (1 - 0.40 * (x / 0.046) ** 2) - 0.002, dy=-0.001) for x in xs],
+    chain([curve(x, dz=-0.0115 * (1 - 0.45 * (x / W) ** 2) - 0.002, dy=-0.001) for x in xs],
           [0.0024] * len(xs), 'jaw', 0.008, tag='lip')                                   # lower lip, a subtle edge
-    # teeth: rectangular, even, with normal small gaps, following the arch of the jaw
+    # teeth: rectangular, even, with normal small gaps, following the grin's curve around and up the face
     for bone, zc, hh in (('head', 0.0043, 0.0041), ('jaw', -0.0040, 0.0037)):
-        n = 10
-        hw = np.array([0.0036 * (1 - 0.22 * ((k - (n - 1) / 2) / ((n - 1) / 2)) ** 2) for k in range(n)])   # half widths
+        n = 12
+        hw = np.array([0.0035 * (1 - 0.25 * ((k - (n - 1) / 2) / ((n - 1) / 2)) ** 2) for k in range(n)])   # half widths
         gap = 0.0007
         xs_t = np.cumsum(2 * hw + gap) - hw - gap
         xs_t = xs_t - xs_t.mean()
+        gx = np.linspace(xs_t[0], xs_t[-1], 24)       # gums just behind the row: the gaps read as shallow shadow
+        chain([curve(x, dz=zc * (1 - 0.15 * (x / W) ** 2), dy=0.0078) for x in gx], [0.0042] * len(gx),
+              bone, 0.0005, tag='gum')
         for x, w in zip(xs_t, hw):
-            t = x / 0.046
-            slope = 0.032 * x / 0.046 ** 2                      # the arch: teeth turn to follow it
+            t = x / W
+            ax = tangent(x)                                   # the tooth's width runs along the curve
+            up = np.array([0.0, 0.0, 1.0]); up = up - ax * (up @ ax); up /= np.linalg.norm(up)
+            rot = np.stack([ax, np.cross(up, ax), up], axis=1)
             box(curve(x, dz=zc * (1 - 0.15 * t * t), dy=0.0030), (w, 0.0022, hh * (1 - 0.15 * t * t)), 0.0007,
-                bone, 0.0005, tag='tooth', rot=rot_z(math.degrees(math.atan(slope))))
+                bone, 0.0005, tag='tooth', rot=rot)
 
 def build_body():
     PRIMS.clear()
@@ -916,7 +926,7 @@ def body_detail(v, f, prims):
     ridges = ridges * (1 - 0.75 * head); pores = pores * (1 - 0.5 * head)
     vein = vein * (1 - 0.8 * face)
     disp = 0.0016 * vein + 0.0010 * ridges + 0.00035 * pores + 0.0008 * fib
-    disp[np.isin(tags, ['eye', 'nail'])] = 0
+    disp[np.isin(tags, ['eye', 'nail', 'tooth', 'gum'])] = 0
     v2 = v + n * disp[:, None]
     # colour
     blot = noise3(v, [6, 13], [1.0, 0.6], 21)
@@ -947,6 +957,7 @@ def body_detail(v, f, prims):
             pup = front * np.clip((0.0074 - r) / 0.0012, 0, 1)
             col = col * (1 - pup[:, None]) + np.array([0.02, 0.018, 0.018]) * pup[:, None]
         col[tags == 'tooth'] = np.array([0.58, 0.52, 0.38])        # stained, yellowed
+        col[tags == 'gum'] = np.array([0.26, 0.21, 0.19])          # dim gums: the gaps read as a soft shadow
     else:
         col[tags == 'eye'] = SKIN * np.array([1.06, 1.05, 1.06])   # dim, just above the skin: the eyes stay hidden under the lids
     col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.95, 0.93, 0.95])
@@ -959,6 +970,7 @@ def body_detail(v, f, prims):
         for ec in GRIN_EYES:
             near = np.clip((0.034 - np.linalg.norm(v - ec, axis=1)) / 0.008, 0, 1)
             shade = shade * (1 - near) + np.maximum(shade, 0.72) * near
+        shade[tags == 'gum'] = np.clip(shade[tags == 'gum'], 0.7, 1.0)
     col = col * np.clip(shade, 0.25, 1.08)[:, None]
     # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
     M = _vertex_avg(f, len(v))
@@ -966,7 +978,7 @@ def body_detail(v, f, prims):
     dens = 0.025 + 0.02 * (noise3(v, [8], [1], 101) > 0)                                # patchy pore density
     pore = (rng.random(len(v)) < dens).astype(float)
     pore = 0.6 * pore + 0.4 * (M @ pore)                                                 # a dot of one or two texels
-    pore[np.isin(tags, ['eye', 'nail', 'lid', 'lip'])] = 0
+    pore[np.isin(tags, ['eye', 'nail', 'lid', 'lip', 'tooth', 'gum'])] = 0
     col = col * (1 - 0.42 * np.clip(pore, 0, 1))[:, None] + np.array([0.10, 0.09, 0.09]) * (0.42 * np.clip(pore, 0, 1))[:, None]
     def ridged(seed, freqs, amps, width):
         x = noise3(v, freqs, amps, seed); x = x / (x.std() + 1e-9)
@@ -974,12 +986,12 @@ def body_detail(v, f, prims):
     cap = np.maximum(ridged(111, [60, 130], [1, 0.45], 0.10), 0.7 * ridged(113, [95, 200], [1, 0.4], 0.08))
     cap = cap * np.clip(noise3(v, [12], [1], 117) + 0.25, 0, 1)                           # in patches, not everywhere
     cap = cap * (1 - 0.7 * on_face)                                                       # only a trace on the face
-    cap[np.isin(tags, ['eye', 'nail', 'lid'])] = 0
+    cap[np.isin(tags, ['eye', 'nail', 'lid', 'tooth', 'gum'])] = 0
     col = col * (1 - 0.11 * cap[:, None]) + VEIN[None, :] * (0.11 * cap[:, None])
     # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
     if FACE == 'grin' and GRIN_DARK:
         inside = np.min([sd_prim(v2, pr) for pr in GRIN_DARK], axis=0)                  # the mouth and nose holes
-        dark = np.clip((0.0012 - inside) / 0.0012, 0, 1) * ~np.isin(tags, ['tooth', 'lip', 'eye', 'pupil'])
+        dark = np.clip((0.0012 - inside) / 0.0012, 0, 1) * ~np.isin(tags, ['tooth', 'lip', 'eye', 'pupil', 'gum'])
         col = col * (1 - 0.85 * dark[:, None]) + np.array([0.035, 0.018, 0.018]) * (0.85 * dark[:, None])
     mz, my = 2.425 - 0.0555, -0.115 - 0.100
     line = np.clip(1 - np.abs(v2[:, 2] - mz) / 0.0026, 0, 1) * np.clip((0.019 - np.abs(v2[:, 0])) / 0.006, 0, 1) \
