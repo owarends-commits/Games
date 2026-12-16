@@ -167,14 +167,12 @@ def _grin_head(H):
               [0.0030, 0.0034, 0.0026], 'head', 0.008, tag='fold')
         chain([H(s * 0.016, -0.100, -0.006), H(s * 0.036, -0.101, -0.014), H(s * 0.056, -0.090, -0.008)],
               [0.0022, 0.0026, 0.0020], 'head', 0.007, tag='fold')
-        chain([H(s * 0.050, -0.098, -0.052), H(s * 0.056, -0.096, -0.026), H(s * 0.052, -0.097, 0.000)],
-              [0.0034, 0.0036, 0.0026], 'head', 0.009, tag='fold')
-        chain([H(s * 0.042, -0.101, -0.040), H(s * 0.046, -0.100, -0.020), H(s * 0.040, -0.101, -0.004)],
-              [0.0024, 0.0026, 0.0020], 'head', 0.007, tag='fold')
-        chain([H(s * 0.020, -0.102, -0.036), H(s * 0.018, -0.103, -0.010), H(s * 0.012, -0.101, 0.012)],
-              [0.0022, 0.0024, 0.0018], 'head', 0.007, tag='fold')
+        # a raised fold of skin above each eye, curving down toward the nose
+        chain([H(s * 0.054, -0.086, 0.040), H(s * 0.036, -0.094, 0.050), H(s * 0.018, -0.097, 0.044),
+               H(s * 0.010, -0.099, 0.024), H(s * 0.009, -0.101, 0.004)],
+              [0.0026, 0.0036, 0.0036, 0.0032, 0.0022], 'head', 0.009, tag='fold')
         # no nose: two upright oval openings
-        cav = ell(H(s * 0.010, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub')
+        cav = ell(H(s * 0.011, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub', rot=rot_y(-16 * s))   # bottom leans outward
         GRIN_DARK.append(PRIMS[-1])
     for i, z in enumerate((0.052, 0.064, 0.077)):                                        # the forehead, bunched up
         w = 0.040 - 0.006 * i
@@ -185,14 +183,14 @@ def _grin_head(H):
     def curve(x, dz=0.0, dy=0.0):
         t = x / 0.046
         return H(x, -0.106 + 0.016 * t * t + dy, -0.062 + 0.024 * t ** 4 + 0.006 * t * t + dz)   # corners pulled up
-    for x in np.linspace(-0.041, 0.041, 11):        # the opening stops just inside the lip corners
+    for x in np.linspace(-0.037, 0.037, 11):        # the opening tapers shut at the lip corners
         t = x / 0.046
-        ell(curve(x, dy=0.012), (0.0075, 0.022, 0.011 * (1 - 0.45 * t * t)), 'jaw' if False else 'head', 0.004, 'sub')
+        ell(curve(x, dy=0.012), (0.0070, 0.022, 0.011 * (1 - 0.80 * t * t)), 'head', 0.004, 'sub')
         GRIN_DARK.append(PRIMS[-1])
     chain([curve(x, dz=0.0115 * (1 - 0.40 * (x / 0.046) ** 2) + 0.002, dy=-0.001) for x in xs],
-          [0.0038] * len(xs), 'head', 0.006, tag='lip')                                  # upper lip
+          [0.0022] * len(xs), 'head', 0.008, tag='lip')                                  # upper lip, a subtle edge
     chain([curve(x, dz=-0.0115 * (1 - 0.40 * (x / 0.046) ** 2) - 0.002, dy=-0.001) for x in xs],
-          [0.0042] * len(xs), 'jaw', 0.006, tag='lip')                                   # lower lip
+          [0.0024] * len(xs), 'jaw', 0.008, tag='lip')                                   # lower lip, a subtle edge
     rng = np.random.default_rng(7)
     for row, bone, dz in (('top', 'head', 0.0042), ('bottom', 'jaw', -0.0042)):
         for x in np.linspace(-0.036, 0.036, 9):            # few, big teeth: they must survive at game resolution
@@ -957,7 +955,7 @@ def body_detail(v, f, prims):
     # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
     if FACE == 'grin' and GRIN_DARK:
         inside = np.min([sd_prim(v2, pr) for pr in GRIN_DARK], axis=0)                  # the mouth and nose holes
-        dark = np.clip((0.0035 - inside) / 0.003, 0, 1) * ~np.isin(tags, ['tooth', 'lip', 'eye', 'pupil'])
+        dark = np.clip((0.0012 - inside) / 0.0012, 0, 1) * ~np.isin(tags, ['tooth', 'lip', 'eye', 'pupil'])
         col = col * (1 - 0.85 * dark[:, None]) + np.array([0.035, 0.018, 0.018]) * (0.85 * dark[:, None])
     mz, my = 2.425 - 0.0555, -0.115 - 0.100
     line = np.clip(1 - np.abs(v2[:, 2] - mz) / 0.0026, 0, 1) * np.clip((0.019 - np.abs(v2[:, 0])) / 0.006, 0, 1) \
