@@ -2791,6 +2791,268 @@ for _k, (_fn, _cols, _bud, _note) in CARS.items():
         _cname = "#%02x%02x%02x" % _rgb
         asset("vehicles/cars", "%s_%s" % (_k, _suffix), _bud, ("box",), _note + " Colour %s (%s)." % (_suffix.upper(), _cname))(lambda fn=_fn, tk=_tk: fn(tk))
 
+# ================================================================== gameplay props. Moving parts are separate nodes ("Door", "Door L", "Lid" ...) so the game can swing them;
+# each note gives the hinge line in model space.
+TEXTURES.update({"locker_grey": lambda: mk.tex_paint((112, 122, 128), .1, seed=700, scratches=8), "locker_green_rusty": lambda: mk.tex_paint((70, 100, 84), .5, seed=701),
+                 "dumpster_green": lambda: mk.tex_paint((40, 84, 56), .35, seed=702), "dumpster_blue": lambda: mk.tex_paint((40, 64, 110), .3, seed=703),
+                 "safe_black": lambda: mk.tex_paint((34, 36, 38), .05, seed=704, scratches=4), "safe_green": lambda: mk.tex_paint((50, 70, 60), .2, seed=705, scratches=6),
+                 "lockbox_red": lambda: mk.tex_paint((150, 40, 34), .2, seed=706), "cloth_white": lambda: mk.tex_paint((214, 208, 196), 0, seed=707, scratches=0)})
+FLAME = Mat("Flame", "#ffcc66", None, "glow"); FLAME_RED = Mat("Flare flame", "#ff4030", None, "glow")
+
+def _hollow(name, W, H, D, m, inner, back=True):
+    """An open-fronted box (front at +Z) with a dark inside, so a player fits in it."""
+    t = .025
+    P = [B(name + " side", t, H, D, m, (s * (W / 2 - t / 2), H / 2, 0), bev=0) for s in (-1, 1)]
+    P += [B(name + " top", W, t, D, m, (0, H - t / 2, 0), bev=0), B(name + " floor", W, t, D, m, (0, t / 2, 0), bev=0)]
+    if back: P.append(B(name + " back", W, H, t, m, (0, H / 2, -D / 2 + t / 2), bev=0))
+    P += [_q("Inside", [(-W / 2 + t, t, -D / 2 + t + .002), (W / 2 - t, t, -D / 2 + t + .002), (W / 2 - t, H - t, -D / 2 + t + .002), (-W / 2 + t, H - t, -D / 2 + t + .002)], [(0, 1), (1, 1), (1, 0), (0, 0)], inner, (0, 0, 1))]
+    return P
+
+def _closet(state, fin):
+    w = mat("Wood", "furn_wood_" + fin); dark = Mat("Inside", "#141210", None, "matte"); knob = Mat("Knob", "#8a7444", None, "metal")
+    W, H, D = 1.2, 2.3, .9
+    P = _hollow("Closet", W, H, D, w, dark)
+    P += [B("Face frame", .08, H, .04, w, (s * (W / 2 - .04), H / 2, D / 2), bev=0) for s in (-1, 1)] + [B("Face frame top", W, .12, .04, w, (0, H - .06, D / 2), bev=0)]
+    P += [sweep("Rail", [(-.5, 1.95, 0), (.5, 1.95, 0)], .012, knob, 5, .2, False, True)]
+    cloth = [mat("Coat", "fabric_brown"), mat("Coat", "fabric_blue"), mat("Coat", "fabric_red")]
+    P += [mk.blob("Hanging coat", .2, .5, .09, cloth[k], 60 + k, 7, (-50, 0, 50), .15).at((-.35 + k * .3, 1.42, -.05)) for k in range(3)]
+    door = [B("Door", 1.04, 2.14, .035, w, (0, 0, 0), bev=.004)] + [B("Door slat", .9, .03, .02, Mat("Slat shadow", "#1a1612", None, "matte"), (0, y, .02), bev=0) for y in np.arange(.2, .95, .09)]
+    door += [B("Knob", .03, .05, .04, knob, (.44, 0, .03), bev=0)]
+    for p in door: p.name = "Door" if p.name != "Knob" else "Door knob"; p.at((W / 2 - .08 - .52 + 0, 1.13, D / 2 + .02))
+    for p in door: p.at((0, 0, 0)); p.V[:, 0] -= 0
+    door[-1].at((0, -1.13 + 1.05, 0)) if False else None
+    if state == "open": _rot_about(door, (-.52, 0, D / 2 + .02), (0, 105, 0))
+    return P + door
+for _st in ("closed", "open"):
+    for _f in ("light", "dark"):
+        asset("gameplay/hiding", "hide_closet_%s_%s" % (_f, _st), 600, ("custom",), "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. %s, door %s. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47." % (_f.capitalize() + " wood", _st))(lambda st=_st, f=_f: _closet(st, f))
+
+def _locker(state, paint, n=1):
+    m = mat("Locker", paint); dark = Mat("Inside", "#121416", None, "matte"); P = []
+    W, H, D = .6, 1.9, .55
+    for i in range(n):
+        x = (i - (n - 1) / 2) * W
+        body = _hollow("Locker", W, H, D, m, dark)
+        dr = [B("Door", W - .04, H - .1, .02, m, (0, 0, 0), bev=.003)] + [B("Vent", .3, .015, .01, BLACK, (0, y, .012), bev=0) for y in (.7, .74, .78, .82)] + [B("Handle", .03, .12, .03, CHROME, (.22, 0, .02), bev=0)]
+        for p in dr: p.name = "Door %d" % (i + 1) if p.name == "Door" else ("Door %d %s" % (i + 1, p.name.lower())); p.at((x, H / 2, D / 2 + .01))
+        hide = state == "open" and i == (n // 2)
+        if hide or (state == "dented" and i == 0): _rot_about(dr, (x - W / 2 + .02, 0, D / 2 + .01), (0, -100 if hide else -25, 0))
+        if state == "dented" and i == n - 1: _rot_about(dr, (x, H / 2, D / 2), (0, 0, 4))
+        P += _all(body, pos=(x, 0, 0)) + dr
+    P += [B("Vent bank top", n * W, .04, D, m, (0, H + .02, 0), bev=0)]
+    return P
+asset("gameplay/hiding", "hide_locker_single", 300, ("box", .6, 1.95, .55), "A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285.")(lambda: _locker("closed", "locker_grey"))
+asset("gameplay/hiding", "hide_locker_row", 800, ("box", 1.8, 1.95, .55), "A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge.")(lambda: _locker("closed", "locker_grey", 3))
+asset("gameplay/hiding", "hide_locker_row_open", 800, ("box", 1.8, 1.95, .55), "The locker row with the middle door open.")(lambda: _locker("open", "locker_grey", 3))
+asset("gameplay/hiding", "hide_locker_row_rusty", 800, ("box", 1.8, 1.95, .55), "A rusting green locker row, one door sprung, one bent.")(lambda: _locker("dented", "locker_green_rusty", 3))
+
+def _bed_high(state, col):
+    iron = Mat("Iron", "#26262a", None, "metal"); P = []
+    for x in (-.75, .75):
+        P += [sweep("Head post", [(x, 0, -1.0), (x, 1.25, -1.0)], .025, iron, 5, .2, False, True), sweep("Foot post", [(x, 0, 1.0), (x, .95, 1.0)], .025, iron, 5, .2, False, True)]
+    P += [sweep("Head rail", [(-.75, y, -1.0), (.75, y, -1.0)], .018, iron, 4, .2, False, True) for y in (.7, 1.2)] + [sweep("Foot rail", [(-.75, y, 1.0), (.75, y, 1.0)], .018, iron, 4, .2, False, True) for y in (.6, .9)]
+    P += [sweep("Head bar", [(x, .7, -1.0), (x, 1.2, -1.0)], .01, iron, 4, .2, False, True) for x in np.linspace(-.6, .6, 6)]
+    P += [B("Frame", 1.5, .06, 2.0, iron, (0, .55, 0), bev=0), B("Mattress", 1.42, .2, 1.94, mat("Mattress", "mattress"), (0, .68, 0), bev=.04)]
+    q = mat("Blanket", col)
+    P.append(B("Blanket", 1.56, .05, 1.7, q, (0, .8, .15), bev=.02))
+    drop = .55 if state == "down" else .25
+    P += [B("Blanket side", .02, drop, 1.7, q, (s * .78, .8 - drop / 2, .15), bev=0) for s in (-1, 1)]
+    P += [mk.blob("Pillow", .3, .07, .18, mat("Pillow", "pillow"), 7, 7, (-40, 0, 40), .1).at((0, .82, -.78))]
+    return P
+asset("gameplay/hiding", "hide_bed_iron_quilt", 700, ("box", 1.56, 1.25, 2.05), "A tall iron bed with 0.52 m clear underneath to crawl under and hide, a short quilt so the player can look out.")(lambda: _bed_high("short", "quilt"))
+asset("gameplay/hiding", "hide_bed_iron_blanket", 700, ("box", 1.56, 1.25, 2.05), "The iron bed with a dark blanket hanging almost to the floor, hiding whoever is under it.")(lambda: _bed_high("down", "fabric_blue"))
+
+def _dumpster(state, paint):
+    m = mat("Dumpster", paint); dark = Mat("Inside", "#141614", None, "matte")
+    W, H, D = 1.9, 1.25, 1.2
+    P = _hollow("Bin", W, H, D, m, dark, True)
+    P = [p for p in P if "top" not in p.name]
+    P += [B("Front", W, H, .03, m, (0, H / 2, D / 2), bev=0)] + [_tyre("Caster", mat("Tyre", "tread"), .08, .06, 1.0, 6, True).at((0, 0, 0), (90, 0, 0)).at((x, .08, z)) for x in (-.8, .8) for z in (-.45, .45)]
+    for p in P[:-5]: p.at((0, .12, 0))
+    P += [B("Ribs", .06, H - .1, .04, m, (x, .12 + H / 2, D / 2 + .03), bev=0) for x in (-.6, 0, .6)]
+    for s, nm in ((-1, "Lid L"), (1, "Lid R")):
+        lid = B(nm, W / 2 - .02, .04, D + .06, Mat("Lid", "#2a2e2a", None, "matte"), (s * W / 4, H + .14, 0), bev=.01); lid.name = nm
+        if state == "open" and s > 0: _rot_about([lid], (0, H + .14, -D / 2 - .03), (-110, 0, 0))
+        if state == "ajar" and s < 0: _rot_about([lid], (0, H + .14, -D / 2 - .03), (-18, 0, 0))
+        P.append(lid)
+    P += _all(_trash_bag(31), pos=(0, .14, 0))[:2] if state == "open" else []
+    return P
+asset("gameplay/hiding", "hide_dumpster_green", 420, ("box", 1.9, 1.45, 1.3), "A big green dumpster to climb into and hide, lids shut ('Lid L' / 'Lid R' hinge along the back top edge, z = -0.63, y = 1.39).")(lambda: _dumpster("shut", "dumpster_green"))
+asset("gameplay/hiding", "hide_dumpster_green_open", 520, ("box", 1.9, 1.45, 1.3), "The green dumpster with one lid flung open, bags inside.")(lambda: _dumpster("open", "dumpster_green"))
+asset("gameplay/hiding", "hide_dumpster_blue_ajar", 420, ("box", 1.9, 1.45, 1.3), "A blue dumpster with one lid propped a crack open (to peek out).")(lambda: _dumpster("ajar", "dumpster_blue"))
+
+# ------------------------------------------------------------------ barricades (for the 1.0 x 2.2 m doorway and the 1.0 x 1.2 m window; pivot = the opening's bottom-left, like the doors)
+def _plank(name, L, m, pos, ang, rng):
+    p = B(name, L, .14, .025, m, (0, 0, 0), bev=.004); p.at((0, 0, 0), (0, 0, ang)); p.at(pos)
+    return p
+
+def _nails(p, rng):
+    return []
+
+def _barricade(kind, state, wood):
+    rng = np.random.default_rng(zlib.crc32((kind + state + wood).encode()) % 1000)
+    m = mat("Planks", wood); nail = Mat("Nails", "#5a5a5c", None, "metal")
+    H = 2.2 if kind == "door" else 1.2
+    n = {"loose": 0, "half": 2, "full": 5 if kind == "door" else 3, "broken": 5 if kind == "door" else 3}[state]
+    ys = np.linspace(.35, H - .3, max(n, 2)) if kind == "door" else np.linspace(.2, H - .2, max(n, 2))
+    P = []
+    for k in range(n):
+        ang = rng.uniform(-14, 14); y = ys[k] if n > 1 else H / 2
+        if state == "broken" and k in (1, 2):
+            for side, xm in ((-1, .22), (1, .82)):
+                half = B("Plank broken", .45, .14, .025, m, (0, 0, 0), bev=.004); half.at((0, 0, 0), (0, 0, ang + side * rng.uniform(10, 25))); half.at((xm, y, .08))
+                P.append(half)
+            continue
+        P.append(_plank("Plank %d" % (k + 1), 1.3, m, (.5, y, .08), ang, rng))
+        P += [B("Nail", .02, .02, .02, nail, (x, y + (x - .5) * math.tan(math.radians(ang)), .095), bev=0) for x in (-.05, 1.05)]
+    if state in ("loose", "half"):
+        for k in range(3 if state == "loose" else 2):
+            p = B("Loose plank", 1.3, .14, .025, m, (0, 0, 0), bev=.004); p.at((0, 0, 0), (90, rng.uniform(-30, 30), 0)); p.at((.5 + rng.uniform(-.2, .2), .015 + k * .028, .5 + rng.uniform(0, .3)))
+            P.append(p)
+        P += [B("Hammer head", .12, .03, .035, nail, (.1, .02, .9), (0, 30, 0), 0), B("Hammer handle", .03, .025, .3, mat("Wood", "furn_wood_light"), (.17, .015, 1.03), (0, 30, 0), 0)]
+        P += [B("Nail", .05, .006, .006, nail, (rng.uniform(.2, .8), .004, rng.uniform(.6, 1.0)), (0, rng.uniform(0, 180), 0), 0) for _ in range(4)]
+    if state == "broken":
+        P += [B("Splinter", rng.uniform(.1, .25), .012, .03, mat("Break", "raw_wood"), (rng.uniform(0, 1), .006, rng.uniform(.3, 1.0)), (0, rng.uniform(0, 180), 0), 0) for _ in range(6)]
+    if kind == "window": _all(P, pos=(0, 0, 0))
+    return P
+for _kind in ("door", "window"):
+    for _st in ("loose", "half", "full", "broken"):
+        for _w in ("planks_light_worn", "wood_rotten"):
+            _wn = "pale" if _w == "planks_light_worn" else "grey"
+            asset("gameplay/barricades", "barricade_%s_%s_%s" % (_kind, _st, _wn), 420, ("box", 1.3, 2.2 if _kind == "door" else 1.2, .1) if _st in ("full",) else ("none",),
+                  "Boards for the %s opening (%s wood): %s. Pivot = the opening's bottom-left, %s." % (_kind, _wn, {"loose": "a pile of boards, a hammer and nails on the floor, ready to nail up", "half": "two boards nailed across, the rest on the floor with the hammer", "full": "fully boarded and nailed", "broken": "boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor"}[_st],
+                  "same as the doors" if _kind == "door" else "same as the windows (y = 0.9 on the wall)"), "none", False)(lambda k=_kind, st=_st, w=_w: _barricade(k, st, w))
+
+# ------------------------------------------------------------------ breakable door (four damage stages sharing one frame, to swap as it takes hits)
+def _door_breakable(stage, col):
+    trim = mat("Frame", "trim_white" if col == "white" else "trim_dark"); leaf_m = mat("Door", "door_" + col + ("" if stage == "intact" else "_worn"))
+    brass = Mat("Brass", "#a8883e", None, "metal"); dark = Mat("Crack", "#0e0c0a", None, "matte"); raw = mat("Break", "raw_wood")
+    P = _door_frame(trim); W, H, T, x0 = .9, 2.12, .045, .05
+    def slab(name, pts):
+        q = extrude(name, pts, T, leaf_m, .003, .5); q.at((x0, .02, 0)); q.UV = np.stack([(q.V[:, 0] - x0) / W, 1 - (q.V[:, 1] - .02) / H], 1); return q
+    rng = np.random.default_rng(zlib.crc32((stage + col).encode()) % 1000)
+    if stage in ("intact", "cracked"):
+        P.append(slab("Door", [(0, 0), (W, 0), (W, H), (0, H)]))
+        if stage == "cracked":
+            pts = [(.75, 1.0)]
+            for k in range(7): pts.append((pts[-1][0] - rng.uniform(.05, .12), pts[-1][1] + rng.uniform(-.15, .2)))
+            for s in (-1, 1): P += [sweep("Crack", [(x0 + a, .02 + b, s * (T / 2 + .002)) for a, b in pts], .008, dark, 3, .2, False, False)]
+            P += [B("Splinter", .1, .01, .02, raw, (x0 + .7, .01, .3 + k * .1), (0, rng.uniform(0, 180), 0), 0) for k in range(2)]
+    elif stage == "splintered":                                     # a ragged hole punched through beside the lock
+        hole = [(.45, .85), (.55, .75), (.72, .82), (.8, 1.0), (.74, 1.2), (.62, 1.3), (.5, 1.22), (.42, 1.05)]
+        P.append(slab("Door lower", [(0, 0), (W, 0), (W, .8), (.8, .8), (.72, .82), (.55, .75), (.45, .85), (0, .85)]))
+        P.append(slab("Door upper", [(0, 1.25), (.5, 1.22), (.62, 1.3), (.74, 1.2), (W, 1.22), (W, H), (0, H)]))
+        P.append(slab("Door left", [(0, .85), (.45, .85), (.42, 1.05), (.5, 1.22), (0, 1.25)]))
+        P.append(slab("Door right", [(.8, .8), (W, .8), (W, 1.22), (.74, 1.2), (.8, 1.0)]))
+        P += [B("Splinter", rng.uniform(.08, .2), .01, .03, raw, (x0 + rng.uniform(.3, .9), .006, rng.uniform(.2, .9)), (0, rng.uniform(0, 180), 0), 0) for _ in range(5)]
+    else:
+        return _door("white" if col == "white" else "dark", "broken")
+    for s in (-1, 1): P.append(lathe("Knob", [(0, 0), (.012, 0), (.012, .03), (.028, .045), (.02, .065), (0, .068)], 6, brass, 'z').at((0, 0, 0), (0, 0 if s > 0 else 180, 0)).at((.83, 1.0, s * T / 2)))
+    P += [_bm(box("Hinge", .03, .1, .05, Mat("Hinge", "#3c3a38", None, "metal"), 0, .2)).at((.06, y, 0)) for y in (.3, 1.9)]
+    return P
+for _col in ("white", "dark"):
+    for _i, _stg in enumerate(("intact", "cracked", "splintered", "smashed")):
+        asset("gameplay/doors", "door_breakable_%s_%d_%s" % (_col, _i + 1, _stg), 520, ("box", 1.0, 2.2, .17) if _stg != "smashed" else ("custom",),
+              "Breakable %s door, stage %d of 4 (%s). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall)." % (_col, _i + 1,
+              {"intact": "whole", "cracked": "cracked across beside the lock", "splintered": "a ragged hole punched through by the lock", "smashed": "kicked in, the leaf split and hanging"}[_stg]), "none")(lambda c=_col, s=_stg: _door_breakable(s, c))
+
+def _door_chained(col):
+    P = _door("white" if col == "white" else "dark", "closed"); steel = Mat("Chain", "#6a6a6e", None, "metal")
+    for k in range(12):
+        t = k / 11.0; x = .8 + .4 * t; y = 1.05 - .25 * math.sin(math.pi * t)
+        P.append(lathe("Chain link", [(.02, -.005), (.035, 0), (.02, .005)], 6, steel, 'z' if k % 2 else 'x', .3, False, False).at((x, y, .06)))
+    P += [B("Padlock", .07, .09, .03, Mat("Padlock", "#a8883e", None, "metal"), (1.0, .82, .08), bev=.008), sweep("Shackle", [(.975, .86, .08), (.975, .92, .08), (1.025, .92, .08), (1.025, .86, .08)], .007, steel, 4, .2, False, False)]
+    P += [B("Hasp", .08, .12, .02, steel, (1.07, 1.0, .095), bev=0)]
+    return P
+asset("gameplay/doors", "door_chained_white", 700, ("box", 1.1, 2.2, .2), "A white door chained shut across the frame with a padlock: needs a key or bolt cutters.")(lambda: _door_chained("white"))
+asset("gameplay/doors", "door_chained_dark", 700, ("box", 1.1, 2.2, .2), "A dark wood door chained shut with a padlock.")(lambda: _door_chained("dark"))
+
+# ------------------------------------------------------------------ light sources (lit versions glow; add an OmniLight at the 'Flame' node)
+def _candle(state, h=.15, r=.022):
+    wax = Mat("Wax", "#e8e0c8", None, "matte")
+    if state == "stub": h = .04
+    P = [lathe("Candle", [(0, 0), (r, 0), (r, h), (r * .7, h + .005), (0, h)], 8, wax, 'y'), sweep("Wick", [(0, h, 0), (0, h + .015, 0)], .002, BLACK, 3, .1, False, False)]
+    if state == "lit": P.append(lathe("Flame", [(0, 0), (.008, .012), (.006, .03), (0, .045)], 6, FLAME, 'y').at((0, h + .012, 0)))
+    if state != "lit": P.append(lathe("Drips", [(0, 0), (r * 1.6, 0), (r * 1.3, .006), (0, .008)], 8, wax, 'y'))
+    return P
+for _st in ("lit", "out", "stub"):
+    asset("gameplay/lights", "candle_%s" % _st, 130, ("none",), "A single wax candle: %s." % {"lit": "burning (glowing flame node 'Flame')", "out": "blown out, wax pooled at the base", "stub": "burned down to a stub"}[_st])(lambda st=_st: _candle(st))
+
+def _candles_plate(lit):
+    P = [lathe("Plate", [(0, 0), (.14, 0), (.16, .02), (.13, .015), (0, .012)], 10, mat("Plate", "porcelain"), 'y')]
+    for k, (x, z, h) in enumerate(((0, 0, .2), (.07, .04, .12), (-.06, .05, .08), (.02, -.07, .16))):
+        P += _all(_candle("lit" if lit and k != 2 else "out", h, .018), pos=(x, .012, z))
+    return P
+asset("gameplay/lights", "candles_plate_lit", 600, ("none",), "Four candles of different heights on a plate, three burning.")(lambda: _candles_plate(True))
+asset("gameplay/lights", "candles_plate_out", 600, ("none",), "The candles on their plate, all out.")(lambda: _candles_plate(False))
+
+def _oil_lantern(lit, rusty=False):
+    m = Mat("Tin", "#5a5650" if not rusty else "#6a4a34", None, "metal"); gl = Mat("Chimney glass", "#f0d8a0" if lit else "#c0c4bc", None, "glow" if lit else "glossy")
+    P = [lathe("Fount", [(0, 0), (.08, 0), (.085, .05), (.06, .07), (0, .07)], 10, m, 'y'), lathe("Chimney", [(.03, .07), (.055, .1), (.055, .2), (.035, .23)], 10, gl, 'y', .3, True, False),
+         lathe("Cap", [(.035, .23), (.06, .24), (.03, .29), (0, .3)], 8, m, 'y'), sweep("Bail", [(-.07, .1, 0), (-.08, .3, 0), (0, .38, 0), (.08, .3, 0), (.07, .1, 0)], .004, m, 3, .2, False, False)]
+    P += [sweep("Guard", [(.06 * math.cos(a), .075, .06 * math.sin(a)), (.06 * math.cos(a), .23, .06 * math.sin(a))], .004, m, 3, .2, False, False) for a in (0, 2.1, 4.2)]
+    if lit: P.append(lathe("Flame", [(0, 0), (.012, .015), (.01, .04), (0, .06)], 6, FLAME, 'y').at((0, .09, 0)))
+    return P
+asset("gameplay/lights", "lantern_oil_lit", 300, ("none",), "A tin hurricane oil lantern, lit: the glass chimney glows ('Flame' node for the light).")(lambda: _oil_lantern(True))
+asset("gameplay/lights", "lantern_oil_out", 300, ("none",), "The oil lantern, out.")(lambda: _oil_lantern(False))
+asset("gameplay/lights", "lantern_oil_rusty_out", 300, ("none",), "An old rusted oil lantern, out, glass dirty.")(lambda: _oil_lantern(False, True))
+
+def _camp_lantern(lit, col):
+    m = Mat("Plastic", col, None, "matte"); gl = Mat("Diffuser", "#f4f0d8" if lit else "#b8bcb8", None, "glow" if lit else "glossy")
+    P = [lathe("Base", [(0, 0), (.07, 0), (.07, .06), (.05, .07), (0, .07)], 10, m, 'y'), lathe("Diffuser", [(.045, .07), (.045, .18)], 10, gl, 'y', .3, True, False),
+         lathe("Top", [(0, .18), (.06, .18), (.05, .21), (0, .215)], 10, m, 'y'), sweep("Handle", [(-.04, .21, 0), (-.04, .27, 0), (.04, .27, 0), (.04, .21, 0)], .006, m, 4, .2, False, False),
+         B("Switch", .02, .015, .03, BLACK, (.07, .04, 0), bev=0)]
+    return P
+asset("gameplay/lights", "lantern_camping_lit", 260, ("none",), "A battery camping lantern, green plastic, on.")(lambda: _camp_lantern(True, "#3a6a44"))
+asset("gameplay/lights", "lantern_camping_out", 260, ("none",), "The camping lantern, green, off.")(lambda: _camp_lantern(False, "#3a6a44"))
+asset("gameplay/lights", "lantern_camping_orange_lit", 260, ("none",), "A battery camping lantern, orange plastic, on.")(lambda: _camp_lantern(True, "#c06a20"))
+
+def _flare(lit):
+    P = [B("Flare", .22, .03, .03, Mat("Flare tube", "#b02a22", None, "matte"), (0, .016, 0), (0, 20, 0), 0)]
+    if lit: P += [lathe("Flame", [(0, 0), (.02, .02), (.015, .06), (0, .09)], 6, FLAME_RED, 'y').at((.1, .02, -.036))] + [B("Glow", .06, .004, .06, FLAME_RED, (.1, .002, -.036), bev=0)]
+    else: P += [B("Burnt end", .04, .032, .032, BLACK, (.11, .016, -.04), (0, 20, 0), 0)]
+    return P
+asset("gameplay/lights", "road_flare_lit", 120, ("none",), "A road flare burning red on the ground.")(lambda: _flare(True))
+asset("gameplay/lights", "road_flare_spent", 60, ("none",), "A spent road flare, its end burnt black.")(lambda: _flare(False))
+
+# ------------------------------------------------------------------ pickup spots and containers
+def _pedestal(kind):
+    if kind == "crate":
+        P = [B("Crate", .6, .6, .6, mat("Wood", "wood_rotten"), (0, .3, 0), bev=.01)] + [B("Slat", .62, .08, .02, mat("Wood", "wood_rotten"), (0, y, .31), bev=0) for y in (.12, .48)]
+        P += [B("Cloth", .5, .01, .4, mat("Cloth", "cloth_white"), (0, .605, 0), (0, 12, 0), 0)]
+        return P
+    if kind == "stool":
+        wd = mat("Wood", "furn_wood_dark")
+        return [lathe("Seat", [(0, 0), (.18, 0), (.18, .03), (0, .03)], 10, wd, 'y').at((0, .55, 0))] + [sweep("Leg", [(.12 * math.cos(a), 0, .12 * math.sin(a)), (.1 * math.cos(a), .55, .1 * math.sin(a))], .015, wd, 4, .2, False, True) for a in (0, 2.1, 4.2)]
+    if kind == "marker":
+        return [_flat_decal("Chalk circle", "papers", .5, .5, 2, .006)[0]] + [B("Rag", .2, .01, .15, mat("Cloth", "cloth_white"), (.15, .01, .1), (0, 30, 0), 0)]
+    return []
+asset("gameplay/pickups", "pickup_crate_cloth", 80, ("box", .6, .62, .6), "A crate with a white cloth on top: a clear place to put a pickup (top at 0.61 m).")(lambda: _pedestal("crate"))
+asset("gameplay/pickups", "pickup_stool", 120, ("cylinder", .18, .58), "A small three-legged stool to set a pickup on (top at 0.58 m).")(lambda: _pedestal("stool"))
+asset("gameplay/pickups", "pickup_floor_marker", 30, ("none",), "A faint mark and a rag on the floor where something lies, to draw the eye to a pickup.", "uniform", False)(lambda: _pedestal("marker"))
+
+def _lockbox(state):
+    m = mat("Box", "lockbox_red"); dark = Mat("Inside", "#1a1410", None, "matte")
+    P = [B("Box", .36, .14, .24, m, (0, .07, 0), bev=.008), B("Inside", .33, .01, .21, dark, (0, .141, 0), bev=0), B("Handle", .12, .02, .02, BLACK, (0, .25, 0), bev=0) if False else B("Latch", .05, .04, .015, CHROME, (0, .11, .125), bev=0)]
+    lid = B("Lid", .37, .04, .25, m, (0, .16, 0), bev=.008); lid.name = "Lid"
+    if state == "open": _rot_about([lid], (0, .14, -.125), (-105, 0, 0))
+    if state == "forced": _rot_about([lid], (0, .14, -.125), (-40, 0, 12)); P[2].at((.1, -.1, .2))
+    return P + [lid]
+for _st in ("closed", "open", "forced"):
+    asset("gameplay/pickups", "lockbox_%s" % _st, 80, ("box", .37, .2, .25), "A small red metal lockbox: %s. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125)." % {"closed": "shut and latched", "open": "open, empty inside for a pickup", "forced": "pried open, the lid bent, the latch torn off"}[_st])(lambda st=_st: _lockbox(st))
+
+def _safe(state, paint):
+    m = mat("Safe", paint); dark = Mat("Inside", "#121212", None, "matte")
+    P = _hollow("Safe", .6, .7, .55, m, dark)
+    P += [B("Shelf", .52, .02, .45, m, (0, .35, 0), bev=0), B("Plinth", .62, .05, .57, BLACK, (0, .025, 0), bev=0)]
+    door = [B("Door", .56, .66, .08, m, (0, 0, 0), bev=.01), lathe("Dial", [(0, 0), (.06, 0), (.055, .02), (0, .025)], 12, CHROME, 'z').at((.0, .1, .04)), B("Handle", .14, .02, .03, CHROME, (.0, -.05, .05), bev=0)]
+    for p in door: p.name = "Door" if p.name == "Door" else "Door " + p.name.lower(); p.at((0, .36, .315))
+    if state == "open": _rot_about(door, (-.28, 0, .275), (0, 110, 0))
+    return P + door
+asset("gameplay/pickups", "safe_black_closed", 260, ("box", .62, .72, .66), "A heavy black floor safe with a combination dial, shut. 'Door' hinges at x = -0.28, z = 0.275.")(lambda: _safe("closed", "safe_black"))
+asset("gameplay/pickups", "safe_black_open", 260, ("box", .62, .72, 1.0), "The black safe standing open, a shelf inside for pickups.")(lambda: _safe("open", "safe_black"))
+asset("gameplay/pickups", "safe_green_closed", 260, ("box", .62, .72, .66), "An old green-painted safe, worn, shut.")(lambda: _safe("closed", "safe_green"))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -2873,7 +3135,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars"), ("gameplay/hiding", "Hiding spots"), ("gameplay/barricades", "Barricades"), ("gameplay/doors", "Breakable and chained doors"), ("gameplay/lights", "Light sources"), ("gameplay/pickups", "Pickup spots and containers")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

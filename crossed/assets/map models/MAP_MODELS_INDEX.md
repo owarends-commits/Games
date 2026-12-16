@@ -652,6 +652,92 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `vehicles/cars/car_compact_sedan_b.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour B (#285a46). |
 | `vehicles/cars/car_compact_sedan_c.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c). |
 
+## Hiding spots
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/hiding/hide_closet_light_closed.glb` | 392 (600) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_dark_closed.glb` | 392 (600) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_light_open.glb` | 392 (600) | 1.41 x 2.30 x 1.01 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_dark_open.glb` | 392 (600) | 1.41 x 2.30 x 1.01 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_locker_single.glb` | 162 (300) | 0.60 x 1.94 x 0.60 | 1.09x | box 0.60 x 1.95 x 0.55 | A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285. |
+| `gameplay/hiding/hide_locker_row.glb` | 462 (800) | 1.80 x 1.94 x 0.60 | 1.09x | box 1.80 x 1.95 x 0.55 | A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge. |
+| `gameplay/hiding/hide_locker_row_open.glb` | 462 (800) | 1.80 x 1.94 x 1.11 | 1.09x | box 1.80 x 1.95 x 0.55 | The locker row with the middle door open. |
+| `gameplay/hiding/hide_locker_row_rusty.glb` | 462 (800) | 1.84 x 1.94 x 0.81 | 1.09x | box 1.80 x 1.95 x 0.55 | A rusting green locker row, one door sprung, one bent. |
+| `gameplay/hiding/hide_bed_iron_quilt.glb` | 374 (700) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | A tall iron bed with 0.52 m clear underneath to crawl under and hide, a short quilt so the player can look out. |
+| `gameplay/hiding/hide_bed_iron_blanket.glb` | 374 (700) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | The iron bed with a dark blanket hanging almost to the floor, hiding whoever is under it. |
+| `gameplay/hiding/hide_dumpster_green.glb` | 346 (420) | 2.00 x 1.50 x 1.28 | 0.84x | box 1.90 x 1.45 x 1.30 | A big green dumpster to climb into and hide, lids shut ('Lid L' / 'Lid R' hinge along the back top edge, z = -0.63, y = 1.39). |
+| `gameplay/hiding/hide_dumpster_green_open.glb` | 440 (520) | 2.00 x 2.67 x 1.73 | 1.50x | box 1.90 x 1.45 x 1.30 | The green dumpster with one lid flung open, bags inside. |
+| `gameplay/hiding/hide_dumpster_blue_ajar.glb` | 346 (420) | 2.00 x 1.89 x 1.28 | 1.06x | box 1.90 x 1.45 x 1.30 | A blue dumpster with one lid propped a crack open (to peek out). |
+
+## Barricades
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/barricades/barricade_door_loose_pale.glb` | 156 (420) | 1.60 x 0.24 x 0.71 | 0.13x | none | Boards for the door opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_loose_grey.glb` | 156 (420) | 1.45 x 0.58 x 0.58 | 0.33x | none | Boards for the door opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_half_pale.glb` | 232 (420) | 1.31 x 2.33 x 1.10 | 1.31x | none | Boards for the door opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_half_grey.glb` | 232 (420) | 1.41 x 2.29 x 1.10 | 1.29x | none | Boards for the door opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_full_pale.glb` | 260 (420) | 1.31 x 1.75 x 0.04 | 0.98x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_full_grey.glb` | 260 (420) | 1.31 x 1.86 x 0.04 | 1.05x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_broken_pale.glb` | 340 (420) | 1.31 x 2.09 x 0.96 | 1.18x | none | Boards for the door opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_broken_grey.glb` | 340 (420) | 1.31 x 2.01 x 1.02 | 1.13x | none | Boards for the door opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_window_loose_pale.glb` | 156 (420) | 1.45 x 0.39 x 0.71 | 0.22x | none | Boards for the window opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_loose_grey.glb` | 156 (420) | 1.36 x 0.63 x 0.71 | 0.35x | none | Boards for the window opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_half_pale.glb` | 232 (420) | 1.53 x 1.39 x 1.10 | 0.78x | none | Boards for the window opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_half_grey.glb` | 232 (420) | 1.65 x 1.30 x 1.10 | 0.73x | none | Boards for the window opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_full_pale.glb` | 156 (420) | 1.31 x 1.19 x 0.04 | 0.67x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_full_grey.glb` | 156 (420) | 1.31 x 1.10 x 0.04 | 0.62x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_broken_pale.glb` | 236 (420) | 1.30 x 1.16 x 0.88 | 0.65x | none | Boards for the window opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_broken_grey.glb` | 236 (420) | 1.31 x 1.13 x 0.92 | 0.64x | none | Boards for the window opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+
+## Breakable and chained doors
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/doors/door_breakable_white_1_intact.glb` | 280 (520) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_2_cracked.glb` | 388 (520) | 1.20 x 2.28 x 0.52 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_3_splintered.glb` | 496 (520) | 1.20 x 2.28 x 1.01 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_4_smashed.glb` | 332 (520) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable white door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_1_intact.glb` | 280 (520) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_2_cracked.glb` | 388 (520) | 1.20 x 2.28 x 0.55 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_3_splintered.glb` | 496 (520) | 1.20 x 2.28 x 0.62 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_4_smashed.glb` | 332 (520) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable dark door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_chained_white.glb` | 632 (700) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A white door chained shut across the frame with a padlock: needs a key or bolt cutters. |
+| `gameplay/doors/door_chained_dark.glb` | 632 (700) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A dark wood door chained shut with a padlock. |
+
+## Light sources
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/lights/candle_lit.glb` | 106 (130) | 0.04 x 0.21 x 0.04 | 0.12x | none | A single wax candle: burning (glowing flame node 'Flame'). |
+| `gameplay/lights/candle_out.glb` | 118 (130) | 0.07 x 0.16 x 0.07 | 0.09x | none | A single wax candle: blown out, wax pooled at the base. |
+| `gameplay/lights/candle_stub.glb` | 118 (130) | 0.07 x 0.06 x 0.07 | 0.03x | none | A single wax candle: burned down to a stub. |
+| `gameplay/lights/candles_plate_lit.glb` | 516 (600) | 0.32 x 0.27 x 0.30 | 0.15x | none | Four candles of different heights on a plate, three burning. |
+| `gameplay/lights/candles_plate_out.glb` | 552 (600) | 0.32 x 0.23 x 0.30 | 0.13x | none | The candles on their plate, all out. |
+| `gameplay/lights/lantern_oil_lit.glb` | 274 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | A tin hurricane oil lantern, lit: the glass chimney glows ('Flame' node for the light). |
+| `gameplay/lights/lantern_oil_out.glb` | 238 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | The oil lantern, out. |
+| `gameplay/lights/lantern_oil_rusty_out.glb` | 238 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | An old rusted oil lantern, out, glass dirty. |
+| `gameplay/lights/lantern_camping_lit.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | A battery camping lantern, green plastic, on. |
+| `gameplay/lights/lantern_camping_out.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | The camping lantern, green, off. |
+| `gameplay/lights/lantern_camping_orange_lit.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | A battery camping lantern, orange plastic, on. |
+| `gameplay/lights/road_flare_lit.glb` | 60 (120) | 0.24 x 0.11 x 0.12 | 0.06x | none | A road flare burning red on the ground. |
+| `gameplay/lights/road_flare_spent.glb` | 24 (60) | 0.24 x 0.03 x 0.11 | 0.02x | none | A spent road flare, its end burnt black. |
+
+## Pickup spots and containers
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/pickups/pickup_crate_cloth.glb` | 64 (80) | 0.62 x 0.61 x 0.62 | 0.34x | box 0.60 x 0.62 x 0.60 | A crate with a white cloth on top: a clear place to put a pickup (top at 0.61 m). |
+| `gameplay/pickups/pickup_stool.glb` | 108 (120) | 0.36 x 0.58 x 0.34 | 0.33x | cylinder 0.18 x 0.58 | A small three-legged stool to set a pickup on (top at 0.58 m). |
+| `gameplay/pickups/pickup_floor_marker.glb` | 20 (30) | 0.62 x 0.01 x 0.62 | 0.01x | none | A faint mark and a rag on the floor where something lies, to draw the eye to a pickup. |
+| `gameplay/pickups/lockbox_closed.glb` | 80 (80) | 0.37 x 0.18 x 0.26 | 0.10x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: shut and latched. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/lockbox_open.glb` | 80 (80) | 0.37 x 0.38 x 0.36 | 0.21x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: open, empty inside for a pickup. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/lockbox_forced.glb` | 80 (80) | 0.37 x 0.36 x 0.50 | 0.21x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: pried open, the lid bent, the latch torn off. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/safe_black_closed.glb` | 198 (260) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | A heavy black floor safe with a combination dial, shut. 'Door' hinges at x = -0.28, z = 0.275. |
+| `gameplay/pickups/safe_black_open.glb` | 198 (260) | 0.78 x 0.70 x 0.57 | 0.39x | box 0.62 x 0.72 x 1.00 | The black safe standing open, a shelf inside for pickups. |
+| `gameplay/pickups/safe_green_closed.glb` | 198 (260) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | An old green-painted safe, worn, shut. |
+
 ## Textures and materials
 
 Tileable, low resolution, with the 3D look painted in (light from the top left). In `textures/`:

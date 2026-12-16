@@ -243,6 +243,14 @@
   "paint_car_compact_sedan_a": "assets/map models/textures/parts/paint_car_compact_sedan_a.png",
   "paint_car_compact_sedan_b": "assets/map models/textures/parts/paint_car_compact_sedan_b.png",
   "paint_car_compact_sedan_c": "assets/map models/textures/parts/paint_car_compact_sedan_c.png",
+  "locker_grey": "assets/map models/textures/parts/locker_grey.png",
+  "locker_green_rusty": "assets/map models/textures/parts/locker_green_rusty.png",
+  "dumpster_green": "assets/map models/textures/parts/dumpster_green.png",
+  "dumpster_blue": "assets/map models/textures/parts/dumpster_blue.png",
+  "safe_black": "assets/map models/textures/parts/safe_black.png",
+  "safe_green": "assets/map models/textures/parts/safe_green.png",
+  "lockbox_red": "assets/map models/textures/parts/lockbox_red.png",
+  "cloth_white": "assets/map models/textures/parts/cloth_white.png",
   "fac_downtown_brick_shops": "assets/map models/textures/parts/fac_downtown_brick_shops.png",
   "shop_downtown_brick_shops": "assets/map models/textures/parts/shop_downtown_brick_shops.png",
   "fac_downtown_stucco_tower": "assets/map models/textures/parts/fac_downtown_stucco_tower.png",
@@ -12260,6 +12268,1647 @@
    ],
    "note": "A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c).",
    "parts": 29
+  },
+  {
+   "key": "hide_closet_light_closed",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_closet_light_closed.glb",
+   "tris": 392,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.3,
+    0.97
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Coat",
+    "Inside",
+    "Knob",
+    "Slat shadow",
+    "Wood"
+   ],
+   "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
+   "parts": 24
+  },
+  {
+   "key": "hide_closet_dark_closed",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_closet_dark_closed.glb",
+   "tris": 392,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.3,
+    0.97
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Coat",
+    "Inside",
+    "Knob",
+    "Slat shadow",
+    "Wood"
+   ],
+   "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
+   "parts": 24
+  },
+  {
+   "key": "hide_closet_light_open",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_closet_light_open.glb",
+   "tris": 392,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    1.41,
+    2.3,
+    1.01
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Coat",
+    "Inside",
+    "Knob",
+    "Slat shadow",
+    "Wood"
+   ],
+   "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
+   "parts": 24
+  },
+  {
+   "key": "hide_closet_dark_open",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_closet_dark_open.glb",
+   "tris": 392,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    1.41,
+    2.3,
+    1.01
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Coat",
+    "Inside",
+    "Knob",
+    "Slat shadow",
+    "Wood"
+   ],
+   "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
+   "parts": 24
+  },
+  {
+   "key": "hide_locker_single",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_locker_single.glb",
+   "tris": 162,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.6,
+    1.94,
+    0.6
+   ],
+   "height_vs_player": 1.09,
+   "collider": [
+    "box",
+    0.6,
+    1.95,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Locker"
+   ],
+   "note": "A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285.",
+   "parts": 13
+  },
+  {
+   "key": "hide_locker_row",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_locker_row.glb",
+   "tris": 462,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    1.8,
+    1.94,
+    0.6
+   ],
+   "height_vs_player": 1.09,
+   "collider": [
+    "box",
+    1.8,
+    1.95,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Locker"
+   ],
+   "note": "A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge.",
+   "parts": 37
+  },
+  {
+   "key": "hide_locker_row_open",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_locker_row_open.glb",
+   "tris": 462,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    1.8,
+    1.94,
+    1.11
+   ],
+   "height_vs_player": 1.09,
+   "collider": [
+    "box",
+    1.8,
+    1.95,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Locker"
+   ],
+   "note": "The locker row with the middle door open.",
+   "parts": 37
+  },
+  {
+   "key": "hide_locker_row_rusty",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_locker_row_rusty.glb",
+   "tris": 462,
+   "budget": 800,
+   "ok": true,
+   "size_m": [
+    1.84,
+    1.94,
+    0.81
+   ],
+   "height_vs_player": 1.09,
+   "collider": [
+    "box",
+    1.8,
+    1.95,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Locker"
+   ],
+   "note": "A rusting green locker row, one door sprung, one bent.",
+   "parts": 37
+  },
+  {
+   "key": "hide_bed_iron_quilt",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_bed_iron_quilt.glb",
+   "tris": 374,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    1.58,
+    1.25,
+    2.05
+   ],
+   "height_vs_player": 0.7,
+   "collider": [
+    "box",
+    1.56,
+    1.25,
+    2.05
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blanket",
+    "Iron",
+    "Mattress",
+    "Pillow"
+   ],
+   "note": "A tall iron bed with 0.52 m clear underneath to crawl under and hide, a short quilt so the player can look out.",
+   "parts": 20
+  },
+  {
+   "key": "hide_bed_iron_blanket",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_bed_iron_blanket.glb",
+   "tris": 374,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    1.58,
+    1.25,
+    2.05
+   ],
+   "height_vs_player": 0.7,
+   "collider": [
+    "box",
+    1.56,
+    1.25,
+    2.05
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Blanket",
+    "Iron",
+    "Mattress",
+    "Pillow"
+   ],
+   "note": "The iron bed with a dark blanket hanging almost to the floor, hiding whoever is under it.",
+   "parts": 20
+  },
+  {
+   "key": "hide_dumpster_green",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_dumpster_green.glb",
+   "tris": 346,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    2.0,
+    1.5,
+    1.28
+   ],
+   "height_vs_player": 0.84,
+   "collider": [
+    "box",
+    1.9,
+    1.45,
+    1.3
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Dumpster",
+    "Inside",
+    "Lid",
+    "Tyre"
+   ],
+   "note": "A big green dumpster to climb into and hide, lids shut ('Lid L' / 'Lid R' hinge along the back top edge, z = -0.63, y = 1.39).",
+   "parts": 15
+  },
+  {
+   "key": "hide_dumpster_green_open",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_dumpster_green_open.glb",
+   "tris": 440,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    2.0,
+    2.67,
+    1.73
+   ],
+   "height_vs_player": 1.5,
+   "collider": [
+    "box",
+    1.9,
+    1.45,
+    1.3
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bag",
+    "Dumpster",
+    "Inside",
+    "Lid",
+    "Tyre"
+   ],
+   "note": "The green dumpster with one lid flung open, bags inside.",
+   "parts": 17
+  },
+  {
+   "key": "hide_dumpster_blue_ajar",
+   "sub": "gameplay/hiding",
+   "path": "assets/map models/gameplay/hiding/hide_dumpster_blue_ajar.glb",
+   "tris": 346,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    2.0,
+    1.89,
+    1.28
+   ],
+   "height_vs_player": 1.06,
+   "collider": [
+    "box",
+    1.9,
+    1.45,
+    1.3
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Dumpster",
+    "Inside",
+    "Lid",
+    "Tyre"
+   ],
+   "note": "A blue dumpster with one lid propped a crack open (to peek out).",
+   "parts": 15
+  },
+  {
+   "key": "barricade_door_loose_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_loose_pale.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.6,
+    0.24,
+    0.71
+   ],
+   "height_vs_player": 0.13,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the door opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 9
+  },
+  {
+   "key": "barricade_door_loose_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_loose_grey.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.45,
+    0.58,
+    0.58
+   ],
+   "height_vs_player": 0.33,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the door opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 9
+  },
+  {
+   "key": "barricade_door_half_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_half_pale.glb",
+   "tris": 232,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    2.33,
+    1.1
+   ],
+   "height_vs_player": 1.31,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the door opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 14
+  },
+  {
+   "key": "barricade_door_half_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_half_grey.glb",
+   "tris": 232,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.41,
+    2.29,
+    1.1
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the door opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 14
+  },
+  {
+   "key": "barricade_door_full_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_full_pale.glb",
+   "tris": 260,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    1.75,
+    0.04
+   ],
+   "height_vs_player": 0.98,
+   "collider": [
+    "box",
+    1.3,
+    2.2,
+    0.1
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the door opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 15
+  },
+  {
+   "key": "barricade_door_full_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_full_grey.glb",
+   "tris": 260,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    1.86,
+    0.04
+   ],
+   "height_vs_player": 1.05,
+   "collider": [
+    "box",
+    1.3,
+    2.2,
+    0.1
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the door opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 15
+  },
+  {
+   "key": "barricade_door_broken_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_broken_pale.glb",
+   "tris": 340,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    2.09,
+    0.96
+   ],
+   "height_vs_player": 1.18,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Break",
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the door opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 19
+  },
+  {
+   "key": "barricade_door_broken_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_door_broken_grey.glb",
+   "tris": 340,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    2.01,
+    1.02
+   ],
+   "height_vs_player": 1.13,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Break",
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the door opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors.",
+   "parts": 19
+  },
+  {
+   "key": "barricade_window_loose_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_loose_pale.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.45,
+    0.39,
+    0.71
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the window opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 9
+  },
+  {
+   "key": "barricade_window_loose_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_loose_grey.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.36,
+    0.63,
+    0.71
+   ],
+   "height_vs_player": 0.35,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the window opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 9
+  },
+  {
+   "key": "barricade_window_half_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_half_pale.glb",
+   "tris": 232,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.53,
+    1.39,
+    1.1
+   ],
+   "height_vs_player": 0.78,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the window opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 14
+  },
+  {
+   "key": "barricade_window_half_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_half_grey.glb",
+   "tris": 232,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.65,
+    1.3,
+    1.1
+   ],
+   "height_vs_player": 0.73,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks",
+    "Wood"
+   ],
+   "note": "Boards for the window opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 14
+  },
+  {
+   "key": "barricade_window_full_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_full_pale.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    1.19,
+    0.04
+   ],
+   "height_vs_player": 0.67,
+   "collider": [
+    "box",
+    1.3,
+    1.2,
+    0.1
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the window opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 9
+  },
+  {
+   "key": "barricade_window_full_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_full_grey.glb",
+   "tris": 156,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    1.1,
+    0.04
+   ],
+   "height_vs_player": 0.62,
+   "collider": [
+    "box",
+    1.3,
+    1.2,
+    0.1
+   ],
+   "scale": "none",
+   "textures": [
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the window opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 9
+  },
+  {
+   "key": "barricade_window_broken_pale",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_broken_pale.glb",
+   "tris": 236,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.3,
+    1.16,
+    0.88
+   ],
+   "height_vs_player": 0.65,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Break",
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the window opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 13
+  },
+  {
+   "key": "barricade_window_broken_grey",
+   "sub": "gameplay/barricades",
+   "path": "assets/map models/gameplay/barricades/barricade_window_broken_grey.glb",
+   "tris": 236,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    1.31,
+    1.13,
+    0.92
+   ],
+   "height_vs_player": 0.64,
+   "collider": [
+    "none"
+   ],
+   "scale": "none",
+   "textures": [
+    "Break",
+    "Nails",
+    "Planks"
+   ],
+   "note": "Boards for the window opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall).",
+   "parts": 13
+  },
+  {
+   "key": "door_breakable_white_1_intact",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_white_1_intact.glb",
+   "tris": 280,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    0.21
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable white door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 14
+  },
+  {
+   "key": "door_breakable_white_2_cracked",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_white_2_cracked.glb",
+   "tris": 388,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    0.52
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Crack",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable white door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 18
+  },
+  {
+   "key": "door_breakable_white_3_splintered",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_white_3_splintered.glb",
+   "tris": 496,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    1.01
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable white door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 22
+  },
+  {
+   "key": "door_breakable_white_4_smashed",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_white_4_smashed.glb",
+   "tris": 332,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    2.49,
+    2.3,
+    1.2
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable white door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 17
+  },
+  {
+   "key": "door_breakable_dark_1_intact",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_dark_1_intact.glb",
+   "tris": 280,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    0.21
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable dark door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 14
+  },
+  {
+   "key": "door_breakable_dark_2_cracked",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_dark_2_cracked.glb",
+   "tris": 388,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    0.55
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Crack",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable dark door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 18
+  },
+  {
+   "key": "door_breakable_dark_3_splintered",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_dark_3_splintered.glb",
+   "tris": 496,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    1.2,
+    2.28,
+    0.62
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.0,
+    2.2,
+    0.17
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable dark door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 22
+  },
+  {
+   "key": "door_breakable_dark_4_smashed",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_breakable_dark_4_smashed.glb",
+   "tris": 332,
+   "budget": 520,
+   "ok": true,
+   "size_m": [
+    2.49,
+    2.3,
+    1.2
+   ],
+   "height_vs_player": 1.29,
+   "collider": [
+    "custom"
+   ],
+   "scale": "none",
+   "textures": [
+    "Brass",
+    "Break",
+    "Door",
+    "Frame",
+    "Hinge"
+   ],
+   "note": "Breakable dark door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
+   "parts": 17
+  },
+  {
+   "key": "door_chained_white",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_chained_white.glb",
+   "tris": 632,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    1.33,
+    2.28,
+    0.21
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.1,
+    2.2,
+    0.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Chain",
+    "Door",
+    "Frame",
+    "Hinge",
+    "Padlock"
+   ],
+   "note": "A white door chained shut across the frame with a padlock: needs a key or bolt cutters.",
+   "parts": 29
+  },
+  {
+   "key": "door_chained_dark",
+   "sub": "gameplay/doors",
+   "path": "assets/map models/gameplay/doors/door_chained_dark.glb",
+   "tris": 632,
+   "budget": 700,
+   "ok": true,
+   "size_m": [
+    1.33,
+    2.28,
+    0.21
+   ],
+   "height_vs_player": 1.28,
+   "collider": [
+    "box",
+    1.1,
+    2.2,
+    0.2
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Chain",
+    "Door",
+    "Frame",
+    "Hinge",
+    "Padlock"
+   ],
+   "note": "A dark wood door chained shut with a padlock.",
+   "parts": 29
+  },
+  {
+   "key": "candle_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/candle_lit.glb",
+   "tris": 106,
+   "budget": 130,
+   "ok": true,
+   "size_m": [
+    0.04,
+    0.21,
+    0.04
+   ],
+   "height_vs_player": 0.12,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Flame",
+    "Wax"
+   ],
+   "note": "A single wax candle: burning (glowing flame node 'Flame').",
+   "parts": 3
+  },
+  {
+   "key": "candle_out",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/candle_out.glb",
+   "tris": 118,
+   "budget": 130,
+   "ok": true,
+   "size_m": [
+    0.07,
+    0.16,
+    0.07
+   ],
+   "height_vs_player": 0.09,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Wax"
+   ],
+   "note": "A single wax candle: blown out, wax pooled at the base.",
+   "parts": 3
+  },
+  {
+   "key": "candle_stub",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/candle_stub.glb",
+   "tris": 118,
+   "budget": 130,
+   "ok": true,
+   "size_m": [
+    0.07,
+    0.06,
+    0.07
+   ],
+   "height_vs_player": 0.03,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Wax"
+   ],
+   "note": "A single wax candle: burned down to a stub.",
+   "parts": 3
+  },
+  {
+   "key": "candles_plate_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/candles_plate_lit.glb",
+   "tris": 516,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.27,
+    0.3
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Flame",
+    "Plate",
+    "Wax"
+   ],
+   "note": "Four candles of different heights on a plate, three burning.",
+   "parts": 13
+  },
+  {
+   "key": "candles_plate_out",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/candles_plate_out.glb",
+   "tris": 552,
+   "budget": 600,
+   "ok": true,
+   "size_m": [
+    0.32,
+    0.23,
+    0.3
+   ],
+   "height_vs_player": 0.13,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Plate",
+    "Wax"
+   ],
+   "note": "The candles on their plate, all out.",
+   "parts": 13
+  },
+  {
+   "key": "lantern_oil_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_oil_lit.glb",
+   "tris": 274,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.17,
+    0.38,
+    0.16
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chimney glass",
+    "Flame",
+    "Tin"
+   ],
+   "note": "A tin hurricane oil lantern, lit: the glass chimney glows ('Flame' node for the light).",
+   "parts": 8
+  },
+  {
+   "key": "lantern_oil_out",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_oil_out.glb",
+   "tris": 238,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.17,
+    0.38,
+    0.16
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chimney glass",
+    "Tin"
+   ],
+   "note": "The oil lantern, out.",
+   "parts": 7
+  },
+  {
+   "key": "lantern_oil_rusty_out",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_oil_rusty_out.glb",
+   "tris": 238,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.17,
+    0.38,
+    0.16
+   ],
+   "height_vs_player": 0.22,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chimney glass",
+    "Tin"
+   ],
+   "note": "An old rusted oil lantern, out, glass dirty.",
+   "parts": 7
+  },
+  {
+   "key": "lantern_camping_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_camping_lit.glb",
+   "tris": 196,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.15,
+    0.27,
+    0.13
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Diffuser",
+    "Plastic"
+   ],
+   "note": "A battery camping lantern, green plastic, on.",
+   "parts": 5
+  },
+  {
+   "key": "lantern_camping_out",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_camping_out.glb",
+   "tris": 196,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.15,
+    0.27,
+    0.13
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Diffuser",
+    "Plastic"
+   ],
+   "note": "The camping lantern, green, off.",
+   "parts": 5
+  },
+  {
+   "key": "lantern_camping_orange_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/lantern_camping_orange_lit.glb",
+   "tris": 196,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.15,
+    0.27,
+    0.13
+   ],
+   "height_vs_player": 0.15,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Diffuser",
+    "Plastic"
+   ],
+   "note": "A battery camping lantern, orange plastic, on.",
+   "parts": 5
+  },
+  {
+   "key": "road_flare_lit",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/road_flare_lit.glb",
+   "tris": 60,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.24,
+    0.11,
+    0.12
+   ],
+   "height_vs_player": 0.06,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Flare flame",
+    "Flare tube"
+   ],
+   "note": "A road flare burning red on the ground.",
+   "parts": 3
+  },
+  {
+   "key": "road_flare_spent",
+   "sub": "gameplay/lights",
+   "path": "assets/map models/gameplay/lights/road_flare_spent.glb",
+   "tris": 24,
+   "budget": 60,
+   "ok": true,
+   "size_m": [
+    0.24,
+    0.03,
+    0.11
+   ],
+   "height_vs_player": 0.02,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Flare tube"
+   ],
+   "note": "A spent road flare, its end burnt black.",
+   "parts": 2
+  },
+  {
+   "key": "pickup_crate_cloth",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/pickup_crate_cloth.glb",
+   "tris": 64,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    0.62,
+    0.61,
+    0.62
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "box",
+    0.6,
+    0.62,
+    0.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Cloth",
+    "Wood"
+   ],
+   "note": "A crate with a white cloth on top: a clear place to put a pickup (top at 0.61 m).",
+   "parts": 4
+  },
+  {
+   "key": "pickup_stool",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/pickup_stool.glb",
+   "tris": 108,
+   "budget": 120,
+   "ok": true,
+   "size_m": [
+    0.36,
+    0.58,
+    0.34
+   ],
+   "height_vs_player": 0.33,
+   "collider": [
+    "cylinder",
+    0.18,
+    0.58
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Wood"
+   ],
+   "note": "A small three-legged stool to set a pickup on (top at 0.58 m).",
+   "parts": 4
+  },
+  {
+   "key": "pickup_floor_marker",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/pickup_floor_marker.glb",
+   "tris": 20,
+   "budget": 30,
+   "ok": true,
+   "size_m": [
+    0.62,
+    0.01,
+    0.62
+   ],
+   "height_vs_player": 0.01,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Chalk circle",
+    "Cloth"
+   ],
+   "note": "A faint mark and a rag on the floor where something lies, to draw the eye to a pickup.",
+   "parts": 2
+  },
+  {
+   "key": "lockbox_closed",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/lockbox_closed.glb",
+   "tris": 80,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    0.37,
+    0.18,
+    0.26
+   ],
+   "height_vs_player": 0.1,
+   "collider": [
+    "box",
+    0.37,
+    0.2,
+    0.25
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Chrome",
+    "Inside"
+   ],
+   "note": "A small red metal lockbox: shut and latched. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125).",
+   "parts": 4
+  },
+  {
+   "key": "lockbox_open",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/lockbox_open.glb",
+   "tris": 80,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    0.37,
+    0.38,
+    0.36
+   ],
+   "height_vs_player": 0.21,
+   "collider": [
+    "box",
+    0.37,
+    0.2,
+    0.25
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Chrome",
+    "Inside"
+   ],
+   "note": "A small red metal lockbox: open, empty inside for a pickup. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125).",
+   "parts": 4
+  },
+  {
+   "key": "lockbox_forced",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/lockbox_forced.glb",
+   "tris": 80,
+   "budget": 80,
+   "ok": true,
+   "size_m": [
+    0.37,
+    0.36,
+    0.5
+   ],
+   "height_vs_player": 0.21,
+   "collider": [
+    "box",
+    0.37,
+    0.2,
+    0.25
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Chrome",
+    "Inside"
+   ],
+   "note": "A small red metal lockbox: pried open, the lid bent, the latch torn off. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125).",
+   "parts": 4
+  },
+  {
+   "key": "safe_black_closed",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/safe_black_closed.glb",
+   "tris": 198,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.62,
+    0.7,
+    0.67
+   ],
+   "height_vs_player": 0.39,
+   "collider": [
+    "box",
+    0.62,
+    0.72,
+    0.66
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Safe"
+   ],
+   "note": "A heavy black floor safe with a combination dial, shut. 'Door' hinges at x = -0.28, z = 0.275.",
+   "parts": 11
+  },
+  {
+   "key": "safe_black_open",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/safe_black_open.glb",
+   "tris": 198,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.78,
+    0.7,
+    0.57
+   ],
+   "height_vs_player": 0.39,
+   "collider": [
+    "box",
+    0.62,
+    0.72,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Safe"
+   ],
+   "note": "The black safe standing open, a shelf inside for pickups.",
+   "parts": 11
+  },
+  {
+   "key": "safe_green_closed",
+   "sub": "gameplay/pickups",
+   "path": "assets/map models/gameplay/pickups/safe_green_closed.glb",
+   "tris": 198,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.62,
+    0.7,
+    0.67
+   ],
+   "height_vs_player": 0.39,
+   "collider": [
+    "box",
+    0.62,
+    0.72,
+    0.66
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Black trim",
+    "Chrome",
+    "Inside",
+    "Safe"
+   ],
+   "note": "An old green-painted safe, worn, shut.",
+   "parts": 11
   }
  ]
 }

@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c78rbm6kmn4nk"
+path="res://.godot/imported/safe_black_closed_Safe.png-f575fbb6455dbb65cbd63cd2b8d5865d.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "489c056cb6696594f3c2ff7c4acd3e6f"
+}
+
+[deps]
+
+source_file="res://assets/map models/gameplay/pickups/safe_black_closed_Safe.png"
+dest_files=["res://.godot/imported/safe_black_closed_Safe.png-f575fbb6455dbb65cbd63cd2b8d5865d.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
