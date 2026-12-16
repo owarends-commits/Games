@@ -195,26 +195,31 @@ def _grin_head(H):
         # no nose: two upright oval openings
         cav = ell(H(s * 0.011, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub', rot=rot_y(-16 * s))   # bottom leans outward
         GRIN_DARK.append(PRIMS[-1])
-    # the grin: a wide, curved opening, corners pulled up, lips drawn back off the teeth
+    # the grin: a wide, nearly straight opening, lips drawn back off the teeth
     xs = np.linspace(-0.046, 0.046, 11)
     def curve(x, dz=0.0, dy=0.0):
         t = x / 0.046
-        return H(x, -0.106 + 0.016 * t * t + dy, -0.062 + 0.024 * t ** 4 + 0.006 * t * t + dz)   # corners pulled up
-    for x in np.linspace(-0.037, 0.037, 11):        # the opening tapers shut at the lip corners
+        return H(x, -0.106 + 0.016 * t * t + dy, -0.060 + 0.007 * t * t + dz)   # a straighter smile, corners barely up
+    for x in np.linspace(-0.031, 0.031, 11):        # the opening tapers shut just past the outer teeth
         t = x / 0.046
-        ell(curve(x, dy=0.012), (0.0070, 0.022, 0.011 * (1 - 0.80 * t * t)), 'head', 0.004, 'sub')
+        ell(curve(x, dy=0.012), (0.0070, 0.022, 0.011 * (1 - 0.80 * t * t)), 'head', 0.004, 'sub', tag='mouthcav')
         GRIN_DARK.append(PRIMS[-1])
     chain([curve(x, dz=0.0115 * (1 - 0.40 * (x / 0.046) ** 2) + 0.002, dy=-0.001) for x in xs],
           [0.0022] * len(xs), 'head', 0.008, tag='lip')                                  # upper lip, a subtle edge
     chain([curve(x, dz=-0.0115 * (1 - 0.40 * (x / 0.046) ** 2) - 0.002, dy=-0.001) for x in xs],
           [0.0024] * len(xs), 'jaw', 0.008, tag='lip')                                   # lower lip, a subtle edge
-    rng = np.random.default_rng(7)
-    for row, bone, dz in (('top', 'head', 0.0042), ('bottom', 'jaw', -0.0042)):
-        for x in np.linspace(-0.036, 0.036, 9):            # few, big teeth: they must survive at game resolution
+    # teeth: rectangular, even, with normal small gaps, following the arch of the jaw
+    for bone, zc, hh in (('head', 0.0043, 0.0041), ('jaw', -0.0040, 0.0037)):
+        n = 10
+        hw = np.array([0.0036 * (1 - 0.22 * ((k - (n - 1) / 2) / ((n - 1) / 2)) ** 2) for k in range(n)])   # half widths
+        gap = 0.0007
+        xs_t = np.cumsum(2 * hw + gap) - hw - gap
+        xs_t = xs_t - xs_t.mean()
+        for x, w in zip(xs_t, hw):
             t = x / 0.046
-            h = 0.0068 * (1 - 0.35 * t * t) * rng.uniform(0.85, 1.15)
-            ell(curve(x, dz=dz * (1 - 0.35 * t * t), dy=0.0040), (0.0046 * rng.uniform(0.9, 1.1), 0.0036, h),
-                bone, 0.0012, tag='tooth')
+            slope = 0.032 * x / 0.046 ** 2                      # the arch: teeth turn to follow it
+            box(curve(x, dz=zc * (1 - 0.15 * t * t), dy=0.0030), (w, 0.0022, hh * (1 - 0.15 * t * t)), 0.0007,
+                bone, 0.0005, tag='tooth', rot=rot_z(math.degrees(math.atan(slope))))
 
 def build_body():
     PRIMS.clear()
@@ -690,7 +695,9 @@ def sdf(P, prims, base=1.0):
 def game_prims():
     """the body for the game mesh: the sculpt minus the thin mouth slit (at 3 mm it opens a slot whose inner
     walls render black). The parting still shows through the baked normal map and the painted line."""
-    return [dict(p) for p in build_body() if p.get('tag') != 'mouthline']
+    # the grin's open mouth is closed over the front of the teeth on the game mesh: 3 mm is too coarse to follow
+    # the teeth, so they are baked onto that surface (colour and normal map) from the sculpt instead
+    return [dict(p) for p in build_body() if p.get('tag') not in ('mouthline', 'mouthcav')]
 
 def mesh_from(prims, vox=VOX, block=24, shell=None, cut=None):
     """marching cubes over a narrow band. shell: thickness for a hollow cloth shell. cut: fn(points) -> mask to remove"""
