@@ -11,6 +11,10 @@ import math, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# face type: 'wendigo' (the default model, across.glb) or 'grin' (across_grin.glb). Set ACROSS_FACE to build another.
+FACE = os.environ.get('ACROSS_FACE', 'wendigo')
+SUF = '' if FACE == 'wendigo' else '_' + FACE
+GRIN_DARK = []      # the grin face's cavities (mouth, nose holes): their surfaces are painted dark
 VOX = 0.002
 rng = np.random.default_rng(11)
 
@@ -139,6 +143,63 @@ def ssub(base, cut, k):
 # ----------------------------------------------------------------------------------------------------------------
 # anatomy
 # ----------------------------------------------------------------------------------------------------------------
+def _grin_head(H):
+    """the 'grin' face type: a flat, rounded, mask-like face. A wide grin full of teeth that never goes away,
+    a jutting chin, almond eyes slanted up toward the middle with a blank, dilated stare, no nose (two upright
+    oval holes), and skin in folds as if stretched and dragged upward."""
+    GRIN_DARK.clear()
+    ell(H(0, 0.010, 0.045), (0.074, 0.096, 0.100), 'head', 0.02)                         # cranium, round
+    ell(H(0, -0.040, -0.012), (0.062, 0.062, 0.088), 'head', 0.050)                      # broad face
+    ell(H(0, -0.072, -0.010), (0.058, 0.030, 0.080), 'head', 0.030)                      # flat front, like a mask
+    ell(H(0, -0.080, -0.088), (0.044, 0.032, 0.036), 'jaw', 0.030)                       # lower face, pushed forward
+    ell(H(0, -0.098, -0.114), (0.024, 0.017, 0.019), 'jaw', 0.020)                       # jutting chin
+    for s in (-1, 1):
+        ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)          # small ears
+        ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
+        # almond eyes, slanted so the inner corners are pulled up toward the middle
+        rot = rot_y(30 * s)
+        ell(H(s * 0.032, -0.099, 0.022), (0.022, 0.014, 0.0080), 'head', 0.004, 'sub', rot=rot)
+        ell(H(s * 0.032, -0.0895, 0.022), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')    # nearly flush: the almond lid opening shapes it
+        ell(H(s * 0.032, -0.1020, 0.021), (0.0078, 0.0020, 0.0072), 'head', 0.001, tag='pupil')   # dilated
+        # folds of stretched skin: under each eye, from the grin's corners up the cheeks, beside the nose holes
+        chain([H(s * 0.010, -0.101, 0.006), H(s * 0.030, -0.102, -0.002), H(s * 0.052, -0.093, 0.006)],
+              [0.0030, 0.0034, 0.0026], 'head', 0.008, tag='fold')
+        chain([H(s * 0.016, -0.100, -0.006), H(s * 0.036, -0.101, -0.014), H(s * 0.056, -0.090, -0.008)],
+              [0.0022, 0.0026, 0.0020], 'head', 0.007, tag='fold')
+        chain([H(s * 0.050, -0.098, -0.052), H(s * 0.056, -0.096, -0.026), H(s * 0.052, -0.097, 0.000)],
+              [0.0034, 0.0036, 0.0026], 'head', 0.009, tag='fold')
+        chain([H(s * 0.042, -0.101, -0.040), H(s * 0.046, -0.100, -0.020), H(s * 0.040, -0.101, -0.004)],
+              [0.0024, 0.0026, 0.0020], 'head', 0.007, tag='fold')
+        chain([H(s * 0.020, -0.102, -0.036), H(s * 0.018, -0.103, -0.010), H(s * 0.012, -0.101, 0.012)],
+              [0.0022, 0.0024, 0.0018], 'head', 0.007, tag='fold')
+        # no nose: two upright oval openings
+        cav = ell(H(s * 0.010, -0.103, -0.020), (0.0045, 0.012, 0.0105), 'head', 0.003, 'sub')
+        GRIN_DARK.append(PRIMS[-1])
+    for i, z in enumerate((0.052, 0.064, 0.077)):                                        # the forehead, bunched up
+        w = 0.040 - 0.006 * i
+        chain([H(-w, -0.079, z - 0.004), H(0, -0.090, z + 0.002), H(w, -0.079, z - 0.004)],
+              [0.0024, 0.0030, 0.0024], 'head', 0.008, tag='fold')
+    # the grin: a wide, curved opening, corners pulled up, lips drawn back off the teeth
+    xs = np.linspace(-0.046, 0.046, 11)
+    def curve(x, dz=0.0, dy=0.0):
+        t = x / 0.046
+        return H(x, -0.106 + 0.016 * t * t + dy, -0.062 + 0.024 * t ** 4 + 0.006 * t * t + dz)   # corners pulled up
+    for x in np.linspace(-0.041, 0.041, 11):        # the opening stops just inside the lip corners
+        t = x / 0.046
+        ell(curve(x, dy=0.012), (0.0075, 0.022, 0.011 * (1 - 0.45 * t * t)), 'jaw' if False else 'head', 0.004, 'sub')
+        GRIN_DARK.append(PRIMS[-1])
+    chain([curve(x, dz=0.0115 * (1 - 0.40 * (x / 0.046) ** 2) + 0.002, dy=-0.001) for x in xs],
+          [0.0038] * len(xs), 'head', 0.006, tag='lip')                                  # upper lip
+    chain([curve(x, dz=-0.0115 * (1 - 0.40 * (x / 0.046) ** 2) - 0.002, dy=-0.001) for x in xs],
+          [0.0042] * len(xs), 'jaw', 0.006, tag='lip')                                   # lower lip
+    rng = np.random.default_rng(7)
+    for row, bone, dz in (('top', 'head', 0.0042), ('bottom', 'jaw', -0.0042)):
+        for x in np.linspace(-0.036, 0.036, 9):            # few, big teeth: they must survive at game resolution
+            t = x / 0.046
+            h = 0.0068 * (1 - 0.35 * t * t) * rng.uniform(0.85, 1.15)
+            ell(curve(x, dz=dz * (1 - 0.35 * t * t), dy=0.0040), (0.0046 * rng.uniform(0.9, 1.1), 0.0036, h),
+                bone, 0.0012, tag='tooth')
+
 def build_body():
     PRIMS.clear()
     # ------------------------------------------------ torso (v0.3): a wide, shallow, boxy cage, set low and close
@@ -230,34 +291,37 @@ def build_body():
     # ------------------------------------------------ head: a long skull, skin shrunk onto it, a relaxed face
     HC = V(0, -0.115, 2.425)
     def H(x, y, z): return tuple(HC + V(x, y, z))
-    # v0.4: modelled on the Hannibal Wendigo's face: long and narrow, skin pulled tight over the skull,
-    # high cheekbones standing out to the sides with a sunken (not hollowed-out) shadow beneath, a heavy brow
-    # over deep sockets, a thin, sharp nose, thin lips, a defined jaw line. Relaxed, blank expression.
-    ell(H(0, 0.010, 0.045), (0.070, 0.096, 0.102), 'head', 0.02)                         # cranium, long
-    ell(H(0, -0.034, -0.008), (0.050, 0.064, 0.070), 'head', 0.045)                      # face, narrow
-    ell(H(0, -0.052, -0.066), (0.038, 0.046, 0.054), 'jaw', 0.035)                        # lower face, narrow
-    for s in (-1, 1):
-        chain([H(s * 0.050, -0.008, -0.030), H(s * 0.044, -0.020, -0.100), H(s * 0.020, -0.070, -0.122), H(0, -0.084, -0.124)],
-              [0.006, 0.007, 0.006, 0.006], 'jaw', 0.024, tag='bone')                   # mandible: a defined jaw line
-        chain([H(s * 0.056, -0.016, -0.006), H(s * 0.058, -0.042, 0.000), H(s * 0.046, -0.070, 0.004), H(s * 0.030, -0.084, 0.008)],
-              [0.005, 0.0085, 0.0085, 0.0055], 'head', 0.020, tag='bone')               # cheekbone: high, standing out
-        ell(H(s * 0.040, -0.078, -0.028), (0.012, 0.010, 0.014), 'head', 0.020)          # what little cheek is left
-        ell(H(s * 0.076, -0.018, 0.040), (0.012, 0.026, 0.026), 'head', 0.030, 'sub')   # temple, sunken
-        ell(H(s * 0.052, -0.078, -0.064), (0.016, 0.018, 0.022), 'head', 0.030, 'sub')  # sunken under the cheekbone, skin intact
-        ell(H(s * 0.033, -0.094, 0.020), (0.021, 0.022, 0.019), 'head', 0.015, 'sub')   # eye socket, deep
-        ell(H(s * 0.033, -0.070, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
-        ell(H(s * 0.033, -0.074, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
-        cone(H(s * 0.025, -0.081, 0.006), H(s * 0.041, -0.078, 0.007), 0.0025, 0.0025, 'head', 0.012)       # lower lid
-        chain([H(s * 0.008, -0.098, 0.036), H(s * 0.030, -0.096, 0.043), H(s * 0.050, -0.082, 0.036)],
-              [0.006, 0.006, 0.0042], 'head', 0.022, tag='bone')                        # heavy brow, arched
-        ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)                               # small ears
-        ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
-        ell(H(s * 0.006, -0.104, -0.027), (0.0036, 0.0036, 0.0034), 'head', 0.004, 'sub')                   # nostril
-    ell(H(0, -0.075, -0.110), (0.016, 0.013, 0.018), 'jaw', 0.020)                        # narrow chin
-    cone(H(0, -0.092, 0.034), H(0, -0.108, -0.018), 0.0045, 0.0065, 'head', 0.012)     # nose: thin, sharp bridge
-    ell(H(0, -0.106, -0.020), (0.0085, 0.0085, 0.0080), 'head', 0.010)                    # small tip
-    cone(H(-0.015, -0.094, -0.050), H(0.015, -0.094, -0.050), 0.0030, 0.0030, 'head', 0.018, tag='lip')   # thin lips, set in
-    cone(H(-0.014, -0.092, -0.061), H(0.014, -0.092, -0.061), 0.0034, 0.0034, 'jaw', 0.018, tag='lip')
+    if FACE == 'grin':
+        _grin_head(H)
+    else:
+        # v0.4: modelled on the Hannibal Wendigo's face: long and narrow, skin pulled tight over the skull,
+        # high cheekbones standing out to the sides with a sunken (not hollowed-out) shadow beneath, a heavy brow
+        # over deep sockets, a thin, sharp nose, thin lips, a defined jaw line. Relaxed, blank expression.
+        ell(H(0, 0.010, 0.045), (0.070, 0.096, 0.102), 'head', 0.02)                         # cranium, long
+        ell(H(0, -0.034, -0.008), (0.050, 0.064, 0.070), 'head', 0.045)                      # face, narrow
+        ell(H(0, -0.052, -0.066), (0.038, 0.046, 0.054), 'jaw', 0.035)                        # lower face, narrow
+        for s in (-1, 1):
+            chain([H(s * 0.050, -0.008, -0.030), H(s * 0.044, -0.020, -0.100), H(s * 0.020, -0.070, -0.122), H(0, -0.084, -0.124)],
+                  [0.006, 0.007, 0.006, 0.006], 'jaw', 0.024, tag='bone')                   # mandible: a defined jaw line
+            chain([H(s * 0.056, -0.016, -0.006), H(s * 0.058, -0.042, 0.000), H(s * 0.046, -0.070, 0.004), H(s * 0.030, -0.084, 0.008)],
+                  [0.005, 0.0085, 0.0085, 0.0055], 'head', 0.020, tag='bone')               # cheekbone: high, standing out
+            ell(H(s * 0.040, -0.078, -0.028), (0.012, 0.010, 0.014), 'head', 0.020)          # what little cheek is left
+            ell(H(s * 0.076, -0.018, 0.040), (0.012, 0.026, 0.026), 'head', 0.030, 'sub')   # temple, sunken
+            ell(H(s * 0.052, -0.078, -0.064), (0.016, 0.018, 0.022), 'head', 0.030, 'sub')  # sunken under the cheekbone, skin intact
+            ell(H(s * 0.033, -0.094, 0.020), (0.021, 0.022, 0.019), 'head', 0.015, 'sub')   # eye socket, deep
+            ell(H(s * 0.033, -0.070, 0.018), (0.0135, 0.0135, 0.0135), 'head', 0.002, tag='eye')
+            ell(H(s * 0.033, -0.074, 0.025), (0.0185, 0.0125, 0.0105), 'head', 0.006, tag='lid', rot=rot_x(-12))  # lowered lid
+            cone(H(s * 0.025, -0.081, 0.006), H(s * 0.041, -0.078, 0.007), 0.0025, 0.0025, 'head', 0.012)       # lower lid
+            chain([H(s * 0.008, -0.098, 0.036), H(s * 0.030, -0.096, 0.043), H(s * 0.050, -0.082, 0.036)],
+                  [0.006, 0.006, 0.0042], 'head', 0.022, tag='bone')                        # heavy brow, arched
+            ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)                               # small ears
+            ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
+            ell(H(s * 0.006, -0.104, -0.027), (0.0036, 0.0036, 0.0034), 'head', 0.004, 'sub')                   # nostril
+        ell(H(0, -0.075, -0.110), (0.016, 0.013, 0.018), 'jaw', 0.020)                        # narrow chin
+        cone(H(0, -0.092, 0.034), H(0, -0.108, -0.018), 0.0045, 0.0065, 'head', 0.012)     # nose: thin, sharp bridge
+        ell(H(0, -0.106, -0.020), (0.0085, 0.0085, 0.0080), 'head', 0.010)                    # small tip
+        cone(H(-0.015, -0.094, -0.050), H(0.015, -0.094, -0.050), 0.0030, 0.0030, 'head', 0.018, tag='lip')   # thin lips, set in
+        cone(H(-0.014, -0.092, -0.061), H(0.014, -0.092, -0.061), 0.0034, 0.0034, 'jaw', 0.018, tag='lip')
     # relaxed, lips together: the parting is a soft painted line (see body_detail), not cut into the shape
     # ------------------------------------------------ arms: cable-thin, strands of wasted muscle, knotted joints
     for s, S in ((1, 'L'), (-1, 'R')):
@@ -597,6 +661,8 @@ VARIANTS = {   # blend shape name: function(base prims) -> prims
     'deform_back_plate': _deform(_back_plate),
     'deform_belly_twist': _deform(_belly_twist),
 }
+if FACE != 'wendigo':      # the face shapes are tuned to the wendigo face; other face types skip them for now
+    VARIANTS = {k: fn for k, fn in VARIANTS.items() if not k.startswith('face_')}
 
 def sdf(P, prims, base=1.0):
     d = np.full(len(P), base, dtype=np.float64)
@@ -847,12 +913,19 @@ def body_detail(v, f, prims):
     blood = np.clip(noise3(v, [30, 70], [1, 0.5], 51) - 0.2, 0, 1) * hand * np.clip((0.80 + ARM_DZ - v[:, 2]) / 0.3, 0, 1)
     col = col * (1 - 0.7 * blood[:, None]) + np.array([0.34, 0.12, 0.10]) * (0.7 * blood[:, None])
     col[tags == 'nail'] = np.array([0.30, 0.27, 0.21])
-    col[tags == 'eye'] = SKIN * np.array([1.06, 1.05, 1.06])       # dim, just above the skin: the eyes stay hidden under the lids
+    if FACE == 'grin':
+        col[tags == 'eye'] = np.array([0.62, 0.62, 0.57])          # a blank, dull stare
+        col[tags == 'pupil'] = np.array([0.012, 0.011, 0.011])     # dilated
+        col[tags == 'tooth'] = np.array([0.58, 0.52, 0.38])        # stained, yellowed
+    else:
+        col[tags == 'eye'] = SKIN * np.array([1.06, 1.05, 1.06])   # dim, just above the skin: the eyes stay hidden under the lids
     col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.95, 0.93, 0.95])
     col[tags == 'lid'] = col[tags == 'lid'] * 0.96
     # baked shading (v0.4): deep places go dark, grooves darken, bone ridges catch a little light
     occ, cav = body_shading(v, n, f, prims)
     shade = 1 - 0.85 * occ ** 1.4 - 0.45 * np.clip(cav, 0, 1) ** 1.2 + 0.06 * np.clip(-cav, 0, 1)   # open skin stays pale, only deep places go dark
+    if FACE == 'grin':
+        shade[np.isin(tags, ['eye', 'pupil', 'tooth'])] = np.maximum(shade[np.isin(tags, ['eye', 'pupil', 'tooth'])], 0.9)
     col = col * np.clip(shade, 0.25, 1.08)[:, None]
     # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
     M = _vertex_avg(f, len(v))
@@ -871,10 +944,14 @@ def body_detail(v, f, prims):
     cap[np.isin(tags, ['eye', 'nail', 'lid'])] = 0
     col = col * (1 - 0.11 * cap[:, None]) + VEIN[None, :] * (0.11 * cap[:, None])
     # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
+    if FACE == 'grin' and GRIN_DARK:
+        inside = np.min([sd_prim(v2, pr) for pr in GRIN_DARK], axis=0)                  # the mouth and nose holes
+        dark = np.clip((0.0035 - inside) / 0.003, 0, 1) * ~np.isin(tags, ['tooth', 'lip', 'eye', 'pupil'])
+        col = col * (1 - 0.85 * dark[:, None]) + np.array([0.035, 0.018, 0.018]) * (0.85 * dark[:, None])
     mz, my = 2.425 - 0.0555, -0.115 - 0.100
     line = np.clip(1 - np.abs(v2[:, 2] - mz) / 0.0026, 0, 1) * np.clip((0.019 - np.abs(v2[:, 0])) / 0.006, 0, 1) \
         * (v2[:, 1] < my + 0.012)
-    col = col * (1 - 0.45 * line[:, None])
+    col = col * (1 - (0.45 if FACE != 'grin' else 0.0) * line[:, None])
     return v2, np.clip(col, 0, 1).astype(np.float32), owner, bones, bd
 
 def cloth_detail(v, f, kind):
@@ -907,7 +984,7 @@ def shirt_cut(P):
     arms = (np.abs(x) > 0.215) & (z < 2.02) & (z > 1.71)   # open sleeve ends: arm holes stay open inside
     return hem | sleeve | split | neck | hole1 | hole2
 
-def build_all(out=os.path.join(HERE, 'across_sculpt.npz')):
+def build_all(out=os.path.join(HERE, 'across_sculpt%s.npz' % SUF)):
     import time
     res = {}
     t = time.time()

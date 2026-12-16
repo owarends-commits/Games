@@ -20,7 +20,7 @@ import rig_across as RIG
 import sculpt_across as SC
 
 TEXDIR = os.path.join(HERE, 'textures')
-NPZ = os.path.join(HERE, 'across_sculpt.npz')
+NPZ = os.path.join(HERE, 'across_sculpt%s.npz' % SC.SUF) if hasattr(SC, 'SUF') else os.path.join(HERE, 'across_sculpt.npz')
 
 # game mesh budgets (triangles) and texture sizes
 PIECES = {   # key in the npz: (object name, triangles, texture size, has normal map)
@@ -142,6 +142,8 @@ def write_position_map(ob, size):
     _, (iy, ix) = distance_transform_edt(~inside, return_indices=True)
     pos = pos[iy, ix]
     pdir = os.path.join(HERE, 'pants'); os.makedirs(pdir, exist_ok=True)
+    if SC.SUF:   # another face type has its own UV layout: its pants textures live in pants/<face>/
+        pdir = os.path.join(pdir, SC.FACE); os.makedirs(pdir, exist_ok=True)
     np.savez_compressed(os.path.join(pdir, 'body_position_map.npz'), pos=pos.astype(np.float32), inside=inside,
                         note=np.array('pos[row, col] = rest position in metres (Blender axes: +Z up, faces -Y, +X is '
                                       'its left) of that texel of the body UVs; inside = texel is on a UV island. '
@@ -296,8 +298,8 @@ def main():
         # albedo: baked colour, darkened in the creases by the ambient occlusion; linear -> sRGB
         alb = colour * (0.45 + 0.55 * ao[..., None])
         alb = np.where(alb <= 0.0031308, alb * 12.92, 1.055 * np.power(np.maximum(alb, 0), 1 / 2.4) - 0.055)
-        cpath = os.path.join(TEXDIR, '%s_albedo.%s' % (name, 'jpg' if tex >= 1024 else 'png'))
-        npath = os.path.join(TEXDIR, '%s_normal.png' % name)
+        cpath = os.path.join(TEXDIR, '%s%s_albedo.%s' % (name, SC.SUF, 'jpg' if tex >= 1024 else 'png'))
+        npath = os.path.join(TEXDIR, '%s%s_normal.png' % (name, SC.SUF))
         save_image(alb, cpath)
         save_image(nrm, npath)
         save_image(np.repeat(ao[..., None], 3, -1), os.path.join(TEXDIR, '%s_ao.png' % name))
@@ -404,7 +406,7 @@ def main():
         cyl.hide_render = True
         hb_json.append(dict(name=name, bone=bone, zone=zone, damage=mult, radius=round(r, 4),
                             a=to_gltf(a), b=to_gltf(b)))
-    with open(os.path.join(HERE, 'hitboxes.json'), 'w') as fh:
+    with open(os.path.join(HERE, 'hitboxes.json' if not SC.SUF else 'hitboxes%s.json' % SC.SUF), 'w') as fh:
         json.dump(dict(note='Capsules in model rest space (metres, +Y up, model faces +Z). '
                             'Each follows its bone. damage multiplies a hit on that zone.',
                        hitboxes=hb_json), fh, indent=1)
@@ -436,9 +438,9 @@ def main():
         b.rotation_quaternion = (1, 0, 0, 0); b.location = (0, 0, 0)
 
     # --------------------------------------------------------------------------- save and export
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'across.blend'), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'across%s.blend' % SC.SUF), compress=True)
     select_only(arm, *lows.values(), active=arm)
-    bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, 'across.glb'), export_format='GLB', use_selection=True,
+    bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, 'across%s.glb' % SC.SUF), export_format='GLB', use_selection=True,
                               export_yup=True, export_skins=True, export_animations=True,
                               export_animation_mode='ACTIONS', export_image_format='AUTO', export_apply=False,
                               export_morph=True, export_morph_normal=True, export_morph_animation=False)

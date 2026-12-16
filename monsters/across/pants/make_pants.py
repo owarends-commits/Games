@@ -63,9 +63,14 @@ def make(name, o, pos, inside):
     print('%-16s covers %.0f%% of the body texels' % (name, 100 * (cover & inside).sum() / inside.sum()))
 
 def main(names):
+    # ACROSS_FACE=grin (or another face type) writes that model's pants into pants/<face>/, from its own layout
+    face = os.environ.get('ACROSS_FACE', 'wendigo')
+    global HERE
+    if face != 'wendigo':
+        HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), face)
     d = np.load(os.path.join(HERE, 'body_position_map.npz'))
     pos, inside = d['pos'].astype(np.float64), d['inside']
-    outfits = {k: v for k, v in json.load(open(os.path.join(HERE, 'outfits.json'))).items() if not k.startswith('_')}
+    outfits = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outfits.json'))).items() if not k.startswith('_')}
     for name, o in outfits.items():
         if not names or name in names:
             make(name, o, pos, inside)

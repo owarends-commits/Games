@@ -55,6 +55,27 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 - Porous skin: a sparse scatter of tiny dark pores everywhere, and a barely-visible web of fine capillaries
   (only a trace on the face). The larger raised veins stay off the face.
 
+## Face types
+
+The face type is chosen at build time with `ACROSS_FACE` (default `wendigo`). Each face type is its own model
+file with the same skeleton, animations, hitboxes, blend shapes (except the face ones) and clothing, so it
+drops in wherever `across.glb` is used.
+
+| Face type | Model | What it is |
+| --- | --- | --- |
+| `wendigo` | `across.glb` | The default: modelled on the Hannibal Wendigo's face. Relaxed, blank, eyes hidden. |
+| `grin` | `across_grin.glb` | Rough draft. A flat, rounded, mask-like face: a wide grin full of teeth that never goes away, a jutting chin, almond eyes slanted up toward the middle with a blank stare and dilated pupils, no nose (two upright oval holes), skin in folds as if stretched and dragged upward. |
+
+Build another face type:
+
+```bash
+ACROSS_FACE=grin python sculpt_across.py && ACROSS_FACE=grin python build_across.py && ACROSS_FACE=grin python pants/make_pants.py
+```
+
+Its textures get the face name (`textures/across_body_grin_*`) and its pants textures, made for its own UV
+layout, go in `pants/<face>/`. The face blend shapes (`face_*`) are tuned to the wendigo face, so other face
+types skip them for now.
+
 ## Blend shapes (variation)
 
 On the body and both clothing pieces, each 0 to 1. `across_variant.gd` sets them, and `randomize_look(seed)`
