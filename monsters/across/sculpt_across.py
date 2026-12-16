@@ -748,7 +748,7 @@ def project_to_surface(Q, prims, iters=6):
         Q = Q - g * d[:, None]
     return Q
 
-SKIN = np.array([0.85, 0.795, 0.725])     # light greyish tan, still pale
+SKIN = np.array([0.376, 0.413, 0.376])    # soft grey, open skin bakes to about #9ea59e (sRGB)
 VEIN = np.array([0.40, 0.38, 0.58])
 
 def _vertex_avg(f, n_verts):

@@ -46,7 +46,8 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 
 ## Skin
 
-- Colour: a light greyish tan, still pale (`SKIN` in `sculpt_across.py`). The Godot `undertone` setting tints it.
+- Colour: a soft grey; open, unshaded skin bakes to about #9ea59e (`SKIN` in `sculpt_across.py` is the
+  linear value). The Godot `undertone` setting tints it.
 - Baked shading in the colour texture, so the body's brutal shape reads even under flat game lighting:
   occlusion from the sculpt itself darkens deep places (between the ribs, under the cage, the eye sockets,
   under the cheekbones, armpits), grooves and creases darken, and bone ridges catch a little light.
