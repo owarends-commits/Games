@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dgrydmhs0nvhe"
-path="res://.godot/imported/first_aid_kit.glb-d30f582b0c535767aaa7a8c9e24696d6.scn"
+uid="uid://bpsigacfiu06g"
+path="res://.godot/imported/medicine_cabinet_stocked.glb-9b7fcbe6c3a3ecd179155651e53c5203.scn"
 
 [deps]
 
-source_file="res://assets/meshes/items_v2/first_aid_kit.glb"
-dest_files=["res://.godot/imported/first_aid_kit.glb-d30f582b0c535767aaa7a8c9e24696d6.scn"]
+source_file="res://assets/map models/gameplay/pill_spots/medicine_cabinet_stocked.glb"
+dest_files=["res://.godot/imported/medicine_cabinet_stocked.glb-9b7fcbe6c3a3ecd179155651e53c5203.scn"]
 
 [params]
 

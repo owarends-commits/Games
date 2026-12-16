@@ -3114,33 +3114,61 @@ def _fusebox(state):
 for _st in ("closed", "open", "sparking"):
     asset("gameplay/hazards", "fuse_box_%s" % _st, 260, ("none",), "A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): %s. 'Door' hinges at x = -0.2." % {"closed": "shut, a yellow warning plate", "open": "door open, a row of breakers", "sparking": "door open, shorting: sparks and a scorch mark (shock hazard)"}[_st], "uniform", False)(lambda st=_st: _fusebox(st))
 
-def _chest(state):
-    w = mat("Wood", "furn_wood_dark"); band = Mat("Bands", "#3a3430", None, "metal"); brass = Mat("Brass", "#a8883e", None, "metal"); dark = Mat("Inside", "#1a1410", None, "matte")
-    P = [B("Chest", .9, .42, .5, w, (0, .21, 0), bev=.01), B("Inside", .86, .01, .46, dark, (0, .41, 0), bev=0)] + [B("Band", .02, .44, .52, band, (x, .21, 0), bev=0) for x in (-.3, .3)]
-    P += [B("Handle", .04, .03, .14, brass, (s * .46, .28, 0), bev=0) for s in (-1, 1)] + [B("Hasp", .06, .08, .02, brass, (0, .38, .26), bev=0)]
-    lid = [B("Lid", .92, .12, .52, w, (0, .48, 0), bev=.01)] + [B("Lid band", .02, .13, .53, band, (x, .48, 0), bev=0) for x in (-.3, .3)]
-    for p in lid: p.name = "Lid" if p.name == "Lid" else "Lid band"
-    if state == "open":
-        _rot_about(lid, (0, .42, -.26), (-100, 0, 0))
-        P += [B("Folded blanket", .4, .08, .3, mat("Quilt", "quilt"), (-.18, .3, 0), bev=.02), B("Tin box", .2, .1, .14, Mat("Tin", "#6a7a6a", None, "metal"), (.22, .3, .05), bev=.01)]
-    return P + lid
-asset("gameplay/save", "storage_chest_closed", 200, ("box", .92, .55, .52), "A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26).")(lambda: _chest("closed"))
-asset("gameplay/save", "storage_chest_open", 260, ("box", .92, .9, .6), "The footlocker standing open, a blanket and a tin inside.")(lambda: _chest("open"))
 
-def _save_desk(lit):
-    w = mat("Wood", "furn_wood_light"); P = [B("Desk top", 1.2, .04, .6, w, (0, .74, 0))] + [B("Leg", .05, .72, .05, w, (x, .36, z), vert=True) for x in (-.55, .55) for z in (-.25, .25)]
-    P += [B("Drawer", .5, .1, .02, mat("Drawer", "furn_wood_light2"), (.2, .66, .29), bev=0)]
-    P += _all(_sconce("on" if lit else "off")[:3], pos=(-.4, .76, -.15)) if False else []
-    brass = Mat("Brass", "#9a8040", None, "metal")
-    P += [lathe("Lamp base", [(0, 0), (.08, 0), (.07, .02), (.015, .03), (.015, .35), (0, .35)], 8, brass, 'y').at((-.42, .76, -.15)), _shade("Lamp shade", .08, .14, .16, "shade_cream", lit).at((-.42, 1.06, -.15))]
-    if lit: P.append(_bulb(True).at((-.42, 1.08, -.15)))
-    P += [B("Open journal", .32, .02, .22, Mat("Pages", "#e8e0c8", None, "matte"), (.05, .77, .02), (0, 8, 0), .004), B("Journal cover", .34, .012, .24, Mat("Cover", "#3a2a20", None, "matte"), (.05, .762, .02), (0, 8, 0), .004)]
-    P += [sweep("Pen", [(.28, .77, .08), (.42, .77, .02)], .004, Mat("Pen", "#1c1c1e", None, "matte"), 4, .2, False, True)]
-    chair = [B("Seat", .44, .04, .42, w, (0, .45, 0))] + [B("Leg", .04, .45, .04, w, (x, .225, z), vert=True) for x in (-.19, .19) for z in (-.18, .18)] + [B("Back", .44, .5, .03, w, (0, .72, .2))]
-    P += _all(chair, pos=(.05, 0, .55), r=(0, 10, 0))
+# ------------------------------------------------------------------ places to find pills (the existing healing pills; no new healing system)
+AMBER = Mat("Bottle", "#c8661a", None, "glossy"); CAPW = Mat("Cap", "#f1f1ec", None, "matte"); RXLAB = Mat("Label", "#f4f2ea", None, "matte"); TABY = Mat("Tablets", "#e8c840", None, "matte")
+def _rx(pos=(0, 0, 0), r=(0, 0, 0), h=.07, cap=True):
+    P = [lathe("Rx bottle", [(0, 0), (.019, 0), (.019, h), (0, h)], 8, AMBER, 'y'), lathe("Rx label", [(.0195, h * .2), (.0195, h * .75)], 8, RXLAB, 'y', .3, True, False)]
+    if cap: P.append(lathe("Rx cap", [(0, h), (.021, h), (.021, h + .018), (0, h + .018)], 8, CAPW, 'y'))
+    return _all(P, pos=pos, r=r)
+def _spill(n, c, rad, seed, y=.004):
+    rng = np.random.default_rng(seed); return [B("Tablet", .009, .004, .009, TABY, (c[0] + rng.uniform(-rad, rad), y + c[1], c[2] + rng.uniform(-rad, rad)), (0, rng.uniform(0, 90), 0), 0) for _ in range(n)]
+
+def _med_cabinet(state):
+    frame = mat("Cabinet", "enamel_white" if "enamel_white" in TEXTURES else None, "#e6e4dc"); inner = Mat("Inside", "#d8d4c8", None, "matte")
+    mirror = Mat("Mirror", "#b8c8cc", None, "glossy"); P = [B("Back", .5, .62, .01, inner, (0, .31, .005), bev=0), B("Side", .02, .62, .12, frame, (-.24, .31, .06), bev=0), B("Side", .02, .62, .12, frame, (.24, .31, .06), bev=0),
+         B("Top", .5, .02, .12, frame, (0, .61, .06), bev=0), B("Bottom", .5, .02, .12, frame, (0, .01, .06), bev=0)]
+    P += [B("Shelf", .46, .008, .1, frame, (0, y, .07), bev=0) for y in (.2, .4)]
+    door = [B("Door", .5, .62, .02, frame, (0, .31, .13), bev=.004), B("Mirror", .46, .58, .004, mirror if state != "ransacked" else Mat("Mirror cracked", "#8a9aa0", None, "glossy"), (0, .31, .142), bev=0)]
+    for q in door: q.name = "Door" if q.name == "Door" else "Door mirror"
+    if state == "closed": return P + door
+    _rot_about(door, (-.25, 0, .13), (0, -115, 0)); P += door
+    if state == "stocked":
+        P += _rx((-.14, .208, .06)) + _rx((-.08, .208, .06), h=.06) + _rx((.06, .408, .06)) + [B("Toothpaste", .16, .03, .04, Mat("Tube", "#e0e8f0", None, "matte"), (.1, .224, .06), (0, 0, 0), .01)]
+    if state == "ransacked":
+        P += _rx((.1, .208, .06), (0, 0, 90)) + _spill(5, (.1, .208, .05), .04, 31)
     return P
-asset("gameplay/save", "save_desk_lamp_on", 560, ("box", 1.2, 1.1, 1.0), "A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save.")(lambda: _save_desk(True))
-asset("gameplay/save", "save_desk_lamp_off", 560, ("box", 1.2, 1.1, 1.0), "The writing desk with the lamp off: the calm spot when it has been broken.")(lambda: _save_desk(False))
+for _st in ("closed", "stocked", "ransacked"):
+    asset("gameplay/pill_spots", "medicine_cabinet_%s" % _st, 500, ("box", .5, .62, .14), "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): %s. 'Door' hinges at x = -0.25." % {"closed": "mirror door shut", "stocked": "mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills)", "ransacked": "the mirror cracked, door open, one bottle tipped over and a few tablets left"}[_st], "uniform", False)(lambda st=_st: _med_cabinet(st))
+
+def _organizer(state):
+    base = Mat("Organizer", "#7a9ac0", None, "glossy"); lid = Mat("Lids", "#b0c8e0", None, "glossy", True); P = [B("Tray", .21, .025, .045, base, (0, .0125, 0), bev=.004)]
+    rng = np.random.default_rng(7)
+    for i in range(7):
+        x = -.09 + i * .03; full = state == "full" or (state == "part" and i in (2, 4, 5))
+        if full: P += [B("Tablet", .009, .004, .009, TABY, (x + rng.uniform(-.004, .004), .026, rng.uniform(-.008, .008)), (0, rng.uniform(0, 90), 0), 0) for _ in range(2)]
+        op = (state == "part" and not full) or (state == "full" and i in (0, 1))
+        L = B("Lid", .028, .004, .045, lid, (x, .027, 0), bev=.001)
+        if op: _rot_about([L], (x, .027, -.0225), (-100, 0, 0))
+        P.append(L)
+    return P
+asset("gameplay/pill_spots", "pill_organizer_full", 420, ("box", .21, .03, .05), "A seven-day pill organizer, every day still full: a find for the healing pills.")(lambda: _organizer("full"))
+asset("gameplay/pill_spots", "pill_organizer_part", 420, ("box", .21, .05, .06), "The pill organizer half used: four days open and empty, three still full.")(lambda: _organizer("part"))
+
+def _rx_bag():
+    paper = Mat("Pharmacy bag", "#d8c8a8", None, "matte"); P = [B("Bag", .16, .22, .07, paper, (0, .11, 0), bev=.002), B("Folded top", .16, .03, .072, Mat("Fold", "#c8b898", None, "matte"), (0, .225, 0), bev=.002)]
+    P += [B("Receipt", .07, .11, .002, Mat("Receipt", "#f4f2ea", None, "matte"), (.02, .17, .037), (0, 0, 6), 0), B("Staple", .012, .002, .002, Mat("Staple", "#b0b4b8", None, "metal"), (.02, .228, .039), bev=0)]
+    return P + _rx((.11, 0, .02))
+asset("gameplay/pill_spots", "pharmacy_bag", 220, ("box", .2, .25, .1), "A paper pharmacy bag folded shut, a receipt stapled on (blank), a new amber prescription bottle standing beside it.")(lambda: _rx_bag())
+
+def _rx_spill(seed):
+    rng = np.random.default_rng(seed); P = []
+    for k in range(3):
+        x, z = rng.uniform(-.15, .15), rng.uniform(-.1, .1)
+        P += _rx((x, .019, z), (90, rng.uniform(0, 360), 0), cap=(k == 0)) if k else _rx((x, 0, z))
+    P += [lathe("Rx cap", [(0, 0), (.021, 0), (.021, .018), (0, .018)], 8, CAPW, 'y').at((.12, 0, .12))]
+    return P + _spill(10, (0, 0, 0), .16, seed)
+asset("gameplay/pill_spots", "rx_bottles_spilled", 440, ("none",), "Three amber prescription bottles on the floor or a counter, two tipped over with their caps off and tablets scattered.")(lambda: _rx_spill(41))
 
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
@@ -3224,7 +3252,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars"), ("gameplay/hiding", "Hiding spots"), ("gameplay/barricades", "Barricades"), ("gameplay/doors", "Breakable and chained doors"), ("gameplay/lights", "Light sources"), ("gameplay/pickups", "Pickup spots and containers"), ("gameplay/hazards", "One-use hazards"), ("gameplay/save", "Save spot")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars"), ("gameplay/hiding", "Hiding spots"), ("gameplay/barricades", "Barricades"), ("gameplay/doors", "Breakable and chained doors"), ("gameplay/lights", "Light sources"), ("gameplay/pickups", "Pickup spots and containers"), ("gameplay/hazards", "One-use hazards"), ("gameplay/pill_spots", "Places to find pills")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

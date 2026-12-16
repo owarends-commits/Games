@@ -2,19 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds6881s2qnren"
-path="res://.godot/imported/storage_chest_open_Quilt.png-684f5b51fc09bb8985fa5a4e0d8d02e6.ctex"
+uid="uid://dgy1ah5bi48k0"
+path="res://.godot/imported/pill_spots_close.png-4f1d0099624d2bac30a2208b0fe1d3d9.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "383f8fa6139c7da6954440386ce8248e"
 }
 
 [deps]
 
-source_file="res://assets/map models/gameplay/save/storage_chest_open_Quilt.png"
-dest_files=["res://.godot/imported/storage_chest_open_Quilt.png-684f5b51fc09bb8985fa5a4e0d8d02e6.ctex"]
+source_file="res://docs/project/map_models/pill_spots_close.png"
+dest_files=["res://.godot/imported/pill_spots_close.png-4f1d0099624d2bac30a2208b0fe1d3d9.ctex"]
 
 [params]
 
@@ -24,7 +21,7 @@ compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

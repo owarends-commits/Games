@@ -14249,129 +14249,210 @@
    "parts": 17
   },
   {
-   "key": "storage_chest_closed",
-   "sub": "gameplay/save",
-   "path": "assets/map models/gameplay/save/storage_chest_closed.glb",
-   "tris": 152,
-   "budget": 200,
+   "key": "medicine_cabinet_closed",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_closed.glb",
+   "tris": 124,
+   "budget": 500,
    "ok": true,
    "size_m": [
-    0.96,
-    0.55,
-    0.54
+    0.5,
+    0.62,
+    0.14
    ],
-   "height_vs_player": 0.31,
+   "height_vs_player": 0.35,
    "collider": [
     "box",
-    0.92,
-    0.55,
-    0.52
+    0.5,
+    0.62,
+    0.14
    ],
    "scale": "uniform",
    "textures": [
-    "Bands",
-    "Brass",
+    "Cabinet",
     "Inside",
-    "Wood"
+    "Mirror"
    ],
-   "note": "A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26).",
-   "parts": 10
+   "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door shut. 'Door' hinges at x = -0.25.",
+   "parts": 9
   },
   {
-   "key": "storage_chest_open",
-   "sub": "gameplay/save",
-   "path": "assets/map models/gameplay/save/storage_chest_open.glb",
-   "tris": 208,
-   "budget": 260,
+   "key": "medicine_cabinet_stocked",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_stocked.glb",
+   "tris": 488,
+   "budget": 500,
    "ok": true,
    "size_m": [
-    0.96,
-    0.95,
-    0.74
+    0.72,
+    0.62,
+    0.59
    ],
-   "height_vs_player": 0.53,
+   "height_vs_player": 0.35,
    "collider": [
     "box",
-    0.92,
-    0.9,
-    0.6
+    0.5,
+    0.62,
+    0.14
    ],
    "scale": "uniform",
    "textures": [
-    "Bands",
-    "Brass",
+    "Bottle",
+    "Cabinet",
+    "Cap",
     "Inside",
-    "Quilt",
-    "Tin",
-    "Wood"
+    "Label",
+    "Mirror",
+    "Tube"
    ],
-   "note": "The footlocker standing open, a blanket and a tin inside.",
-   "parts": 12
+   "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills). 'Door' hinges at x = -0.25.",
+   "parts": 19
   },
   {
-   "key": "save_desk_lamp_on",
-   "sub": "gameplay/save",
-   "path": "assets/map models/gameplay/save/save_desk_lamp_on.glb",
-   "tris": 528,
-   "budget": 560,
+   "key": "medicine_cabinet_ransacked",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_ransacked.glb",
+   "tris": 296,
+   "budget": 500,
    "ok": true,
    "size_m": [
-    1.2,
-    1.22,
-    1.1
+    0.72,
+    0.62,
+    0.59
    ],
-   "height_vs_player": 0.69,
+   "height_vs_player": 0.35,
    "collider": [
     "box",
-    1.2,
-    1.1,
-    1.0
+    0.5,
+    0.62,
+    0.14
    ],
    "scale": "uniform",
    "textures": [
-    "Brass",
-    "Bulb",
-    "Cover",
-    "Drawer",
-    "Lamp shade",
-    "Pages",
-    "Pen",
-    "Wood"
+    "Bottle",
+    "Cabinet",
+    "Cap",
+    "Inside",
+    "Label",
+    "Mirror cracked",
+    "Tablets"
    ],
-   "note": "A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save.",
-   "parts": 18
-  },
-  {
-   "key": "save_desk_lamp_off",
-   "sub": "gameplay/save",
-   "path": "assets/map models/gameplay/save/save_desk_lamp_off.glb",
-   "tris": 492,
-   "budget": 560,
-   "ok": true,
-   "size_m": [
-    1.2,
-    1.22,
-    1.1
-   ],
-   "height_vs_player": 0.69,
-   "collider": [
-    "box",
-    1.2,
-    1.1,
-    1.0
-   ],
-   "scale": "uniform",
-   "textures": [
-    "Brass",
-    "Cover",
-    "Drawer",
-    "Lamp shade",
-    "Pages",
-    "Pen",
-    "Wood"
-   ],
-   "note": "The writing desk with the lamp off: the calm spot when it has been broken.",
+   "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): the mirror cracked, door open, one bottle tipped over and a few tablets left. 'Door' hinges at x = -0.25.",
    "parts": 17
+  },
+  {
+   "key": "pill_organizer_full",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/pill_organizer_full.glb",
+   "tris": 392,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    0.21,
+    0.07,
+    0.05
+   ],
+   "height_vs_player": 0.04,
+   "collider": [
+    "box",
+    0.21,
+    0.03,
+    0.05
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Lids",
+    "Organizer",
+    "Tablets"
+   ],
+   "note": "A seven-day pill organizer, every day still full: a find for the healing pills.",
+   "parts": 22
+  },
+  {
+   "key": "pill_organizer_part",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/pill_organizer_part.glb",
+   "tris": 296,
+   "budget": 420,
+   "ok": true,
+   "size_m": [
+    0.21,
+    0.07,
+    0.05
+   ],
+   "height_vs_player": 0.04,
+   "collider": [
+    "box",
+    0.21,
+    0.05,
+    0.06
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Lids",
+    "Organizer",
+    "Tablets"
+   ],
+   "note": "The pill organizer half used: four days open and empty, three still full.",
+   "parts": 14
+  },
+  {
+   "key": "pharmacy_bag",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/pharmacy_bag.glb",
+   "tris": 192,
+   "budget": 220,
+   "ok": true,
+   "size_m": [
+    0.21,
+    0.24,
+    0.08
+   ],
+   "height_vs_player": 0.13,
+   "collider": [
+    "box",
+    0.2,
+    0.25,
+    0.1
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bottle",
+    "Cap",
+    "Fold",
+    "Label",
+    "Pharmacy bag",
+    "Receipt",
+    "Staple"
+   ],
+   "note": "A paper pharmacy bag folded shut, a receipt stapled on (blank), a new amber prescription bottle standing beside it.",
+   "parts": 7
+  },
+  {
+   "key": "rx_bottles_spilled",
+   "sub": "gameplay/pill_spots",
+   "path": "assets/map models/gameplay/pill_spots/rx_bottles_spilled.glb",
+   "tris": 408,
+   "budget": 440,
+   "ok": true,
+   "size_m": [
+    0.29,
+    0.09,
+    0.26
+   ],
+   "height_vs_player": 0.05,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bottle",
+    "Cap",
+    "Label",
+    "Tablets"
+   ],
+   "note": "Three amber prescription bottles on the floor or a counter, two tipped over with their caps off and tablets scattered.",
+   "parts": 18
   }
  ]
 }

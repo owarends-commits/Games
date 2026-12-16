@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://mrguqfi82aah"
-path="res://.godot/imported/iodine.glb-5234e0f7145f0c2e3a8f5a9d7326e7be.scn"
+uid="uid://di014vdrhx7ro"
+path="res://.godot/imported/rx_bottles_spilled.glb-0512546dd002f18af209b06b5cd7cb0a.scn"
 
 [deps]
 
-source_file="res://assets/meshes/items_v2/iodine.glb"
-dest_files=["res://.godot/imported/iodine.glb-5234e0f7145f0c2e3a8f5a9d7326e7be.scn"]
+source_file="res://assets/map models/gameplay/pill_spots/rx_bottles_spilled.glb"
+dest_files=["res://.godot/imported/rx_bottles_spilled.glb-0512546dd002f18af209b06b5cd7cb0a.scn"]
 
 [params]
 

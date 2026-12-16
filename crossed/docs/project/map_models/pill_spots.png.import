@@ -2,19 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwfrwhroxi7fo"
-path="res://.godot/imported/storage_chest_closed_Wood.png-e26a483ad9902bfcc60bc4889b733ace.ctex"
+uid="uid://ci2ubkcsfyhxo"
+path="res://.godot/imported/pill_spots.png-0c9c7494e9a1e64b24b8d920558bdf3d.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "46f1241da3bfd1e1b613ee93bc8b42ec"
 }
 
 [deps]
 
-source_file="res://assets/map models/gameplay/save/storage_chest_closed_Wood.png"
-dest_files=["res://.godot/imported/storage_chest_closed_Wood.png-e26a483ad9902bfcc60bc4889b733ace.ctex"]
+source_file="res://docs/project/map_models/pill_spots.png"
+dest_files=["res://.godot/imported/pill_spots.png-0c9c7494e9a1e64b24b8d920558bdf3d.ctex"]
 
 [params]
 
@@ -24,7 +21,7 @@ compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

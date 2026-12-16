@@ -755,14 +755,17 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `gameplay/hazards/fuse_box_open.glb` | 184 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, a row of breakers. 'Door' hinges at x = -0.2. |
 | `gameplay/hazards/fuse_box_sparking.glb` | 244 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, shorting: sparks and a scorch mark (shock hazard). 'Door' hinges at x = -0.2. |
 
-## Save spot
+## Places to find pills
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/save/storage_chest_closed.glb` | 152 (200) | 0.96 x 0.55 x 0.54 | 0.31x | box 0.92 x 0.55 x 0.52 | A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26). |
-| `gameplay/save/storage_chest_open.glb` | 208 (260) | 0.96 x 0.95 x 0.74 | 0.53x | box 0.92 x 0.90 x 0.60 | The footlocker standing open, a blanket and a tin inside. |
-| `gameplay/save/save_desk_lamp_on.glb` | 528 (560) | 1.20 x 1.22 x 1.10 | 0.69x | box 1.20 x 1.10 x 1.00 | A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save. |
-| `gameplay/save/save_desk_lamp_off.glb` | 492 (560) | 1.20 x 1.22 x 1.10 | 0.69x | box 1.20 x 1.10 x 1.00 | The writing desk with the lamp off: the calm spot when it has been broken. |
+| `gameplay/pill_spots/medicine_cabinet_closed.glb` | 124 (500) | 0.50 x 0.62 x 0.14 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door shut. 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/medicine_cabinet_stocked.glb` | 488 (500) | 0.72 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills). 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/medicine_cabinet_ransacked.glb` | 296 (500) | 0.72 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): the mirror cracked, door open, one bottle tipped over and a few tablets left. 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/pill_organizer_full.glb` | 392 (420) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.03 x 0.05 | A seven-day pill organizer, every day still full: a find for the healing pills. |
+| `gameplay/pill_spots/pill_organizer_part.glb` | 296 (420) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.05 x 0.06 | The pill organizer half used: four days open and empty, three still full. |
+| `gameplay/pill_spots/pharmacy_bag.glb` | 192 (220) | 0.21 x 0.24 x 0.08 | 0.13x | box 0.20 x 0.25 x 0.10 | A paper pharmacy bag folded shut, a receipt stapled on (blank), a new amber prescription bottle standing beside it. |
+| `gameplay/pill_spots/rx_bottles_spilled.glb` | 408 (440) | 0.29 x 0.09 x 0.26 | 0.05x | none | Three amber prescription bottles on the floor or a counter, two tipped over with their caps off and tablets scattered. |
 
 ## Textures and materials
 

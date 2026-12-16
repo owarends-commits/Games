@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bxdv05xg424s2"
-path="res://.godot/imported/storage_chest_open.glb-13adcda45ff5210afedd6b8465ef75af.scn"
+uid="uid://entdhweybvek"
+path="res://.godot/imported/medicine_cabinet_closed.glb-46ef9a3638435a7f56378c0f627b24dd.scn"
 
 [deps]
 
-source_file="res://assets/map models/gameplay/save/storage_chest_open.glb"
-dest_files=["res://.godot/imported/storage_chest_open.glb-13adcda45ff5210afedd6b8465ef75af.scn"]
+source_file="res://assets/map models/gameplay/pill_spots/medicine_cabinet_closed.glb"
+dest_files=["res://.godot/imported/medicine_cabinet_closed.glb-46ef9a3638435a7f56378c0f627b24dd.scn"]
 
 [params]
 

@@ -1185,7 +1185,6 @@ def idea_textures(T):
         T[name] = _save(name, _noise(np.asarray(im, float), 6, zlib.crc32(name.encode()) % 997))
     # first aid kit: green and white, words only (no cross symbol: the cross is a mark in this story, not a medical sign)
     label("fak_lid", (128, 80), (236, 234, 226), [(14, "FIRST AID", 16, (30, 110, 60)), (40, "KIT", 14, (30, 110, 60)), (62, "HOME  -  AUTO  -  WORK", 8, (80, 80, 80))], [(0, 8, (30, 110, 60)), (72, 80, (30, 110, 60))])
-    label("iodine_label", (128, 64), (236, 226, 200), [(4, "TINCTURE", 10, (110, 50, 20)), (18, "OF IODINE 2%", 12, (110, 50, 20)), (38, "ANTISEPTIC", 9, (40, 40, 40)), (50, "POISON - EXTERNAL USE", 7, (170, 30, 30))], [(0, 2, (110, 50, 20)), (62, 64, (110, 50, 20))])
     label("nails_label", (128, 96), (196, 160, 110), [(10, "COMMON NAILS", 13, (30, 30, 30)), (34, "16d  3-1/2 IN", 12, (30, 30, 30)), (60, "1 LB", 16, (150, 30, 24))], [(0, 4, (150, 30, 24)), (90, 96, (150, 30, 24))])
     label("kerosene_label", (128, 64), (220, 200, 60), [(6, "KEROSENE", 16, (20, 20, 20)), (32, "1-K  -  5 GAL", 10, (20, 20, 20)), (46, "FLAMMABLE", 10, (170, 30, 24))])
     label("lampoil_label", (128, 64), (230, 222, 200), [(6, "LAMP OIL", 15, (40, 60, 110)), (30, "CLEAR  -  SMOKELESS", 9, (40, 40, 40)), (44, "KEEP FROM CHILDREN", 8, (170, 30, 24))], [(0, 3, (40, 60, 110))])
@@ -1210,37 +1209,6 @@ def idea_textures(T):
     w[14:16, 40:52] *= .6; w[15, 38:54] *= .8                                 # a knot
     T["board"] = _save("board", _noise(w, 14, 801))
     return T
-
-def first_aid_kit(T):
-    body = Mat("Case", "#e8e6de", None, "glossy"); lidl = Mat("Lid label", "#ffffff", T["fak_lid"], "matte"); latch = Mat("Latch", "#2e7a48", None, "glossy")
-    P = [box("Case", 0.22, 0.06, 0.15, body, 0.006).at((0, 0.03, 0)), box("Lid", 0.224, 0.022, 0.154, body, 0.006).at((0, 0.071, 0))]
-    P.append(card("Lid label", 0.19, 0.12, lidl).at((0, 0, 0), (-90, 0, 0)).at((0, 0.0825, 0)))
-    P += [box("Latch", 0.03, 0.03, 0.008, latch, 0.002).at((x, 0.06, -0.079)) for x in (-0.06, 0.06)]
-    P += [box("Handle", 0.08, 0.012, 0.014, latch, 0.004).at((0, 0.048, -0.084))]
-    return P, {"name": "First Aid Kit", "cat": "item", "desc": "A proper first aid kit. Heals completely. Rare.",
-               "pose": {"yaw": -25, "pitch": 40, "zoom": 1},
-               "pins": [("Lid label", (0, 0.083, 0), (0, 1, 0), "examine", "Gauze, tape, scissors, a sling. Barely touched."),
-                        ("Latch", (0.06, 0.06, -0.083), (0, 0, -1), "examine", "Two green latches. They snap open.")]}
-
-def iodine(T):
-    glass = Mat("Brown glass", "#5a2a10", None, "glass"); liquid = Mat("Iodine", "#6a1c08", None, "glass"); cap = Mat("Cap", "#202020", None, "matte")
-    lab = Mat("Label", "#ffffff", T["iodine_label"], "matte")
-    P = [lathe("Bottle", [(0, 0), (0.018, 0), (0.021, 0.004), (0.021, 0.06), (0.016, 0.072), (0.009, 0.078), (0.009, 0.084)], 12, glass, 'y'),
-         lathe("Liquid", [(0, 0.002), (0.019, 0.002), (0.0195, 0.045), (0, 0.045)], 12, liquid, 'y'),
-         lathe("Cap", [(0, 0.082), (0.011, 0.082), (0.011, 0.1), (0, 0.1)], 10, cap, 'y')]
-    l = lathe("Label", [(0.0213, 0), (0.0213, 0.04)], 12, lab, 'y', cap=False, uvs=1.0); wrap01(l, 0.0213, 0.04); P.append(l.at((0, 0.012, 0), (0, 120, 0)))
-    return P, {"name": "Iodine", "cat": "item", "desc": "A small brown bottle of iodine. On its own it only cleans a cut. Combine with a bandage for a stronger dressing.",
-               "pose": {"yaw": -20, "pitch": 12, "zoom": 1},
-               "pins": [("Label", (0, 0.035, 0.0214), (0, 0, 1), "examine", "TINCTURE OF IODINE 2%. ANTISEPTIC."), ("Cap", (0, 0.1, 0), (0, 1, 0), "examine", "The cap is a dropper.")]}
-
-def iodine_dressing(T):
-    P, _ = bandage(T)
-    stain = Mat("Iodine stain", "#8a4a1c", T["cloth"], "matte")
-    for p in P:
-        if p.name in ("Roll", "Loose end"): p.mat = stain
-    return P, {"name": "Iodine Dressing", "cat": "item", "desc": "A bandage soaked in iodine. Moves Danger back to Fine. Made from a bandage and iodine.",
-               "pose": {"yaw": -22, "pitch": 38, "zoom": 1},
-               "pins": [("Roll", (0.0, 0.040, 0.020), (0, 0, 1), "examine", "Stained brown all through. It stings just to look at.")]}
 
 def board(T):
     m = Mat("Board", "#ffffff", T["board"], "matte"); nail = Mat("Nail", "#7a7a7c", None, "metal")
@@ -1370,7 +1338,7 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
                     ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)],
-          "ideas": [("first_aid_kit", first_aid_kit), ("iodine", iodine), ("iodine_dressing", iodine_dressing), ("board", board), ("nail_box", nail_box),
+          "ideas": [("board", board), ("nail_box", nail_box),
                     ("kerosene", kerosene_can), ("lamp_oil", lamp_oil), ("matches", matches), ("lighter", lighter), ("radio", radio), ("penlight", penlight),
                     ("empty_bottle", empty_bottle), ("windup_mouse", windup_toy), ("alarm_clock", alarm_clock)]}
 

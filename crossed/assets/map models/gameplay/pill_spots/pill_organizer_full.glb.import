@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://coctkm4i1v4mg"
-path="res://.godot/imported/save_desk_lamp_on.glb-13dc7ce9f9c0985459314618957860cc.scn"
+uid="uid://cdiqcei5vb62r"
+path="res://.godot/imported/pill_organizer_full.glb-7854b5fd997cfcd5c778999fa0aba4b9.scn"
 
 [deps]
 
-source_file="res://assets/map models/gameplay/save/save_desk_lamp_on.glb"
-dest_files=["res://.godot/imported/save_desk_lamp_on.glb-13dc7ce9f9c0985459314618957860cc.scn"]
+source_file="res://assets/map models/gameplay/pill_spots/pill_organizer_full.glb"
+dest_files=["res://.godot/imported/pill_organizer_full.glb-7854b5fd997cfcd5c778999fa0aba4b9.scn"]
 
 [params]
 
