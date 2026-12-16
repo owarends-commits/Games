@@ -2332,6 +2332,780 @@
     "Capsule cap"
    ],
    "textures": []
+  },
+  "first_aid_kit": {
+   "name": "First Aid Kit",
+   "cat": "item",
+   "desc": "A proper first aid kit. Heals completely. Rare.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 40,
+    "zoom": 1
+   },
+   "key": "first_aid_kit",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/first_aid_kit.glb",
+   "pins": [
+    {
+     "part": "Lid label",
+     "pos": [
+      0.0,
+      0.0418,
+      0.007
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Gauze, tape, scissors, a sling. Barely touched."
+    },
+    {
+     "part": "Latch",
+     "pos": [
+      0.06,
+      0.0187,
+      -0.076
+     ],
+     "nrm": [
+      0,
+      0,
+      -1
+     ],
+     "kind": "examine",
+     "text": "Two green latches. They snap open."
+    }
+   ],
+   "size_cm": [
+    22.4,
+    8.2,
+    16.8
+   ],
+   "tris": 142,
+   "parts": 6,
+   "materials": [
+    "Case",
+    "Latch",
+    "Lid label"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_fak_lid.png"
+   ]
+  },
+  "iodine": {
+   "name": "Iodine",
+   "cat": "item",
+   "desc": "A small brown bottle of iodine. On its own it only cleans a cut. Combine with a bandage for a stronger dressing.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 12,
+    "zoom": 1
+   },
+   "key": "iodine",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/iodine.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.015,
+      0.0214
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "TINCTURE OF IODINE 2%. ANTISEPTIC."
+    },
+    {
+     "part": "Cap",
+     "pos": [
+      0.0,
+      0.05,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The cap is a dropper."
+    }
+   ],
+   "size_cm": [
+    4.3,
+    10.0,
+    4.3
+   ],
+   "tris": 312,
+   "parts": 4,
+   "materials": [
+    "Brown glass",
+    "Cap",
+    "Iodine",
+    "Label"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_iodine_label.png"
+   ]
+  },
+  "iodine_dressing": {
+   "name": "Iodine Dressing",
+   "cat": "item",
+   "desc": "A bandage soaked in iodine. Moves Danger back to Fine. Made from a bandage and iodine.",
+   "pose": {
+    "yaw": -22,
+    "pitch": 38,
+    "zoom": 1
+   },
+   "key": "iodine_dressing",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/iodine_dressing.glb",
+   "pins": [
+    {
+     "part": "Roll",
+     "pos": [
+      0.0,
+      0.0142,
+      -0.0245
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Stained brown all through. It stings just to look at."
+    }
+   ],
+   "size_cm": [
+    6.2,
+    5.2,
+    13.5
+   ],
+   "tris": 892,
+   "parts": 6,
+   "materials": [
+    "Iodine stain",
+    "Tie strip"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_cloth.png"
+   ]
+  },
+  "board": {
+   "name": "Board",
+   "cat": "item",
+   "desc": "A pine board, 90 cm. With nails and a hammer it seals one window or door for good. Hammering is loud.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 40,
+    "zoom": 1
+   },
+   "key": "board",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/board.glb",
+   "pins": [
+    {
+     "part": "Board",
+     "pos": [
+      0.1,
+      0.0038,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Pulled off a fence. Still solid."
+    },
+    {
+     "part": "Old nail",
+     "pos": [
+      -0.4,
+      0.0128,
+      0.03
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "A bent old nail still in one end."
+    }
+   ],
+   "size_cm": [
+    90.0,
+    3.4,
+    14.0
+   ],
+   "tris": 108,
+   "parts": 3,
+   "materials": [
+    "Board",
+    "Nail"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_board.png"
+   ]
+  },
+  "nail_box": {
+   "name": "Box of Nails",
+   "cat": "item",
+   "desc": "Common nails, about a pound. Enough to board up a few openings.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "key": "nail_box",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/nail_box.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      -0.0206,
+      -0.0264,
+      0.0016
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "COMMON NAILS. 16d, 3-1/2 inch."
+    },
+    {
+     "part": "Nail",
+     "pos": [
+      -0.0206,
+      0.0136,
+      -0.0294
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Bright steel, a little rust on some."
+    }
+   ],
+   "size_cm": [
+    19.5,
+    11.7,
+    16.2
+   ],
+   "tris": 458,
+   "parts": 16,
+   "materials": [
+    "Box",
+    "Card",
+    "Nails"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_nails_label.png"
+   ]
+  },
+  "kerosene": {
+   "name": "Kerosene",
+   "cat": "item",
+   "desc": "A blue can of kerosene, about a third full. Pour it on a downed enemy and light it so it stays down.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 18,
+    "zoom": 1
+   },
+   "key": "kerosene",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/kerosene.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      -0.0038,
+      -0.0248,
+      0.081
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "KEROSENE. FLAMMABLE."
+    },
+    {
+     "part": "Spout",
+     "pos": [
+      0.0962,
+      0.1552,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "It sloshes. Maybe a third left."
+    }
+   ],
+   "size_cm": [
+    24.8,
+    35.0,
+    16.2
+   ],
+   "tris": 198,
+   "parts": 6,
+   "materials": [
+    "Can",
+    "Cap",
+    "Label"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_kerosene_label.png"
+   ]
+  },
+  "lamp_oil": {
+   "name": "Lamp Oil",
+   "cat": "item",
+   "desc": "A quart of lamp oil. Refills a lantern, or burns like kerosene in a pinch.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 12,
+    "zoom": 1
+   },
+   "key": "lamp_oil",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/lamp_oil.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0,
+      -0.0275,
+      0.0346
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "LAMP OIL. CLEAR. SMOKELESS."
+    }
+   ],
+   "size_cm": [
+    6.9,
+    20.5,
+    6.9
+   ],
+   "tris": 312,
+   "parts": 4,
+   "materials": [
+    "Bottle",
+    "Cap",
+    "Label",
+    "Oil"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_lampoil_label.png"
+   ]
+  },
+  "matches": {
+   "name": "Matches",
+   "cat": "item",
+   "desc": "A box of safety matches, a few left. Lights a lantern, a candle or kerosene.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 45,
+    "zoom": 1
+   },
+   "key": "matches",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/matches.glb",
+   "pins": [
+    {
+     "part": "Label",
+     "pos": [
+      0.0242,
+      0.0089,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "SAFETY MATCHES. Five left."
+    },
+    {
+     "part": "Striker",
+     "pos": [
+      0.0142,
+      -0.0001,
+      0.0183
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The striker is worn smooth in the middle."
+    }
+   ],
+   "size_cm": [
+    8.4,
+    1.6,
+    3.6
+   ],
+   "tris": 150,
+   "parts": 15,
+   "materials": [
+    "Box",
+    "Match",
+    "Match head",
+    "Striker",
+    "Tray"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_matches_label.png"
+   ]
+  },
+  "lighter": {
+   "name": "Lighter",
+   "cat": "item",
+   "desc": "A steel flip lighter. Still has fuel. Never runs out of strikes like matches do, but it's worth more.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 15,
+    "zoom": 1
+   },
+   "key": "lighter",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/lighter.glb",
+   "pins": [
+    {
+     "part": "Lid",
+     "pos": [
+      -0.001,
+      0.016,
+      0.007
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Brushed steel, scratched. No engraving."
+    },
+    {
+     "part": "Flint wheel",
+     "pos": [
+      0.005,
+      0.032,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "The wheel catches first try."
+    }
+   ],
+   "size_cm": [
+    4.0,
+    6.8,
+    1.3
+   ],
+   "tris": 144,
+   "parts": 5,
+   "materials": [
+    "Brushed steel",
+    "Flint wheel"
+   ],
+   "textures": []
+  },
+  "radio": {
+   "name": "Portable Radio",
+   "cat": "item",
+   "desc": "A battery AM/FM radio. Between stations the static rises when something is close. Turned up, it can give you away.",
+   "pose": {
+    "yaw": -25,
+    "pitch": 10,
+    "zoom": 1
+   },
+   "key": "radio",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/radio.glb",
+   "pins": [
+    {
+     "part": "Face",
+     "pos": [
+      0.0287,
+      -0.0702,
+      0.0278
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "The dial needle sits between stations. Only static."
+    },
+    {
+     "part": "Volume",
+     "pos": [
+      0.0927,
+      -0.0652,
+      0.0048
+     ],
+     "nrm": [
+      1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "Volume. Louder warns you sooner, and tells them where you are."
+    }
+   ],
+   "size_cm": [
+    17.7,
+    28.0,
+    5.5
+   ],
+   "tris": 206,
+   "parts": 6,
+   "materials": [
+    "Antenna",
+    "Face",
+    "Knob",
+    "Plastic"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_radio_face.png"
+   ]
+  },
+  "penlight": {
+   "name": "Penlight",
+   "cat": "item",
+   "desc": "A tiny keychain light. Weak and narrow, but it barely makes you visible. A backup when the flashlight dies.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 30,
+    "zoom": 1
+   },
+   "key": "penlight",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/penlight.glb",
+   "pins": [
+    {
+     "part": "Lens",
+     "pos": [
+      0.0582,
+      -0.0005,
+      0.0
+     ],
+     "nrm": [
+      1,
+      0,
+      0
+     ],
+     "kind": "examine",
+     "text": "A dim yellow beam. Enough to read by."
+    }
+   ],
+   "size_cm": [
+    15.0,
+    1.8,
+    2.1
+   ],
+   "tris": 172,
+   "parts": 4,
+   "materials": [
+    "Aluminium",
+    "Clip",
+    "Lens"
+   ],
+   "textures": []
+  },
+  "empty_bottle": {
+   "name": "Empty Bottle",
+   "cat": "item",
+   "desc": "An empty bottle. Throw it and it smashes loud, far from you. Whatever hears it goes to look.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 25,
+    "zoom": 1
+   },
+   "key": "empty_bottle",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/empty_bottle.glb",
+   "pins": [
+    {
+     "part": "Bottle",
+     "pos": [
+      0.003,
+      0.032,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Empty. Thick green glass."
+    }
+   ],
+   "size_cm": [
+    26.6,
+    6.4,
+    6.4
+   ],
+   "tris": 192,
+   "parts": 1,
+   "materials": [
+    "Green glass"
+   ],
+   "textures": []
+  },
+  "windup_mouse": {
+   "name": "Wind-up Mouse",
+   "cat": "item",
+   "desc": "A tin wind-up mouse. Wind it and let it go: it clatters across the floor for a few seconds and draws them away.",
+   "pose": {
+    "yaw": -30,
+    "pitch": 20,
+    "zoom": 1
+   },
+   "key": "windup_mouse",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/windup_mouse.glb",
+   "pins": [
+    {
+     "part": "Key wings",
+     "pos": [
+      0.0129,
+      0.034,
+      0.0
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Wind it up. It rattles loud for a few seconds."
+    },
+    {
+     "part": "Body",
+     "pos": [
+      0.0279,
+      0.004,
+      0.02
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Red tin, chipped yellow trim. A child's toy."
+    }
+   ],
+   "size_cm": [
+    11.6,
+    7.2,
+    4.6
+   ],
+   "tris": 442,
+   "parts": 11,
+   "materials": [
+    "Key",
+    "Tin",
+    "Tin trim",
+    "Wheels"
+   ],
+   "textures": []
+  },
+  "alarm_clock": {
+   "name": "Alarm Clock",
+   "cat": "item",
+   "desc": "A wind-up alarm clock with twin bells. Set it, leave it, and in a few seconds it rings loud enough to pull them to it.",
+   "pose": {
+    "yaw": -20,
+    "pitch": 8,
+    "zoom": 1
+   },
+   "key": "alarm_clock",
+   "group": "ideas",
+   "glb": "res://assets/meshes/items_v2/alarm_clock.glb",
+   "pins": [
+    {
+     "part": "Face",
+     "pos": [
+      0.0,
+      -0.0018,
+      0.0245
+     ],
+     "nrm": [
+      0,
+      0,
+      1
+     ],
+     "kind": "examine",
+     "text": "Still ticking. Set it a few seconds ahead and walk away."
+    },
+    {
+     "part": "Bell",
+     "pos": [
+      0.035,
+      0.0432,
+      0.0035
+     ],
+     "nrm": [
+      0,
+      1,
+      0
+     ],
+     "kind": "examine",
+     "text": "Twin steel bells. Very loud."
+    }
+   ],
+   "size_cm": [
+    10.4,
+    13.4,
+    5.3
+   ],
+   "tris": 376,
+   "parts": 10,
+   "materials": [
+    "Bells",
+    "Case",
+    "Face",
+    "Hands"
+   ],
+   "textures": [
+    "res://assets/textures/items_v2/v2_clock_face.png"
+   ]
   }
  }
 }

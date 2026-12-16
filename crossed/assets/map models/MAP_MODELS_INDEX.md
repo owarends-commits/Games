@@ -738,6 +738,32 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 | `gameplay/pickups/safe_black_open.glb` | 198 (260) | 0.78 x 0.70 x 0.57 | 0.39x | box 0.62 x 0.72 x 1.00 | The black safe standing open, a shelf inside for pickups. |
 | `gameplay/pickups/safe_green_closed.glb` | 198 (260) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | An old green-painted safe, worn, shut. |
 
+## One-use hazards
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/hazards/propane_tank_intact.glb` | 364 (620) | 0.38 x 1.16 x 0.38 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: clean white, valve shut (one shot sets it off). |
+| `gameplay/hazards/propane_tank_rusty.glb` | 364 (620) | 0.38 x 1.16 x 0.38 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: old and rusting. |
+| `gameplay/hazards/propane_tank_ruptured.glb` | 600 (620) | 3.10 x 0.53 x 3.10 | 0.30x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: after it blew: lying on its side, split open, a scorch mark and debris. |
+| `gameplay/hazards/fuel_drum_red.glb` | 252 (260) | 0.60 x 0.90 x 0.60 | 0.51x | cylinder 0.30 x 0.90 | A red 55-gallon fuel drum, upright and full. |
+| `gameplay/hazards/fuel_drum_blue_leaking.glb` | 260 (280) | 2.16 x 0.60 x 1.97 | 0.34x | cylinder 0.30 x 0.90 | A blue fuel drum knocked over and leaking a dark pool (a spark would light it). |
+| `gameplay/hazards/fuel_drum_burnt.glb` | 260 (280) | 2.17 x 0.90 x 2.17 | 0.51x | cylinder 0.30 x 0.90 | A fuel drum after it went up: blackened, on a scorch mark. |
+| `gameplay/hazards/generator_off.glb` | 192 (300) | 0.73 x 0.58 x 0.53 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: off, fuel in the tank. |
+| `gameplay/hazards/generator_running.glb` | 220 (300) | 1.77 x 0.58 x 0.67 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: running (green light; an extension cable runs off), noisy. |
+| `gameplay/hazards/generator_blown.glb` | 212 (300) | 2.54 x 0.58 x 2.54 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: blown: burnt black, panel blown off, on a scorch mark. |
+| `gameplay/hazards/fuse_box_closed.glb` | 88 (260) | 0.40 x 1.40 x 0.14 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): shut, a yellow warning plate. 'Door' hinges at x = -0.2. |
+| `gameplay/hazards/fuse_box_open.glb` | 184 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, a row of breakers. 'Door' hinges at x = -0.2. |
+| `gameplay/hazards/fuse_box_sparking.glb` | 244 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, shorting: sparks and a scorch mark (shock hazard). 'Door' hinges at x = -0.2. |
+
+## Save spot
+
+| Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
+|---|---|---|---|---|---|
+| `gameplay/save/storage_chest_closed.glb` | 152 (200) | 0.96 x 0.55 x 0.54 | 0.31x | box 0.92 x 0.55 x 0.52 | A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26). |
+| `gameplay/save/storage_chest_open.glb` | 208 (260) | 0.96 x 0.95 x 0.74 | 0.53x | box 0.92 x 0.90 x 0.60 | The footlocker standing open, a blanket and a tin inside. |
+| `gameplay/save/save_desk_lamp_on.glb` | 528 (560) | 1.20 x 1.22 x 1.10 | 0.69x | box 1.20 x 1.10 x 1.00 | A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save. |
+| `gameplay/save/save_desk_lamp_off.glb` | 492 (560) | 1.20 x 1.22 x 1.10 | 0.69x | box 1.20 x 1.10 x 1.00 | The writing desk with the lamp off: the calm spot when it has been broken. |
+
 ## Textures and materials
 
 Tileable, low resolution, with the 3D look painted in (light from the top left). In `textures/`:

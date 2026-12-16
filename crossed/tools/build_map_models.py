@@ -3053,6 +3053,95 @@ asset("gameplay/pickups", "safe_black_closed", 260, ("box", .62, .72, .66), "A h
 asset("gameplay/pickups", "safe_black_open", 260, ("box", .62, .72, 1.0), "The black safe standing open, a shelf inside for pickups.")(lambda: _safe("open", "safe_black"))
 asset("gameplay/pickups", "safe_green_closed", 260, ("box", .62, .72, .66), "An old green-painted safe, worn, shut.")(lambda: _safe("closed", "safe_green"))
 
+# ------------------------------------------------------------------ one-use hazards (item idea 8) and a calm save spot (idea 10)
+TEXTURES.update({"propane_white": lambda: mk.tex_paint((222, 222, 216), .15, seed=720, scratches=6), "propane_rusty": lambda: mk.tex_paint((200, 196, 186), .55, seed=721),
+                 "drum_red": lambda: mk.tex_paint((150, 40, 30), .3, seed=722), "drum_blue": lambda: mk.tex_paint((40, 70, 120), .35, seed=723),
+                 "genset_yellow": lambda: mk.tex_paint((210, 160, 30), .2, seed=724), "fusebox_grey": lambda: mk.tex_paint((130, 134, 130), .3, seed=725)})
+SPARK = Mat("Sparks", "#fff0a0", None, "glow"); SOOT = Mat("Soot", "#141210", None, "matte")
+
+def _propane(state):
+    m = mat("Tank", "propane_white" if state != "rusty" else "propane_rusty"); steel = Mat("Valve", "#a8acb0", None, "metal")
+    P = [lathe("Tank", [(0, 0), (.15, 0), (.18, .05), (.19, .15), (.19, .8), (.17, .95), (.1, 1.02), (0, 1.03)], 12, m, 'y'), lathe("Foot ring", [(.16, 0), (.18, 0), (.18, .08), (.16, .08)], 12, m, 'y', .3, True, False)]
+    P += [lathe("Collar", [(.1, 1.0), (.12, 1.0), (.12, 1.16), (.1, 1.16)], 10, m, 'y', .3, True, False), lathe("Valve", [(0, 1.0), (.03, 1.0), (.03, 1.1), (.05, 1.12), (0, 1.13)], 8, steel, 'y')]
+    if state == "ruptured":
+        _all(P, r=(0, 0, 80)); _all(P, pos=(0, .2, 0))
+        P += [lathe("Rupture", [(0, 0), (.12, 0), (.08, .03), (0, .04)], 8, SOOT, 'y').at((0, 0, 0), (90, 0, 0)).at((-.3, .2, .19))]
+        P += _all(_flat_decal("Scorch", "burnt", 2.4, 2.4, 3, .01), pos=(0, 0, 0)) + _rubble("Debris", mat("Tank", "propane_rusty"), 6, (1.2, 1.2), 9, (.04, .1))
+    return P
+for _st in ("intact", "rusty", "ruptured"):
+    asset("gameplay/hazards", "propane_tank_%s" % _st, 620, ("cylinder", .19, 1.16), "A 100 lb propane cylinder, 1.16 m: %s." % {"intact": "clean white, valve shut (one shot sets it off)", "rusty": "old and rusting", "ruptured": "after it blew: lying on its side, split open, a scorch mark and debris"}[_st])(lambda st=_st: _propane(st))
+
+def _drum(state, paint):
+    m = mat("Drum", paint)
+    P = [lathe("Drum", [(0, 0), (.29, 0), (.29, .88), (0, .88)], 12, m, 'y')] + [lathe("Rib", [(.29, y), (.3, y + .01), (.3, y + .03), (.29, y + .04)], 12, m, 'y', .3, True, False) for y in (.27, .57)]
+    P += [lathe("Bung", [(0, .88), (.03, .88), (.03, .9), (0, .9)], 6, Mat("Bung", "#5a5a5c", None, "metal"), 'y').at((.16, 0, 0))]
+    if state == "leaking":
+        _all(P, r=(0, 0, 90)); _all(P, pos=(.44, .29, 0))
+        P += _all(_flat_decal("Spill", "blood_pool", 1.8, 1.2, 4, .006), pos=(-.6, 0, 0)); P[-1].mat = Mat("Fuel spill", "#2a2620", None, "glossy")
+    if state == "burnt":
+        for p in P: p.mat = SOOT if p.name != "Bung" else p.mat
+        P += _all(_flat_decal("Scorch", "burnt", 2.0, 2.0, 5, .01))
+    return P
+asset("gameplay/hazards", "fuel_drum_red", 260, ("cylinder", .3, .9), "A red 55-gallon fuel drum, upright and full.")(lambda: _drum("full", "drum_red"))
+asset("gameplay/hazards", "fuel_drum_blue_leaking", 280, ("cylinder", .3, .9), "A blue fuel drum knocked over and leaking a dark pool (a spark would light it).")(lambda: _drum("leaking", "drum_blue"))
+asset("gameplay/hazards", "fuel_drum_burnt", 280, ("cylinder", .3, .9), "A fuel drum after it went up: blackened, on a scorch mark.")(lambda: _drum("burnt", "drum_red"))
+
+def _generator(state):
+    m = mat("Body", "genset_yellow" if state != "blown" else "burnt"); frame = Mat("Frame", "#2a2a2c", None, "metal"); P = []
+    for x in (-.35, .35):
+        P += [sweep("Frame", [(x, 0, -.25), (x, .55, -.25), (x, .55, .25), (x, 0, .25)], .015, frame, 4, .2, False, False)]
+    P += [B("Tank", .5, .16, .4, m, (0, .5, 0), bev=.03), B("Engine", .38, .3, .3, Mat("Engine", "#3a3a3c", None, "metal"), (-.1, .2, 0), bev=.02), B("Alternator", .22, .22, .24, m, (.2, .19, 0), bev=.02)]
+    P += [lathe("Muffler", [(0, 0), (.05, 0), (.05, .2), (0, .2)], 8, Mat("Muffler", "#5a4a40", None, "metal"), 'x').at((-.1, .38, .18)), B("Panel", .12, .12, .02, Mat("Panel", "#1c1c1e", None, "matte"), (.33, .26, 0), (0, 90, 0), 0)]
+    if state == "running": P += [B("Running light", .03, .03, .01, Mat("Lamp", "#40ff60", None, "glow"), (.341, .3, .03), (0, 90, 0), 0)] + [sweep("Cable", [(.34, .22, .0), (.6, .02, .2), (1.4, .02, .4)], .01, Mat("Cable", "#c06a20", None, "matte"), 4, .2, False, False)]
+    if state == "blown":
+        P += _all(_flat_decal("Scorch", "burnt", 1.8, 1.8, 6, .01)) + [B("Panel blown off", .12, .01, .12, Mat("Panel", "#1c1c1e", None, "matte"), (.8, .005, .3), (0, 40, 0), 0)]
+    return P
+for _st in ("off", "running", "blown"):
+    asset("gameplay/hazards", "generator_%s" % _st, 300, ("box", .75, .6, .55), "A portable yellow petrol generator in a tube frame: %s." % {"off": "off, fuel in the tank", "running": "running (green light; an extension cable runs off), noisy", "blown": "blown: burnt black, panel blown off, on a scorch mark"}[_st])(lambda st=_st: _generator(st))
+
+def _fusebox(state):
+    m = mat("Box", "fusebox_grey"); dark = Mat("Inside", "#141416", None, "matte"); P = [B("Box", .4, .55, .12, m, (0, .275, .06), bev=.01)]
+    door = B("Door", .4, .55, .015, m, (0, .275, .127), bev=.006); door.name = "Door"
+    if state == "closed": P += [door, B("Warning plate", .14, .06, .005, Mat("Warning", "#e0c030", None, "matte"), (0, .42, .137), bev=0)]
+    else:
+        _rot_about([door], (-.2, 0, .127), (0, -110, 0)); P += [door, B("Inside", .36, .5, .01, dark, (0, .275, .121), bev=0)]
+        for k in range(8):
+            x, y = -.1 + (k % 2) * .2, .12 + (k // 2) * .1
+            P.append(B("Breaker", .05, .07, .03, Mat("Breaker", "#2a2a2c" if state == "open" else "#0e0e0e", None, "matte"), (x, y, .135), bev=0))
+        if state == "sparking": P += [B("Spark", .01, .06, .01, SPARK, (.05 + .03 * k, .3 + .02 * k, .16), (0, 0, 30 * k), 0) for k in range(4)] + [B("Scorch", .4, .3, .002, SOOT, (0, .42, .14), bev=0)]
+    P += [sweep("Conduit", [(0, .55, .06), (0, 1.4, .06)], .02, Mat("Conduit", "#8a8c90", None, "metal"), 5, .2, False, True)]
+    return P
+for _st in ("closed", "open", "sparking"):
+    asset("gameplay/hazards", "fuse_box_%s" % _st, 260, ("none",), "A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): %s. 'Door' hinges at x = -0.2." % {"closed": "shut, a yellow warning plate", "open": "door open, a row of breakers", "sparking": "door open, shorting: sparks and a scorch mark (shock hazard)"}[_st], "uniform", False)(lambda st=_st: _fusebox(st))
+
+def _chest(state):
+    w = mat("Wood", "furn_wood_dark"); band = Mat("Bands", "#3a3430", None, "metal"); brass = Mat("Brass", "#a8883e", None, "metal"); dark = Mat("Inside", "#1a1410", None, "matte")
+    P = [B("Chest", .9, .42, .5, w, (0, .21, 0), bev=.01), B("Inside", .86, .01, .46, dark, (0, .41, 0), bev=0)] + [B("Band", .02, .44, .52, band, (x, .21, 0), bev=0) for x in (-.3, .3)]
+    P += [B("Handle", .04, .03, .14, brass, (s * .46, .28, 0), bev=0) for s in (-1, 1)] + [B("Hasp", .06, .08, .02, brass, (0, .38, .26), bev=0)]
+    lid = [B("Lid", .92, .12, .52, w, (0, .48, 0), bev=.01)] + [B("Lid band", .02, .13, .53, band, (x, .48, 0), bev=0) for x in (-.3, .3)]
+    for p in lid: p.name = "Lid" if p.name == "Lid" else "Lid band"
+    if state == "open":
+        _rot_about(lid, (0, .42, -.26), (-100, 0, 0))
+        P += [B("Folded blanket", .4, .08, .3, mat("Quilt", "quilt"), (-.18, .3, 0), bev=.02), B("Tin box", .2, .1, .14, Mat("Tin", "#6a7a6a", None, "metal"), (.22, .3, .05), bev=.01)]
+    return P + lid
+asset("gameplay/save", "storage_chest_closed", 200, ("box", .92, .55, .52), "A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26).")(lambda: _chest("closed"))
+asset("gameplay/save", "storage_chest_open", 260, ("box", .92, .9, .6), "The footlocker standing open, a blanket and a tin inside.")(lambda: _chest("open"))
+
+def _save_desk(lit):
+    w = mat("Wood", "furn_wood_light"); P = [B("Desk top", 1.2, .04, .6, w, (0, .74, 0))] + [B("Leg", .05, .72, .05, w, (x, .36, z), vert=True) for x in (-.55, .55) for z in (-.25, .25)]
+    P += [B("Drawer", .5, .1, .02, mat("Drawer", "furn_wood_light2"), (.2, .66, .29), bev=0)]
+    P += _all(_sconce("on" if lit else "off")[:3], pos=(-.4, .76, -.15)) if False else []
+    brass = Mat("Brass", "#9a8040", None, "metal")
+    P += [lathe("Lamp base", [(0, 0), (.08, 0), (.07, .02), (.015, .03), (.015, .35), (0, .35)], 8, brass, 'y').at((-.42, .76, -.15)), _shade("Lamp shade", .08, .14, .16, "shade_cream", lit).at((-.42, 1.06, -.15))]
+    if lit: P.append(_bulb(True).at((-.42, 1.08, -.15)))
+    P += [B("Open journal", .32, .02, .22, Mat("Pages", "#e8e0c8", None, "matte"), (.05, .77, .02), (0, 8, 0), .004), B("Journal cover", .34, .012, .24, Mat("Cover", "#3a2a20", None, "matte"), (.05, .762, .02), (0, 8, 0), .004)]
+    P += [sweep("Pen", [(.28, .77, .08), (.42, .77, .02)], .004, Mat("Pen", "#1c1c1e", None, "matte"), 4, .2, False, True)]
+    chair = [B("Seat", .44, .04, .42, w, (0, .45, 0))] + [B("Leg", .04, .45, .04, w, (x, .225, z), vert=True) for x in (-.19, .19) for z in (-.18, .18)] + [B("Back", .44, .5, .03, w, (0, .72, .2))]
+    P += _all(chair, pos=(.05, 0, .55), r=(0, 10, 0))
+    return P
+asset("gameplay/save", "save_desk_lamp_on", 560, ("box", 1.2, 1.1, 1.0), "A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save.")(lambda: _save_desk(True))
+asset("gameplay/save", "save_desk_lamp_off", 560, ("box", 1.2, 1.1, 1.0), "The writing desk with the lamp off: the calm spot when it has been broken.")(lambda: _save_desk(False))
+
 # ------------------------------------------------------------------ build, index, previews
 def _ground(parts):
     lo = min(p.V[:, 1].min() for p in parts)
@@ -3135,7 +3224,7 @@ def write_index(results, tex):
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), indent=1)
 
 def write_markdown(results, tex):
-    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars"), ("gameplay/hiding", "Hiding spots"), ("gameplay/barricades", "Barricades"), ("gameplay/doors", "Breakable and chained doors"), ("gameplay/lights", "Light sources"), ("gameplay/pickups", "Pickup spots and containers")]
+    cats = [("foliage/bushes", "Bushes"), ("foliage/trees", "Trees"), ("ground/grass", "Grass, weeds and reeds"), ("ground/litter", "Leaf litter and twigs"), ("ground/deadwood", "Dead wood: logs, stumps, branches, dead trees"), ("rocks", "Rocks"), ("roads", "Roads and curbs"), ("outdoor/signs", "Signs, mailboxes and utility poles"), ("outdoor/barriers", "Barriers"), ("outdoor/wrecks", "Wrecks"), ("fences", "Fences and gates"), ("wall_decor", "Wall decor"), ("building/walls", "Walls"), ("building/doors", "Doors"), ("building/windows", "Windows"), ("building/floors", "Floors"), ("building/ceilings", "Ceilings"), ("building/stairs", "Stairs and railings"), ("building/trim", "Trim"), ("furniture/end_tables", "End tables (indoor)"), ("furniture/seating", "Seating"), ("furniture/tables", "Tables"), ("furniture/bedroom", "Bedroom"), ("furniture/storage", "Storage"), ("furniture/kitchen", "Kitchen"), ("furniture/bathroom", "Bathroom"), ("clutter/lights", "Lights"), ("clutter/wall", "On the walls: prints, clocks, curtains"), ("clutter/rugs", "Rugs"), ("clutter/containers", "Boxes, crates, bottles, cans"), ("clutter/trash", "Trash and papers"), ("clutter/decals", "Debris and decals"), ("furniture/wall_mounted", "Wall-mounted"), ("outdoor/street", "Street decor"), ("buildings/downtown", "Downtown buildings"), ("buildings/rural", "Rural buildings"), ("buildings/suburban", "Suburban houses"), ("buildings/company", "Company buildings"), ("buildings/construction", "Construction sites"), ("vehicles/construction", "Construction vehicles"), ("vehicles/cars", "Cars"), ("gameplay/hiding", "Hiding spots"), ("gameplay/barricades", "Barricades"), ("gameplay/doors", "Breakable and chained doors"), ("gameplay/lights", "Light sources"), ("gameplay/pickups", "Pickup spots and containers"), ("gameplay/hazards", "One-use hazards"), ("gameplay/save", "Save spot")]
     L = ["# Map models", "",
          "Props for building levels (not inventory items). Everything here is generated by `tools/build_map_models.py` into `assets/map models/`; "
          "`index.json` is the same list for scripts. Metres, +Y up, pivot at the base. **The player is %.2f m tall** (the capsule in `scenes/characters/player.tscn`), "

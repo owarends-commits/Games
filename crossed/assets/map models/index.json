@@ -251,6 +251,12 @@
   "safe_green": "assets/map models/textures/parts/safe_green.png",
   "lockbox_red": "assets/map models/textures/parts/lockbox_red.png",
   "cloth_white": "assets/map models/textures/parts/cloth_white.png",
+  "propane_white": "assets/map models/textures/parts/propane_white.png",
+  "propane_rusty": "assets/map models/textures/parts/propane_rusty.png",
+  "drum_red": "assets/map models/textures/parts/drum_red.png",
+  "drum_blue": "assets/map models/textures/parts/drum_blue.png",
+  "genset_yellow": "assets/map models/textures/parts/genset_yellow.png",
+  "fusebox_grey": "assets/map models/textures/parts/fusebox_grey.png",
   "fac_downtown_brick_shops": "assets/map models/textures/parts/fac_downtown_brick_shops.png",
   "shop_downtown_brick_shops": "assets/map models/textures/parts/shop_downtown_brick_shops.png",
   "fac_downtown_stucco_tower": "assets/map models/textures/parts/fac_downtown_stucco_tower.png",
@@ -13909,6 +13915,463 @@
    ],
    "note": "An old green-painted safe, worn, shut.",
    "parts": 11
+  },
+  {
+   "key": "propane_tank_intact",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/propane_tank_intact.glb",
+   "tris": 364,
+   "budget": 620,
+   "ok": true,
+   "size_m": [
+    0.38,
+    1.16,
+    0.38
+   ],
+   "height_vs_player": 0.65,
+   "collider": [
+    "cylinder",
+    0.19,
+    1.16
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tank",
+    "Valve"
+   ],
+   "note": "A 100 lb propane cylinder, 1.16 m: clean white, valve shut (one shot sets it off).",
+   "parts": 4
+  },
+  {
+   "key": "propane_tank_rusty",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/propane_tank_rusty.glb",
+   "tris": 364,
+   "budget": 620,
+   "ok": true,
+   "size_m": [
+    0.38,
+    1.16,
+    0.38
+   ],
+   "height_vs_player": 0.65,
+   "collider": [
+    "cylinder",
+    0.19,
+    1.16
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Tank",
+    "Valve"
+   ],
+   "note": "A 100 lb propane cylinder, 1.16 m: old and rusting.",
+   "parts": 4
+  },
+  {
+   "key": "propane_tank_ruptured",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/propane_tank_ruptured.glb",
+   "tris": 600,
+   "budget": 620,
+   "ok": true,
+   "size_m": [
+    3.1,
+    0.53,
+    3.1
+   ],
+   "height_vs_player": 0.3,
+   "collider": [
+    "cylinder",
+    0.19,
+    1.16
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Scorch",
+    "Soot",
+    "Tank",
+    "Valve"
+   ],
+   "note": "A 100 lb propane cylinder, 1.16 m: after it blew: lying on its side, split open, a scorch mark and debris.",
+   "parts": 12
+  },
+  {
+   "key": "fuel_drum_red",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuel_drum_red.glb",
+   "tris": 252,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.6,
+    0.9,
+    0.6
+   ],
+   "height_vs_player": 0.51,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bung",
+    "Drum"
+   ],
+   "note": "A red 55-gallon fuel drum, upright and full.",
+   "parts": 4
+  },
+  {
+   "key": "fuel_drum_blue_leaking",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuel_drum_blue_leaking.glb",
+   "tris": 260,
+   "budget": 280,
+   "ok": true,
+   "size_m": [
+    2.16,
+    0.6,
+    1.97
+   ],
+   "height_vs_player": 0.34,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bung",
+    "Drum",
+    "Fuel spill"
+   ],
+   "note": "A blue fuel drum knocked over and leaking a dark pool (a spark would light it).",
+   "parts": 5
+  },
+  {
+   "key": "fuel_drum_burnt",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuel_drum_burnt.glb",
+   "tris": 260,
+   "budget": 280,
+   "ok": true,
+   "size_m": [
+    2.17,
+    0.9,
+    2.17
+   ],
+   "height_vs_player": 0.51,
+   "collider": [
+    "cylinder",
+    0.3,
+    0.9
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bung",
+    "Scorch",
+    "Soot"
+   ],
+   "note": "A fuel drum after it went up: blackened, on a scorch mark.",
+   "parts": 5
+  },
+  {
+   "key": "generator_off",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/generator_off.glb",
+   "tris": 192,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    0.73,
+    0.58,
+    0.53
+   ],
+   "height_vs_player": 0.33,
+   "collider": [
+    "box",
+    0.75,
+    0.6,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Engine",
+    "Frame",
+    "Muffler",
+    "Panel"
+   ],
+   "note": "A portable yellow petrol generator in a tube frame: off, fuel in the tank.",
+   "parts": 7
+  },
+  {
+   "key": "generator_running",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/generator_running.glb",
+   "tris": 220,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    1.77,
+    0.58,
+    0.67
+   ],
+   "height_vs_player": 0.33,
+   "collider": [
+    "box",
+    0.75,
+    0.6,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Cable",
+    "Engine",
+    "Frame",
+    "Lamp",
+    "Muffler",
+    "Panel"
+   ],
+   "note": "A portable yellow petrol generator in a tube frame: running (green light; an extension cable runs off), noisy.",
+   "parts": 9
+  },
+  {
+   "key": "generator_blown",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/generator_blown.glb",
+   "tris": 212,
+   "budget": 300,
+   "ok": true,
+   "size_m": [
+    2.54,
+    0.58,
+    2.54
+   ],
+   "height_vs_player": 0.33,
+   "collider": [
+    "box",
+    0.75,
+    0.6,
+    0.55
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Body",
+    "Engine",
+    "Frame",
+    "Muffler",
+    "Panel",
+    "Scorch"
+   ],
+   "note": "A portable yellow petrol generator in a tube frame: blown: burnt black, panel blown off, on a scorch mark.",
+   "parts": 9
+  },
+  {
+   "key": "fuse_box_closed",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuse_box_closed.glb",
+   "tris": 88,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.4,
+    1.4,
+    0.14
+   ],
+   "height_vs_player": 0.79,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Conduit",
+    "Warning"
+   ],
+   "note": "A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): shut, a yellow warning plate. 'Door' hinges at x = -0.2.",
+   "parts": 4
+  },
+  {
+   "key": "fuse_box_open",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuse_box_open.glb",
+   "tris": 184,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.54,
+    1.4,
+    0.5
+   ],
+   "height_vs_player": 0.79,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Breaker",
+    "Conduit",
+    "Inside"
+   ],
+   "note": "A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, a row of breakers. 'Door' hinges at x = -0.2.",
+   "parts": 12
+  },
+  {
+   "key": "fuse_box_sparking",
+   "sub": "gameplay/hazards",
+   "path": "assets/map models/gameplay/hazards/fuse_box_sparking.glb",
+   "tris": 244,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.54,
+    1.4,
+    0.5
+   ],
+   "height_vs_player": 0.79,
+   "collider": [
+    "none"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Box",
+    "Breaker",
+    "Conduit",
+    "Inside",
+    "Soot",
+    "Sparks"
+   ],
+   "note": "A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, shorting: sparks and a scorch mark (shock hazard). 'Door' hinges at x = -0.2.",
+   "parts": 17
+  },
+  {
+   "key": "storage_chest_closed",
+   "sub": "gameplay/save",
+   "path": "assets/map models/gameplay/save/storage_chest_closed.glb",
+   "tris": 152,
+   "budget": 200,
+   "ok": true,
+   "size_m": [
+    0.96,
+    0.55,
+    0.54
+   ],
+   "height_vs_player": 0.31,
+   "collider": [
+    "box",
+    0.92,
+    0.55,
+    0.52
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bands",
+    "Brass",
+    "Inside",
+    "Wood"
+   ],
+   "note": "A dark wooden footlocker with iron bands: the storage chest for a safe room. 'Lid' hinges along the back top edge (y = 0.42, z = -0.26).",
+   "parts": 10
+  },
+  {
+   "key": "storage_chest_open",
+   "sub": "gameplay/save",
+   "path": "assets/map models/gameplay/save/storage_chest_open.glb",
+   "tris": 208,
+   "budget": 260,
+   "ok": true,
+   "size_m": [
+    0.96,
+    0.95,
+    0.74
+   ],
+   "height_vs_player": 0.53,
+   "collider": [
+    "box",
+    0.92,
+    0.9,
+    0.6
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Bands",
+    "Brass",
+    "Inside",
+    "Quilt",
+    "Tin",
+    "Wood"
+   ],
+   "note": "The footlocker standing open, a blanket and a tin inside.",
+   "parts": 12
+  },
+  {
+   "key": "save_desk_lamp_on",
+   "sub": "gameplay/save",
+   "path": "assets/map models/gameplay/save/save_desk_lamp_on.glb",
+   "tris": 528,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    1.2,
+    1.22,
+    1.1
+   ],
+   "height_vs_player": 0.69,
+   "collider": [
+    "box",
+    1.2,
+    1.1,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Bulb",
+    "Cover",
+    "Drawer",
+    "Lamp shade",
+    "Pages",
+    "Pen",
+    "Wood"
+   ],
+   "note": "A quiet writing desk with a lamp on and a journal lying open with a pen, a chair pulled out: a calm spot to save.",
+   "parts": 18
+  },
+  {
+   "key": "save_desk_lamp_off",
+   "sub": "gameplay/save",
+   "path": "assets/map models/gameplay/save/save_desk_lamp_off.glb",
+   "tris": 492,
+   "budget": 560,
+   "ok": true,
+   "size_m": [
+    1.2,
+    1.22,
+    1.1
+   ],
+   "height_vs_player": 0.69,
+   "collider": [
+    "box",
+    1.2,
+    1.1,
+    1.0
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Brass",
+    "Cover",
+    "Drawer",
+    "Lamp shade",
+    "Pages",
+    "Pen",
+    "Wood"
+   ],
+   "note": "The writing desk with the lamp off: the calm spot when it has been broken.",
+   "parts": 17
   }
  ]
 }

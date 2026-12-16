@@ -1174,6 +1174,187 @@ def uncle_elis_capsule(T):
                "pins": []}
 
 
+# ================================================================== items from docs/ATMOSPHERE_PUZZLE_RESEARCH/item_ideas_2-10_and_research.md (ideas 1-8)
+def idea_textures(T):
+    from PIL import ImageDraw
+    def label(name, size, bg, rows, bands=()):
+        im = Image.new("RGB", size, bg); d = ImageDraw.Draw(im)
+        for y0, y1, c in bands: d.rectangle([0, y0, size[0], y1], fill=c)
+        for y, t, sz, c in rows:
+            f = _font(sz); w = d.textlength(t, font=f); d.text(((size[0] - w) / 2, y), t, fill=c, font=f)
+        T[name] = _save(name, _noise(np.asarray(im, float), 6, zlib.crc32(name.encode()) % 997))
+    # first aid kit: green and white, words only (no cross symbol: the cross is a mark in this story, not a medical sign)
+    label("fak_lid", (128, 80), (236, 234, 226), [(14, "FIRST AID", 16, (30, 110, 60)), (40, "KIT", 14, (30, 110, 60)), (62, "HOME  -  AUTO  -  WORK", 8, (80, 80, 80))], [(0, 8, (30, 110, 60)), (72, 80, (30, 110, 60))])
+    label("iodine_label", (128, 64), (236, 226, 200), [(4, "TINCTURE", 10, (110, 50, 20)), (18, "OF IODINE 2%", 12, (110, 50, 20)), (38, "ANTISEPTIC", 9, (40, 40, 40)), (50, "POISON - EXTERNAL USE", 7, (170, 30, 30))], [(0, 2, (110, 50, 20)), (62, 64, (110, 50, 20))])
+    label("nails_label", (128, 96), (196, 160, 110), [(10, "COMMON NAILS", 13, (30, 30, 30)), (34, "16d  3-1/2 IN", 12, (30, 30, 30)), (60, "1 LB", 16, (150, 30, 24))], [(0, 4, (150, 30, 24)), (90, 96, (150, 30, 24))])
+    label("kerosene_label", (128, 64), (220, 200, 60), [(6, "KEROSENE", 16, (20, 20, 20)), (32, "1-K  -  5 GAL", 10, (20, 20, 20)), (46, "FLAMMABLE", 10, (170, 30, 24))])
+    label("lampoil_label", (128, 64), (230, 222, 200), [(6, "LAMP OIL", 15, (40, 60, 110)), (30, "CLEAR  -  SMOKELESS", 9, (40, 40, 40)), (44, "KEEP FROM CHILDREN", 8, (170, 30, 24))], [(0, 3, (40, 60, 110))])
+    label("matches_label", (96, 64), (180, 40, 30), [(8, "SAFETY", 11, (240, 220, 160)), (24, "MATCHES", 13, (240, 220, 160)), (44, "STRIKE ON BOX", 8, (240, 220, 160))])
+    label("radio_face", (128, 80), (40, 40, 42), [(56, "AM  FM", 9, (200, 200, 196))])
+    a = np.asarray(Image.open(os.path.join(TEX_DIR, "v2_radio_face.png")).convert("RGB"), float).copy()
+    a[10:26, 8:120] = (210, 200, 150)                                       # tuning dial window
+    for x in range(12, 118, 8): a[12:16, x] = (40, 40, 40)
+    a[10:26, 70] = (200, 30, 24)
+    yy, xx = np.mgrid[0:80, 0:128]
+    a[((yy - 46) ** 2 + (xx - 34) ** 2 < 300) & ((xx + yy) % 3 == 0)] = (20, 20, 20)   # speaker grille
+    T["radio_face"] = _save("radio_face", a)
+    label("clock_face", (96, 96), (240, 236, 222), [(10, "12", 11, (20, 20, 20)), (40, "9          3", 11, (20, 20, 20)), (72, "6", 11, (20, 20, 20))])
+    a = np.asarray(Image.open(os.path.join(TEX_DIR, "v2_clock_face.png")).convert("RGB"), float).copy()
+    for k in range(60):
+        t = k / 60 * 2 * math.pi; r0 = 40 if k % 5 else 36
+        for r in range(r0, 44): a[int(48 - r * math.cos(t)), int(48 + r * math.sin(t))] = (30, 30, 30)
+    T["clock_face"] = _save("clock_face", a)
+    w = np.zeros((32, 128, 3)); w[:] = (176, 140, 96)
+    g = _rng(802).random((32, 1)) * 0.25 + 0.85                             # long grain: streaks along the board
+    w *= np.repeat(g, 128, 1)[..., None] * (0.95 + 0.05 * np.sin(np.arange(128) / 9.0))[None, :, None]
+    w[14:16, 40:52] *= .6; w[15, 38:54] *= .8                                 # a knot
+    T["board"] = _save("board", _noise(w, 14, 801))
+    return T
+
+def first_aid_kit(T):
+    body = Mat("Case", "#e8e6de", None, "glossy"); lidl = Mat("Lid label", "#ffffff", T["fak_lid"], "matte"); latch = Mat("Latch", "#2e7a48", None, "glossy")
+    P = [box("Case", 0.22, 0.06, 0.15, body, 0.006).at((0, 0.03, 0)), box("Lid", 0.224, 0.022, 0.154, body, 0.006).at((0, 0.071, 0))]
+    P.append(card("Lid label", 0.19, 0.12, lidl).at((0, 0, 0), (-90, 0, 0)).at((0, 0.0825, 0)))
+    P += [box("Latch", 0.03, 0.03, 0.008, latch, 0.002).at((x, 0.06, -0.079)) for x in (-0.06, 0.06)]
+    P += [box("Handle", 0.08, 0.012, 0.014, latch, 0.004).at((0, 0.048, -0.084))]
+    return P, {"name": "First Aid Kit", "cat": "item", "desc": "A proper first aid kit. Heals completely. Rare.",
+               "pose": {"yaw": -25, "pitch": 40, "zoom": 1},
+               "pins": [("Lid label", (0, 0.083, 0), (0, 1, 0), "examine", "Gauze, tape, scissors, a sling. Barely touched."),
+                        ("Latch", (0.06, 0.06, -0.083), (0, 0, -1), "examine", "Two green latches. They snap open.")]}
+
+def iodine(T):
+    glass = Mat("Brown glass", "#5a2a10", None, "glass"); liquid = Mat("Iodine", "#6a1c08", None, "glass"); cap = Mat("Cap", "#202020", None, "matte")
+    lab = Mat("Label", "#ffffff", T["iodine_label"], "matte")
+    P = [lathe("Bottle", [(0, 0), (0.018, 0), (0.021, 0.004), (0.021, 0.06), (0.016, 0.072), (0.009, 0.078), (0.009, 0.084)], 12, glass, 'y'),
+         lathe("Liquid", [(0, 0.002), (0.019, 0.002), (0.0195, 0.045), (0, 0.045)], 12, liquid, 'y'),
+         lathe("Cap", [(0, 0.082), (0.011, 0.082), (0.011, 0.1), (0, 0.1)], 10, cap, 'y')]
+    l = lathe("Label", [(0.0213, 0), (0.0213, 0.04)], 12, lab, 'y', cap=False, uvs=1.0); wrap01(l, 0.0213, 0.04); P.append(l.at((0, 0.012, 0), (0, 120, 0)))
+    return P, {"name": "Iodine", "cat": "item", "desc": "A small brown bottle of iodine. On its own it only cleans a cut. Combine with a bandage for a stronger dressing.",
+               "pose": {"yaw": -20, "pitch": 12, "zoom": 1},
+               "pins": [("Label", (0, 0.035, 0.0214), (0, 0, 1), "examine", "TINCTURE OF IODINE 2%. ANTISEPTIC."), ("Cap", (0, 0.1, 0), (0, 1, 0), "examine", "The cap is a dropper.")]}
+
+def iodine_dressing(T):
+    P, _ = bandage(T)
+    stain = Mat("Iodine stain", "#8a4a1c", T["cloth"], "matte")
+    for p in P:
+        if p.name in ("Roll", "Loose end"): p.mat = stain
+    return P, {"name": "Iodine Dressing", "cat": "item", "desc": "A bandage soaked in iodine. Moves Danger back to Fine. Made from a bandage and iodine.",
+               "pose": {"yaw": -22, "pitch": 38, "zoom": 1},
+               "pins": [("Roll", (0.0, 0.040, 0.020), (0, 0, 1), "examine", "Stained brown all through. It stings just to look at.")]}
+
+def board(T):
+    m = Mat("Board", "#ffffff", T["board"], "matte"); nail = Mat("Nail", "#7a7a7c", None, "metal")
+    b = box("Board", 0.9, 0.02, 0.14, m, 0.002, 1.0).at((0, 0.01, 0))
+    b.UV = np.stack([(b.V[:, 0] + 0.45) / 0.9, (b.V[:, 2] + 0.07) / 0.14], 1)
+    P = [b] + [lathe("Old nail", [(0, 0), (0.002, 0), (0.002, 0.03), (0.004, 0.031), (0, 0.032)], 5, nail, 'y').at((0, 0, 0), (0, 0, 70)).at((x, 0.02, 0.03)) for x in (-0.4, 0.38)]
+    return P, {"name": "Board", "cat": "item", "desc": "A pine board, 90 cm. With nails and a hammer it seals one window or door for good. Hammering is loud.",
+               "pose": {"yaw": -30, "pitch": 40, "zoom": 1},
+               "pins": [("Board", (0.1, 0.021, 0), (0, 1, 0), "examine", "Pulled off a fence. Still solid."), ("Old nail", (-0.4, 0.03, 0.03), (0, 1, 0), "examine", "A bent old nail still in one end.")]}
+
+def nail_box(T):
+    m = Mat("Box", "#ffffff", T["nails_label"], "matte"); card_m = Mat("Card", "#b4905e", None, "matte"); nail = Mat("Nails", "#8a8a8c", None, "metal")
+    P = [box("Box", 0.09, 0.055, 0.06, card_m, 0.001).at((0, 0.0275, 0)), card("Label", 0.088, 0.05, m).at((0, 0.028, 0.0305))]
+    flap = box("Open flap", 0.09, 0.002, 0.06, card_m).at((0, 0, 0.03), (60, 0, 0)).at((0, 0.055, -0.03)); P.append(flap)
+    r = _rng(77)
+    for k in range(10):
+        P.append(lathe("Nail", [(0, 0), (0.0018, 0.004), (0.0018, 0.085), (0.004, 0.086), (0, 0.087)], 4, nail, 'y').at((0, 0, 0), (r.uniform(-20, 20), 0, r.uniform(-60, 60))).at((r.uniform(-0.035, 0.035), 0.03, r.uniform(-0.02, 0.02))))
+    for k in range(3):
+        P.append(lathe("Loose nail", [(0, 0), (0.0018, 0.004), (0.0018, 0.085), (0.004, 0.086), (0, 0.087)], 4, nail, 'y').at((0, 0, 0), (0, 0, 90)).at((0.07 + k * 0.01, 0.002, 0.05 - k * 0.02), (0, r.uniform(0, 180), 0)))
+    return P, {"name": "Box of Nails", "cat": "item", "desc": "Common nails, about a pound. Enough to board up a few openings.",
+               "pose": {"yaw": -25, "pitch": 30, "zoom": 1},
+               "pins": [("Label", (0, 0.03, 0.031), (0, 0, 1), "examine", "COMMON NAILS. 16d, 3-1/2 inch."), ("Nail", (0, 0.07, 0), (0, 1, 0), "examine", "Bright steel, a little rust on some.")]}
+
+def kerosene_can(T):
+    m = Mat("Can", "#2c4e8a", None, "glossy"); lab = Mat("Label", "#ffffff", T["kerosene_label"], "matte"); cap = Mat("Cap", "#d0a020", None, "glossy")
+    P = [box("Can", 0.24, 0.3, 0.16, m, 0.02).at((0, 0.15, 0)), card("Label", 0.2, 0.1, lab).at((0, 0.15, 0.0805))]
+    P += [sweep("Handle", [(-0.06, 0.3, 0), (-0.04, 0.34, 0), (0.04, 0.34, 0), (0.06, 0.3, 0)], 0.012, m, 6)]
+    P += [lathe("Spout", [(0, 0), (0.014, 0), (0.014, 0.05), (0.01, 0.06), (0, 0.06)], 8, cap, 'y').at((0, 0, 0), (0, 0, -35)).at((0.085, 0.29, 0))]
+    P += [box("Ridge", 0.2, 0.008, 0.162, m, 0.002).at((0, y, 0)) for y in (0.06, 0.24)]
+    return P, {"name": "Kerosene", "cat": "item", "desc": "A blue can of kerosene, about a third full. Pour it on a downed enemy and light it so it stays down.",
+               "pose": {"yaw": -25, "pitch": 18, "zoom": 1},
+               "pins": [("Label", (0, 0.15, 0.081), (0, 0, 1), "examine", "KEROSENE. FLAMMABLE."), ("Spout", (0.1, 0.33, 0), (0, 1, 0), "examine", "It sloshes. Maybe a third left.")]}
+
+def lamp_oil(T):
+    plastic = Mat("Bottle", "#e8e4d8", None, "glass"); oil = Mat("Oil", "#c8d0b0", None, "glass"); cap = Mat("Cap", "#2c3c6a", None, "matte"); lab = Mat("Label", "#ffffff", T["lampoil_label"], "matte")
+    P = [lathe("Bottle", [(0, 0), (0.03, 0), (0.034, 0.006), (0.034, 0.15), (0.026, 0.17), (0.013, 0.18), (0.013, 0.19)], 12, plastic, 'y'),
+         lathe("Oil", [(0, 0.003), (0.032, 0.003), (0.032, 0.12), (0, 0.12)], 12, oil, 'y'), lathe("Cap", [(0, 0.188), (0.015, 0.188), (0.015, 0.205), (0, 0.205)], 10, cap, 'y')]
+    l = lathe("Label", [(0.0345, 0), (0.0345, 0.09)], 12, lab, 'y', cap=False, uvs=1.0); wrap01(l, 0.0345, 0.09); P.append(l.at((0, 0.03, 0), (0, 120, 0)))
+    return P, {"name": "Lamp Oil", "cat": "item", "desc": "A quart of lamp oil. Refills a lantern, or burns like kerosene in a pinch.",
+               "pose": {"yaw": -20, "pitch": 12, "zoom": 1},
+               "pins": [("Label", (0, 0.075, 0.0346), (0, 0, 1), "examine", "LAMP OIL. CLEAR. SMOKELESS.")]}
+
+def matches(T):
+    lab = Mat("Box", "#ffffff", T["matches_label"], "matte"); tray = Mat("Tray", "#d8c8a0", None, "matte"); strike = Mat("Striker", "#5a3a28", None, "matte")
+    stick = Mat("Match", "#e0c890", None, "matte"); head = Mat("Match head", "#b02018", None, "matte")
+    P = [box("Sleeve", 0.055, 0.016, 0.036, tray).at((0, 0.008, 0)), card("Label", 0.054, 0.035, lab).at((0, 0, 0), (-90, 0, 0)).at((0, 0.0162, 0))]
+    P += [card("Striker", 0.054, 0.014, strike).at((0, 0.008, 0.0182)), card("Striker", 0.054, 0.014, strike).at((0, 0, 0), (0, 180, 0)).at((0, 0.008, -0.0182))]
+    P += [box("Tray", 0.05, 0.014, 0.034, tray).at((-0.025, 0.008, 0))]
+    for k in range(5): P += [box("Match", 0.045, 0.002, 0.002, stick).at((-0.03, 0.013, -0.012 + k * 0.006)), box("Match head", 0.004, 0.0035, 0.0035, head).at((-0.054, 0.013, -0.012 + k * 0.006))]
+    return P, {"name": "Matches", "cat": "item", "desc": "A box of safety matches, a few left. Lights a lantern, a candle or kerosene.",
+               "pose": {"yaw": -30, "pitch": 45, "zoom": 1},
+               "pins": [("Label", (0.01, 0.017, 0), (0, 1, 0), "examine", "SAFETY MATCHES. Five left."), ("Striker", (0, 0.008, 0.0183), (0, 0, 1), "examine", "The striker is worn smooth in the middle.")]}
+
+def lighter(T):
+    steel = Mat("Brushed steel", "#b8bcc0", None, "metal"); wheel = Mat("Flint wheel", "#5a5a5c", None, "metal")
+    P = [box("Body", 0.038, 0.04, 0.013, steel, 0.003).at((0, 0.02, 0)), box("Lid", 0.038, 0.016, 0.013, steel, 0.003).at((0, 0.048, 0)),
+         box("Chimney", 0.014, 0.012, 0.011, steel, 0.0005).at((-0.006, 0.062, 0)), lathe("Flint wheel", [(0, -0.003), (0.004, -0.003), (0.004, 0.003), (0, 0.003)], 8, wheel, 'z').at((0.006, 0.063, 0))]
+    P += [box("Hinge", 0.004, 0.012, 0.013, steel).at((0.019, 0.042, 0))]
+    return P, {"name": "Lighter", "cat": "item", "desc": "A steel flip lighter. Still has fuel. Never runs out of strikes like matches do, but it's worth more.",
+               "pose": {"yaw": -30, "pitch": 15, "zoom": 1},
+               "pins": [("Lid", (0, 0.05, 0.007), (0, 0, 1), "examine", "Brushed steel, scratched. No engraving."), ("Flint wheel", (0.006, 0.066, 0), (0, 1, 0), "examine", "The wheel catches first try.")]}
+
+def radio(T):
+    body = Mat("Plastic", "#2a2a2c", None, "matte"); face = Mat("Face", "#ffffff", T["radio_face"], "matte"); chrome = Mat("Antenna", "#c8ccd0", None, "metal"); knob = Mat("Knob", "#909094", None, "metal")
+    P = [box("Body", 0.16, 0.1, 0.045, body, 0.008).at((0, 0.05, 0)), card("Face", 0.15, 0.092, face).at((0, 0.05, 0.0228))]
+    P += [lathe("Volume", [(0, 0), (0.01, 0), (0.01, 0.008), (0, 0.009)], 10, knob, 'x').at((0.08, 0.075, 0)), lathe("Tuning", [(0, 0), (0.01, 0), (0.01, 0.008), (0, 0.009)], 10, knob, 'x').at((0.08, 0.04, 0))]
+    P += [sweep("Antenna", [(-0.065, 0.1, -0.012), (-0.08, 0.19, -0.02), (-0.095, 0.28, -0.03)], 0.0025, chrome, 4), sweep("Strap", [(-0.07, 0.1, 0), (-0.04, 0.125, 0), (0.04, 0.125, 0), (0.07, 0.1, 0)], 0.004, body, 4)]
+    return P, {"name": "Portable Radio", "cat": "item", "desc": "A battery AM/FM radio. Between stations the static rises when something is close. Turned up, it can give you away.",
+               "pose": {"yaw": -25, "pitch": 10, "zoom": 1},
+               "pins": [("Face", (0.02, 0.07, 0.023), (0, 0, 1), "examine", "The dial needle sits between stations. Only static."), ("Volume", (0.084, 0.075, 0), (1, 0, 0), "examine", "Volume. Louder warns you sooner, and tells them where you are.")]}
+
+def penlight(T):
+    alu = Mat("Aluminium", "#4a5a7a", None, "metal"); lens = Mat("Lens", "#e8e8d8", None, "glass"); clip = Mat("Clip", "#c8ccd0", None, "metal")
+    body = lathe("Penlight", [(0, 0), (0.007, 0), (0.007, 0.11), (0.0085, 0.115), (0.0085, 0.13), (0, 0.13)], 10, alu, 'x')
+    body.at((-(body.V[:, 0].min() + body.V[:, 0].max()) / 2, 0.0085, 0))
+    hx = body.V[:, 0].max() if abs(body.V[:, 0].max()) > abs(body.V[:, 0].min()) else body.V[:, 0].min()
+    P = [body, box("Lens", 0.002, 0.013, 0.013, lens).at((hx + np.sign(hx) * 0.001, 0.0085, 0)), box("Clip", 0.05, 0.002, 0.004, clip).at((-np.sign(hx) * 0.03, 0.017, 0))]
+    P += [sweep("Key ring", [(-np.sign(hx) * 0.072 + 0.01 * math.cos(a), 0.0085, 0.01 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 9)], 0.0012, clip, 3, cap=False)]
+    return P, {"name": "Penlight", "cat": "item", "desc": "A tiny keychain light. Weak and narrow, but it barely makes you visible. A backup when the flashlight dies.",
+               "pose": {"yaw": -20, "pitch": 30, "zoom": 1},
+               "pins": [("Lens", (0.066, 0.0085, 0), (1, 0, 0), "examine", "A dim yellow beam. Enough to read by.")]}
+
+def empty_bottle(T):
+    glass = Mat("Green glass", "#2e5a34", None, "glass")
+    P = [lathe("Bottle", [(0, 0), (0.03, 0), (0.032, 0.005), (0.032, 0.15), (0.025, 0.18), (0.012, 0.21), (0.012, 0.26), (0.0145, 0.265), (0, 0.266)], 12, glass, 'y')]
+    return [p.at((0, 0, 0), (0, 0, 90)).at((0.13, 0.032, 0)) for p in P], {"name": "Empty Bottle", "cat": "item", "desc": "An empty bottle. Throw it and it smashes loud, far from you. Whatever hears it goes to look.",
+               "pose": {"yaw": -20, "pitch": 25, "zoom": 1},
+               "pins": [("Bottle", (0.0, 0.064, 0), (0, 1, 0), "examine", "Empty. Thick green glass.")]}
+
+def windup_toy(T):
+    tin = Mat("Tin", "#b8342a", None, "glossy"); tin2 = Mat("Tin trim", "#e0c040", None, "glossy"); key = Mat("Key", "#c8ccd0", None, "metal"); black = Mat("Wheels", "#1c1c1e", None, "matte")
+    P = [lathe("Body", [(0, -0.04), (0.018, -0.036), (0.024, -0.01), (0.022, 0.02), (0.012, 0.04), (0, 0.045)], 10, tin, 'x').at((0, 0.028, 0)),
+         box("Base", 0.07, 0.006, 0.036, tin2, 0.002).at((0, 0.008, 0))]
+    P += [lathe("Wheel", [(0, -0.003), (0.007, -0.003), (0.007, 0.003), (0, 0.003)], 8, black, 'z').at((x, 0.007, s * 0.02)) for x in (-0.025, 0.025) for s in (-1, 1)]
+    P += [lathe("Ear", [(0, 0), (0.008, 0), (0, 0.002)], 8, tin2, 'z').at((0.03, 0.045, s * 0.01)) for s in (-1, 1)]
+    P += [box("Key stem", 0.004, 0.012, 0.004, key).at((-0.005, 0.055, 0)), box("Key wings", 0.004, 0.012, 0.03, key, 0.002).at((-0.005, 0.066, 0))]
+    P += [sweep("Tail", [(-0.042, 0.02, 0), (-0.06, 0.015, 0.01), (-0.075, 0.02, -0.005)], 0.0015, black, 3)]
+    return P, {"name": "Wind-up Mouse", "cat": "item", "desc": "A tin wind-up mouse. Wind it and let it go: it clatters across the floor for a few seconds and draws them away.",
+               "pose": {"yaw": -30, "pitch": 20, "zoom": 1},
+               "pins": [("Key wings", (-0.005, 0.07, 0), (0, 1, 0), "examine", "Wind it up. It rattles loud for a few seconds."), ("Body", (0.01, 0.04, 0.02), (0, 0, 1), "examine", "Red tin, chipped yellow trim. A child's toy.")]}
+
+def alarm_clock(T):
+    m = Mat("Case", "#3a6a8a", None, "glossy"); face = Mat("Face", "#ffffff", T["clock_face"], "matte"); bell = Mat("Bells", "#c8ccd0", None, "metal"); black = Mat("Hands", "#1c1c1e", None, "matte")
+    P = [lathe("Case", [(0, -0.02), (0.05, -0.02), (0.052, 0.0), (0.05, 0.02), (0, 0.02)], 14, m, 'z').at((0, 0.065, 0)),
+         lathe("Face", [(0, 0), (0.046, 0)], 16, face, 'z').at((0, 0.065, 0.0205))]
+    P[-1].UV = np.stack([0.5 + (P[-1].V[:, 0]) / 0.092, 0.5 - (P[-1].V[:, 1] - 0.065) / 0.092], 1)
+    P += [lathe("Bell", [(0, 0), (0.02, 0), (0.024, 0.012), (0, 0.014)], 10, bell, 'y').at((0, 0, 0), (0, 0, s * 35)).at((s * 0.035, 0.11, 0)) for s in (-1, 1)]
+    P += [sweep("Hammer", [(0, 0.115, 0), (0, 0.128, 0)], 0.002, bell, 3)] + [box("Foot", 0.008, 0.02, 0.008, bell).at((s * 0.03, 0.01, 0)) for s in (-1, 1)]
+    P += [box("Hour hand", 0.003, 0.022, 0.001, black).at((0, 0.074, 0.022), (0, 0, -60)), box("Minute hand", 0.002, 0.034, 0.001, black).at((0, 0.08, 0.0225), (0, 0, 20))]
+    P += [lathe("Winding key", [(0, 0), (0.006, 0), (0.006, 0.01), (0, 0.01)], 6, bell, 'z').at((0, 0.065, -0.03))]
+    return P, {"name": "Alarm Clock", "cat": "item", "desc": "A wind-up alarm clock with twin bells. Set it, leave it, and in a few seconds it rings loud enough to pull them to it.",
+               "pose": {"yaw": -20, "pitch": 8, "zoom": 1},
+               "pins": [("Face", (0, 0.065, 0.021), (0, 0, 1), "examine", "Still ticking. Set it a few seconds ahead and walk away."), ("Bell", (0.035, 0.11, 0), (0, 1, 0), "examine", "Twin steel bells. Very loud.")]}
+
 GRIPS = {"revolver": (0.066, -0.032, 0), "kitchen_knife": (0.07, -0.006, 0), "claw_hammer": (0.0, 0, 0), "hatchet": (0.0, 0, 0),
          "tire_iron": (0.15, 0, 0), "lead_pipe": (0.13, 0, 0), "crowbar": (0.22, 0, 0), "baseball_bat": (0.33, 0, 0),
          "pump_shotgun": (0.13, -0.03, 0), "rifle_22": (0.07, -0.02, 0), "flare_gun": (0.047, -0.028, 0)}
@@ -1188,12 +1369,15 @@ GROUPS = {"weapons": [("revolver", revolver), ("kitchen_knife", kitchen_knife), 
                          ("quetiapine", quetiapine), ("quetiapine_tab", quetiapine_tab), ("uncle_elis", uncle_elis), ("uncle_elis_capsule", uncle_elis_capsule)],
           "story": [("picture_frame", picture_frame), ("picture_frame_broken", lambda T: picture_frame(T, True)), ("journal", journal),
                     ("notebook", notebook), ("note_torn", note_torn), ("note_crumpled", note_crumpled), ("note_folded", note_folded),
-                    ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)]}
+                    ("photo", photo), ("rosary", rosary), ("roses_ring", roses_ring)],
+          "ideas": [("first_aid_kit", first_aid_kit), ("iodine", iodine), ("iodine_dressing", iodine_dressing), ("board", board), ("nail_box", nail_box),
+                    ("kerosene", kerosene_can), ("lamp_oil", lamp_oil), ("matches", matches), ("lighter", lighter), ("radio", radio), ("penlight", penlight),
+                    ("empty_bottle", empty_bottle), ("windup_mouse", windup_toy), ("alarm_clock", alarm_clock)]}
 
 # ------------------------------------------------------------------ build
 def build(groups):
     os.makedirs(MESH_DIR, exist_ok=True); os.makedirs(PREV_DIR, exist_ok=True)
-    T = bottle_textures(pill_texture(beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures())))))))
+    T = idea_textures(bottle_textures(pill_texture(beatemups_textures(supply_textures(more_weapon_textures(story_textures(essential_textures(make_textures()))))))))
     db = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {"about": "", "items": {}}
     db["about"] = "v2 item models from tools/build_items_v2.py. Units m, +Y up, front toward -X, models centred."
     for gname in groups:
