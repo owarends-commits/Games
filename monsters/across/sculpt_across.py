@@ -748,8 +748,51 @@ def project_to_surface(Q, prims, iters=6):
         Q = Q - g * d[:, None]
     return Q
 
-SKIN = np.array([0.79, 0.80, 0.775])
+SKIN = np.array([0.85, 0.795, 0.725])     # light greyish tan, still pale
 VEIN = np.array([0.40, 0.38, 0.58])
+
+def _vertex_avg(f, n_verts):
+    """row-normalised vertex adjacency: M @ x averages x over each vertex's neighbours"""
+    import scipy.sparse as sp
+    i = np.concatenate([f[:, 0], f[:, 1], f[:, 2], f[:, 1], f[:, 2], f[:, 0]])
+    j = np.concatenate([f[:, 1], f[:, 2], f[:, 0], f[:, 0], f[:, 1], f[:, 2]])
+    A = sp.csr_matrix((np.ones(len(i), np.float32), (i, j)), shape=(n_verts, n_verts))
+    A.data[:] = 1
+    return sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+
+def body_shading(v, n, f, prims, step=3):
+    """baked shading so the brutal shape reads even under flat light. Returns (occlusion 0..1, cavity -1..1).
+    occlusion: how buried each point is, sampled from the sculpt's own SDF along the normal (between the
+    ribs, under the cage, the sockets, under the cheekbones, armpits, between the legs).
+    cavity: small-scale concave (grooves, creases, tendon edges) vs convex (bone ridges) from the mesh."""
+    from scipy.spatial import cKDTree
+    M = _vertex_avg(f, len(v))
+    # the mesh normals may face inward: orient them outward (a short step along them must leave the body)
+    probe = np.arange(0, len(v), max(1, len(v) // 5000))
+    if np.median(sdf(v[probe] + n[probe] * 0.002, prims)) < 0:
+        n = -n
+    idx = np.arange(0, len(v), step)
+    occ_s = np.zeros(len(idx))
+    for dist, w in ((0.006, 0.30), (0.015, 0.30), (0.030, 0.25), (0.055, 0.15)):
+        d = np.concatenate([sdf(v[idx[c:c + 60000]] + n[idx[c:c + 60000]] * dist, prims)
+                            for c in range(0, len(idx), 60000)])
+        occ_s += w * np.clip((dist - np.maximum(d, 0)) / dist, 0, 1)
+    occ = np.zeros(len(v)); occ[idx] = occ_s
+    rest = np.setdiff1d(np.arange(len(v)), idx)
+    occ[rest] = occ_s[cKDTree(v[idx]).query(v[rest])[1]]
+    for _ in range(6):
+        occ = M @ occ
+    # cavity: the normal component of (neighbour average - vertex), at two scales, normalised by edge length
+    elen = np.linalg.norm(M @ v - v, axis=1).mean() + 1e-9
+    vs = v.copy(); cav = np.zeros(len(v))
+    for scale, w in ((2, 0.5), (12, 0.5)):
+        for _ in range(scale):
+            vs = M @ vs
+        c = np.einsum('ij,ij->i', vs - v, n) / (elen * np.sqrt(scale))
+        cav += w * c
+    for _ in range(2):
+        cav = M @ cav
+    return np.clip(occ, 0, 1), np.clip(cav * 1.6, -1, 1)
 
 def body_detail(v, f, prims):
     """displace veins and leathery skin into the surface; colour every vertex"""
@@ -807,6 +850,27 @@ def body_detail(v, f, prims):
     col[tags == 'eye'] = np.array([0.88, 0.90, 0.88])
     col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.95, 0.93, 0.95])
     col[tags == 'lid'] = col[tags == 'lid'] * 0.96
+    # baked shading (v0.4): deep places go dark, grooves darken, bone ridges catch a little light
+    occ, cav = body_shading(v, n, f, prims)
+    shade = 1 - 0.85 * occ ** 1.4 - 0.45 * np.clip(cav, 0, 1) ** 1.2 + 0.06 * np.clip(-cav, 0, 1)   # open skin stays pale, only deep places go dark
+    shade[tags == 'eye'] = np.maximum(shade[tags == 'eye'], 0.75)
+    col = col * np.clip(shade, 0.25, 1.08)[:, None]
+    # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
+    M = _vertex_avg(f, len(v))
+    rng = np.random.default_rng(97)
+    dens = 0.025 + 0.02 * (noise3(v, [8], [1], 101) > 0)                                # patchy pore density
+    pore = (rng.random(len(v)) < dens).astype(float)
+    pore = 0.6 * pore + 0.4 * (M @ pore)                                                 # a dot of one or two texels
+    pore[np.isin(tags, ['eye', 'nail', 'lid', 'lip'])] = 0
+    col = col * (1 - 0.42 * np.clip(pore, 0, 1))[:, None] + np.array([0.10, 0.09, 0.09]) * (0.42 * np.clip(pore, 0, 1))[:, None]
+    def ridged(seed, freqs, amps, width):
+        x = noise3(v, freqs, amps, seed); x = x / (x.std() + 1e-9)
+        return np.clip(1 - np.abs(x) / width, 0, 1)
+    cap = np.maximum(ridged(111, [60, 130], [1, 0.45], 0.10), 0.7 * ridged(113, [95, 200], [1, 0.4], 0.08))
+    cap = cap * np.clip(noise3(v, [12], [1], 117) + 0.25, 0, 1)                           # in patches, not everywhere
+    cap = cap * (1 - 0.7 * on_face)                                                       # only a trace on the face
+    cap[np.isin(tags, ['eye', 'nail', 'lid'])] = 0
+    col = col * (1 - 0.11 * cap[:, None]) + VEIN[None, :] * (0.11 * cap[:, None])
     # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
     mz, my = 2.425 - 0.0555, -0.115 - 0.100
     line = np.clip(1 - np.abs(v2[:, 2] - mz) / 0.0026, 0, 1) * np.clip((0.019 - np.abs(v2[:, 0])) / 0.006, 0, 1) \

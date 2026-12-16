@@ -44,6 +44,16 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
   is a soft painted line (a cut slit baked into the normal map as a black slot).
 - Eleven face blend shapes, so each ACROSS you meet has a slightly different face (below).
 
+## Skin
+
+- Colour: a light greyish tan, still pale (`SKIN` in `sculpt_across.py`). The Godot `undertone` setting tints it.
+- Baked shading in the colour texture, so the body's brutal shape reads even under flat game lighting:
+  occlusion from the sculpt itself darkens deep places (between the ribs, under the cage, the eye sockets,
+  under the cheekbones, armpits), grooves and creases darken, and bone ridges catch a little light.
+  Open skin stays pale. See `body_shading()`.
+- Porous skin: a sparse scatter of tiny dark pores everywhere, and a barely-visible web of fine capillaries
+  (only a trace on the face). The larger raised veins stay off the face.
+
 ## Blend shapes (variation)
 
 On the body and both clothing pieces, each 0 to 1. `across_variant.gd` sets them, and `randomize_look(seed)`
