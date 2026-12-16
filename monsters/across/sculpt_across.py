@@ -847,13 +847,12 @@ def body_detail(v, f, prims):
     blood = np.clip(noise3(v, [30, 70], [1, 0.5], 51) - 0.2, 0, 1) * hand * np.clip((0.80 + ARM_DZ - v[:, 2]) / 0.3, 0, 1)
     col = col * (1 - 0.7 * blood[:, None]) + np.array([0.34, 0.12, 0.10]) * (0.7 * blood[:, None])
     col[tags == 'nail'] = np.array([0.30, 0.27, 0.21])
-    col[tags == 'eye'] = np.array([0.88, 0.90, 0.88])
+    col[tags == 'eye'] = SKIN * np.array([1.06, 1.05, 1.06])       # dim, just above the skin: the eyes stay hidden under the lids
     col[tags == 'lip'] = col[tags == 'lip'] * np.array([0.95, 0.93, 0.95])
     col[tags == 'lid'] = col[tags == 'lid'] * 0.96
     # baked shading (v0.4): deep places go dark, grooves darken, bone ridges catch a little light
     occ, cav = body_shading(v, n, f, prims)
     shade = 1 - 0.85 * occ ** 1.4 - 0.45 * np.clip(cav, 0, 1) ** 1.2 + 0.06 * np.clip(-cav, 0, 1)   # open skin stays pale, only deep places go dark
-    shade[tags == 'eye'] = np.maximum(shade[tags == 'eye'], 0.75)
     col = col * np.clip(shade, 0.25, 1.08)[:, None]
     # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
     M = _vertex_avg(f, len(v))
