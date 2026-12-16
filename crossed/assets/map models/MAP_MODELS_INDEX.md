@@ -8,764 +8,764 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `foliage/bushes/bush_round.glb` | 282 (340) | 1.49 x 0.77 x 1.40 | 0.43x | sphere 0.60 x 0.45 | A low, round, leafy bush about 1.5 m across and 0.8 m high. Scales well from 0.5x to 3x. |
-| `foliage/bushes/bush_tall.glb` | 390 (420) | 1.01 x 1.40 x 0.90 | 0.79x | cylinder 0.45 x 1.40 | An upright shrub, 1.4 m tall and slim: hedge rows and corners. Scales 0.6x to 2.5x. |
-| `foliage/bushes/bush_berry.glb` | 490 (520) | 1.35 x 0.77 x 1.20 | 0.43x | sphere 0.55 x 0.45 | A round bush with red berries (cosmetic: the berries are one separate part called 'Fruit', so they can be hidden or recoloured). |
+| `foliage/bushes/bush_round.glb` | 408 (680) | 1.37 x 0.82 x 1.27 | 0.46x | sphere 0.60 x 0.45 | A low, round, leafy bush about 1.5 m across and 0.8 m high. Scales well from 0.5x to 3x. |
+| `foliage/bushes/bush_tall.glb` | 564 (840) | 1.09 x 1.40 x 0.94 | 0.79x | cylinder 0.45 x 1.40 | An upright shrub, 1.4 m tall and slim: hedge rows and corners. Scales 0.6x to 2.5x. |
+| `foliage/bushes/bush_berry.glb` | 720 (1040) | 1.33 x 0.77 x 1.29 | 0.43x | sphere 0.55 x 0.45 | A round bush with red berries (cosmetic: the berries are one separate part called 'Fruit', so they can be hidden or recoloured). |
 
 ## Trees
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `foliage/trees/tree_oak_sapling.glb` | 158 (190) | 1.10 x 1.21 x 0.72 | 0.68x | cylinder 0.04 x 0.97 | oak, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_oak_grown.glb` | 444 (480) | 4.69 x 5.65 x 4.62 | 3.17x | cylinder 0.41 x 2.84 | oak, grown: 6.5 m tall (3.7x the player). Taller than the player. |
-| `foliage/trees/tree_oak_tall.glb` | 528 (600) | 8.33 x 9.57 x 7.65 | 5.38x | cylinder 0.66 x 4.28 | oak, tall: 10.5 m tall (5.9x the player). Taller than the player. |
-| `foliage/trees/tree_maple_sapling.glb` | 158 (190) | 0.76 x 1.16 x 0.47 | 0.65x | cylinder 0.04 x 0.96 | maple, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_maple_grown.glb` | 402 (480) | 3.38 x 5.43 x 3.40 | 3.05x | cylinder 0.29 x 2.78 | maple, grown: 6.0 m tall (3.4x the player). Taller than the player. |
-| `foliage/trees/tree_maple_tall.glb` | 486 (600) | 5.89 x 9.02 x 5.56 | 5.07x | cylinder 0.48 x 4.30 | maple, tall: 10.0 m tall (5.6x the player). Taller than the player. |
-| `foliage/trees/tree_birch_sapling.glb` | 158 (190) | 0.40 x 1.33 x 0.27 | 0.75x | cylinder 0.04 x 1.27 | birch, sapling: 1.4 m tall (0.8x the player). Below the player's head. |
-| `foliage/trees/tree_birch_grown.glb` | 360 (480) | 1.85 x 6.12 x 1.69 | 3.44x | cylinder 0.22 x 4.35 | birch, grown: 7.0 m tall (3.9x the player). Taller than the player. |
-| `foliage/trees/tree_birch_tall.glb` | 444 (600) | 2.96 x 10.40 x 2.71 | 5.85x | cylinder 0.36 x 6.83 | birch, tall: 11.5 m tall (6.5x the player). Taller than the player. |
-| `foliage/trees/tree_sycamore_sapling.glb` | 158 (190) | 1.10 x 1.01 x 0.90 | 0.57x | cylinder 0.04 x 0.94 | sycamore, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_sycamore_grown.glb` | 444 (480) | 5.85 x 5.12 x 5.40 | 2.88x | cylinder 0.40 x 2.88 | sycamore, grown: 7.0 m tall (3.9x the player). Taller than the player. |
-| `foliage/trees/tree_sycamore_tall.glb` | 528 (600) | 9.11 x 9.17 x 8.50 | 5.15x | cylinder 0.69 x 4.58 | sycamore, tall: 12.0 m tall (6.7x the player). Taller than the player. |
-| `foliage/trees/tree_evergreen_sapling.glb` | 68 (190) | 0.78 x 1.51 x 0.73 | 0.85x | cylinder 0.04 x 0.69 | evergreen, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_evergreen_grown.glb` | 140 (480) | 3.14 x 9.23 x 3.16 | 5.19x | cylinder 0.29 x 1.78 | evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player. |
-| `foliage/trees/tree_evergreen_tall.glb` | 172 (600) | 4.77 x 15.54 x 4.48 | 8.73x | cylinder 0.50 x 2.74 | evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player. |
+| `foliage/trees/tree_oak_sapling.glb` | 228 (380) | 1.11 x 1.21 x 0.74 | 0.68x | cylinder 0.04 x 0.97 | oak, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_oak_grown.glb` | 654 (960) | 4.74 x 5.83 x 4.81 | 3.28x | cylinder 0.41 x 2.84 | oak, grown: 6.5 m tall (3.7x the player). Taller than the player. |
+| `foliage/trees/tree_oak_tall.glb` | 774 (1200) | 8.36 x 9.58 x 8.18 | 5.38x | cylinder 0.66 x 4.28 | oak, tall: 10.5 m tall (5.9x the player). Taller than the player. |
+| `foliage/trees/tree_maple_sapling.glb` | 228 (380) | 0.76 x 1.17 x 0.49 | 0.65x | cylinder 0.04 x 0.96 | maple, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_maple_grown.glb` | 594 (960) | 3.46 x 5.60 x 3.56 | 3.15x | cylinder 0.29 x 2.78 | maple, grown: 6.0 m tall (3.4x the player). Taller than the player. |
+| `foliage/trees/tree_maple_tall.glb` | 714 (1200) | 5.86 x 9.03 x 6.12 | 5.08x | cylinder 0.48 x 4.30 | maple, tall: 10.0 m tall (5.6x the player). Taller than the player. |
+| `foliage/trees/tree_birch_sapling.glb` | 228 (380) | 0.40 x 1.33 x 0.28 | 0.75x | cylinder 0.04 x 1.27 | birch, sapling: 1.4 m tall (0.8x the player). Below the player's head. |
+| `foliage/trees/tree_birch_grown.glb` | 534 (960) | 1.90 x 6.26 x 1.79 | 3.52x | cylinder 0.22 x 4.35 | birch, grown: 7.0 m tall (3.9x the player). Taller than the player. |
+| `foliage/trees/tree_birch_tall.glb` | 654 (1200) | 3.08 x 10.41 x 2.99 | 5.85x | cylinder 0.36 x 6.83 | birch, tall: 11.5 m tall (6.5x the player). Taller than the player. |
+| `foliage/trees/tree_sycamore_sapling.glb` | 228 (380) | 1.12 x 1.01 x 0.92 | 0.57x | cylinder 0.04 x 0.94 | sycamore, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_sycamore_grown.glb` | 654 (960) | 5.91 x 5.27 x 5.64 | 2.96x | cylinder 0.40 x 2.88 | sycamore, grown: 7.0 m tall (3.9x the player). Taller than the player. |
+| `foliage/trees/tree_sycamore_tall.glb` | 774 (1200) | 8.91 x 9.18 x 9.39 | 5.16x | cylinder 0.69 x 4.58 | sycamore, tall: 12.0 m tall (6.7x the player). Taller than the player. |
+| `foliage/trees/tree_evergreen_sapling.glb` | 102 (380) | 0.87 x 1.51 x 0.78 | 0.85x | cylinder 0.04 x 0.69 | evergreen, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_evergreen_grown.glb` | 210 (960) | 3.22 x 9.24 x 3.07 | 5.19x | cylinder 0.29 x 1.78 | evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player. |
+| `foliage/trees/tree_evergreen_tall.glb` | 258 (1200) | 4.85 x 15.54 x 4.94 | 8.73x | cylinder 0.50 x 2.74 | evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player. |
 
 ## Grass, weeds and reeds
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `ground/grass/grass_clump_green.glb` | 12 (24) | 0.60 x 0.51 x 0.57 | 0.29x | none | A clump of green grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
-| `ground/grass/grass_clump_dry.glb` | 12 (24) | 0.48 x 0.50 x 0.53 | 0.28x | none | A clump of dry grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
-| `ground/grass/grass_clump_dead.glb` | 12 (24) | 0.62 x 0.49 x 0.55 | 0.27x | none | A clump of dead grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
-| `ground/grass/grass_tall_green.glb` | 16 (32) | 0.71 x 1.06 x 0.85 | 0.59x | none | Tall green grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
-| `ground/grass/grass_tall_dry.glb` | 16 (32) | 0.76 x 1.07 x 0.92 | 0.60x | none | Tall dry grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
-| `ground/grass/weeds_yellow.glb` | 12 (24) | 0.45 x 0.45 x 0.43 | 0.25x | none | Broad-leaved weeds with small yellow flowers, 0.5 m: three crossed cards. |
-| `ground/grass/weeds_white.glb` | 12 (24) | 0.57 x 0.45 x 0.47 | 0.26x | none | Broad-leaved weeds with small white flowers, 0.5 m: three crossed cards. |
-| `ground/grass/reeds_cattail.glb` | 296 (300) | 0.78 x 1.36 x 0.81 | 0.76x | none | A clump of reeds with cattail heads, 1.3 m high: for ditches, ponds and wet ground. |
+| `ground/grass/grass_clump_green.glb` | 12 (50) | 0.60 x 0.51 x 0.57 | 0.29x | none | A clump of green grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_clump_dry.glb` | 12 (50) | 0.48 x 0.50 x 0.53 | 0.28x | none | A clump of dry grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_clump_dead.glb` | 12 (50) | 0.62 x 0.49 x 0.55 | 0.27x | none | A clump of dead grass, 0.5 m across, 0.45 m high: three crossed cut-out cards. Scatter them; scale 0.5x to 2x. |
+| `ground/grass/grass_tall_green.glb` | 16 (70) | 0.71 x 1.06 x 0.85 | 0.59x | none | Tall green grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
+| `ground/grass/grass_tall_dry.glb` | 16 (70) | 0.76 x 1.07 x 0.92 | 0.60x | none | Tall dry grass, 0.7 m across and 1.0 m high: four crossed cards. Good for field edges and overgrown yards. |
+| `ground/grass/weeds_yellow.glb` | 12 (50) | 0.45 x 0.45 x 0.43 | 0.25x | none | Broad-leaved weeds with small yellow flowers, 0.5 m: three crossed cards. |
+| `ground/grass/weeds_white.glb` | 12 (50) | 0.57 x 0.45 x 0.47 | 0.26x | none | Broad-leaved weeds with small white flowers, 0.5 m: three crossed cards. |
+| `ground/grass/reeds_cattail.glb` | 416 (600) | 0.78 x 1.36 x 0.81 | 0.76x | none | A clump of reeds with cattail heads, 1.3 m high: for ditches, ponds and wet ground. |
 
 ## Leaf litter and twigs
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `ground/litter/leaf_litter_autumn.glb` | 26 (40) | 1.98 x 0.03 x 1.83 | 0.02x | none | A 1.5 m patch of fallen autumn leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
-| `ground/litter/leaf_litter_green.glb` | 26 (40) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen green leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
-| `ground/litter/leaf_litter_brown.glb` | 26 (40) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen brown leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
-| `ground/litter/twig_scatter.glb` | 162 (200) | 1.29 x 0.04 x 1.19 | 0.02x | none | A scatter of dead twigs and sticks, about 1.2 m across. |
+| `ground/litter/leaf_litter_autumn.glb` | 26 (80) | 1.98 x 0.03 x 1.83 | 0.02x | none | A 1.5 m patch of fallen autumn leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/leaf_litter_green.glb` | 26 (80) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen green leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/leaf_litter_brown.glb` | 26 (80) | 1.99 x 0.03 x 1.92 | 0.02x | none | A 1.5 m patch of fallen brown leaves and twigs, lying flat (cut-out): for floors, roads and woods. Overlap a few. |
+| `ground/litter/twig_scatter.glb` | 174 (400) | 1.29 x 0.04 x 1.19 | 0.02x | none | A scatter of dead twigs and sticks, about 1.2 m across. |
 
 ## Dead wood: logs, stumps, branches, dead trees
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `ground/deadwood/log_fresh.glb` | 96 (120) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A felled log, 2.2 m long, 0.44 m thick, freshly cut ends. |
-| `ground/deadwood/log_mossy.glb` | 96 (120) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | An old log gone green with moss, grey cut ends. |
-| `ground/deadwood/log_rotten_hollow.glb` | 128 (160) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A rotten, hollow log: soft dark bark with fungus, one end open. |
-| `ground/deadwood/stump_fresh.glb` | 200 (210) | 0.99 x 0.41 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | A sawn stump, 0.4 m high, pale fresh rings on top, roots spreading. |
-| `ground/deadwood/stump_mossy.glb` | 200 (210) | 0.99 x 0.41 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | An old, mossy stump with grey weathered rings. |
-| `ground/deadwood/stump_broken.glb` | 176 (210) | 0.99 x 0.93 x 0.99 | 0.52x | cylinder 0.30 x 0.90 | A dead trunk snapped off 0.75 to 0.95 m up: grey, splintered top. |
-| `ground/deadwood/branch_fallen_dead.glb` | 136 (220) | 2.11 x 0.32 x 0.68 | 0.18x | none | A fallen dead branch, 2.1 m, grey with side twigs. |
-| `ground/deadwood/branch_fallen_mossy.glb` | 136 (220) | 2.11 x 0.35 x 0.62 | 0.19x | none | A fallen branch gone soft and mossy. |
-| `ground/deadwood/tree_dead_bare.glb` | 528 (560) | 4.19 x 5.44 x 4.24 | 3.06x | cylinder 0.26 x 3.50 | A dead, bare tree, 6.5 m: grey weathered wood, no leaves. |
-| `ground/deadwood/tree_dead_dark.glb` | 528 (560) | 5.11 x 5.04 x 3.91 | 2.83x | cylinder 0.26 x 3.50 | A dead tree with dark, rotting, mossy bark, 6.5 m. |
-| `ground/deadwood/tree_dead_burnt.glb` | 222 (260) | 3.11 x 5.10 x 3.70 | 2.87x | cylinder 0.26 x 4.50 | A burned tree, 6.5 m: charred black trunk with a glow of old embers in the cracks, few limbs left. |
-| `ground/deadwood/tree_dead_snapped.glb` | 704 (760) | 3.85 x 3.39 x 3.05 | 1.90x | cylinder 0.30 x 2.20 | A dead tree snapped about 2 m up, the top lying on the ground beside it. |
+| `ground/deadwood/log_fresh.glb` | 144 (240) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A felled log, 2.2 m long, 0.44 m thick, freshly cut ends. |
+| `ground/deadwood/log_mossy.glb` | 144 (240) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | An old log gone green with moss, grey cut ends. |
+| `ground/deadwood/log_rotten_hollow.glb` | 192 (320) | 2.20 x 0.44 x 0.44 | 0.25x | cylinder 0.22 x 2.20 | A rotten, hollow log: soft dark bark with fungus, one end open. |
+| `ground/deadwood/stump_fresh.glb` | 300 (420) | 0.99 x 0.40 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | A sawn stump, 0.4 m high, pale fresh rings on top, roots spreading. |
+| `ground/deadwood/stump_mossy.glb` | 300 (420) | 0.99 x 0.40 x 0.99 | 0.23x | cylinder 0.30 x 0.40 | An old, mossy stump with grey weathered rings. |
+| `ground/deadwood/stump_broken.glb` | 264 (420) | 0.99 x 0.96 x 0.99 | 0.54x | cylinder 0.30 x 0.90 | A dead trunk snapped off 0.75 to 0.95 m up: grey, splintered top. |
+| `ground/deadwood/branch_fallen_dead.glb` | 208 (440) | 2.11 x 0.32 x 0.69 | 0.18x | none | A fallen dead branch, 2.1 m, grey with side twigs. |
+| `ground/deadwood/branch_fallen_mossy.glb` | 208 (440) | 2.11 x 0.35 x 0.62 | 0.20x | none | A fallen branch gone soft and mossy. |
+| `ground/deadwood/tree_dead_bare.glb` | 810 (1120) | 4.19 x 5.44 x 4.24 | 3.06x | cylinder 0.26 x 3.50 | A dead, bare tree, 6.5 m: grey weathered wood, no leaves. |
+| `ground/deadwood/tree_dead_dark.glb` | 810 (1120) | 5.11 x 5.04 x 3.92 | 2.83x | cylinder 0.26 x 3.50 | A dead tree with dark, rotting, mossy bark, 6.5 m. |
+| `ground/deadwood/tree_dead_burnt.glb` | 342 (520) | 3.11 x 5.10 x 3.70 | 2.87x | cylinder 0.26 x 4.50 | A burned tree, 6.5 m: charred black trunk with a glow of old embers in the cracks, few limbs left. |
+| `ground/deadwood/tree_dead_snapped.glb` | 1074 (1520) | 3.85 x 3.39 x 3.05 | 1.90x | cylinder 0.30 x 2.20 | A dead tree snapped about 2 m up, the top lying on the ground beside it. |
 
 ## Rocks
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `rocks/rock_boulder_s.glb` | 64 (70) | 0.58 x 0.40 x 0.46 | 0.22x | box 0.50 x 0.38 x 0.45 | boulder, small: 0.6 x 0.4 x 0.5 m (21% of the player's height) |
-| `rocks/rock_boulder_m.glb` | 72 (90) | 1.21 x 0.98 x 1.18 | 0.55x | box 1.17 x 0.90 x 1.03 | boulder, medium: 1.3 x 0.9 x 1.1 m (51% of the player's height) |
-| `rocks/rock_boulder_l.glb` | 100 (120) | 2.72 x 2.07 x 2.49 | 1.17x | box 2.52 x 1.90 x 2.16 | boulder, large: 2.8 x 1.9 x 2.4 m (107% of the player's height) |
-| `rocks/rock_slab_s.glb` | 64 (70) | 0.86 x 0.26 x 0.66 | 0.14x | box 0.81 x 0.24 x 0.63 | slab, small: 0.9 x 0.2 x 0.7 m (13% of the player's height) |
-| `rocks/rock_slab_m.glb` | 72 (90) | 1.88 x 0.59 x 1.52 | 0.33x | box 1.80 x 0.55 x 1.35 | slab, medium: 2.0 x 0.6 x 1.5 m (31% of the player's height) |
-| `rocks/rock_slab_l.glb` | 100 (120) | 3.98 x 1.23 x 3.44 | 0.69x | box 3.78 x 1.15 x 2.88 | slab, large: 4.2 x 1.1 x 3.2 m (65% of the player's height) |
-| `rocks/rock_spire_s.glb` | 64 (70) | 0.28 x 0.71 x 0.32 | 0.40x | cylinder 0.18 x 0.65 | spire, small: 0.4 x 0.7 x 0.4 m (37% of the player's height) |
-| `rocks/rock_spire_m.glb` | 72 (90) | 0.61 x 1.57 x 0.75 | 0.88x | cylinder 0.41 x 1.45 | spire, medium: 0.9 x 1.4 x 0.9 m (81% of the player's height) |
-| `rocks/rock_spire_l.glb` | 100 (120) | 1.45 x 3.40 x 1.43 | 1.91x | cylinder 0.85 x 3.10 | spire, large: 1.9 x 3.1 x 1.9 m (174% of the player's height) |
+| `rocks/rock_boulder_s.glb` | 100 (240) | 0.60 x 0.41 x 0.57 | 0.23x | box 0.50 x 0.38 x 0.45 | boulder, small: 0.6 x 0.4 x 0.5 m (21% of the player's height) |
+| `rocks/rock_boulder_m.glb` | 110 (300) | 1.33 x 0.94 x 1.27 | 0.53x | box 1.17 x 0.90 x 1.03 | boulder, medium: 1.3 x 0.9 x 1.1 m (51% of the player's height) |
+| `rocks/rock_boulder_l.glb` | 144 (400) | 3.15 x 2.07 x 2.68 | 1.16x | box 2.52 x 1.90 x 2.16 | boulder, large: 2.8 x 1.9 x 2.4 m (107% of the player's height) |
+| `rocks/rock_slab_s.glb` | 100 (240) | 0.86 x 0.26 x 0.72 | 0.15x | box 0.81 x 0.24 x 0.63 | slab, small: 0.9 x 0.2 x 0.7 m (13% of the player's height) |
+| `rocks/rock_slab_m.glb` | 110 (300) | 1.84 x 0.60 x 1.45 | 0.34x | box 1.80 x 0.55 x 1.35 | slab, medium: 2.0 x 0.6 x 1.5 m (31% of the player's height) |
+| `rocks/rock_slab_l.glb` | 144 (400) | 4.38 x 1.22 x 3.46 | 0.69x | box 3.78 x 1.15 x 2.88 | slab, large: 4.2 x 1.1 x 3.2 m (65% of the player's height) |
+| `rocks/rock_spire_s.glb` | 100 (240) | 0.33 x 0.71 x 0.29 | 0.40x | cylinder 0.18 x 0.65 | spire, small: 0.4 x 0.7 x 0.4 m (37% of the player's height) |
+| `rocks/rock_spire_m.glb` | 110 (300) | 0.73 x 1.58 x 0.69 | 0.89x | cylinder 0.41 x 1.45 | spire, medium: 0.9 x 1.4 x 0.9 m (81% of the player's height) |
+| `rocks/rock_spire_l.glb` | 144 (400) | 1.42 x 3.40 x 1.48 | 1.91x | cylinder 0.85 x 3.10 | spire, large: 1.9 x 3.1 x 1.9 m (174% of the player's height) |
 
 ## Roads and curbs
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `roads/road_straight_clean.glb` | 272 (380) | 8.00 x 0.02 x 9.20 | 0.01x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; fresh paint, smooth. Chain along +X. |
-| `roads/road_curve90_clean.glb` | 304 (380) | 14.60 x 0.02 x 14.60 | 0.01x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); fresh paint, smooth. |
-| `roads/road_tjunction_clean.glb` | 380 (460) | 9.20 x 0.03 x 12.60 | 0.01x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); fresh paint, smooth. |
-| `roads/road_straight_cracked.glb` | 288 (380) | 8.00 x 0.39 x 9.20 | 0.22x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; worn: cracks, patches, faded paint, a few weeds at the edge. Chain along +X. |
-| `roads/road_curve90_cracked.glb` | 320 (380) | 14.60 x 0.39 x 14.60 | 0.22x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); worn: cracks, patches, faded paint, a few weeds at the edge. |
-| `roads/road_tjunction_cracked.glb` | 396 (460) | 9.20 x 0.39 x 12.60 | 0.22x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); worn: cracks, patches, faded paint, a few weeds at the edge. |
-| `roads/road_straight_ruined.glb` | 312 (380) | 8.00 x 0.57 x 9.20 | 0.32x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. Chain along +X. |
-| `roads/road_curve90_ruined.glb` | 336 (380) | 14.60 x 0.57 x 14.76 | 0.32x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
-| `roads/road_tjunction_ruined.glb` | 412 (460) | 9.20 x 0.57 x 12.60 | 0.32x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
-| `roads/curb_intact.glb` | 40 (60) | 2.00 x 0.18 x 0.54 | 0.10x | box 2.00 x 0.18 x 0.22 | A 2 m concrete curb with its gutter strip, for town streets. Chain along +X. |
-| `roads/curb_broken.glb` | 186 (220) | 2.15 x 0.40 x 0.59 | 0.22x | box 2.00 x 0.18 x 0.22 | A broken 2 m curb: a missing section, a chunk knocked loose, rubble. |
-| `roads/crosswalk.glb` | 4 (10) | 3.50 x 0.00 x 7.20 | 0.00x | none | Zebra crossing stripes 3 m wide across the full 7.2 m road, with a stop line: lay over any road piece (its pivot at the road's centre line, stripes running along +X). |
-| `roads/crosswalk_faded.glb` | 4 (10) | 3.50 x 0.00 x 7.20 | 0.00x | none | The zebra crossing, worn half away. |
-| `roads/sidewalk_2m.glb` | 56 (120) | 2.00 x 0.18 x 2.20 | 0.10x | box 2.00 x 0.16 x 2.20 | A 2 x 2 m concrete pavement section with its curb along the road side (+Z). Chain along +X beside a road. |
-| `roads/sidewalk_2m_cracked.glb` | 56 (120) | 2.00 x 0.18 x 2.20 | 0.10x | box 2.00 x 0.16 x 2.20 | The pavement cracked and stained, weeds in the joints. |
-| `roads/sidewalk_2m_broken.glb` | 92 (220) | 2.00 x 0.67 x 2.22 | 0.38x | box 2.00 x 0.25 x 2.20 | The pavement broken: one slab heaved up by roots, dry weeds. |
-| `roads/sidewalk_corner.glb` | 84 (160) | 2.20 x 0.18 x 2.20 | 0.10x | box 2.20 x 0.16 x 2.20 | A pavement corner: curbs on two sides, for a street corner. |
+| `roads/road_straight_clean.glb` | 272 (760) | 8.00 x 0.02 x 9.20 | 0.01x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; fresh paint, smooth. Chain along +X. |
+| `roads/road_curve90_clean.glb` | 304 (760) | 14.60 x 0.02 x 14.60 | 0.01x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); fresh paint, smooth. |
+| `roads/road_tjunction_clean.glb` | 380 (920) | 9.20 x 0.03 x 12.60 | 0.01x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); fresh paint, smooth. |
+| `roads/road_straight_cracked.glb` | 288 (760) | 8.00 x 0.39 x 9.20 | 0.22x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; worn: cracks, patches, faded paint, a few weeds at the edge. Chain along +X. |
+| `roads/road_curve90_cracked.glb` | 320 (760) | 14.60 x 0.39 x 14.60 | 0.22x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); worn: cracks, patches, faded paint, a few weeds at the edge. |
+| `roads/road_tjunction_cracked.glb` | 396 (920) | 9.20 x 0.39 x 12.60 | 0.22x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); worn: cracks, patches, faded paint, a few weeds at the edge. |
+| `roads/road_straight_ruined.glb` | 312 (760) | 8.00 x 0.57 x 9.20 | 0.32x | box 8.00 x 0.10 x 9.20 | Straight road, 8 m long, 7.2 m wide (two lanes) with 1 m gravel shoulders; ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. Chain along +X. |
+| `roads/road_curve90_ruined.glb` | 336 (760) | 14.60 x 0.57 x 14.76 | 0.32x | none | A 90 degree bend, 10 m radius at the centre line, starting heading +X at the origin and ending heading +Z at (10, 0, 10); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
+| `roads/road_tjunction_ruined.glb` | 412 (920) | 9.20 x 0.57 x 12.60 | 0.32x | none | A T-junction: 8 m of main road along X, a side road leaving the +Z side in the middle (stop line on it); ruined: potholes (dipped in the mesh), heavy cracks, paint almost gone, weeds. |
+| `roads/curb_intact.glb` | 72 (120) | 2.00 x 0.18 x 0.54 | 0.10x | box 2.00 x 0.18 x 0.22 | A 2 m concrete curb with its gutter strip, for town streets. Chain along +X. |
+| `roads/curb_broken.glb` | 336 (440) | 2.14 x 0.39 x 0.59 | 0.22x | box 2.00 x 0.18 x 0.22 | A broken 2 m curb: a missing section, a chunk knocked loose, rubble. |
+| `roads/crosswalk.glb` | 4 (20) | 3.50 x 0.00 x 7.20 | 0.00x | none | Zebra crossing stripes 3 m wide across the full 7.2 m road, with a stop line: lay over any road piece (its pivot at the road's centre line, stripes running along +X). |
+| `roads/crosswalk_faded.glb` | 4 (20) | 3.50 x 0.00 x 7.20 | 0.00x | none | The zebra crossing, worn half away. |
+| `roads/sidewalk_2m.glb` | 120 (240) | 2.00 x 0.18 x 2.20 | 0.10x | box 2.00 x 0.16 x 2.20 | A 2 x 2 m concrete pavement section with its curb along the road side (+Z). Chain along +X beside a road. |
+| `roads/sidewalk_2m_cracked.glb` | 120 (240) | 2.00 x 0.18 x 2.20 | 0.10x | box 2.00 x 0.16 x 2.20 | The pavement cracked and stained, weeds in the joints. |
+| `roads/sidewalk_2m_broken.glb` | 188 (440) | 2.00 x 0.67 x 2.22 | 0.38x | box 2.00 x 0.25 x 2.20 | The pavement broken: one slab heaved up by roots, dry weeds. |
+| `roads/sidewalk_corner.glb` | 180 (320) | 2.20 x 0.18 x 2.20 | 0.10x | box 2.20 x 0.16 x 2.20 | A pavement corner: curbs on two sides, for a street corner. |
 
 ## Signs, mailboxes and utility poles
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `outdoor/signs/stop_sign_clean.glb` | 68 (120) | 0.74 x 2.42 x 0.07 | 1.36x | box 0.10 x 2.40 x 0.10 | A stop sign on a galvanised post, 2.4 m: clean. |
-| `outdoor/signs/stop_sign_rusty.glb` | 68 (120) | 0.77 x 2.41 x 0.28 | 1.36x | box 0.10 x 2.40 x 0.10 | A stop sign gone rusty and faded, bullet holes in it, leaning. |
-| `outdoor/signs/stop_sign_knocked.glb` | 80 (140) | 1.86 x 1.41 x 0.07 | 0.79x | box 0.30 x 1.00 x 1.00 | A stop sign hit by something: the post bent over, the sign near the ground. |
-| `outdoor/signs/road_sign_blank_clean.glb` | 48 (140) | 1.20 x 2.40 x 0.07 | 1.35x | box 1.20 x 2.40 x 0.10 | A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture. |
-| `outdoor/signs/road_sign_blank_rusty.glb` | 48 (140) | 1.24 x 2.45 x 0.23 | 1.38x | box 1.20 x 2.40 x 0.10 | A blank road sign gone rusty, faded and shot up, leaning. |
-| `outdoor/signs/road_sign_blank_fallen.glb` | 60 (180) | 2.61 x 1.76 x 0.07 | 0.99x | box 2.50 x 0.80 x 0.30 | A road sign that came down: one post snapped, the sign on the ground. |
-| `outdoor/signs/mailbox_black.glb` | 160 (180) | 0.20 x 1.31 x 0.47 | 0.74x | box 0.20 x 1.30 x 0.50 | A rural mailbox on a wooden post: black, flag up. |
-| `outdoor/signs/mailbox_blue_faded.glb` | 160 (180) | 0.32 x 1.25 x 0.48 | 0.70x | box 0.20 x 1.30 x 0.50 | A rural mailbox: faded blue, rust coming through, flag down, leaning. |
-| `outdoor/signs/mailbox_knocked.glb` | 172 (200) | 1.13 x 0.32 x 0.66 | 0.18x | box 1.30 x 0.30 x 0.50 | A mailbox knocked over: post snapped, the rusty red box on the ground, door hanging open. |
-| `outdoor/signs/utility_pole_intact.glb` | 484 (500) | 12.16 x 9.13 x 2.40 | 5.13x | cylinder 0.16 x 9.00 | A 9 m wooden utility pole: crossarm, three insulators, a transformer, three wires sagging to the next pole 12 m along +X. Chain poles every 12 m. |
-| `outdoor/signs/utility_pole_leaning.glb` | 408 (460) | 12.16 x 9.16 x 2.40 | 5.15x | cylinder 0.16 x 9.00 | A utility pole leaning hard, its wires drooping low to the next pole. |
-| `outdoor/signs/utility_pole_snapped.glb` | 336 (360) | 12.16 x 2.59 x 3.01 | 1.46x | cylinder 0.16 x 2.60 | A utility pole snapped at 2.4 m, the top lying in the road, the wires down on the ground. |
+| `outdoor/signs/stop_sign_clean.glb` | 128 (240) | 0.74 x 2.42 x 0.08 | 1.36x | box 0.10 x 2.40 x 0.10 | A stop sign on a galvanised post, 2.4 m: clean. |
+| `outdoor/signs/stop_sign_rusty.glb` | 128 (240) | 0.77 x 2.41 x 0.28 | 1.35x | box 0.10 x 2.40 x 0.10 | A stop sign gone rusty and faded, bullet holes in it, leaning. |
+| `outdoor/signs/stop_sign_knocked.glb` | 176 (280) | 1.86 x 1.41 x 0.08 | 0.79x | box 0.30 x 1.00 x 1.00 | A stop sign hit by something: the post bent over, the sign near the ground. |
+| `outdoor/signs/road_sign_blank_clean.glb` | 144 (280) | 1.20 x 2.42 x 0.08 | 1.36x | box 1.20 x 2.40 x 0.10 | A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture. |
+| `outdoor/signs/road_sign_blank_rusty.glb` | 144 (280) | 1.24 x 2.45 x 0.22 | 1.38x | box 1.20 x 2.40 x 0.10 | A blank road sign gone rusty, faded and shot up, leaning. |
+| `outdoor/signs/road_sign_blank_fallen.glb` | 192 (360) | 2.61 x 1.76 x 0.08 | 0.99x | box 2.50 x 0.80 x 0.30 | A road sign that came down: one post snapped, the sign on the ground. |
+| `outdoor/signs/mailbox_black.glb` | 208 (360) | 0.20 x 1.31 x 0.47 | 0.74x | box 0.20 x 1.30 x 0.50 | A rural mailbox on a wooden post: black, flag up. |
+| `outdoor/signs/mailbox_blue_faded.glb` | 208 (360) | 0.32 x 1.25 x 0.48 | 0.70x | box 0.20 x 1.30 x 0.50 | A rural mailbox: faded blue, rust coming through, flag down, leaning. |
+| `outdoor/signs/mailbox_knocked.glb` | 268 (400) | 1.13 x 0.32 x 0.66 | 0.18x | box 1.30 x 0.30 x 0.50 | A mailbox knocked over: post snapped, the rusty red box on the ground, door hanging open. |
+| `outdoor/signs/utility_pole_intact.glb` | 648 (1000) | 12.16 x 9.13 x 2.40 | 5.13x | cylinder 0.16 x 9.00 | A 9 m wooden utility pole: crossarm, three insulators, a transformer, three wires sagging to the next pole 12 m along +X. Chain poles every 12 m. |
+| `outdoor/signs/utility_pole_leaning.glb` | 540 (920) | 12.16 x 9.16 x 2.40 | 5.15x | cylinder 0.16 x 9.00 | A utility pole leaning hard, its wires drooping low to the next pole. |
+| `outdoor/signs/utility_pole_snapped.glb` | 486 (720) | 12.15 x 2.68 x 3.01 | 1.50x | cylinder 0.16 x 2.60 | A utility pole snapped at 2.4 m, the top lying in the road, the wires down on the ground. |
 
 ## Barriers
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `outdoor/barriers/guardrail_intact.glb` | 188 (220) | 4.05 x 0.75 x 0.24 | 0.42x | box 4.00 x 0.75 x 0.30 | A 4 m section of galvanised W-beam guardrail on two posts (2 m apart). Chain along +X. |
-| `outdoor/barriers/guardrail_dented.glb` | 188 (220) | 4.05 x 0.76 x 0.47 | 0.43x | box 4.00 x 0.75 x 0.40 | Guardrail hit by a car: the rail caved in, a post pushed back, rusting. |
-| `outdoor/barriers/guardrail_broken.glb` | 216 (240) | 3.75 x 1.15 x 0.97 | 0.65x | box 4.00 x 0.75 x 1.00 | Guardrail torn open: the rail ripped, the loose end bent out to the ground, a post flattened. |
-| `outdoor/barriers/traffic_cone_new.glb` | 128 (140) | 0.36 x 0.72 x 0.36 | 0.40x | cylinder 0.16 x 0.72 | A 0.72 m traffic cone: bright orange, two white bands. |
-| `outdoor/barriers/traffic_cone_faded.glb` | 128 (140) | 0.36 x 0.74 x 0.36 | 0.42x | cylinder 0.16 x 0.72 | A traffic cone left out for years: faded, grimy, leaning. |
-| `outdoor/barriers/traffic_cone_crushed.glb` | 128 (140) | 0.78 x 0.25 x 0.82 | 0.14x | box 0.72 x 0.30 x 0.40 | A traffic cone run over: squashed and lying on its side. |
-| `outdoor/barriers/sawhorse_barricade_new.glb` | 104 (160) | 1.30 x 0.96 x 0.49 | 0.54x | box 1.30 x 0.95 x 0.40 | A road barricade, 1.3 m: two striped boards on steel A-frame legs. |
-| `outdoor/barriers/sawhorse_barricade_broken.glb` | 132 (200) | 1.61 x 1.00 x 1.01 | 0.56x | box 1.50 x 0.95 x 0.60 | A barricade knocked apart: the top board snapped, one leg frame down, the low board on the ground; faded and rusty. |
+| `outdoor/barriers/guardrail_intact.glb` | 332 (440) | 4.05 x 0.75 x 0.24 | 0.42x | box 4.00 x 0.75 x 0.30 | A 4 m section of galvanised W-beam guardrail on two posts (2 m apart). Chain along +X. |
+| `outdoor/barriers/guardrail_dented.glb` | 332 (440) | 4.05 x 0.76 x 0.47 | 0.43x | box 4.00 x 0.75 x 0.40 | Guardrail hit by a car: the rail caved in, a post pushed back, rusting. |
+| `outdoor/barriers/guardrail_broken.glb` | 360 (480) | 3.75 x 1.15 x 0.97 | 0.65x | box 4.00 x 0.75 x 1.00 | Guardrail torn open: the rail ripped, the loose end bent out to the ground, a post flattened. |
+| `outdoor/barriers/traffic_cone_new.glb` | 210 (280) | 0.36 x 0.72 x 0.36 | 0.40x | cylinder 0.16 x 0.72 | A 0.72 m traffic cone: bright orange, two white bands. |
+| `outdoor/barriers/traffic_cone_faded.glb` | 210 (280) | 0.36 x 0.74 x 0.36 | 0.42x | cylinder 0.16 x 0.72 | A traffic cone left out for years: faded, grimy, leaning. |
+| `outdoor/barriers/traffic_cone_crushed.glb` | 210 (280) | 0.78 x 0.25 x 0.82 | 0.14x | box 0.72 x 0.30 x 0.40 | A traffic cone run over: squashed and lying on its side. |
+| `outdoor/barriers/sawhorse_barricade_new.glb` | 168 (320) | 1.30 x 0.96 x 0.49 | 0.54x | box 1.30 x 0.95 x 0.40 | A road barricade, 1.3 m: two striped boards on steel A-frame legs. |
+| `outdoor/barriers/sawhorse_barricade_broken.glb` | 228 (400) | 1.61 x 1.00 x 1.01 | 0.56x | box 1.50 x 0.95 x 0.60 | A barricade knocked apart: the top board snapped, one leg frame down, the low board on the ground; faded and rusty. |
 
 ## Wrecks
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `outdoor/wrecks/car_shell_burnt.glb` | 300 (460) | 5.12 x 1.28 x 2.31 | 0.72x | box 4.40 x 1.40 x 1.80 | A burnt-out car shell, 4.3 m: charred black and rust, no glass, bare rims, the hood popped, a bumper on the ground. |
-| `outdoor/wrecks/car_shell_rusted_red.glb` | 420 (560) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded red paint giving way to rust, grimy windows, flat tyres. |
-| `outdoor/wrecks/car_shell_rusted_blue.glb` | 420 (560) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded blue, heavily rusted, grimy windows, flat tyres. |
-| `outdoor/wrecks/tyre_single.glb` | 168 (180) | 0.64 x 0.64 x 0.30 | 0.36x | cylinder 0.33 x 0.20 | A loose tyre leaning on its side. |
-| `outdoor/wrecks/tyre_stack.glb` | 504 (520) | 0.70 x 0.61 x 0.68 | 0.34x | cylinder 0.33 x 0.62 | Three old tyres stacked, a little out of line. |
-| `outdoor/wrecks/tyre_flat.glb` | 168 (180) | 0.80 x 0.14 x 0.68 | 0.08x | cylinder 0.36 x 0.15 | A flat, squashed tyre lying on the ground. |
+| `outdoor/wrecks/car_shell_burnt.glb` | 396 (920) | 5.12 x 1.28 x 2.31 | 0.72x | box 4.40 x 1.40 x 1.80 | A burnt-out car shell, 4.3 m: charred black and rust, no glass, bare rims, the hood popped, a bumper on the ground. |
+| `outdoor/wrecks/car_shell_rusted_red.glb` | 612 (1120) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded red paint giving way to rust, grimy windows, flat tyres. |
+| `outdoor/wrecks/car_shell_rusted_blue.glb` | 612 (1120) | 4.48 x 1.33 x 1.79 | 0.75x | box 4.40 x 1.40 x 1.80 | An abandoned car: faded blue, heavily rusted, grimy windows, flat tyres. |
+| `outdoor/wrecks/tyre_single.glb` | 252 (360) | 0.64 x 0.63 x 0.30 | 0.36x | cylinder 0.33 x 0.20 | A loose tyre leaning on its side. |
+| `outdoor/wrecks/tyre_stack.glb` | 756 (1040) | 0.70 x 0.61 x 0.67 | 0.34x | cylinder 0.33 x 0.62 | Three old tyres stacked, a little out of line. |
+| `outdoor/wrecks/tyre_flat.glb` | 252 (360) | 0.80 x 0.14 x 0.67 | 0.08x | cylinder 0.36 x 0.15 | A flat, squashed tyre lying on the ground. |
 
 ## Fences and gates
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `fences/fence_wood_segment.glb` | 502 (620) | 2.09 x 1.30 x 0.22 | 0.73x | box 2.00 x 1.30 x 0.20 | Rotting wood fence, 2.0 m per segment, 1.3 m high. Repeat along +X; end the run with fence_wood_post. |
-| `fences/fence_wood_post.glb` | 286 (300) | 0.47 x 1.34 x 0.23 | 0.75x | box 0.15 x 1.30 x 0.15 | The end or corner post of a rotting wood fence, with wire wrapped on and stubs hanging. Turn it 90 degrees for a corner. |
-| `fences/fence_wood_broken.glb` | 232 (520) | 2.32 x 1.18 x 0.72 | 0.66x | box 2.00 x 0.60 x 0.40 | A collapsed wood fence segment: leaning post, a fallen rail, the wire sagging to the ground. |
-| `fences/fence_rust_segment.glb` | 556 (640) | 2.08 x 1.55 x 0.16 | 0.87x | box 2.00 x 1.50 x 0.15 | Rusted sheet-metal fence, 2.0 m per segment, 1.5 m high, wired to pipe posts. Repeat along +X; end with fence_rust_post. |
-| `fences/fence_rust_post.glb` | 240 (240) | 0.51 x 1.50 x 0.26 | 0.84x | box 0.10 x 1.55 x 0.10 | The end or corner post of a rusted metal fence, with the tie wire still on. |
-| `fences/fence_rust_broken.glb` | 412 (520) | 1.80 x 1.38 x 1.16 | 0.78x | box 2.00 x 0.80 x 0.60 | A fallen rusted fence segment: one sheet flat on the ground, the other hanging off its wire. |
-| `fences/fence_steel_segment.glb` | 656 (800) | 2.65 x 3.32 x 0.86 | 1.87x | box 2.50 x 3.30 x 0.35 | Tall steel fence, 2.5 m per segment and about 3.1 m high (1.7x the player): bars, barbed wire on top, thick cables between the posts. Repeat along +X; end with fence_steel_post. |
-| `fences/fence_steel_post.glb` | 224 (260) | 0.65 x 3.29 x 0.86 | 1.85x | box 0.30 x 3.10 x 0.30 | The end or corner post of the tall steel fence, with its barbed wire and cables left hanging. |
-| `fences/fence_steel_broken.glb` | 492 (640) | 2.60 x 3.29 x 0.94 | 1.85x | box 2.50 x 3.10 x 0.50 | A cut and bent section of the tall steel fence: bars pulled apart, cables and wire hanging. |
-| `fences/fence_wood_gate_closed.glb` | 228 (300) | 2.03 x 1.30 x 0.20 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Shut. |
-| `fences/fence_wood_gate_open.glb` | 228 (300) | 0.53 x 1.30 x 1.96 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Swung open 75 degrees. |
-| `fences/fence_wood_gate_broken.glb` | 216 (300) | 1.89 x 1.36 x 1.05 | 0.76x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
-| `fences/fence_rust_gate_closed.glb` | 348 (420) | 2.03 x 1.55 x 0.14 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Shut. |
-| `fences/fence_rust_gate_open.glb` | 348 (420) | 0.55 x 1.55 x 1.94 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Swung open 75 degrees. |
-| `fences/fence_rust_gate_broken.glb` | 336 (420) | 1.97 x 1.61 x 0.99 | 0.90x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
-| `fences/fence_steel_gate_closed.glb` | 612 (700) | 2.63 x 3.16 x 0.86 | 1.77x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Shut, chained and padlocked. |
-| `fences/fence_steel_gate_open.glb` | 440 (700) | 0.87 x 3.16 x 2.79 | 1.77x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Swung open 75 degrees. |
-| `fences/fence_steel_gate_broken.glb` | 428 (700) | 2.77 x 3.20 x 1.63 | 1.80x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
+| `fences/fence_wood_segment.glb` | 690 (1240) | 2.09 x 1.30 x 0.22 | 0.73x | box 2.00 x 1.30 x 0.20 | Rotting wood fence, 2.0 m per segment, 1.3 m high. Repeat along +X; end the run with fence_wood_post. |
+| `fences/fence_wood_post.glb` | 378 (600) | 0.47 x 1.34 x 0.23 | 0.75x | box 0.15 x 1.30 x 0.15 | The end or corner post of a rotting wood fence, with wire wrapped on and stubs hanging. Turn it 90 degrees for a corner. |
+| `fences/fence_wood_broken.glb` | 468 (1040) | 2.32 x 1.18 x 0.72 | 0.66x | box 2.00 x 0.60 x 0.40 | A collapsed wood fence segment: leaning post, a fallen rail, the wire sagging to the ground. |
+| `fences/fence_rust_segment.glb` | 712 (1280) | 2.08 x 1.55 x 0.16 | 0.87x | box 2.00 x 1.50 x 0.15 | Rusted sheet-metal fence, 2.0 m per segment, 1.5 m high, wired to pipe posts. Repeat along +X; end with fence_rust_post. |
+| `fences/fence_rust_post.glb` | 300 (480) | 0.51 x 1.50 x 0.26 | 0.84x | box 0.10 x 1.55 x 0.10 | The end or corner post of a rusted metal fence, with the tie wire still on. |
+| `fences/fence_rust_broken.glb` | 568 (1040) | 1.80 x 1.39 x 1.16 | 0.78x | box 2.00 x 0.80 x 0.60 | A fallen rusted fence segment: one sheet flat on the ground, the other hanging off its wire. |
+| `fences/fence_steel_segment.glb` | 944 (1600) | 2.65 x 3.32 x 0.86 | 1.87x | box 2.50 x 3.30 x 0.35 | Tall steel fence, 2.5 m per segment and about 3.1 m high (1.7x the player): bars, barbed wire on top, thick cables between the posts. Repeat along +X; end with fence_steel_post. |
+| `fences/fence_steel_post.glb` | 476 (520) | 0.65 x 3.29 x 0.86 | 1.85x | box 0.30 x 3.10 x 0.30 | The end or corner post of the tall steel fence, with its barbed wire and cables left hanging. |
+| `fences/fence_steel_broken.glb` | 750 (1280) | 2.60 x 3.29 x 0.94 | 1.85x | box 2.50 x 3.10 x 0.50 | A cut and bent section of the tall steel fence: bars pulled apart, cables and wire hanging. |
+| `fences/fence_wood_gate_closed.glb` | 584 (920) | 2.05 x 1.30 x 0.21 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Shut. |
+| `fences/fence_wood_gate_open.glb` | 584 (920) | 0.53 x 1.30 x 1.98 | 0.73x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_wood_gate_broken.glb` | 500 (920) | 1.89 x 1.36 x 1.06 | 0.76x | box 2.00 x 1.30 x 0.20 | A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
+| `fences/fence_rust_gate_closed.glb` | 600 (1280) | 2.04 x 1.55 x 0.20 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Shut. |
+| `fences/fence_rust_gate_open.glb` | 600 (1280) | 0.55 x 1.55 x 1.96 | 0.87x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_rust_gate_broken.glb` | 516 (1280) | 1.97 x 1.61 x 1.04 | 0.90x | box 2.00 x 1.30 x 0.20 | A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
+| `fences/fence_steel_gate_closed.glb` | 1004 (2000) | 2.63 x 3.17 x 0.86 | 1.78x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Shut, chained and padlocked. |
+| `fences/fence_steel_gate_open.glb` | 800 (2000) | 0.87 x 3.17 x 2.84 | 1.78x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Swung open 75 degrees. |
+| `fences/fence_steel_gate_broken.glb` | 716 (2000) | 2.77 x 3.20 x 1.67 | 1.80x | box 2.50 x 3.00 x 0.20 | A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt. |
 
 ## Wall decor
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `wall_decor/vine_panel_1x2.glb` | 128 (180) | 1.02 x 2.00 x 0.07 | 1.12x | none | A 1 x 2 m panel of 3D-looking vines (two layers, cut-out leaves) to stand flush against a wall or an abandoned thing: back of the panel at z = 0, front 0.06 m out. Tile it, or scale it. |
+| `wall_decor/vine_panel_1x2.glb` | 128 (360) | 1.02 x 2.00 x 0.07 | 1.12x | none | A 1 x 2 m panel of 3D-looking vines (two layers, cut-out leaves) to stand flush against a wall or an abandoned thing: back of the panel at z = 0, front 0.06 m out. Tile it, or scale it. |
 
 ## Walls
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/walls/wall_plain_cream_clean.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. |
-| `building/walls/wall_plain_cream_peeling.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_cream_holed.glb` | 414 (500) | 2.00 x 2.80 x 0.93 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
-| `building/walls/wall_plain_green_clean.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. |
-| `building/walls/wall_plain_green_peeling.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_green_holed.glb` | 414 (500) | 2.00 x 2.80 x 0.85 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
-| `building/walls/wall_plain_blue_clean.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. |
-| `building/walls/wall_plain_blue_peeling.glb` | 64 (500) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
-| `building/walls/wall_plain_blue_holed.glb` | 418 (500) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
-| `building/walls/wall_doorway_cream_clean.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_cream_peeling.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_cream_holed.glb` | 332 (500) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_green_clean.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_green_peeling.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_green_holed.glb` | 332 (500) | 2.00 x 2.80 x 0.92 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_blue_clean.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_blue_peeling.glb` | 116 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_doorway_blue_holed.glb` | 330 (500) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
-| `building/walls/wall_window_cream_clean.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits windows at x = 0.5. |
-| `building/walls/wall_window_cream_peeling.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_cream_holed.glb` | 326 (500) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_green_clean.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits windows at x = 0.5. |
-| `building/walls/wall_window_green_peeling.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_green_holed.glb` | 314 (500) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_blue_clean.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits windows at x = 0.5. |
-| `building/walls/wall_window_blue_peeling.glb` | 100 (500) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
-| `building/walls/wall_window_blue_holed.glb` | 330 (500) | 2.00 x 2.80 x 0.89 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_plain_cream_clean.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. |
+| `building/walls/wall_plain_cream_peeling.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_cream_holed.glb` | 504 (1000) | 2.00 x 2.80 x 0.93 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_green_clean.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. |
+| `building/walls/wall_plain_green_peeling.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_green_holed.glb` | 504 (1000) | 2.00 x 2.80 x 0.85 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_plain_blue_clean.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. |
+| `building/walls/wall_plain_blue_peeling.glb` | 64 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. |
+| `building/walls/wall_plain_blue_holed.glb` | 508 (1000) | 2.00 x 2.80 x 0.79 | 1.57x | box 2.00 x 2.80 x 0.15 | Plain wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. |
+| `building/walls/wall_doorway_cream_clean.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_peeling.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_cream_holed.glb` | 422 (1000) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_clean.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_peeling.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_green_holed.glb` | 422 (1000) | 2.00 x 2.80 x 0.92 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_clean.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_peeling.glb` | 116 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_doorway_blue_holed.glb` | 420 (1000) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Doorway (1.0 x 2.2 m opening) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits doors at x = 0.5. |
+| `building/walls/wall_window_cream_clean.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_peeling.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_cream_holed.glb` | 416 (1000) | 2.00 x 2.80 x 0.84 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: cream paint inside, white siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_clean.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_peeling.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_green_holed.glb` | 404 (1000) | 2.00 x 2.80 x 0.79 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: green flowered wallpaper inside, red brick outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_clean.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; clean. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_peeling.glb` | 100 (1000) | 2.00 x 2.80 x 0.15 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling: paint flaking to the plaster, water stains, grime at the floor. Fits windows at x = 0.5. |
+| `building/walls/wall_window_blue_holed.glb` | 420 (1000) | 2.00 x 2.80 x 0.89 | 1.57x | custom | Window (1.0 x 1.2 m opening, sill at 0.9 m) wall, 2.0 x 2.8 m, 0.15 m thick: faded blue paint inside, grey siding outside; peeling and broken through: holes showing the lath, plaster and lath on the floor. Fits windows at x = 0.5. |
 
 ## Doors
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/doors/door_white_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; shut. |
-| `building/doors/door_white_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; standing open 38 degrees. |
-| `building/doors/door_white_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
-| `building/doors/door_dark_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; shut. |
-| `building/doors/door_dark_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; standing open 38 degrees. |
-| `building/doors/door_dark_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
-| `building/doors/door_green_closed.glb` | 280 (360) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; shut. |
-| `building/doors/door_green_ajar.glb` | 280 (360) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; standing open 38 degrees. |
-| `building/doors/door_green_broken.glb` | 332 (360) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+| `building/doors/door_white_closed.glb` | 372 (720) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; shut. |
+| `building/doors/door_white_ajar.glb` | 372 (720) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; standing open 38 degrees. |
+| `building/doors/door_white_broken.glb` | 398 (720) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+| `building/doors/door_dark_closed.glb` | 372 (720) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; shut. |
+| `building/doors/door_dark_ajar.glb` | 372 (720) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; standing open 38 degrees. |
+| `building/doors/door_dark_broken.glb` | 398 (720) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
+| `building/doors/door_green_closed.glb` | 372 (720) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; shut. |
+| `building/doors/door_green_ajar.glb` | 372 (720) | 1.20 x 2.28 x 0.67 | 1.28x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; standing open 38 degrees. |
+| `building/doors/door_green_broken.glb` | 398 (720) | 2.49 x 2.30 x 1.20 | 1.29x | custom | A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters. |
 
 ## Windows
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/windows/window_white_intact.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; clean glass. |
-| `building/windows/window_white_cracked.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; glass with a spider-web crack. |
-| `building/windows/window_white_boarded.glb` | 144 (320) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; dirty glass, boarded up from outside with nailed planks. |
-| `building/windows/window_white_shattered.glb` | 264 (320) | 1.12 x 1.24 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
-| `building/windows/window_dark_intact.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; clean glass. |
-| `building/windows/window_dark_cracked.glb` | 96 (320) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; glass with a spider-web crack. |
-| `building/windows/window_dark_boarded.glb` | 144 (320) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; dirty glass, boarded up from outside with nailed planks. |
-| `building/windows/window_dark_shattered.glb` | 264 (320) | 1.12 x 1.25 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
+| `building/windows/window_white_intact.glb` | 248 (640) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; clean glass. |
+| `building/windows/window_white_cracked.glb` | 248 (640) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; glass with a spider-web crack. |
+| `building/windows/window_white_boarded.glb` | 584 (640) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; dirty glass, boarded up from outside with nailed planks. |
+| `building/windows/window_white_shattered.glb` | 416 (640) | 1.12 x 1.24 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
+| `building/windows/window_dark_intact.glb` | 248 (640) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; clean glass. |
+| `building/windows/window_dark_cracked.glb` | 248 (640) | 1.12 x 1.22 x 0.24 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; glass with a spider-web crack. |
+| `building/windows/window_dark_boarded.glb` | 584 (640) | 1.31 x 1.22 x 0.30 | 0.69x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; dirty glass, boarded up from outside with nailed planks. |
+| `building/windows/window_dark_shattered.glb` | 416 (640) | 1.12 x 1.25 x 0.24 | 0.70x | custom | A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; the glass smashed out, teeth left in the frame, pieces on the sill. |
 
 ## Floors
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/floors/floor_planks_light_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
-| `building/floors/floor_planks_light_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
-| `building/floors/floor_planks_light_broken.glb` | 170 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
-| `building/floors/floor_planks_dark_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
-| `building/floors/floor_planks_dark_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
-| `building/floors/floor_planks_dark_broken.glb` | 206 (520) | 2.00 x 0.25 x 2.00 | 0.14x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
-| `building/floors/floor_lino_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
-| `building/floors/floor_lino_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
-| `building/floors/floor_lino_broken.glb` | 206 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
-| `building/floors/floor_carpet_clean.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
-| `building/floors/floor_carpet_worn.glb` | 48 (520) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
-| `building/floors/floor_carpet_broken.glb` | 174 (520) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_planks_light_clean.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_planks_light_worn.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_planks_light_broken.glb` | 170 (1040) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of light floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_planks_dark_clean.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_planks_dark_worn.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_planks_dark_broken.glb` | 206 (1040) | 2.00 x 0.25 x 2.00 | 0.14x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of dark floorboards, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_lino_clean.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_lino_worn.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_lino_broken.glb` | 206 (1040) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of checked linoleum, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
+| `building/floors/floor_carpet_clean.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): clean. |
+| `building/floors/floor_carpet_worn.glb` | 48 (1040) | 2.00 x 0.05 x 2.00 | 0.03x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn and stained. |
+| `building/floors/floor_carpet_broken.glb` | 174 (1040) | 2.00 x 0.24 x 2.00 | 0.13x | box 2.00 x 0.05 x 2.00 | A 2 x 2 m floor tile of red carpet, 5 cm thick, the top at y = 0 (it sits flush with the walls' base): worn, with a hole broken through to the joists and the dark beneath. |
 
 ## Ceilings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/ceilings/ceiling_plaster_clean.glb` | 48 (520) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): clean. |
-| `building/ceilings/ceiling_plaster_stained.glb` | 48 (520) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): water-stained, with mould. |
-| `building/ceilings/ceiling_plaster_collapsed.glb` | 236 (520) | 2.00 x 0.66 x 2.00 | 0.37x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): stained, with a hole fallen through, lath and plaster hanging into the room. |
+| `building/ceilings/ceiling_plaster_clean.glb` | 48 (1040) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): clean. |
+| `building/ceilings/ceiling_plaster_stained.glb` | 48 (1040) | 2.00 x 0.04 x 2.00 | 0.02x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): water-stained, with mould. |
+| `building/ceilings/ceiling_plaster_collapsed.glb` | 236 (1040) | 2.00 x 0.66 x 2.00 | 0.37x | none | A 2 x 2 m plaster ceiling tile, its underside at y = 0 (place at the walls' 2.8 m): stained, with a hole fallen through, lath and plaster hanging into the room. |
 
 ## Stairs and railings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/stairs/stairs_flight_intact.glb` | 592 (640) | 3.53 x 2.80 x 1.00 | 1.57x | custom | A straight flight of 14 steps rising one 2.8 m storey over 3.5 m, 1.0 m wide: dark wood treads, risers and stringers. The stairs climb along +X; the side at z = 0 takes stair_railing_*. |
-| `building/stairs/stairs_flight_worn.glb` | 592 (640) | 3.53 x 2.80 x 1.00 | 1.57x | custom | The same flight of stairs, worn and stained. |
-| `building/stairs/stairs_flight_broken.glb` | 568 (640) | 4.53 x 3.01 x 1.09 | 1.69x | custom | The flight of stairs, broken: two treads gone (lying at the foot), one collapsed at an angle. |
-| `building/stairs/stair_railing_intact.glb` | 252 (300) | 3.54 x 3.80 x 0.10 | 2.13x | none | The banister for a stair flight: newel posts, a sloping handrail and a baluster on every step (along z = 0). |
-| `building/stairs/stair_railing_broken.glb` | 232 (300) | 3.50 x 3.80 x 0.19 | 2.13x | none | A broken banister: the handrail snapped, balusters missing. |
-| `building/stairs/railing_white_intact.glb` | 224 (260) | 2.06 x 1.08 x 0.10 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing for landings and balconies, white: newel post, handrail, ten balusters. Chain along +X. |
-| `building/stairs/railing_dark_intact.glb` | 224 (260) | 2.06 x 1.08 x 0.10 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing in dark wood. |
-| `building/stairs/railing_white_broken.glb` | 240 (280) | 2.06 x 1.08 x 0.93 | 0.61x | box 2.00 x 1.00 x 0.50 | A broken 2 m railing: handrail snapped and hanging, three balusters gone, two on the floor. |
+| `building/stairs/stairs_flight_intact.glb` | 1040 (1280) | 3.53 x 2.80 x 1.00 | 1.57x | custom | A straight flight of 14 steps rising one 2.8 m storey over 3.5 m, 1.0 m wide: dark wood treads, risers and stringers. The stairs climb along +X; the side at z = 0 takes stair_railing_*. |
+| `building/stairs/stairs_flight_worn.glb` | 1040 (1280) | 3.53 x 2.80 x 1.00 | 1.57x | custom | The same flight of stairs, worn and stained. |
+| `building/stairs/stairs_flight_broken.glb` | 1016 (1280) | 4.52 x 3.01 x 1.09 | 1.69x | custom | The flight of stairs, broken: two treads gone (lying at the foot), one collapsed at an angle. |
+| `building/stairs/stair_railing_intact.glb` | 348 (600) | 3.53 x 3.80 x 0.10 | 2.13x | none | The banister for a stair flight: newel posts, a sloping handrail and a baluster on every step (along z = 0). |
+| `building/stairs/stair_railing_broken.glb` | 360 (600) | 3.50 x 3.80 x 0.19 | 2.13x | none | A broken banister: the handrail snapped, balusters missing. |
+| `building/stairs/railing_white_intact.glb` | 306 (520) | 2.06 x 1.08 x 0.12 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing for landings and balconies, white: newel post, handrail, ten balusters. Chain along +X. |
+| `building/stairs/railing_dark_intact.glb` | 306 (520) | 2.06 x 1.08 x 0.12 | 0.61x | box 2.00 x 1.00 x 0.10 | A 2 m railing in dark wood. |
+| `building/stairs/railing_white_broken.glb` | 354 (560) | 2.06 x 1.08 x 0.93 | 0.61x | box 2.00 x 1.00 x 0.50 | A broken 2 m railing: handrail snapped and hanging, three balusters gone, two on the floor. |
 
 ## Trim
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `building/trim/skirting_white.glb` | 16 (40) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m white skirting board, 13 cm high, along the bottom of a wall's inside face (place with the wall). |
-| `building/trim/skirting_dark.glb` | 16 (40) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m dark-wood skirting board. |
-| `building/trim/skirting_white_broken.glb` | 32 (80) | 1.95 x 0.32 x 0.34 | 0.18x | none | A skirting board half pulled away from the wall. |
-| `building/trim/crown_white.glb` | 24 (50) | 2.00 x 0.10 x 0.07 | 0.06x | none | A 2 m white crown moulding for the top of a wall's inside face, at 2.7 to 2.8 m (place with the wall). |
-| `building/trim/crown_white_broken.glb` | 48 (100) | 1.90 x 0.84 x 0.07 | 0.47x | none | A crown moulding with a length fallen loose and hanging. |
+| `building/trim/skirting_white.glb` | 32 (80) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m white skirting board, 13 cm high, along the bottom of a wall's inside face (place with the wall). |
+| `building/trim/skirting_dark.glb` | 32 (80) | 2.00 x 0.13 x 0.02 | 0.07x | none | A 2 m dark-wood skirting board. |
+| `building/trim/skirting_white_broken.glb` | 64 (160) | 1.95 x 0.32 x 0.34 | 0.18x | none | A skirting board half pulled away from the wall. |
+| `building/trim/crown_white.glb` | 48 (100) | 2.00 x 0.10 x 0.07 | 0.06x | none | A 2 m white crown moulding for the top of a wall's inside face, at 2.7 to 2.8 m (place with the wall). |
+| `building/trim/crown_white_broken.glb` | 96 (200) | 1.90 x 0.84 x 0.07 | 0.47x | none | A crown moulding with a length fallen loose and hanging. |
 
 ## End tables (indoor)
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/end_tables/endtable_shaker_light.glb` | 356 (360) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Standing. |
-| `furniture/end_tables/endtable_shaker_light_tipped.glb` | 404 (420) | 0.73 x 0.60 x 0.70 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Tipped over on its side, the drawer slid half out. |
-| `furniture/end_tables/endtable_shaker_light_destroyed.glb` | 464 (480) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
-| `furniture/end_tables/endtable_shaker_dark.glb` | 356 (360) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Standing. |
-| `furniture/end_tables/endtable_shaker_dark_tipped.glb` | 404 (420) | 0.73 x 0.60 x 0.70 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Tipped over on its side, the drawer slid half out. |
-| `furniture/end_tables/endtable_shaker_dark_destroyed.glb` | 464 (480) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
-| `furniture/end_tables/endtable_turned_light.glb` | 768 (800) | 0.56 x 0.62 x 0.56 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Standing. |
-| `furniture/end_tables/endtable_turned_light_tipped.glb` | 768 (800) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Tipped over on its side. |
-| `furniture/end_tables/endtable_turned_light_destroyed.glb` | 776 (800) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Smashed: broken legs and top, pieces on the floor. |
-| `furniture/end_tables/endtable_turned_dark.glb` | 768 (800) | 0.56 x 0.62 x 0.56 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Standing. |
-| `furniture/end_tables/endtable_turned_dark_tipped.glb` | 768 (800) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Tipped over on its side. |
-| `furniture/end_tables/endtable_turned_dark_destroyed.glb` | 776 (800) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Smashed: broken legs and top, pieces on the floor. |
-| `furniture/end_tables/endtable_stone_dark.glb` | 320 (340) | 0.52 x 0.62 x 0.52 | 0.35x | cylinder 0.26 x 0.62 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Standing. |
-| `furniture/end_tables/endtable_stone_dark_tipped.glb` | 320 (340) | 0.74 x 0.52 x 0.66 | 0.29x | box 0.62 x 0.52 x 0.52 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Tipped over on its side. |
-| `furniture/end_tables/endtable_stone_dark_destroyed.glb` | 616 (620) | 0.86 x 0.25 x 1.07 | 0.14x | none | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble. |
+| `furniture/end_tables/endtable_shaker_light.glb` | 498 (720) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Standing. |
+| `furniture/end_tables/endtable_shaker_light_tipped.glb` | 546 (840) | 0.73 x 0.60 x 0.71 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Tipped over on its side, the drawer slid half out. |
+| `furniture/end_tables/endtable_shaker_light_destroyed.glb` | 614 (960) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, light wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
+| `furniture/end_tables/endtable_shaker_dark.glb` | 498 (720) | 0.60 x 0.64 x 0.43 | 0.36x | box 0.60 x 0.64 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Standing. |
+| `furniture/end_tables/endtable_shaker_dark_tipped.glb` | 546 (840) | 0.73 x 0.60 x 0.71 | 0.34x | box 0.64 x 0.60 x 0.42 | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Tipped over on its side, the drawer slid half out. |
+| `furniture/end_tables/endtable_shaker_dark_destroyed.glb` | 614 (960) | 0.90 x 0.69 x 1.02 | 0.39x | none | Shaker-style end table with one drawer, tapered legs and arched aprons, 0.60 x 0.64 x 0.42 m, dark wood. Smashed: broken legs and top, pieces on the floor, the drawer in bits. |
+| `furniture/end_tables/endtable_turned_light.glb` | 1140 (1600) | 0.56 x 0.62 x 0.55 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Standing. |
+| `furniture/end_tables/endtable_turned_light_tipped.glb` | 1140 (1600) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Tipped over on its side. |
+| `furniture/end_tables/endtable_turned_light_destroyed.glb` | 1052 (1600) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, light wood. Smashed: broken legs and top, pieces on the floor. |
+| `furniture/end_tables/endtable_turned_dark.glb` | 1140 (1600) | 0.56 x 0.62 x 0.55 | 0.35x | cylinder 0.28 x 0.62 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Standing. |
+| `furniture/end_tables/endtable_turned_dark_tipped.glb` | 1140 (1600) | 0.75 x 0.56 x 0.67 | 0.31x | box 0.62 x 0.56 x 0.56 | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Tipped over on its side. |
+| `furniture/end_tables/endtable_turned_dark_destroyed.glb` | 1052 (1600) | 0.98 x 0.25 x 0.89 | 0.14x | none | Round end table with turned legs, a sunburst plank top and an X stretcher, 0.56 m across, 0.62 m high, dark wood. Smashed: broken legs and top, pieces on the floor. |
+| `furniture/end_tables/endtable_stone_dark.glb` | 480 (680) | 0.52 x 0.62 x 0.52 | 0.35x | cylinder 0.26 x 0.62 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Standing. |
+| `furniture/end_tables/endtable_stone_dark_tipped.glb` | 480 (680) | 0.74 x 0.52 x 0.66 | 0.29x | box 0.62 x 0.52 x 0.52 | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Tipped over on its side. |
+| `furniture/end_tables/endtable_stone_dark_destroyed.glb` | 858 (1240) | 0.86 x 0.25 x 1.07 | 0.14x | none | Stone pedestal end table, a round top on a tapering column, 0.52 m across, 0.62 m high, dark stone. Smashed: broken legs and top, pieces on the floor, the column in chunks with rubble. |
 
 ## Seating
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/seating/chair_light.glb` | 308 (320) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, light wood, 1.0 m high, seat at 0.45 m. |
-| `furniture/seating/chair_light_tipped.glb` | 308 (320) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
-| `furniture/seating/chair_light_destroyed.glb` | 356 (380) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
-| `furniture/seating/chair_dark.glb` | 308 (320) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, dark wood, 1.0 m high, seat at 0.45 m. |
-| `furniture/seating/chair_dark_tipped.glb` | 308 (320) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
-| `furniture/seating/chair_dark_destroyed.glb` | 356 (380) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
-| `furniture/seating/armchair_green_clean.glb` | 252 (420) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: clean. |
-| `furniture/seating/armchair_green_torn.glb` | 302 (420) | 0.87 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: stained and ripped, stuffing out, the cushion half off. |
-| `furniture/seating/armchair_green_tipped.glb` | 252 (420) | 1.10 x 0.82 x 1.19 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: tipped over onto its back. |
-| `furniture/seating/armchair_red_clean.glb` | 252 (420) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: clean. |
-| `furniture/seating/armchair_red_torn.glb` | 302 (420) | 0.87 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: stained and ripped, stuffing out, the cushion half off. |
-| `furniture/seating/armchair_red_tipped.glb` | 252 (420) | 1.10 x 0.82 x 1.19 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: tipped over onto its back. |
-| `furniture/seating/sofa_brown_clean.glb` | 308 (560) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: clean. |
-| `furniture/seating/sofa_brown_torn.glb` | 358 (560) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: stained and ripped, stuffing out, a cushion pulled off. |
-| `furniture/seating/sofa_brown_destroyed.glb` | 388 (560) | 2.24 x 1.00 x 2.07 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
-| `furniture/seating/sofa_blue_clean.glb` | 308 (560) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: clean. |
-| `furniture/seating/sofa_blue_torn.glb` | 358 (560) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: stained and ripped, stuffing out, a cushion pulled off. |
-| `furniture/seating/sofa_blue_destroyed.glb` | 388 (560) | 2.24 x 1.00 x 2.07 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
-| `furniture/seating/stool_upright.glb` | 150 (160) | 0.39 x 0.64 x 0.38 | 0.36x | cylinder 0.20 x 0.63 | A round wooden stool, 0.63 m. |
-| `furniture/seating/stool_tipped.glb` | 150 (160) | 0.68 x 0.47 x 0.59 | 0.26x | none | A stool knocked over. |
+| `furniture/seating/chair_light.glb` | 660 (800) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, light wood, 1.0 m high, seat at 0.45 m. |
+| `furniture/seating/chair_light_tipped.glb` | 660 (800) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
+| `furniture/seating/chair_light_destroyed.glb` | 708 (760) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
+| `furniture/seating/chair_dark.glb` | 660 (800) | 0.44 x 1.00 x 0.42 | 0.56x | box 0.45 x 1.00 x 0.45 | A ladder-back dining chair, dark wood, 1.0 m high, seat at 0.45 m. |
+| `furniture/seating/chair_dark_tipped.glb` | 660 (800) | 1.08 x 0.44 x 0.55 | 0.25x | box 1.00 x 0.45 x 0.45 | A dining chair knocked over onto its side. |
+| `furniture/seating/chair_dark_destroyed.glb` | 708 (760) | 0.92 x 0.99 x 0.92 | 0.56x | none | A dining chair smashed: legs and slats on the floor, splinters. |
+| `furniture/seating/armchair_green_clean.glb` | 540 (840) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: clean. |
+| `furniture/seating/armchair_green_torn.glb` | 610 (840) | 0.86 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: stained and ripped, stuffing out, the cushion half off. |
+| `furniture/seating/armchair_green_tipped.glb` | 540 (840) | 1.08 x 0.82 x 1.17 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in green fabric: tipped over onto its back. |
+| `furniture/seating/armchair_red_clean.glb` | 540 (840) | 0.80 x 0.96 x 0.82 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: clean. |
+| `furniture/seating/armchair_red_torn.glb` | 610 (840) | 0.86 x 0.96 x 1.08 | 0.54x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: stained and ripped, stuffing out, the cushion half off. |
+| `furniture/seating/armchair_red_tipped.glb` | 540 (840) | 1.08 x 0.82 x 1.17 | 0.46x | box 0.80 x 0.96 x 0.82 | An upholstered armchair in red fabric: tipped over onto its back. |
+| `furniture/seating/sofa_brown_clean.glb` | 660 (1120) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: clean. |
+| `furniture/seating/sofa_brown_torn.glb` | 730 (1120) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: stained and ripped, stuffing out, a cushion pulled off. |
+| `furniture/seating/sofa_brown_destroyed.glb` | 772 (1120) | 2.24 x 0.99 x 2.06 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, brown fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
+| `furniture/seating/sofa_blue_clean.glb` | 660 (1120) | 2.00 x 0.96 x 0.82 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: clean. |
+| `furniture/seating/sofa_blue_torn.glb` | 730 (1120) | 2.00 x 0.96 x 1.33 | 0.54x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: stained and ripped, stuffing out, a cushion pulled off. |
+| `furniture/seating/sofa_blue_destroyed.glb` | 772 (1120) | 2.24 x 0.99 x 2.06 | 0.56x | box 2.00 x 0.96 x 0.82 | A three-seat sofa, 2.0 m, blue fabric: wrecked: cushions torn off and thrown down, the seat slumped, an arm broken out, stuffing everywhere. |
+| `furniture/seating/stool_upright.glb` | 234 (320) | 0.38 x 0.64 x 0.38 | 0.36x | cylinder 0.20 x 0.63 | A round wooden stool, 0.63 m. |
+| `furniture/seating/stool_tipped.glb` | 234 (320) | 0.68 x 0.47 x 0.60 | 0.26x | none | A stool knocked over. |
 
 ## Tables
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/tables/dining_table_light.glb` | 252 (280) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, light wood. |
-| `furniture/tables/dining_table_light_tipped.glb` | 252 (280) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
-| `furniture/tables/dining_table_light_destroyed.glb` | 300 (320) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
-| `furniture/tables/dining_table_dark.glb` | 252 (280) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, dark wood. |
-| `furniture/tables/dining_table_dark_tipped.glb` | 252 (280) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
-| `furniture/tables/dining_table_dark_destroyed.glb` | 300 (320) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
-| `furniture/tables/coffee_table.glb` | 168 (180) | 1.10 x 0.43 x 0.55 | 0.24x | box 1.10 x 0.43 x 0.55 | A low coffee table with a shelf, dark wood. |
-| `furniture/tables/coffee_table_destroyed.glb` | 216 (240) | 2.00 x 0.42 x 1.21 | 0.23x | none | A coffee table stamped flat: boards and legs on the floor. |
+| `furniture/tables/dining_table_light.glb` | 540 (560) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, light wood. |
+| `furniture/tables/dining_table_light_tipped.glb` | 540 (560) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
+| `furniture/tables/dining_table_light_destroyed.glb` | 588 (640) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
+| `furniture/tables/dining_table_dark.glb` | 540 (560) | 1.60 x 0.76 x 0.90 | 0.43x | box 1.60 x 0.76 x 0.90 | A dining table for four, 1.6 x 0.9 m, dark wood. |
+| `furniture/tables/dining_table_dark_tipped.glb` | 540 (560) | 1.70 x 0.90 x 1.13 | 0.51x | box 0.76 x 0.90 x 1.60 | A dining table thrown over on its side, legs out. |
+| `furniture/tables/dining_table_dark_destroyed.glb` | 588 (640) | 2.52 x 0.81 x 2.21 | 0.46x | none | A dining table smashed apart: top down, legs broken off and scattered. |
+| `furniture/tables/coffee_table.glb` | 360 (360) | 1.10 x 0.43 x 0.55 | 0.24x | box 1.10 x 0.43 x 0.55 | A low coffee table with a shelf, dark wood. |
+| `furniture/tables/coffee_table_destroyed.glb` | 408 (480) | 2.00 x 0.42 x 1.21 | 0.23x | none | A coffee table stamped flat: boards and legs on the floor. |
 
 ## Bedroom
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/bedroom/bed_double_made.glb` | 364 (420) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: made, with a patchwork quilt and two pillows. |
-| `furniture/bedroom/bed_double_stripped.glb` | 294 (420) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: stripped to a stained mattress, one pillow. |
-| `furniture/bedroom/bed_double_collapsed.glb` | 302 (420) | 1.79 x 1.34 x 2.75 | 0.75x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: collapsed: the mattress sagging to the floor at the foot, the footboard knocked off, stuffing torn out. |
-| `furniture/bedroom/dresser_light_upright.glb` | 264 (420) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: drawers shut. |
-| `furniture/bedroom/dresser_light_ransacked.glb` | 388 (420) | 1.80 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
-| `furniture/bedroom/dresser_light_tipped.glb` | 264 (420) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: pulled over onto its face. |
-| `furniture/bedroom/dresser_dark_upright.glb` | 264 (420) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: drawers shut. |
-| `furniture/bedroom/dresser_dark_ransacked.glb` | 388 (420) | 1.80 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
-| `furniture/bedroom/dresser_dark_tipped.glb` | 264 (420) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: pulled over onto its face. |
-| `furniture/bedroom/wardrobe_closed.glb` | 164 (300) | 1.06 x 1.99 x 0.61 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: doors shut. |
-| `furniture/bedroom/wardrobe_open.glb` | 242 (300) | 1.21 x 1.99 x 1.07 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: both doors standing open, empty inside but for a few hangers. |
-| `furniture/bedroom/wardrobe_tipped.glb` | 164 (300) | 2.07 x 1.06 x 1.08 | 0.60x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: fallen on its side. |
+| `furniture/bedroom/bed_double_made.glb` | 720 (840) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: made, with a patchwork quilt and two pillows. |
+| `furniture/bedroom/bed_double_stripped.glb` | 600 (840) | 1.63 x 1.10 x 2.07 | 0.62x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: stripped to a stained mattress, one pillow. |
+| `furniture/bedroom/bed_double_collapsed.glb` | 610 (840) | 1.79 x 1.34 x 2.75 | 0.75x | box 1.60 x 0.65 x 2.05 | A double bed in dark wood, 1.6 x 2.05 m: collapsed: the mattress sagging to the floor at the foot, the footboard knocked off, stuffing torn out. |
+| `furniture/bedroom/dresser_light_upright.glb` | 456 (840) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: drawers shut. |
+| `furniture/bedroom/dresser_light_ransacked.glb` | 632 (840) | 1.83 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
+| `furniture/bedroom/dresser_light_tipped.glb` | 456 (840) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, light wood, 0.9 m wide: pulled over onto its face. |
+| `furniture/bedroom/dresser_dark_upright.glb` | 456 (840) | 0.94 x 0.85 x 0.50 | 0.48x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: drawers shut. |
+| `furniture/bedroom/dresser_dark_ransacked.glb` | 632 (840) | 1.83 x 0.88 x 1.51 | 0.49x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: ransacked: drawers pulled out, one on the floor, clothes thrown around. |
+| `furniture/bedroom/dresser_dark_tipped.glb` | 456 (840) | 1.05 x 0.50 x 0.99 | 0.28x | box 0.90 x 0.87 x 0.45 | A four-drawer dresser, dark wood, 0.9 m wide: pulled over onto its face. |
+| `furniture/bedroom/wardrobe_closed.glb` | 324 (600) | 1.06 x 1.99 x 0.61 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: doors shut. |
+| `furniture/bedroom/wardrobe_open.glb` | 402 (600) | 1.21 x 1.99 x 1.07 | 1.12x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: both doors standing open, empty inside but for a few hangers. |
+| `furniture/bedroom/wardrobe_tipped.glb` | 324 (600) | 2.07 x 1.06 x 1.08 | 0.60x | box 1.00 x 2.00 x 0.60 | A tall dark wardrobe, 1.0 x 2.0 m: fallen on its side. |
 
 ## Storage
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/storage/bookshelf_full.glb` | 272 (440) | 0.91 x 1.80 x 0.30 | 1.01x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: full of books. |
-| `furniture/storage/bookshelf_ransacked.glb` | 392 (440) | 1.50 x 1.91 x 1.26 | 1.08x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: two shelves swept bare, books all over the floor. |
-| `furniture/storage/bookshelf_tipped.glb` | 416 (440) | 1.50 x 0.30 x 1.87 | 0.17x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: pulled over face down, books spilled out. |
-| `furniture/storage/cabinet_closed.glb` | 136 (140) | 0.84 x 0.85 x 0.49 | 0.48x | box 0.80 x 0.87 x 0.45 | A low painted cupboard, 0.8 m, doors shut. |
-| `furniture/storage/cabinet_broken.glb` | 136 (200) | 1.15 x 0.98 x 1.24 | 0.55x | box 0.80 x 0.87 x 0.45 | The cupboard grimy and broken: one door torn off and on the floor, the other hanging open. |
+| `furniture/storage/bookshelf_full.glb` | 528 (880) | 0.91 x 1.80 x 0.30 | 1.01x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: full of books. |
+| `furniture/storage/bookshelf_ransacked.glb` | 648 (880) | 1.50 x 1.91 x 1.26 | 1.08x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: two shelves swept bare, books all over the floor. |
+| `furniture/storage/bookshelf_tipped.glb` | 672 (880) | 1.50 x 0.30 x 1.87 | 0.17x | box 0.90 x 1.80 x 0.30 | A dark wood bookshelf, 0.9 x 1.8 m: pulled over face down, books spilled out. |
+| `furniture/storage/cabinet_closed.glb` | 264 (280) | 0.84 x 0.85 x 0.49 | 0.48x | box 0.80 x 0.87 x 0.45 | A low painted cupboard, 0.8 m, doors shut. |
+| `furniture/storage/cabinet_broken.glb` | 264 (400) | 1.15 x 0.98 x 1.24 | 0.55x | box 0.80 x 0.87 x 0.45 | The cupboard grimy and broken: one door torn off and on the floor, the other hanging open. |
 
 ## Kitchen
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/kitchen/kitchen_counter_sink_clean.glb` | 234 (260) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: clean. |
-| `furniture/kitchen/kitchen_counter_clean.glb` | 124 (140) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: clean. |
-| `furniture/kitchen/kitchen_counter_sink_dirty.glb` | 234 (260) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: grimy, the paint peeling, the sink stained. |
-| `furniture/kitchen/kitchen_counter_dirty.glb` | 124 (140) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: grimy. |
-| `furniture/kitchen/fridge_clean.glb` | 152 (240) | 0.70 x 1.59 x 0.73 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: clean white enamel. |
-| `furniture/kitchen/fridge_rusty.glb` | 154 (240) | 0.70 x 1.59 x 1.12 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: rusting through, the door hanging open on a dark inside. |
-| `furniture/kitchen/fridge_tipped.glb` | 154 (240) | 1.19 x 1.34 x 1.73 | 0.75x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: fallen on its back, the door swung open. |
-| `furniture/kitchen/stove_clean.glb` | 450 (480) | 0.76 x 1.04 x 0.70 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: clean white enamel. |
-| `furniture/kitchen/stove_grimy.glb` | 452 (480) | 0.76 x 1.04 x 1.09 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: rusted and greasy, the oven door dropped open. |
+| `furniture/kitchen/kitchen_counter_sink_clean.glb` | 450 (520) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: clean. |
+| `furniture/kitchen/kitchen_counter_clean.glb` | 252 (280) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: clean. |
+| `furniture/kitchen/kitchen_counter_sink_dirty.glb` | 450 (520) | 1.22 x 1.18 x 0.62 | 0.66x | box 1.20 x 0.92 x 0.62 | A 1.2 m kitchen base unit with a worktop and a porcelain sink and tap: grimy, the paint peeling, the sink stained. |
+| `furniture/kitchen/kitchen_counter_dirty.glb` | 252 (280) | 0.62 x 0.92 x 0.62 | 0.52x | box 0.60 x 0.92 x 0.62 | A 0.6 m kitchen base unit and worktop, to run beside the sink unit along X: grimy. |
+| `furniture/kitchen/fridge_clean.glb` | 312 (480) | 0.70 x 1.59 x 0.73 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: clean white enamel. |
+| `furniture/kitchen/fridge_rusty.glb` | 314 (480) | 0.70 x 1.59 x 1.12 | 0.90x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: rusting through, the door hanging open on a dark inside. |
+| `furniture/kitchen/fridge_tipped.glb` | 314 (480) | 1.17 x 1.34 x 1.71 | 0.75x | box 0.70 x 1.60 x 0.70 | An old rounded fridge, 1.6 m: fallen on its back, the door swung open. |
+| `furniture/kitchen/stove_clean.glb` | 746 (960) | 0.76 x 1.04 x 0.70 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: clean white enamel. |
+| `furniture/kitchen/stove_grimy.glb` | 748 (960) | 0.76 x 1.04 x 1.09 | 0.58x | box 0.76 x 1.05 x 0.64 | A gas stove with four burners and an oven: rusted and greasy, the oven door dropped open. |
 
 ## Bathroom
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/bathroom/toilet_clean.glb` | 268 (420) | 0.48 x 0.81 x 0.61 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: clean. |
-| `furniture/bathroom/toilet_filthy.glb` | 268 (420) | 0.48 x 0.81 x 0.61 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: filthy: stained porcelain, dark water. |
-| `furniture/bathroom/toilet_broken.glb` | 388 (420) | 1.00 x 0.85 x 0.85 | 0.48x | box 0.48 x 0.80 x 0.70 | A toilet: filthy and broken: the seat up, the tank lid smashed on the floor, porcelain pieces. |
-| `furniture/bathroom/bathtub_clean.glb` | 474 (500) | 1.64 x 0.81 x 0.80 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: clean. |
-| `furniture/bathroom/bathtub_grimy.glb` | 476 (500) | 1.64 x 0.81 x 0.80 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: stained, rusted feet, sludge in the bottom. |
-| `furniture/bathroom/washbasin_mirror_clean.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): clean. |
-| `furniture/bathroom/washbasin_mirror_cracked.glb` | 260 (320) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): grimy, the mirror cracked. |
+| `furniture/bathroom/toilet_clean.glb` | 437 (840) | 0.48 x 0.81 x 0.63 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: clean. |
+| `furniture/bathroom/toilet_filthy.glb` | 437 (840) | 0.48 x 0.81 x 0.63 | 0.46x | box 0.48 x 0.80 x 0.70 | A toilet: filthy: stained porcelain, dark water. |
+| `furniture/bathroom/toilet_broken.glb` | 629 (840) | 1.00 x 0.86 x 0.85 | 0.48x | box 0.48 x 0.80 x 0.70 | A toilet: filthy and broken: the seat up, the tank lid smashed on the floor, porcelain pieces. |
+| `furniture/bathroom/bathtub_clean.glb` | 714 (1000) | 1.63 x 0.81 x 0.82 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: clean. |
+| `furniture/bathroom/bathtub_grimy.glb` | 716 (1000) | 1.63 x 0.81 x 0.82 | 0.46x | box 1.60 x 0.68 x 0.80 | A clawfoot bathtub, 1.6 m: stained, rusted feet, sludge in the bottom. |
+| `furniture/bathroom/washbasin_mirror_clean.glb` | 392 (640) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): clean. |
+| `furniture/bathroom/washbasin_mirror_cracked.glb` | 392 (640) | 0.56 x 1.86 x 0.51 | 1.04x | box 0.56 x 0.86 x 0.45 | A pedestal washbasin with a mirror cabinet above (its back against the wall at z = -0.3): grimy, the mirror cracked. |
 
 ## Lights
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/lights/table_lamp_cream_on.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: lit (the bulb and shade glow; add a light to the scene). |
-| `clutter/lights/table_lamp_cream_off.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: off. |
-| `clutter/lights/table_lamp_green_on.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: lit (the bulb and shade glow; add a light to the scene). |
-| `clutter/lights/table_lamp_green_off.glb` | 136 (200) | 0.32 x 0.53 x 0.30 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: off. |
-| `clutter/lights/table_lamp_broken.glb` | 118 (220) | 0.82 x 0.32 x 0.66 | 0.18x | none | A table lamp knocked to the floor: shade torn, bulb smashed, glass around it. |
-| `clutter/lights/floor_lamp_on.glb` | 124 (200) | 0.48 x 1.71 x 0.46 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: lit. |
-| `clutter/lights/floor_lamp_off.glb` | 124 (200) | 0.48 x 1.71 x 0.46 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: off. |
-| `clutter/lights/floor_lamp_knocked.glb` | 124 (200) | 1.67 x 0.50 x 0.98 | 0.28x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: knocked over, the shade torn. |
-| `clutter/lights/bare_bulb_on.glb` | 78 (120) | 0.05 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): lit. |
-| `clutter/lights/bare_bulb_off.glb` | 78 (120) | 0.05 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): off. |
-| `clutter/lights/bare_bulb_broken.glb` | 90 (120) | 0.06 x 0.98 x 0.05 | 0.55x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): smashed, only the jagged base left. |
+| `clutter/lights/table_lamp_cream_on.glb` | 198 (400) | 0.32 x 0.53 x 0.32 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: lit (the bulb and shade glow; add a light to the scene). |
+| `clutter/lights/table_lamp_cream_off.glb` | 198 (400) | 0.32 x 0.53 x 0.32 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, cream shade: off. |
+| `clutter/lights/table_lamp_green_on.glb` | 198 (400) | 0.32 x 0.53 x 0.32 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: lit (the bulb and shade glow; add a light to the scene). |
+| `clutter/lights/table_lamp_green_off.glb` | 198 (400) | 0.32 x 0.53 x 0.32 | 0.30x | cylinder 0.16 x 0.55 | A brass table lamp, 0.55 m, green shade: off. |
+| `clutter/lights/table_lamp_broken.glb` | 172 (440) | 0.82 x 0.31 x 0.66 | 0.18x | none | A table lamp knocked to the floor: shade torn, bulb smashed, glass around it. |
+| `clutter/lights/floor_lamp_on.glb` | 170 (400) | 0.47 x 1.71 x 0.48 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: lit. |
+| `clutter/lights/floor_lamp_off.glb` | 170 (400) | 0.47 x 1.71 x 0.48 | 0.96x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: off. |
+| `clutter/lights/floor_lamp_knocked.glb` | 170 (400) | 1.67 x 0.50 x 0.98 | 0.28x | cylinder 0.20 x 1.70 | A standing iron floor lamp, 1.7 m: knocked over, the shade torn. |
+| `clutter/lights/bare_bulb_on.glb` | 108 (240) | 0.06 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): lit. |
+| `clutter/lights/bare_bulb_off.glb` | 108 (240) | 0.06 x 1.03 x 0.06 | 0.58x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): off. |
+| `clutter/lights/bare_bulb_broken.glb` | 132 (240) | 0.06 x 0.98 x 0.06 | 0.55x | none | A bare bulb on a 0.9 m cord, hanging from the ceiling (pivot at the top: hang it from y = 2.8): smashed, only the jagged base left. |
 
 ## On the walls: prints, clocks, curtains
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/wall/picture_landscape_hung.glb` | 114 (140) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed landscape print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/picture_landscape_crooked.glb` | 122 (140) | 0.75 x 0.65 x 0.04 | 0.36x | none | A framed landscape print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/picture_landscape_fallen.glb` | 122 (140) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed landscape print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/picture_botanical_hung.glb` | 114 (140) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed botanical print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/picture_botanical_crooked.glb` | 122 (140) | 0.75 x 0.65 x 0.04 | 0.36x | none | A framed botanical print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/picture_botanical_fallen.glb` | 122 (140) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed botanical print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
-| `clutter/wall/wall_clock_ok.glb` | 154 (170) | 0.36 x 0.35 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: ticking. |
-| `clutter/wall/wall_clock_broken.glb` | 154 (170) | 0.36 x 0.36 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: stopped, the face cracked, hanging askew. |
-| `clutter/wall/curtains_red_closed.glb` | 164 (260) | 1.60 x 2.21 x 0.06 | 1.24x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
-| `clutter/wall/curtains_red_torn.glb` | 188 (260) | 1.60 x 2.32 x 0.90 | 1.31x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
-| `clutter/wall/curtains_green_closed.glb` | 164 (260) | 1.60 x 2.21 x 0.06 | 1.24x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
-| `clutter/wall/curtains_green_torn.glb` | 188 (260) | 1.60 x 2.32 x 0.90 | 1.31x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
+| `clutter/wall/picture_landscape_hung.glb` | 242 (280) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed landscape print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_landscape_crooked.glb` | 250 (280) | 0.75 x 0.64 x 0.04 | 0.36x | none | A framed landscape print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_landscape_fallen.glb` | 250 (280) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed landscape print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_hung.glb` | 242 (280) | 0.68 x 0.53 x 0.03 | 0.30x | none | A framed botanical print, 0.6 x 0.45 m: hanging straight (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_crooked.glb` | 250 (280) | 0.75 x 0.64 x 0.04 | 0.36x | none | A framed botanical print, 0.6 x 0.45 m: hanging crooked, its glass cracked (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/picture_botanical_fallen.glb` | 250 (280) | 0.96 x 0.33 x 1.14 | 0.18x | none | A framed botanical print, 0.6 x 0.45 m: fallen to the floor below its nail, glass scattered (pivot at its centre for hanging; the back at z = 0). |
+| `clutter/wall/wall_clock_ok.glb` | 231 (340) | 0.36 x 0.36 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: ticking. |
+| `clutter/wall/wall_clock_broken.glb` | 231 (340) | 0.36 x 0.36 x 0.05 | 0.20x | none | A round wall clock, 0.36 m: stopped, the face cracked, hanging askew. |
+| `clutter/wall/curtains_red_closed.glb` | 340 (520) | 1.69 x 2.23 x 0.08 | 1.25x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
+| `clutter/wall/curtains_red_torn.glb` | 388 (520) | 1.69 x 2.32 x 0.90 | 1.30x | none | A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
+| `clutter/wall/curtains_green_closed.glb` | 340 (520) | 1.69 x 2.23 x 0.08 | 1.25x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn. |
+| `clutter/wall/curtains_green_torn.glb` | 388 (520) | 1.69 x 2.32 x 0.90 | 1.30x | none | A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor. |
 
 ## Rugs
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/rugs/rug_red.glb` | 136 (150) | 2.40 x 0.01 x 1.60 | 0.01x | none | A 2.4 x 1.6 m patterned rug, red and gold. |
-| `clutter/rugs/rug_red_worn.glb` | 136 (150) | 2.40 x 0.04 x 1.60 | 0.02x | none | The red rug, stained and worn bare, one corner kicked up. |
-| `clutter/rugs/rug_blue.glb` | 136 (150) | 2.40 x 0.01 x 1.60 | 0.01x | none | A 2.4 x 1.6 m patterned rug, blue and cream. |
-| `clutter/rugs/rug_braided_round.glb` | 96 (110) | 1.60 x 0.01 x 1.60 | 0.01x | none | A round braided rag rug, 1.6 m across. |
+| `clutter/rugs/rug_red.glb` | 160 (300) | 2.47 x 1.50 x 1.60 | 0.84x | none | A 2.4 x 1.6 m patterned rug, red and gold. |
+| `clutter/rugs/rug_red_worn.glb` | 160 (300) | 2.47 x 1.50 x 1.60 | 0.84x | none | The red rug, stained and worn bare, one corner kicked up. |
+| `clutter/rugs/rug_blue.glb` | 160 (300) | 2.47 x 1.50 x 1.60 | 0.84x | none | A 2.4 x 1.6 m patterned rug, blue and cream. |
+| `clutter/rugs/rug_braided_round.glb` | 144 (220) | 1.60 x 0.01 x 1.60 | 0.01x | none | A round braided rag rug, 1.6 m across. |
 
 ## Boxes, crates, bottles, cans
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/containers/cardboard_box_closed.glb` | 28 (60) | 0.50 x 0.40 x 0.40 | 0.22x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: taped shut. |
-| `clutter/containers/cardboard_box_open.glb` | 54 (60) | 0.50 x 0.57 x 0.60 | 0.32x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: open, flaps up, empty. |
-| `clutter/containers/cardboard_box_crushed.glb` | 28 (60) | 0.50 x 0.18 x 0.44 | 0.10x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: stepped on and crushed. |
-| `clutter/containers/crate_wood.glb` | 228 (360) | 0.60 x 0.42 x 0.40 | 0.24x | box 0.60 x 0.42 x 0.40 | A nailed slat crate of grey, rotting wood, 0.6 m. |
-| `clutter/containers/crate_wood_broken.glb` | 276 (420) | 1.06 x 0.41 x 0.73 | 0.23x | none | A slat crate smashed open, slats all over the floor. |
-| `clutter/containers/bottles_cluster.glb` | 420 (440) | 0.45 x 0.27 x 0.46 | 0.15x | none | Seven glass bottles, green and brown, standing about. |
-| `clutter/containers/bottles_broken.glb` | 428 (450) | 0.91 x 0.27 x 0.78 | 0.15x | none | Bottles knocked over and broken, glass on the floor. |
-| `clutter/containers/cans_food.glb` | 252 (270) | 0.55 x 0.11 x 0.45 | 0.06x | none | A few food cans, labels red, green and blue, some on their sides. |
-| `clutter/containers/cans_crushed.glb` | 252 (270) | 0.52 x 0.07 x 0.49 | 0.04x | none | Crushed, flattened cans. |
+| `clutter/containers/cardboard_box_closed.glb` | 60 (120) | 0.50 x 0.40 x 0.40 | 0.22x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: taped shut. |
+| `clutter/containers/cardboard_box_open.glb` | 86 (120) | 0.50 x 0.57 x 0.60 | 0.32x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: open, flaps up, empty. |
+| `clutter/containers/cardboard_box_crushed.glb` | 60 (120) | 0.50 x 0.18 x 0.44 | 0.10x | box 0.50 x 0.40 x 0.40 | A cardboard box, 0.5 x 0.4 x 0.4 m: stepped on and crushed. |
+| `clutter/containers/crate_wood.glb` | 324 (720) | 0.60 x 0.42 x 0.40 | 0.24x | box 0.60 x 0.42 x 0.40 | A nailed slat crate of grey, rotting wood, 0.6 m. |
+| `clutter/containers/crate_wood_broken.glb` | 372 (840) | 1.02 x 0.43 x 0.74 | 0.24x | none | A slat crate smashed open, slats all over the floor. |
+| `clutter/containers/bottles_cluster.glb` | 630 (880) | 0.45 x 0.27 x 0.47 | 0.15x | none | Seven glass bottles, green and brown, standing about. |
+| `clutter/containers/bottles_broken.glb` | 638 (900) | 0.91 x 0.27 x 0.78 | 0.15x | none | Bottles knocked over and broken, glass on the floor. |
+| `clutter/containers/cans_food.glb` | 360 (540) | 0.55 x 0.11 x 0.45 | 0.06x | none | A few food cans, labels red, green and blue, some on their sides. |
+| `clutter/containers/cans_crushed.glb` | 360 (540) | 0.52 x 0.07 x 0.49 | 0.04x | none | Crushed, flattened cans. |
 
 ## Trash and papers
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/trash/trash_bag.glb` | 94 (140) | 0.53 x 0.57 x 0.49 | 0.32x | sphere 0.27 x 0.50 | A tied black rubbish bag, 0.5 m. |
-| `clutter/trash/trash_bag_torn.glb` | 298 (360) | 0.61 x 0.61 x 0.68 | 0.34x | sphere 0.27 x 0.50 | A rubbish bag ripped open, rubbish spilling out. |
-| `clutter/trash/trash_bag_pile.glb` | 282 (420) | 1.09 x 0.99 x 0.61 | 0.55x | box 1.20 x 0.70 x 1.00 | A heap of black rubbish bags. |
-| `clutter/trash/newspaper_stack.glb` | 34 (60) | 0.40 x 0.21 x 0.32 | 0.12x | box 0.40 x 0.20 x 0.30 | A tied stack of old newspapers. |
-| `clutter/trash/papers_scattered.glb` | 8 (30) | 1.86 x 0.00 x 1.86 | 0.00x | none | Loose papers scattered across 1.5 m of floor (a flat cut-out decal). |
+| `clutter/trash/trash_bag.glb` | 136 (280) | 0.57 x 0.57 x 0.49 | 0.32x | sphere 0.27 x 0.50 | A tied black rubbish bag, 0.5 m. |
+| `clutter/trash/trash_bag_torn.glb` | 448 (720) | 0.61 x 0.61 x 0.69 | 0.34x | sphere 0.27 x 0.50 | A rubbish bag ripped open, rubbish spilling out. |
+| `clutter/trash/trash_bag_pile.glb` | 408 (840) | 1.09 x 0.99 x 0.69 | 0.55x | box 1.20 x 0.70 x 1.00 | A heap of black rubbish bags. |
+| `clutter/trash/newspaper_stack.glb` | 66 (120) | 0.40 x 0.21 x 0.32 | 0.12x | box 0.40 x 0.20 x 0.30 | A tied stack of old newspapers. |
+| `clutter/trash/papers_scattered.glb` | 8 (60) | 1.86 x 0.00 x 1.86 | 0.00x | none | Loose papers scattered across 1.5 m of floor (a flat cut-out decal). |
 
 ## Debris and decals
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `clutter/decals/rubble_pile_plaster.glb` | 468 (560) | 1.32 x 0.38 x 1.10 | 0.21x | box 1.20 x 0.40 x 1.00 | A heap of fallen plaster and stone, 1.2 m across. |
-| `clutter/decals/rubble_pile_brick.glb` | 468 (560) | 1.26 x 0.38 x 1.05 | 0.21x | box 1.20 x 0.40 x 1.00 | A heap of broken brick, 1.2 m across. |
-| `clutter/decals/plaster_chunks.glb` | 270 (300) | 0.93 x 0.07 x 1.14 | 0.04x | none | Plaster chunks scattered over 1.4 m of floor. |
-| `clutter/decals/broken_glass.glb` | 8 (30) | 1.41 x 0.00 x 1.41 | 0.00x | none | Broken glass on the floor, a 1 m cut-out decal. |
-| `clutter/decals/blood_pool.glb` | 8 (30) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: a dark pool of blood, 1.4 m. Lay it on floors (or stand it against a wall). |
-| `clutter/decals/blood_smear.glb` | 8 (30) | 2.32 x 0.00 x 2.16 | 0.00x | none | A flat cut-out decal: a smear of blood where something was dragged, 2 m. Lay it on floors (or stand it against a wall). |
-| `clutter/decals/blood_splatter.glb` | 8 (30) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: blood spattered in drops round a splash, 1.4 m. Lay it on floors (or stand it against a wall). |
+| `clutter/decals/rubble_pile_plaster.glb` | 752 (1120) | 1.32 x 0.38 x 1.08 | 0.21x | box 1.20 x 0.40 x 1.00 | A heap of fallen plaster and stone, 1.2 m across. |
+| `clutter/decals/rubble_pile_brick.glb` | 752 (1120) | 1.28 x 0.38 x 1.06 | 0.22x | box 1.20 x 0.40 x 1.00 | A heap of broken brick, 1.2 m across. |
+| `clutter/decals/plaster_chunks.glb` | 432 (600) | 0.95 x 0.07 x 1.16 | 0.04x | none | Plaster chunks scattered over 1.4 m of floor. |
+| `clutter/decals/broken_glass.glb` | 8 (60) | 1.41 x 0.00 x 1.41 | 0.00x | none | Broken glass on the floor, a 1 m cut-out decal. |
+| `clutter/decals/blood_pool.glb` | 8 (60) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: a dark pool of blood, 1.4 m. Lay it on floors (or stand it against a wall). |
+| `clutter/decals/blood_smear.glb` | 8 (60) | 2.32 x 0.00 x 2.16 | 0.00x | none | A flat cut-out decal: a smear of blood where something was dragged, 2 m. Lay it on floors (or stand it against a wall). |
+| `clutter/decals/blood_splatter.glb` | 8 (60) | 1.96 x 0.00 x 1.96 | 0.00x | none | A flat cut-out decal: blood spattered in drops round a splash, 1.4 m. Lay it on floors (or stand it against a wall). |
 
 ## Wall-mounted
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `furniture/wall_mounted/wall_shelf_light_stocked.glb` | 148 (220) | 0.90 x 0.41 x 0.22 | 0.23x | none | A 0.9 m light wood wall shelf on iron brackets, with books and jars, hung 0.25 m above its pivot. |
-| `furniture/wall_mounted/wall_shelf_light_empty.glb` | 52 (120) | 0.90 x 0.19 x 0.22 | 0.11x | none | The light wall shelf, bare. |
-| `furniture/wall_mounted/wall_shelf_dark_stocked.glb` | 148 (220) | 0.90 x 0.41 x 0.22 | 0.23x | none | A 0.9 m dark wood wall shelf on iron brackets, with books and jars, hung 0.25 m above its pivot. |
-| `furniture/wall_mounted/wall_shelf_dark_empty.glb` | 52 (120) | 0.90 x 0.19 x 0.22 | 0.11x | none | The dark wall shelf, bare. |
-| `furniture/wall_mounted/wall_shelf_broken.glb` | 136 (220) | 1.14 x 0.50 x 0.61 | 0.28x | none | A wall shelf torn half off the wall, hanging from one bracket, its things fallen to the floor below (0.25 m below the pivot's shelf height... place the pivot on the floor). |
-| `furniture/wall_mounted/kitchen_wall_cabinet_closed.glb` | 108 (260) | 0.80 x 0.70 x 0.36 | 0.39x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): white, shut. |
-| `furniture/wall_mounted/kitchen_wall_cabinet_open.glb` | 110 (260) | 0.92 x 0.70 x 0.72 | 0.39x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): grimy, both doors open, empty. |
-| `furniture/wall_mounted/kitchen_wall_cabinet_fallen.glb` | 260 (260) | 0.97 x 0.85 x 1.21 | 0.48x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): torn off the wall and on the floor, broken plates around it. |
-| `furniture/wall_mounted/coat_rack.glb` | 208 (260) | 0.89 x 0.96 x 0.18 | 0.54x | none | A wall coat rack with four brass hooks and two coats hanging (pivot on the rail: hang it about 1.6 m up). |
-| `furniture/wall_mounted/coat_rack_broken.glb` | 180 (260) | 1.14 x 1.66 x 0.64 | 0.93x | none | The coat rack pulled loose at one end, a coat fallen to the floor below. |
-| `furniture/wall_mounted/wall_phone.glb` | 148 (180) | 0.22 x 0.37 x 0.08 | 0.21x | none | A beige rotary wall telephone, receiver on its hook (hang about 1.4 m up). |
-| `furniture/wall_mounted/wall_phone_off_hook.glb` | 148 (180) | 0.24 x 1.02 x 0.12 | 0.57x | none | The wall telephone with its receiver dangling off the hook on its cord. |
-| `furniture/wall_mounted/wall_sconce_on.glb` | 126 (140) | 0.16 x 0.27 x 0.20 | 0.15x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): lit (it glows; add a light). |
-| `furniture/wall_mounted/wall_sconce_off.glb` | 126 (140) | 0.16 x 0.27 x 0.20 | 0.15x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): off. |
-| `furniture/wall_mounted/wall_sconce_broken.glb` | 114 (140) | 0.47 x 1.74 x 0.48 | 0.98x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): the shade smashed, glass on the floor 1.6 m below. |
-| `furniture/wall_mounted/notice_board.glb` | 114 (140) | 1.00 x 0.74 x 0.03 | 0.42x | none | A 1.0 x 0.7 m cork notice board with pinned notes (blank lines, no words; hang its centre about 1.5 m up). |
-| `furniture/wall_mounted/notice_board_torn.glb` | 122 (160) | 1.08 x 1.92 x 1.03 | 1.08x | none | The notice board hanging crooked, notes torn down and scattered on the floor below. |
+| `furniture/wall_mounted/wall_shelf_light_stocked.glb` | 222 (440) | 0.90 x 0.41 x 0.22 | 0.23x | none | A 0.9 m light wood wall shelf on iron brackets, with books and jars, hung 0.25 m above its pivot. |
+| `furniture/wall_mounted/wall_shelf_light_empty.glb` | 84 (240) | 0.90 x 0.19 x 0.22 | 0.11x | none | The light wall shelf, bare. |
+| `furniture/wall_mounted/wall_shelf_dark_stocked.glb` | 222 (440) | 0.90 x 0.41 x 0.22 | 0.23x | none | A 0.9 m dark wood wall shelf on iron brackets, with books and jars, hung 0.25 m above its pivot. |
+| `furniture/wall_mounted/wall_shelf_dark_empty.glb` | 84 (240) | 0.90 x 0.19 x 0.22 | 0.11x | none | The dark wall shelf, bare. |
+| `furniture/wall_mounted/wall_shelf_broken.glb` | 210 (440) | 1.14 x 0.49 x 0.61 | 0.28x | none | A wall shelf torn half off the wall, hanging from one bracket, its things fallen to the floor below (0.25 m below the pivot's shelf height... place the pivot on the floor). |
+| `furniture/wall_mounted/kitchen_wall_cabinet_closed.glb` | 204 (520) | 0.80 x 0.70 x 0.36 | 0.39x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): white, shut. |
+| `furniture/wall_mounted/kitchen_wall_cabinet_open.glb` | 206 (520) | 0.92 x 0.70 x 0.72 | 0.39x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): grimy, both doors open, empty. |
+| `furniture/wall_mounted/kitchen_wall_cabinet_fallen.glb` | 446 (520) | 0.97 x 0.85 x 1.20 | 0.48x | box 0.80 x 0.70 x 0.34 | A kitchen wall cupboard, 0.8 x 0.7 m (hang its pivot about 1.45 m up): torn off the wall and on the floor, broken plates around it. |
+| `furniture/wall_mounted/coat_rack.glb` | 276 (520) | 0.87 x 0.96 x 0.19 | 0.54x | none | A wall coat rack with four brass hooks and two coats hanging (pivot on the rail: hang it about 1.6 m up). |
+| `furniture/wall_mounted/coat_rack_broken.glb` | 236 (520) | 1.13 x 1.66 x 0.67 | 0.93x | none | The coat rack pulled loose at one end, a coat fallen to the floor below. |
+| `furniture/wall_mounted/wall_phone.glb` | 242 (360) | 0.22 x 0.37 x 0.08 | 0.21x | none | A beige rotary wall telephone, receiver on its hook (hang about 1.4 m up). |
+| `furniture/wall_mounted/wall_phone_off_hook.glb` | 242 (360) | 0.24 x 1.02 x 0.12 | 0.57x | none | The wall telephone with its receiver dangling off the hook on its cord. |
+| `furniture/wall_mounted/wall_sconce_on.glb` | 186 (280) | 0.16 x 0.27 x 0.20 | 0.15x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): lit (it glows; add a light). |
+| `furniture/wall_mounted/wall_sconce_off.glb` | 186 (280) | 0.16 x 0.27 x 0.20 | 0.15x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): off. |
+| `furniture/wall_mounted/wall_sconce_broken.glb` | 170 (280) | 0.47 x 1.74 x 0.48 | 0.98x | none | A brass wall lamp with a glass shade (hang about 1.7 m up): the shade smashed, glass on the floor 1.6 m below. |
+| `furniture/wall_mounted/notice_board.glb` | 242 (280) | 1.00 x 0.74 x 0.03 | 0.42x | none | A 1.0 x 0.7 m cork notice board with pinned notes (blank lines, no words; hang its centre about 1.5 m up). |
+| `furniture/wall_mounted/notice_board_torn.glb` | 250 (320) | 1.08 x 1.92 x 1.03 | 1.08x | none | The notice board hanging crooked, notes torn down and scattered on the floor below. |
 
 ## Street decor
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `outdoor/street/street_lamp_on.glb` | 148 (300) | 1.40 x 5.65 x 0.40 | 3.18x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: lit (the lens glows; add a light). |
-| `outdoor/street/street_lamp_off.glb` | 148 (300) | 1.40 x 5.65 x 0.40 | 3.18x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: dark. |
-| `outdoor/street/street_lamp_bent.glb` | 148 (300) | 3.28 x 5.14 x 0.40 | 2.89x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: rusting, the pole bent over by a crash. |
-| `outdoor/street/street_lamp_knocked.glb` | 156 (300) | 6.23 x 1.24 x 1.07 | 0.69x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: knocked flat, glass from its lens on the road. |
-| `outdoor/street/bench_green.glb` | 264 (340) | 1.70 x 0.91 x 0.55 | 0.51x | box 1.70 x 0.90 x 0.50 | A park bench, 1.7 m, wooden slats on green cast-iron ends. |
-| `outdoor/street/bench_black.glb` | 264 (340) | 1.70 x 0.91 x 0.55 | 0.51x | box 1.70 x 0.90 x 0.50 | A park bench, 1.7 m, wooden slats on black cast-iron ends. |
-| `outdoor/street/bench_broken.glb` | 264 (340) | 1.73 x 1.03 x 1.10 | 0.58x | box 1.70 x 0.90 x 0.70 | A park bench gone grey and rusty: slats missing, two on the ground, leaning. |
-| `outdoor/street/billboard_drink.glb` | 98 (360) | 6.20 x 6.10 x 1.34 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'ICE COLD SODA' advert (placeholder copy, no real brand). |
-| `outdoor/street/billboard_motel.glb` | 98 (360) | 6.20 x 6.10 x 1.34 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'MOTEL VACANCY' advert (placeholder copy, no real brand). |
-| `outdoor/street/billboard_diner.glb` | 98 (360) | 6.20 x 6.10 x 1.34 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'EAT, OPEN 24 HRS' advert (placeholder copy, no real brand). |
-| `outdoor/street/billboard_torn.glb` | 98 (360) | 6.20 x 6.10 x 1.34 | 3.43x | box 6.20 x 6.00 x 0.30 | A billboard left for years: the advert peeling off in strips, the frame rusting. |
-| `outdoor/street/poster_pillar.glb` | 240 (260) | 1.04 x 2.80 x 1.04 | 1.57x | cylinder 0.50 x 2.80 | A round advertising pillar, 2.8 m, pasted with posters. |
-| `outdoor/street/poster_pillar_torn.glb` | 240 (260) | 1.04 x 2.80 x 1.04 | 1.57x | cylinder 0.50 x 2.80 | The advertising pillar, its posters peeling and torn. |
-| `outdoor/street/bus_shelter.glb` | 150 (380) | 3.20 x 2.48 x 1.50 | 1.39x | box 3.20 x 2.50 x 1.50 | A bus shelter, 3 m: steel frame, glass back, bench, an advert panel at one end. |
-| `outdoor/street/bus_shelter_smashed.glb` | 160 (420) | 3.20 x 2.48 x 1.66 | 1.39x | box 3.20 x 2.50 x 1.50 | The bus shelter rusting, its glass smashed out (glass on the ground), the advert peeling. |
-| `outdoor/street/traffic_light_red.glb` | 316 (340) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: showing red (glowing). |
-| `outdoor/street/traffic_light_green.glb` | 316 (340) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: showing green (glowing). |
-| `outdoor/street/traffic_light_dead.glb` | 316 (340) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: dead: no power, housing faded and rusty. |
-| `outdoor/street/traffic_light_knocked.glb` | 316 (340) | 3.95 x 0.76 x 1.82 | 0.43x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: knocked flat, rusting. |
-| `outdoor/street/fire_hydrant.glb` | 200 (220) | 0.32 x 0.76 x 0.32 | 0.43x | cylinder 0.16 x 0.76 | A red fire hydrant, 0.76 m. |
-| `outdoor/street/fire_hydrant_broken.glb` | 208 (220) | 1.49 x 0.40 x 1.48 | 0.23x | none | A fire hydrant knocked off its base, rusting, lying in a dark puddle. |
-| `outdoor/street/street_bin.glb` | 160 (180) | 0.56 x 1.03 x 0.53 | 0.58x | cylinder 0.28 x 1.00 | A green metal street litter bin with a domed lid, 1 m. |
-| `outdoor/street/street_bin_knocked.glb` | 364 (380) | 1.20 x 0.66 x 1.08 | 0.37x | none | A street bin knocked over, lid off, rubbish spilled. |
+| `outdoor/street/street_lamp_on.glb` | 242 (600) | 1.40 x 5.65 x 0.40 | 3.18x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: lit (the lens glows; add a light). |
+| `outdoor/street/street_lamp_off.glb` | 242 (600) | 1.40 x 5.65 x 0.40 | 3.18x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: dark. |
+| `outdoor/street/street_lamp_bent.glb` | 242 (600) | 3.28 x 5.14 x 0.40 | 2.89x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: rusting, the pole bent over by a crash. |
+| `outdoor/street/street_lamp_knocked.glb` | 250 (600) | 6.23 x 1.24 x 1.07 | 0.70x | cylinder 0.20 x 5.60 | A 5.5 m black iron street lamp with an arm and a lamp head: knocked flat, glass from its lens on the road. |
+| `outdoor/street/bench_green.glb` | 504 (680) | 1.70 x 0.91 x 0.55 | 0.51x | box 1.70 x 0.90 x 0.50 | A park bench, 1.7 m, wooden slats on green cast-iron ends. |
+| `outdoor/street/bench_black.glb` | 504 (680) | 1.70 x 0.91 x 0.55 | 0.51x | box 1.70 x 0.90 x 0.50 | A park bench, 1.7 m, wooden slats on black cast-iron ends. |
+| `outdoor/street/bench_broken.glb` | 504 (680) | 1.72 x 1.03 x 1.10 | 0.58x | box 1.70 x 0.90 x 0.70 | A park bench gone grey and rusty: slats missing, two on the ground, leaning. |
+| `outdoor/street/billboard_drink.glb` | 230 (720) | 6.20 x 6.10 x 1.48 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'ICE COLD SODA' advert (placeholder copy, no real brand). |
+| `outdoor/street/billboard_motel.glb` | 230 (720) | 6.20 x 6.10 x 1.48 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'MOTEL VACANCY' advert (placeholder copy, no real brand). |
+| `outdoor/street/billboard_diner.glb` | 230 (720) | 6.20 x 6.10 x 1.48 | 3.43x | box 6.20 x 6.00 x 0.30 | A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'EAT, OPEN 24 HRS' advert (placeholder copy, no real brand). |
+| `outdoor/street/billboard_torn.glb` | 230 (720) | 6.20 x 6.10 x 1.48 | 3.43x | box 6.20 x 6.00 x 0.30 | A billboard left for years: the advert peeling off in strips, the frame rusting. |
+| `outdoor/street/poster_pillar.glb` | 360 (520) | 1.04 x 2.80 x 1.02 | 1.57x | cylinder 0.50 x 2.80 | A round advertising pillar, 2.8 m, pasted with posters. |
+| `outdoor/street/poster_pillar_torn.glb` | 360 (520) | 1.04 x 2.80 x 1.02 | 1.57x | cylinder 0.50 x 2.80 | The advertising pillar, its posters peeling and torn. |
+| `outdoor/street/bus_shelter.glb` | 246 (760) | 3.20 x 2.48 x 1.50 | 1.39x | box 3.20 x 2.50 x 1.50 | A bus shelter, 3 m: steel frame, glass back, bench, an advert panel at one end. |
+| `outdoor/street/bus_shelter_smashed.glb` | 256 (840) | 3.20 x 2.48 x 1.66 | 1.39x | box 3.20 x 2.50 x 1.50 | The bus shelter rusting, its glass smashed out (glass on the ground), the advert peeling. |
+| `outdoor/street/traffic_light_red.glb` | 474 (680) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: showing red (glowing). |
+| `outdoor/street/traffic_light_green.glb` | 474 (680) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: showing green (glowing). |
+| `outdoor/street/traffic_light_dead.glb` | 474 (680) | 0.34 x 4.12 x 0.45 | 2.32x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: dead: no power, housing faded and rusty. |
+| `outdoor/street/traffic_light_knocked.glb` | 474 (680) | 3.95 x 0.76 x 1.82 | 0.43x | cylinder 0.16 x 4.20 | A traffic light on a 3.2 m pole, three lamps facing +Z: knocked flat, rusting. |
+| `outdoor/street/fire_hydrant.glb` | 300 (440) | 0.32 x 0.76 x 0.32 | 0.43x | cylinder 0.16 x 0.76 | A red fire hydrant, 0.76 m. |
+| `outdoor/street/fire_hydrant_broken.glb` | 308 (440) | 1.49 x 0.40 x 1.48 | 0.23x | none | A fire hydrant knocked off its base, rusting, lying in a dark puddle. |
+| `outdoor/street/street_bin.glb` | 240 (360) | 0.55 x 1.03 x 0.56 | 0.58x | cylinder 0.28 x 1.00 | A green metal street litter bin with a domed lid, 1 m. |
+| `outdoor/street/street_bin_knocked.glb` | 552 (760) | 1.21 x 0.66 x 1.10 | 0.37x | none | A street bin knocked over, lid off, rubbish spilled. |
 
 ## Downtown buildings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/downtown/downtown_brick_shops.glb` | 82 (1400) | 12.60 x 13.15 x 13.70 | 7.39x | box | A three-storey red-brick block with two shops under an awning. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_stucco_tower.glb` | 234 (1400) | 12.60 x 26.25 x 15.70 | 14.75x | box | A six-storey cream stucco building, tall windows, a wooden water tank on the roof. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_narrow_shop.glb` | 70 (1400) | 6.60 x 9.95 x 11.70 | 5.59x | box | A narrow two-storey brown-brick shop with a big blank sign. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_office_block.glb` | 106 (1400) | 18.60 x 32.35 x 17.70 | 18.17x | box | A nine-storey grey concrete office block with ribbon windows. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_corner_hotel.glb` | 330 (1400) | 14.60 x 29.45 x 15.70 | 16.54x | box | A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_abandoned.glb` | 358 (1400) | 10.60 x 16.35 x 15.53 | 9.19x | box | A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_stone_bank.glb` | 606 (1400) | 16.60 x 16.35 x 17.30 | 9.19x | box | A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior. |
-| `buildings/downtown/downtown_art_deco.glb` | 140 (1400) | 18.00 x 51.20 x 17.80 | 28.76x | box | A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style. |
-| `buildings/downtown/downtown_l_block.glb` | 240 (1400) | 20.00 x 22.70 x 20.00 | 12.75x | box | An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank. |
-| `buildings/downtown/downtown_row_shops.glb` | 120 (1400) | 19.20 x 13.80 x 10.40 | 7.75x | box | A row of four attached shops, 19 m long, each a different height, material and colour. |
-| `buildings/downtown/downtown_glass_corner.glb` | 88 (1400) | 18.94 x 21.00 x 16.00 | 11.80x | box | A 1960s-style concrete block with a round glass corner tower. |
-| `buildings/downtown/downtown_warehouse_loft.glb` | 94 (1400) | 28.00 x 29.30 x 18.10 | 16.46x | box | A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays. |
+| `buildings/downtown/downtown_brick_shops.glb` | 286 (4200) | 12.60 x 13.15 x 13.70 | 7.39x | box | A three-storey red-brick block with two shops under an awning. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_stucco_tower.glb` | 472 (4200) | 12.60 x 26.25 x 15.70 | 14.75x | box | A six-storey cream stucco building, tall windows, a wooden water tank on the roof. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_narrow_shop.glb` | 274 (4200) | 6.60 x 9.95 x 11.70 | 5.59x | box | A narrow two-storey brown-brick shop with a big blank sign. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_office_block.glb` | 274 (4200) | 18.60 x 32.35 x 17.70 | 18.17x | box | A nine-storey grey concrete office block with ribbon windows. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_corner_hotel.glb` | 568 (4200) | 14.60 x 29.45 x 15.70 | 16.54x | box | A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_abandoned.glb` | 754 (4200) | 10.60 x 16.35 x 15.52 | 9.19x | box | A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_stone_bank.glb` | 1038 (4200) | 16.60 x 16.35 x 17.30 | 9.19x | box | A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior. |
+| `buildings/downtown/downtown_art_deco.glb` | 272 (4200) | 18.24 x 51.20 x 17.92 | 28.76x | box | A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style. |
+| `buildings/downtown/downtown_l_block.glb` | 622 (4200) | 20.24 x 22.70 x 20.27 | 12.75x | box | An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank. |
+| `buildings/downtown/downtown_row_shops.glb` | 852 (4200) | 19.24 x 13.80 x 10.40 | 7.75x | box | A row of four attached shops, 19 m long, each a different height, material and colour. |
+| `buildings/downtown/downtown_glass_corner.glb` | 136 (4200) | 19.06 x 21.00 x 16.24 | 11.80x | box | A 1960s-style concrete block with a round glass corner tower. |
+| `buildings/downtown/downtown_warehouse_loft.glb` | 166 (4200) | 28.24 x 29.30 x 18.24 | 16.46x | box | A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays. |
 
 ## Rural buildings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/rural/barn_red.glb` | 128 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door. |
-| `buildings/rural/barn_weathered.glb` | 128 (400) | 10.60 x 7.94 x 16.60 | 4.46x | box | An old grey weathered barn, rusting tin roof, a door hanging open. |
-| `buildings/rural/shack_wood.glb` | 98 (260) | 6.80 x 3.45 x 6.15 | 1.94x | box | A small wooden shack on stilts, rusting tin lean-to roof, two windows. |
-| `buildings/rural/shack_leaning.glb` | 174 (320) | 7.93 x 3.88 x 6.15 | 2.18x | box | A grey shack leaning off true, with a woodpile and an old barrel. |
-| `buildings/rural/farmhouse_white.glb` | 138 (900) | 12.00 x 9.08 x 11.97 | 5.10x | box | A two-storey white farmhouse with a deep porch, chimney and green roof. |
-| `buildings/rural/cottage_stone.glb` | 50 (700) | 9.00 x 5.50 x 7.00 | 3.09x | box | A small stone cottage with a steep worn roof and chimney. |
-| `buildings/rural/trailer_home.glb` | 154 (360) | 14.00 x 3.40 x 5.97 | 1.91x | box | A single-wide mobile home on blocks, 14 m, with a wooden deck. |
-| `buildings/rural/trailer_home_rusted.glb` | 218 (380) | 14.00 x 3.40 x 5.97 | 1.91x | box | A rusting mobile home, a tyre in the yard. |
-| `buildings/rural/grain_silos.glb` | 330 (500) | 13.80 x 13.61 x 5.28 | 7.65x | box | Three corrugated grain silos of different sizes with a chute and ladder. |
-| `buildings/rural/grain_silos_rusted.glb` | 330 (500) | 13.80 x 13.61 x 5.28 | 7.65x | box | The grain silos rusted red and streaked. |
+| `buildings/rural/barn_red.glb` | 224 (1200) | 10.60 x 7.94 x 16.60 | 4.46x | box | A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door. |
+| `buildings/rural/barn_weathered.glb` | 224 (1200) | 10.60 x 7.94 x 16.60 | 4.46x | box | An old grey weathered barn, rusting tin roof, a door hanging open. |
+| `buildings/rural/shack_wood.glb` | 182 (780) | 6.80 x 3.45 x 6.15 | 1.94x | box | A small wooden shack on stilts, rusting tin lean-to roof, two windows. |
+| `buildings/rural/shack_leaning.glb` | 290 (960) | 7.93 x 3.88 x 6.15 | 2.18x | box | A grey shack leaning off true, with a woodpile and an old barrel. |
+| `buildings/rural/farmhouse_white.glb` | 222 (2700) | 12.00 x 9.08 x 11.97 | 5.10x | box | A two-storey white farmhouse with a deep porch, chimney and green roof. |
+| `buildings/rural/cottage_stone.glb` | 134 (2100) | 9.00 x 5.50 x 7.00 | 3.09x | box | A small stone cottage with a steep worn roof and chimney. |
+| `buildings/rural/trailer_home.glb` | 238 (1080) | 14.24 x 3.44 x 6.09 | 1.93x | box | A single-wide mobile home on blocks, 14 m, with a wooden deck. |
+| `buildings/rural/trailer_home_rusted.glb` | 334 (1140) | 14.24 x 3.44 x 6.09 | 1.93x | box | A rusting mobile home, a tyre in the yard. |
+| `buildings/rural/grain_silos.glb` | 492 (1500) | 13.80 x 13.61 x 5.24 | 7.65x | box | Three corrugated grain silos of different sizes with a chute and ladder. |
+| `buildings/rural/grain_silos_rusted.glb` | 492 (1500) | 13.80 x 13.61 x 5.24 | 7.65x | box | The grain silos rusted red and streaked. |
 
 ## Suburban houses
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/suburban/suburb_ranch_white.glb` | 64 (900) | 17.75 x 5.86 x 14.26 | 3.29x | box | A long single-storey white ranch house with an attached garage and driveway. Cosmetic shell. |
-| `buildings/suburban/suburb_colonial_blue.glb` | 138 (900) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey blue colonial with shutters, a front porch and a chimney. Cosmetic shell. |
-| `buildings/suburban/suburb_bungalow_brick.glb` | 138 (900) | 10.00 x 6.18 x 11.97 | 3.47x | box | A brick bungalow with a deep porch and chimney. Cosmetic shell. |
-| `buildings/suburban/suburb_split_yellow.glb` | 64 (900) | 16.75 x 8.76 x 14.26 | 4.92x | box | A two-storey pale yellow house with a garage. Cosmetic shell. |
-| `buildings/suburban/suburb_stucco_pink.glb` | 64 (900) | 15.75 x 6.18 x 15.26 | 3.47x | box | A faded pink stucco house with a worn red roof and garage. Cosmetic shell. |
-| `buildings/suburban/suburb_abandoned_grey.glb` | 126 (900) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles. Cosmetic shell. |
+| `buildings/suburban/suburb_ranch_white.glb` | 244 (2700) | 17.75 x 5.86 x 14.26 | 3.29x | box | A long single-storey white ranch house with an attached garage and driveway. Cosmetic shell. |
+| `buildings/suburban/suburb_colonial_blue.glb` | 222 (2700) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey blue colonial with shutters, a front porch and a chimney. Cosmetic shell. |
+| `buildings/suburban/suburb_bungalow_brick.glb` | 222 (2700) | 10.00 x 6.18 x 11.97 | 3.47x | box | A brick bungalow with a deep porch and chimney. Cosmetic shell. |
+| `buildings/suburban/suburb_split_yellow.glb` | 244 (2700) | 16.75 x 8.76 x 14.26 | 4.92x | box | A two-storey pale yellow house with a garage. Cosmetic shell. |
+| `buildings/suburban/suburb_stucco_pink.glb` | 244 (2700) | 15.75 x 6.18 x 15.26 | 3.47x | box | A faded pink stucco house with a worn red roof and garage. Cosmetic shell. |
+| `buildings/suburban/suburb_abandoned_grey.glb` | 210 (2700) | 11.00 x 8.76 x 10.97 | 4.92x | box | A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles. Cosmetic shell. |
 
 ## Company buildings
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/company/corp_glass_tower_blue.glb` | 138 (1200) | 24.40 x 88.80 x 29.40 | 49.89x | box | A 20-storey blue glass office tower, 24 x 24 m, with a mast on top. |
-| `buildings/company/corp_stepped_green.glb` | 110 (1200) | 28.00 x 86.20 x 27.20 | 48.43x | box | A 22-storey green-glass tower stepping back in three tiers. |
-| `buildings/company/corp_concrete_slab.glb` | 90 (1200) | 40.00 x 50.20 x 21.20 | 28.20x | box | A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows. |
-| `buildings/company/corp_brown_tower.glb` | 138 (1200) | 22.40 x 74.40 x 27.40 | 41.80x | box | A 16-storey brown-brick and glass headquarters with a dark crown. |
-| `buildings/company/warehouse_grey.glb` | 42 (600) | 50.00 x 9.00 x 27.00 | 5.06x | box | A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office. |
-| `buildings/company/factory_sawtooth.glb` | 210 (900) | 57.00 x 26.60 x 27.00 | 14.94x | box | A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank. |
-| `buildings/company/parking_garage.glb` | 420 (900) | 40.00 x 14.18 x 20.20 | 7.96x | box | A four-deck open concrete parking garage with a ramp and stair tower. |
-| `buildings/company/corp_cylinder_tower.glb` | 212 (1200) | 26.00 x 91.10 x 26.00 | 51.18x | cylinder 13.00 x 91.00 | A round 20-storey silver-glass tower with a metal crown and an antenna. |
-| `buildings/company/corp_twin_towers.glb` | 112 (1200) | 36.00 x 62.40 x 18.00 | 35.06x | box | Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge. |
-| `buildings/company/corp_brutalist.glb` | 86 (1200) | 34.00 x 32.00 x 26.00 | 17.98x | box | A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars. |
-| `buildings/company/corp_campus.glb` | 86 (1200) | 60.00 x 14.00 x 46.56 | 7.87x | box | A low white three-storey office campus in a U around a lawn, with a round glass atrium. |
-| `buildings/company/corp_wedge_top.glb` | 26 (1200) | 24.00 x 82.00 x 23.00 | 46.07x | box | An 82 m dark-glass tower with a sharply slanted crown. |
+| `buildings/company/corp_glass_tower_blue.glb` | 396 (3600) | 24.40 x 88.80 x 29.40 | 49.89x | box | A 20-storey blue glass office tower, 24 x 24 m, with a mast on top. |
+| `buildings/company/corp_stepped_green.glb` | 374 (3600) | 28.24 x 86.20 x 27.32 | 48.43x | box | A 22-storey green-glass tower stepping back in three tiers. |
+| `buildings/company/corp_concrete_slab.glb` | 270 (3600) | 40.24 x 50.20 x 21.32 | 28.20x | box | A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows. |
+| `buildings/company/corp_brown_tower.glb` | 360 (3600) | 22.40 x 74.40 x 27.40 | 41.80x | box | A 16-storey brown-brick and glass headquarters with a dark crown. |
+| `buildings/company/warehouse_grey.glb` | 150 (1800) | 50.12 x 9.04 x 27.12 | 5.08x | box | A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office. |
+| `buildings/company/factory_sawtooth.glb` | 388 (2700) | 56.93 x 26.60 x 27.12 | 14.94x | box | A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank. |
+| `buildings/company/parking_garage.glb` | 1032 (4200) | 42.31 x 17.10 x 20.30 | 9.61x | box | A four-deck open concrete parking garage with a ramp and stair tower. |
+| `buildings/company/corp_cylinder_tower.glb` | 278 (3600) | 26.00 x 91.10 x 26.00 | 51.18x | cylinder 13.00 x 91.00 | A round 20-storey silver-glass tower with a metal crown and an antenna. |
+| `buildings/company/corp_twin_towers.glb` | 460 (3600) | 36.24 x 62.40 x 18.27 | 35.06x | box | Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge. |
+| `buildings/company/corp_brutalist.glb` | 254 (3600) | 34.24 x 32.04 x 26.24 | 18.00x | box | A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars. |
+| `buildings/company/corp_campus.glb` | 410 (3600) | 60.24 x 14.00 x 46.71 | 7.87x | box | A low white three-storey office campus in a U around a lawn, with a round glass atrium. |
+| `buildings/company/corp_wedge_top.glb` | 206 (3600) | 24.24 x 82.04 x 23.12 | 46.09x | box | An 82 m dark-glass tower with a sharply slanted crown. |
 
 ## Construction sites
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/construction/site_foundation.glb` | 1344 (3200) | 40.00 x 5.83 x 30.00 | 3.28x | custom | A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic. |
-| `buildings/construction/site_steel_frame.glb` | 1538 (3200) | 40.01 x 37.00 x 33.96 | 20.79x | custom | A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic. |
-| `buildings/construction/site_concrete_frame.glb` | 1734 (3200) | 40.00 x 19.35 x 30.00 | 10.87x | custom | A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic. |
-| `buildings/construction/site_house_frame.glb` | 1808 (3200) | 40.00 x 5.41 x 30.00 | 3.04x | custom | An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic. |
-| `buildings/construction/site_abandoned.glb` | 922 (3200) | 40.86 x 37.08 x 30.96 | 20.83x | custom | A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic. |
+| `buildings/construction/site_foundation.glb` | 3652 (9600) | 40.00 x 5.83 x 30.00 | 3.28x | custom | A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic. |
+| `buildings/construction/site_steel_frame.glb` | 3596 (9600) | 40.01 x 37.00 x 33.96 | 20.79x | custom | A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic. |
+| `buildings/construction/site_concrete_frame.glb` | 3774 (9600) | 40.00 x 19.35 x 30.00 | 10.87x | custom | A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic. |
+| `buildings/construction/site_house_frame.glb` | 3758 (9600) | 40.00 x 5.41 x 30.00 | 3.04x | custom | An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic. |
+| `buildings/construction/site_abandoned.glb` | 2844 (9600) | 40.86 x 37.17 x 30.96 | 20.88x | custom | A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic. |
 
 ## Construction vehicles
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `vehicles/construction/excavator_yellow.glb` | 248 (300) | 7.69 x 4.45 x 2.80 | 2.50x | box 6.00 x 3.80 x 2.80 | A tracked excavator, yellow, boom raised. |
-| `vehicles/construction/excavator_orange_digging.glb` | 248 (300) | 7.58 x 5.83 x 2.80 | 3.28x | box 6.00 x 3.80 x 2.80 | A tracked excavator, orange, bucket down digging. |
-| `vehicles/construction/excavator_rusted.glb` | 248 (300) | 7.47 x 4.45 x 5.08 | 2.50x | box 6.00 x 3.80 x 2.80 | A rusted, abandoned excavator, cab glass gone dark. |
-| `vehicles/construction/bulldozer_yellow.glb` | 196 (260) | 4.35 x 3.40 x 3.20 | 1.91x | box 5.00 x 3.50 x 3.40 | A yellow tracked bulldozer with a big front blade. |
-| `vehicles/construction/dump_truck_orange.glb` | 752 (800) | 7.20 x 2.87 x 2.40 | 1.61x | box 8.00 x 3.00 x 2.60 | An orange dump truck with a loaded bed. |
-| `vehicles/construction/dump_truck_tipping.glb` | 752 (800) | 7.20 x 4.92 x 2.40 | 2.77x | box 8.00 x 5.00 x 2.60 | A yellow dump truck with its bed tipped up. |
-| `vehicles/construction/cement_mixer.glb` | 656 (700) | 7.47 x 3.41 x 2.40 | 1.92x | box 8.00 x 3.60 x 2.60 | A cement mixer truck: red cab, white drum with a stripe. |
-| `vehicles/construction/pickup_truck_white.glb` | 512 (560) | 5.20 x 1.73 x 1.82 | 0.97x | box 5.20 x 1.80 x 1.90 | A white work pickup with lumber in the bed. |
-| `vehicles/construction/pickup_truck_blue.glb` | 512 (560) | 5.20 x 1.73 x 1.82 | 0.97x | box 5.20 x 1.80 x 1.90 | A faded blue pickup truck. |
-| `vehicles/construction/tower_crane.glb` | 124 (220) | 32.20 x 37.00 x 5.30 | 20.79x | box 5.00 x 37.00 x 5.00 | A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture). |
-| `vehicles/construction/tower_crane_rusted.glb` | 124 (220) | 25.76 x 37.00 x 22.00 | 20.79x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
-| `vehicles/construction/portable_toilet_blue.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A blue portable site toilet. |
-| `vehicles/construction/portable_toilet_green.glb` | 68 (80) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A green portable site toilet. |
+| `vehicles/construction/excavator_yellow.glb` | 472 (600) | 7.69 x 4.43 x 2.80 | 2.49x | box 6.00 x 3.80 x 2.80 | A tracked excavator, yellow, boom raised. |
+| `vehicles/construction/excavator_orange_digging.glb` | 472 (600) | 7.58 x 5.83 x 2.80 | 3.28x | box 6.00 x 3.80 x 2.80 | A tracked excavator, orange, bucket down digging. |
+| `vehicles/construction/excavator_rusted.glb` | 472 (600) | 7.47 x 4.43 x 5.08 | 2.49x | box 6.00 x 3.80 x 2.80 | A rusted, abandoned excavator, cab glass gone dark. |
+| `vehicles/construction/bulldozer_yellow.glb` | 324 (520) | 4.35 x 3.40 x 3.20 | 1.91x | box 5.00 x 3.50 x 3.40 | A yellow tracked bulldozer with a big front blade. |
+| `vehicles/construction/dump_truck_orange.glb` | 1164 (1600) | 7.20 x 2.91 x 2.40 | 1.63x | box 8.00 x 3.00 x 2.60 | An orange dump truck with a loaded bed. |
+| `vehicles/construction/dump_truck_tipping.glb` | 1164 (1600) | 7.20 x 4.92 x 2.40 | 2.76x | box 8.00 x 5.00 x 2.60 | A yellow dump truck with its bed tipped up. |
+| `vehicles/construction/cement_mixer.glb` | 978 (1400) | 7.47 x 3.44 x 2.40 | 1.93x | box 8.00 x 3.60 x 2.60 | A cement mixer truck: red cab, white drum with a stripe. |
+| `vehicles/construction/pickup_truck_white.glb` | 744 (1120) | 5.20 x 1.75 x 1.82 | 0.98x | box 5.20 x 1.80 x 1.90 | A white work pickup with lumber in the bed. |
+| `vehicles/construction/pickup_truck_blue.glb` | 744 (1120) | 5.20 x 1.75 x 1.82 | 0.98x | box 5.20 x 1.80 x 1.90 | A faded blue pickup truck. |
+| `vehicles/construction/tower_crane.glb` | 168 (440) | 32.20 x 37.00 x 5.30 | 20.79x | box 5.00 x 37.00 x 5.00 | A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture). |
+| `vehicles/construction/tower_crane_rusted.glb` | 168 (440) | 25.76 x 37.00 x 22.00 | 20.79x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
+| `vehicles/construction/portable_toilet_blue.glb` | 132 (160) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A blue portable site toilet. |
+| `vehicles/construction/portable_toilet_green.glb` | 132 (160) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A green portable site toilet. |
 
 ## Cars
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `vehicles/cars/car_sedan_fullsize_a.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour A (#161e3c). |
-| `vehicles/cars/car_sedan_fullsize_b.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour B (#d2cec4). |
-| `vehicles/cars/car_sedan_fullsize_c.glb` | 952 (1200) | 5.60 x 1.48 x 2.22 | 0.83x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour C (#6e1a1e). |
-| `vehicles/cars/car_muscle_coupe_a.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour A (#c87814). |
-| `vehicles/cars/car_muscle_coupe_b.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour B (#1e5032). |
-| `vehicles/cars/car_muscle_coupe_c.glb` | 1056 (1200) | 5.00 x 1.35 x 2.11 | 0.76x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour C (#141416). |
-| `vehicles/cars/car_hatchback_a.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour A (#dcd23c). |
-| `vehicles/cars/car_hatchback_b.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour B (#3c6e96). |
-| `vehicles/cars/car_hatchback_c.glb` | 924 (1200) | 4.10 x 1.42 x 1.94 | 0.80x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour C (#b4281e). |
-| `vehicles/cars/car_station_wagon_a.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour A (#96825a). |
-| `vehicles/cars/car_station_wagon_b.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour B (#5a2822). |
-| `vehicles/cars/car_station_wagon_c.glb` | 988 (1200) | 5.00 x 1.53 x 2.04 | 0.86x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour C (#46645a). |
-| `vehicles/cars/car_pickup_a.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour A (#b41e1c). |
-| `vehicles/cars/car_pickup_b.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour B (#283c6e). |
-| `vehicles/cars/car_pickup_c.glb` | 1004 (1200) | 5.54 x 1.77 x 2.26 | 1.00x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour C (#e6e4dc). |
-| `vehicles/cars/car_suv_boxy_a.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour A (#1e3c28). |
-| `vehicles/cars/car_suv_boxy_b.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour B (#c87828). |
-| `vehicles/cars/car_suv_boxy_c.glb` | 1084 (1200) | 4.90 x 1.90 x 2.22 | 1.07x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour C (#5a1e22). |
-| `vehicles/cars/car_minivan_a.glb` | 920 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour A (#501e28). |
-| `vehicles/cars/car_minivan_b.glb` | 920 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour B (#aaaaa6). |
-| `vehicles/cars/car_minivan_c.glb` | 944 (1200) | 5.10 x 1.80 x 2.14 | 1.01x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour C (#283c50). |
-| `vehicles/cars/car_beetle_a.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour A (#8cbec8). |
-| `vehicles/cars/car_beetle_b.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour B (#dcc878). |
-| `vehicles/cars/car_beetle_c.glb` | 1064 (1200) | 4.10 x 1.50 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour C (#961e1a). |
-| `vehicles/cars/car_panel_van_a.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour A (#e6e4dc). |
-| `vehicles/cars/car_panel_van_b.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour B (#3c4650). |
-| `vehicles/cars/car_panel_van_c.glb` | 1016 (1200) | 5.60 x 2.08 x 2.28 | 1.17x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour C (#785a32). |
-| `vehicles/cars/car_sports_wedge_a.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour A (#c81414). |
-| `vehicles/cars/car_sports_wedge_b.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour B (#e6e6e2). |
-| `vehicles/cars/car_sports_wedge_c.glb` | 940 (1200) | 4.60 x 1.23 x 2.04 | 0.69x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour C (#141416). |
-| `vehicles/cars/car_jeep_a.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour A (#3c5032). |
-| `vehicles/cars/car_jeep_b.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour B (#c8b478). |
-| `vehicles/cars/car_jeep_c.glb` | 1112 (1200) | 4.40 x 1.87 x 2.20 | 1.05x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour C (#1e1e22). |
-| `vehicles/cars/car_compact_sedan_a.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour A (#a0a0a6). |
-| `vehicles/cars/car_compact_sedan_b.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour B (#285a46). |
-| `vehicles/cars/car_compact_sedan_c.glb` | 924 (1200) | 4.60 x 1.42 x 1.98 | 0.80x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c). |
+| `vehicles/cars/car_sedan_fullsize_a.glb` | 1392 (2400) | 5.60 x 1.50 x 2.22 | 0.84x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour A (#161e3c). |
+| `vehicles/cars/car_sedan_fullsize_b.glb` | 1392 (2400) | 5.60 x 1.50 x 2.22 | 0.84x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour B (#d2cec4). |
+| `vehicles/cars/car_sedan_fullsize_c.glb` | 1392 (2400) | 5.60 x 1.50 x 2.22 | 0.84x | box | A big four-door sedan with a long hood and trunk, chrome bumpers and a vinyl roof (inspired by 80s-90s American full-size sedans). Colour C (#6e1a1e). |
+| `vehicles/cars/car_muscle_coupe_a.glb` | 1560 (2400) | 5.00 x 1.37 x 2.11 | 0.77x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour A (#c87814). |
+| `vehicles/cars/car_muscle_coupe_b.glb` | 1560 (2400) | 5.00 x 1.37 x 2.11 | 0.77x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour B (#1e5032). |
+| `vehicles/cars/car_muscle_coupe_c.glb` | 1560 (2400) | 5.00 x 1.37 x 2.11 | 0.77x | box | A late-60s style muscle coupe: long hood with a scoop, fastback roof, rear spoiler, racing stripes, wide tyres. Colour C (#141416). |
+| `vehicles/cars/car_hatchback_a.glb` | 1364 (2400) | 4.10 x 1.44 x 1.94 | 0.81x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour A (#dcd23c). |
+| `vehicles/cars/car_hatchback_b.glb` | 1364 (2400) | 4.10 x 1.44 x 1.94 | 0.81x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour B (#3c6e96). |
+| `vehicles/cars/car_hatchback_c.glb` | 1364 (2400) | 4.10 x 1.44 x 1.94 | 0.81x | box | A small boxy three-door hatchback (inspired by 70s-80s European hatches), black bumpers, steel wheels. Colour C (#b4281e). |
+| `vehicles/cars/car_station_wagon_a.glb` | 1444 (2400) | 5.00 x 1.54 x 2.04 | 0.87x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour A (#96825a). |
+| `vehicles/cars/car_station_wagon_b.glb` | 1444 (2400) | 5.00 x 1.54 x 2.04 | 0.87x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour B (#5a2822). |
+| `vehicles/cars/car_station_wagon_c.glb` | 1444 (2400) | 5.00 x 1.54 x 2.04 | 0.87x | box | A long square-backed station wagon with roof rails (inspired by 80s Swedish wagons). Colour C (#46645a). |
+| `vehicles/cars/car_pickup_a.glb` | 1540 (2400) | 5.54 x 1.79 x 2.26 | 1.01x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour A (#b41e1c). |
+| `vehicles/cars/car_pickup_b.glb` | 1540 (2400) | 5.54 x 1.79 x 2.26 | 1.01x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour B (#283c6e). |
+| `vehicles/cars/car_pickup_c.glb` | 1540 (2400) | 5.54 x 1.79 x 2.26 | 1.01x | box | A full-size 90s pickup with an open bed, tailgate and chrome grille. Colour C (#e6e4dc). |
+| `vehicles/cars/car_suv_boxy_a.glb` | 1632 (2400) | 4.90 x 1.92 x 2.22 | 1.08x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour A (#1e3c28). |
+| `vehicles/cars/car_suv_boxy_b.glb` | 1632 (2400) | 4.90 x 1.92 x 2.22 | 1.08x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour B (#c87828). |
+| `vehicles/cars/car_suv_boxy_c.glb` | 1632 (2400) | 4.90 x 1.92 x 2.22 | 1.08x | box | A boxy two-door 4x4 with a white top, round headlights and a spare wheel on the back (inspired by 70s-80s full-size 4x4s). Colour C (#5a1e22). |
+| `vehicles/cars/car_minivan_a.glb` | 1360 (2400) | 5.10 x 1.81 x 2.14 | 1.02x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour A (#501e28). |
+| `vehicles/cars/car_minivan_b.glb` | 1360 (2400) | 5.10 x 1.81 x 2.14 | 1.02x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour B (#aaaaa6). |
+| `vehicles/cars/car_minivan_c.glb` | 1384 (2400) | 5.10 x 1.81 x 2.14 | 1.02x | box | A 90s one-box minivan with a sliding door; the third colour has wood-look side trim. Colour C (#283c50). |
+| `vehicles/cars/car_beetle_a.glb` | 1416 (2400) | 4.10 x 1.52 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour A (#8cbec8). |
+| `vehicles/cars/car_beetle_b.glb` | 1416 (2400) | 4.10 x 1.52 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour B (#dcc878). |
+| `vehicles/cars/car_beetle_c.glb` | 1416 (2400) | 4.10 x 1.52 x 1.70 | 0.85x | box | A small rounded rear-engined bug with separate round fenders and chrome bumpers (inspired by the classic air-cooled bug). Colour C (#961e1a). |
+| `vehicles/cars/car_panel_van_a.glb` | 1424 (2400) | 5.60 x 2.10 x 2.28 | 1.18x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour A (#e6e4dc). |
+| `vehicles/cars/car_panel_van_b.glb` | 1424 (2400) | 5.60 x 2.10 x 2.28 | 1.18x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour B (#3c4650). |
+| `vehicles/cars/car_panel_van_c.glb` | 1424 (2400) | 5.60 x 2.10 x 2.28 | 1.18x | box | A full-size panel van with no rear side windows, double rear doors (inspired by 80s American work vans). Colour C (#785a32). |
+| `vehicles/cars/car_sports_wedge_a.glb` | 1364 (2400) | 4.60 x 1.25 x 2.04 | 0.70x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour A (#c81414). |
+| `vehicles/cars/car_sports_wedge_b.glb` | 1364 (2400) | 4.60 x 1.25 x 2.04 | 0.70x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour B (#e6e6e2). |
+| `vehicles/cars/car_sports_wedge_c.glb` | 1364 (2400) | 4.60 x 1.25 x 2.04 | 0.70x | box | A low wedge-shaped sports car with pop-up headlights and a long glass hatch (inspired by 80s sports cars). Colour C (#141416). |
+| `vehicles/cars/car_jeep_a.glb` | 1740 (2400) | 4.40 x 1.88 x 2.20 | 1.06x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour A (#3c5032). |
+| `vehicles/cars/car_jeep_b.glb` | 1740 (2400) | 4.40 x 1.88 x 2.20 | 1.06x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour B (#c8b478). |
+| `vehicles/cars/car_jeep_c.glb` | 1740 (2400) | 4.40 x 1.88 x 2.20 | 1.06x | box | An open-top off-roader: flat fenders, seven-slot grille, round lights, roll bar, spare wheel (inspired by military-descended utility 4x4s). Colour C (#1e1e22). |
+| `vehicles/cars/car_compact_sedan_a.glb` | 1364 (2400) | 4.60 x 1.44 x 1.98 | 0.81x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour A (#a0a0a6). |
+| `vehicles/cars/car_compact_sedan_b.glb` | 1364 (2400) | 4.60 x 1.44 x 1.98 | 0.81x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour B (#285a46). |
+| `vehicles/cars/car_compact_sedan_c.glb` | 1364 (2400) | 4.60 x 1.44 x 1.98 | 0.81x | box | A 90s compact four-door sedan with smooth body-coloured lines and hubcaps. Colour C (#96283c). |
 
 ## Hiding spots
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/hiding/hide_closet_light_closed.glb` | 392 (600) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
-| `gameplay/hiding/hide_closet_dark_closed.glb` | 392 (600) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
-| `gameplay/hiding/hide_closet_light_open.glb` | 392 (600) | 1.41 x 2.30 x 1.01 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
-| `gameplay/hiding/hide_closet_dark_open.glb` | 392 (600) | 1.41 x 2.30 x 1.01 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
-| `gameplay/hiding/hide_locker_single.glb` | 162 (300) | 0.60 x 1.94 x 0.60 | 1.09x | box 0.60 x 1.95 x 0.55 | A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285. |
-| `gameplay/hiding/hide_locker_row.glb` | 462 (800) | 1.80 x 1.94 x 0.60 | 1.09x | box 1.80 x 1.95 x 0.55 | A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge. |
-| `gameplay/hiding/hide_locker_row_open.glb` | 462 (800) | 1.80 x 1.94 x 1.11 | 1.09x | box 1.80 x 1.95 x 0.55 | The locker row with the middle door open. |
-| `gameplay/hiding/hide_locker_row_rusty.glb` | 462 (800) | 1.84 x 1.94 x 0.81 | 1.09x | box 1.80 x 1.95 x 0.55 | A rusting green locker row, one door sprung, one bent. |
-| `gameplay/hiding/hide_bed_iron_quilt.glb` | 374 (700) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | A tall iron bed with 0.52 m clear underneath to crawl under and hide, a short quilt so the player can look out. |
-| `gameplay/hiding/hide_bed_iron_blanket.glb` | 374 (700) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | The iron bed with a dark blanket hanging almost to the floor, hiding whoever is under it. |
-| `gameplay/hiding/hide_dumpster_green.glb` | 346 (420) | 2.00 x 1.50 x 1.28 | 0.84x | box 1.90 x 1.45 x 1.30 | A big green dumpster to climb into and hide, lids shut ('Lid L' / 'Lid R' hinge along the back top edge, z = -0.63, y = 1.39). |
-| `gameplay/hiding/hide_dumpster_green_open.glb` | 440 (520) | 2.00 x 2.67 x 1.73 | 1.50x | box 1.90 x 1.45 x 1.30 | The green dumpster with one lid flung open, bags inside. |
-| `gameplay/hiding/hide_dumpster_blue_ajar.glb` | 346 (420) | 2.00 x 1.89 x 1.28 | 1.06x | box 1.90 x 1.45 x 1.30 | A blue dumpster with one lid propped a crack open (to peek out). |
+| `gameplay/hiding/hide_closet_light_closed.glb` | 718 (1200) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_dark_closed.glb` | 718 (1200) | 1.20 x 2.30 x 0.97 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_light_open.glb` | 718 (1200) | 1.41 x 2.30 x 1.03 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_closet_dark_open.glb` | 718 (1200) | 1.41 x 2.30 x 1.03 | 1.29x | custom | A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47. |
+| `gameplay/hiding/hide_locker_single.glb` | 326 (600) | 0.60 x 1.94 x 0.60 | 1.09x | box 0.60 x 1.95 x 0.55 | A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285. |
+| `gameplay/hiding/hide_locker_row.glb` | 954 (1600) | 1.80 x 1.94 x 0.60 | 1.09x | box 1.80 x 1.95 x 0.55 | A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge. |
+| `gameplay/hiding/hide_locker_row_open.glb` | 954 (1600) | 1.80 x 1.94 x 1.11 | 1.09x | box 1.80 x 1.95 x 0.55 | The locker row with the middle door open. |
+| `gameplay/hiding/hide_locker_row_rusty.glb` | 954 (1600) | 1.84 x 1.94 x 0.81 | 1.09x | box 1.80 x 1.95 x 0.55 | A rusting green locker row, one door sprung, one bent. |
+| `gameplay/hiding/hide_bed_iron_quilt.glb` | 536 (1400) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | A tall iron bed with 0.52 m clear underneath to crawl under and hide, a short quilt so the player can look out. |
+| `gameplay/hiding/hide_bed_iron_blanket.glb` | 536 (1400) | 1.58 x 1.25 x 2.05 | 0.70x | box 1.56 x 1.25 x 2.05 | The iron bed with a dark blanket hanging almost to the floor, hiding whoever is under it. |
+| `gameplay/hiding/hide_dumpster_green.glb` | 506 (840) | 1.99 x 1.53 x 1.28 | 0.86x | box 1.90 x 1.45 x 1.30 | A big green dumpster to climb into and hide, lids shut ('Lid L' / 'Lid R' hinge along the back top edge, z = -0.63, y = 1.39). |
+| `gameplay/hiding/hide_dumpster_green_open.glb` | 642 (1040) | 1.99 x 2.69 x 1.73 | 1.51x | box 1.90 x 1.45 x 1.30 | The green dumpster with one lid flung open, bags inside. |
+| `gameplay/hiding/hide_dumpster_blue_ajar.glb` | 506 (840) | 1.99 x 1.91 x 1.28 | 1.07x | box 1.90 x 1.45 x 1.30 | A blue dumpster with one lid propped a crack open (to peek out). |
 
 ## Barricades
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/barricades/barricade_door_loose_pale.glb` | 156 (420) | 1.60 x 0.24 x 0.71 | 0.13x | none | Boards for the door opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_loose_grey.glb` | 156 (420) | 1.45 x 0.58 x 0.58 | 0.33x | none | Boards for the door opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_half_pale.glb` | 232 (420) | 1.31 x 2.33 x 1.10 | 1.31x | none | Boards for the door opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_half_grey.glb` | 232 (420) | 1.41 x 2.29 x 1.10 | 1.29x | none | Boards for the door opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_full_pale.glb` | 260 (420) | 1.31 x 1.75 x 0.04 | 0.98x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_full_grey.glb` | 260 (420) | 1.31 x 1.86 x 0.04 | 1.05x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_broken_pale.glb` | 340 (420) | 1.31 x 2.09 x 0.96 | 1.18x | none | Boards for the door opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_door_broken_grey.glb` | 340 (420) | 1.31 x 2.01 x 1.02 | 1.13x | none | Boards for the door opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
-| `gameplay/barricades/barricade_window_loose_pale.glb` | 156 (420) | 1.45 x 0.39 x 0.71 | 0.22x | none | Boards for the window opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_loose_grey.glb` | 156 (420) | 1.36 x 0.63 x 0.71 | 0.35x | none | Boards for the window opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_half_pale.glb` | 232 (420) | 1.53 x 1.39 x 1.10 | 0.78x | none | Boards for the window opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_half_grey.glb` | 232 (420) | 1.65 x 1.30 x 1.10 | 0.73x | none | Boards for the window opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_full_pale.glb` | 156 (420) | 1.31 x 1.19 x 0.04 | 0.67x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_full_grey.glb` | 156 (420) | 1.31 x 1.10 x 0.04 | 0.62x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_broken_pale.glb` | 236 (420) | 1.30 x 1.16 x 0.88 | 0.65x | none | Boards for the window opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
-| `gameplay/barricades/barricade_window_broken_grey.glb` | 236 (420) | 1.31 x 1.13 x 0.92 | 0.64x | none | Boards for the window opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_door_loose_pale.glb` | 252 (840) | 1.60 x 0.24 x 0.71 | 0.13x | none | Boards for the door opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_loose_grey.glb` | 252 (840) | 1.45 x 0.58 x 0.58 | 0.33x | none | Boards for the door opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_half_pale.glb` | 360 (840) | 1.31 x 2.33 x 1.10 | 1.31x | none | Boards for the door opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_half_grey.glb` | 360 (840) | 1.41 x 2.29 x 1.10 | 1.29x | none | Boards for the door opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_full_pale.glb` | 420 (840) | 1.31 x 1.75 x 0.04 | 0.98x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_full_grey.glb` | 420 (840) | 1.31 x 1.86 x 0.04 | 1.05x | box 1.30 x 2.20 x 0.10 | Boards for the door opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_broken_pale.glb` | 564 (840) | 1.31 x 2.09 x 0.96 | 1.18x | none | Boards for the door opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_door_broken_grey.glb` | 564 (840) | 1.31 x 2.01 x 1.02 | 1.13x | none | Boards for the door opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the doors. |
+| `gameplay/barricades/barricade_window_loose_pale.glb` | 252 (840) | 1.45 x 0.39 x 0.71 | 0.22x | none | Boards for the window opening (pale wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_loose_grey.glb` | 252 (840) | 1.36 x 0.63 x 0.71 | 0.35x | none | Boards for the window opening (grey wood): a pile of boards, a hammer and nails on the floor, ready to nail up. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_half_pale.glb` | 360 (840) | 1.53 x 1.39 x 1.10 | 0.78x | none | Boards for the window opening (pale wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_half_grey.glb` | 360 (840) | 1.65 x 1.30 x 1.10 | 0.73x | none | Boards for the window opening (grey wood): two boards nailed across, the rest on the floor with the hammer. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_full_pale.glb` | 252 (840) | 1.30 x 1.18 x 0.04 | 0.67x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (pale wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_full_grey.glb` | 252 (840) | 1.31 x 1.09 x 0.04 | 0.61x | box 1.30 x 1.20 x 0.10 | Boards for the window opening (grey wood): fully boarded and nailed. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_broken_pale.glb` | 396 (840) | 1.30 x 1.15 x 0.88 | 0.65x | none | Boards for the window opening (pale wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
+| `gameplay/barricades/barricade_window_broken_grey.glb` | 396 (840) | 1.31 x 1.13 x 0.92 | 0.64x | none | Boards for the window opening (grey wood): boarded, then smashed through: the middle boards snapped and hanging, splinters on the floor. Pivot = the opening's bottom-left, same as the windows (y = 0.9 on the wall). |
 
 ## Breakable and chained doors
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/doors/door_breakable_white_1_intact.glb` | 280 (520) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_white_2_cracked.glb` | 388 (520) | 1.20 x 2.28 x 0.52 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_white_3_splintered.glb` | 496 (520) | 1.20 x 2.28 x 1.01 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_white_4_smashed.glb` | 332 (520) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable white door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_dark_1_intact.glb` | 280 (520) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_dark_2_cracked.glb` | 388 (520) | 1.20 x 2.28 x 0.55 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_dark_3_splintered.glb` | 496 (520) | 1.20 x 2.28 x 0.62 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_breakable_dark_4_smashed.glb` | 332 (520) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable dark door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
-| `gameplay/doors/door_chained_white.glb` | 632 (700) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A white door chained shut across the frame with a padlock: needs a key or bolt cutters. |
-| `gameplay/doors/door_chained_dark.glb` | 632 (700) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A dark wood door chained shut with a padlock. |
+| `gameplay/doors/door_breakable_white_1_intact.glb` | 556 (1040) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_2_cracked.glb` | 664 (1040) | 1.20 x 2.28 x 0.52 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_3_splintered.glb` | 628 (1040) | 1.20 x 2.28 x 1.01 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable white door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_white_4_smashed.glb` | 398 (1040) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable white door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_1_intact.glb` | 556 (1040) | 1.20 x 2.28 x 0.21 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_2_cracked.glb` | 664 (1040) | 1.20 x 2.28 x 0.55 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_3_splintered.glb` | 628 (1040) | 1.20 x 2.28 x 0.62 | 1.28x | box 1.00 x 2.20 x 0.17 | Breakable dark door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_breakable_dark_4_smashed.glb` | 398 (1040) | 2.49 x 2.30 x 1.20 | 1.29x | custom | Breakable dark door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall). |
+| `gameplay/doors/door_chained_white.glb` | 900 (1400) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A white door chained shut across the frame with a padlock: needs a key or bolt cutters. |
+| `gameplay/doors/door_chained_dark.glb` | 900 (1400) | 1.33 x 2.28 x 0.21 | 1.28x | box 1.10 x 2.20 x 0.20 | A dark wood door chained shut with a padlock. |
 
 ## Light sources
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/lights/candle_lit.glb` | 106 (130) | 0.04 x 0.21 x 0.04 | 0.12x | none | A single wax candle: burning (glowing flame node 'Flame'). |
-| `gameplay/lights/candle_out.glb` | 118 (130) | 0.07 x 0.16 x 0.07 | 0.09x | none | A single wax candle: blown out, wax pooled at the base. |
-| `gameplay/lights/candle_stub.glb` | 118 (130) | 0.07 x 0.06 x 0.07 | 0.03x | none | A single wax candle: burned down to a stub. |
-| `gameplay/lights/candles_plate_lit.glb` | 516 (600) | 0.32 x 0.27 x 0.30 | 0.15x | none | Four candles of different heights on a plate, three burning. |
-| `gameplay/lights/candles_plate_out.glb` | 552 (600) | 0.32 x 0.23 x 0.30 | 0.13x | none | The candles on their plate, all out. |
-| `gameplay/lights/lantern_oil_lit.glb` | 274 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | A tin hurricane oil lantern, lit: the glass chimney glows ('Flame' node for the light). |
-| `gameplay/lights/lantern_oil_out.glb` | 238 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | The oil lantern, out. |
-| `gameplay/lights/lantern_oil_rusty_out.glb` | 238 (300) | 0.17 x 0.38 x 0.16 | 0.22x | none | An old rusted oil lantern, out, glass dirty. |
-| `gameplay/lights/lantern_camping_lit.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | A battery camping lantern, green plastic, on. |
-| `gameplay/lights/lantern_camping_out.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | The camping lantern, green, off. |
-| `gameplay/lights/lantern_camping_orange_lit.glb` | 196 (260) | 0.15 x 0.27 x 0.13 | 0.15x | none | A battery camping lantern, orange plastic, on. |
-| `gameplay/lights/road_flare_lit.glb` | 60 (120) | 0.24 x 0.11 x 0.12 | 0.06x | none | A road flare burning red on the ground. |
-| `gameplay/lights/road_flare_spent.glb` | 24 (60) | 0.24 x 0.03 x 0.11 | 0.02x | none | A spent road flare, its end burnt black. |
+| `gameplay/lights/candle_lit.glb` | 156 (260) | 0.04 x 0.21 x 0.04 | 0.12x | none | A single wax candle: burning (glowing flame node 'Flame'). |
+| `gameplay/lights/candle_out.glb` | 174 (260) | 0.07 x 0.16 x 0.07 | 0.09x | none | A single wax candle: blown out, wax pooled at the base. |
+| `gameplay/lights/candle_stub.glb` | 174 (260) | 0.07 x 0.06 x 0.07 | 0.03x | none | A single wax candle: burned down to a stub. |
+| `gameplay/lights/candles_plate_lit.glb` | 762 (1200) | 0.32 x 0.27 x 0.32 | 0.15x | none | Four candles of different heights on a plate, three burning. |
+| `gameplay/lights/candles_plate_out.glb` | 816 (1200) | 0.32 x 0.23 x 0.32 | 0.13x | none | The candles on their plate, all out. |
+| `gameplay/lights/lantern_oil_lit.glb` | 390 (600) | 0.17 x 0.38 x 0.17 | 0.22x | none | A tin hurricane oil lantern, lit: the glass chimney glows ('Flame' node for the light). |
+| `gameplay/lights/lantern_oil_out.glb` | 336 (600) | 0.17 x 0.38 x 0.17 | 0.22x | none | The oil lantern, out. |
+| `gameplay/lights/lantern_oil_rusty_out.glb` | 336 (600) | 0.17 x 0.38 x 0.17 | 0.22x | none | An old rusted oil lantern, out, glass dirty. |
+| `gameplay/lights/lantern_camping_lit.glb` | 276 (520) | 0.15 x 0.27 x 0.14 | 0.15x | none | A battery camping lantern, green plastic, on. |
+| `gameplay/lights/lantern_camping_out.glb` | 276 (520) | 0.15 x 0.27 x 0.14 | 0.15x | none | The camping lantern, green, off. |
+| `gameplay/lights/lantern_camping_orange_lit.glb` | 276 (520) | 0.15 x 0.27 x 0.14 | 0.15x | none | A battery camping lantern, orange plastic, on. |
+| `gameplay/lights/road_flare_lit.glb` | 78 (240) | 0.24 x 0.11 x 0.12 | 0.06x | none | A road flare burning red on the ground. |
+| `gameplay/lights/road_flare_spent.glb` | 24 (120) | 0.24 x 0.03 x 0.11 | 0.02x | none | A spent road flare, its end burnt black. |
 
 ## Pickup spots and containers
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/pickups/pickup_crate_cloth.glb` | 64 (80) | 0.62 x 0.61 x 0.62 | 0.34x | box 0.60 x 0.62 x 0.60 | A crate with a white cloth on top: a clear place to put a pickup (top at 0.61 m). |
-| `gameplay/pickups/pickup_stool.glb` | 108 (120) | 0.36 x 0.58 x 0.34 | 0.33x | cylinder 0.18 x 0.58 | A small three-legged stool to set a pickup on (top at 0.58 m). |
-| `gameplay/pickups/pickup_floor_marker.glb` | 20 (30) | 0.62 x 0.01 x 0.62 | 0.01x | none | A faint mark and a rag on the floor where something lies, to draw the eye to a pickup. |
-| `gameplay/pickups/lockbox_closed.glb` | 80 (80) | 0.37 x 0.18 x 0.26 | 0.10x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: shut and latched. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
-| `gameplay/pickups/lockbox_open.glb` | 80 (80) | 0.37 x 0.38 x 0.36 | 0.21x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: open, empty inside for a pickup. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
-| `gameplay/pickups/lockbox_forced.glb` | 80 (80) | 0.37 x 0.36 x 0.50 | 0.21x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: pried open, the lid bent, the latch torn off. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
-| `gameplay/pickups/safe_black_closed.glb` | 198 (260) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | A heavy black floor safe with a combination dial, shut. 'Door' hinges at x = -0.28, z = 0.275. |
-| `gameplay/pickups/safe_black_open.glb` | 198 (260) | 0.78 x 0.70 x 0.57 | 0.39x | box 0.62 x 0.72 x 1.00 | The black safe standing open, a shelf inside for pickups. |
-| `gameplay/pickups/safe_green_closed.glb` | 198 (260) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | An old green-painted safe, worn, shut. |
+| `gameplay/pickups/pickup_crate_cloth.glb` | 96 (160) | 0.62 x 0.61 x 0.62 | 0.34x | box 0.60 x 0.62 x 0.60 | A crate with a white cloth on top: a clear place to put a pickup (top at 0.61 m). |
+| `gameplay/pickups/pickup_stool.glb` | 162 (240) | 0.36 x 0.58 x 0.36 | 0.33x | cylinder 0.18 x 0.58 | A small three-legged stool to set a pickup on (top at 0.58 m). |
+| `gameplay/pickups/pickup_floor_marker.glb` | 20 (60) | 0.62 x 0.01 x 0.62 | 0.01x | none | A faint mark and a rag on the floor where something lies, to draw the eye to a pickup. |
+| `gameplay/pickups/lockbox_closed.glb` | 144 (160) | 0.37 x 0.18 x 0.26 | 0.10x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: shut and latched. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/lockbox_open.glb` | 144 (160) | 0.37 x 0.38 x 0.36 | 0.21x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: open, empty inside for a pickup. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/lockbox_forced.glb` | 144 (160) | 0.37 x 0.36 x 0.50 | 0.20x | box 0.37 x 0.20 x 0.25 | A small red metal lockbox: pried open, the lid bent, the latch torn off. 'Lid' hinges along the back top edge (y = 0.14, z = -0.125). |
+| `gameplay/pickups/safe_black_closed.glb` | 266 (520) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | A heavy black floor safe with a combination dial, shut. 'Door' hinges at x = -0.28, z = 0.275. |
+| `gameplay/pickups/safe_black_open.glb` | 266 (520) | 0.78 x 0.70 x 0.57 | 0.39x | box 0.62 x 0.72 x 1.00 | The black safe standing open, a shelf inside for pickups. |
+| `gameplay/pickups/safe_green_closed.glb` | 266 (520) | 0.62 x 0.70 x 0.67 | 0.39x | box 0.62 x 0.72 x 0.66 | An old green-painted safe, worn, shut. |
 
 ## One-use hazards
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/hazards/propane_tank_intact.glb` | 364 (620) | 0.38 x 1.16 x 0.38 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: clean white, valve shut (one shot sets it off). |
-| `gameplay/hazards/propane_tank_rusty.glb` | 364 (620) | 0.38 x 1.16 x 0.38 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: old and rusting. |
-| `gameplay/hazards/propane_tank_ruptured.glb` | 600 (620) | 3.10 x 0.53 x 3.10 | 0.30x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: after it blew: lying on its side, split open, a scorch mark and debris. |
-| `gameplay/hazards/fuel_drum_red.glb` | 252 (260) | 0.60 x 0.90 x 0.60 | 0.51x | cylinder 0.30 x 0.90 | A red 55-gallon fuel drum, upright and full. |
-| `gameplay/hazards/fuel_drum_blue_leaking.glb` | 260 (280) | 2.16 x 0.60 x 1.97 | 0.34x | cylinder 0.30 x 0.90 | A blue fuel drum knocked over and leaking a dark pool (a spark would light it). |
-| `gameplay/hazards/fuel_drum_burnt.glb` | 260 (280) | 2.17 x 0.90 x 2.17 | 0.51x | cylinder 0.30 x 0.90 | A fuel drum after it went up: blackened, on a scorch mark. |
-| `gameplay/hazards/generator_off.glb` | 192 (300) | 0.73 x 0.58 x 0.53 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: off, fuel in the tank. |
-| `gameplay/hazards/generator_running.glb` | 220 (300) | 1.77 x 0.58 x 0.67 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: running (green light; an extension cable runs off), noisy. |
-| `gameplay/hazards/generator_blown.glb` | 212 (300) | 2.54 x 0.58 x 2.54 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: blown: burnt black, panel blown off, on a scorch mark. |
-| `gameplay/hazards/fuse_box_closed.glb` | 88 (260) | 0.40 x 1.40 x 0.14 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): shut, a yellow warning plate. 'Door' hinges at x = -0.2. |
-| `gameplay/hazards/fuse_box_open.glb` | 184 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, a row of breakers. 'Door' hinges at x = -0.2. |
-| `gameplay/hazards/fuse_box_sparking.glb` | 244 (260) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, shorting: sparks and a scorch mark (shock hazard). 'Door' hinges at x = -0.2. |
+| `gameplay/hazards/propane_tank_intact.glb` | 546 (1240) | 0.38 x 1.16 x 0.37 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: clean white, valve shut (one shot sets it off). |
+| `gameplay/hazards/propane_tank_rusty.glb` | 546 (1240) | 0.38 x 1.16 x 0.37 | 0.65x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: old and rusting. |
+| `gameplay/hazards/propane_tank_ruptured.glb` | 914 (1240) | 3.10 x 0.53 x 3.10 | 0.30x | cylinder 0.19 x 1.16 | A 100 lb propane cylinder, 1.16 m: after it blew: lying on its side, split open, a scorch mark and debris. |
+| `gameplay/hazards/fuel_drum_red.glb` | 378 (520) | 0.60 x 0.90 x 0.59 | 0.51x | cylinder 0.30 x 0.90 | A red 55-gallon fuel drum, upright and full. |
+| `gameplay/hazards/fuel_drum_blue_leaking.glb` | 386 (560) | 2.16 x 0.60 x 1.97 | 0.34x | cylinder 0.30 x 0.90 | A blue fuel drum knocked over and leaking a dark pool (a spark would light it). |
+| `gameplay/hazards/fuel_drum_burnt.glb` | 386 (560) | 2.17 x 0.90 x 2.17 | 0.51x | cylinder 0.30 x 0.90 | A fuel drum after it went up: blackened, on a scorch mark. |
+| `gameplay/hazards/generator_off.glb` | 336 (600) | 0.73 x 0.58 x 0.53 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: off, fuel in the tank. |
+| `gameplay/hazards/generator_running.glb` | 364 (600) | 1.77 x 0.58 x 0.67 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: running (green light; an extension cable runs off), noisy. |
+| `gameplay/hazards/generator_blown.glb` | 356 (600) | 2.54 x 0.58 x 2.54 | 0.33x | box 0.75 x 0.60 x 0.55 | A portable yellow petrol generator in a tube frame: blown: burnt black, panel blown off, on a scorch mark. |
+| `gameplay/hazards/fuse_box_closed.glb` | 164 (520) | 0.40 x 1.40 x 0.14 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): shut, a yellow warning plate. 'Door' hinges at x = -0.2. |
+| `gameplay/hazards/fuse_box_open.glb` | 260 (520) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, a row of breakers. 'Door' hinges at x = -0.2. |
+| `gameplay/hazards/fuse_box_sparking.glb` | 320 (520) | 0.54 x 1.40 x 0.50 | 0.79x | none | A grey wall fuse box (pivot on the wall, about 1.2 m up for its base): door open, shorting: sparks and a scorch mark (shock hazard). 'Door' hinges at x = -0.2. |
 
 ## Places to find pills
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `gameplay/pill_spots/medicine_cabinet_closed.glb` | 124 (500) | 0.50 x 0.62 x 0.14 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door shut. 'Door' hinges at x = -0.25. |
-| `gameplay/pill_spots/medicine_cabinet_stocked.glb` | 488 (500) | 0.72 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills). 'Door' hinges at x = -0.25. |
-| `gameplay/pill_spots/medicine_cabinet_ransacked.glb` | 296 (500) | 0.72 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): the mirror cracked, door open, one bottle tipped over and a few tablets left. 'Door' hinges at x = -0.25. |
-| `gameplay/pill_spots/pill_organizer_full.glb` | 392 (420) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.03 x 0.05 | A seven-day pill organizer, every day still full: a find for the healing pills. |
-| `gameplay/pill_spots/pill_organizer_part.glb` | 296 (420) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.05 x 0.06 | The pill organizer half used: four days open and empty, three still full. |
-| `gameplay/pill_spots/pharmacy_bag.glb` | 192 (220) | 0.21 x 0.24 x 0.08 | 0.13x | box 0.20 x 0.25 x 0.10 | A paper pharmacy bag folded shut, a receipt stapled on (blank), a new amber prescription bottle standing beside it. |
-| `gameplay/pill_spots/rx_bottles_spilled.glb` | 408 (440) | 0.29 x 0.09 x 0.26 | 0.05x | none | Three amber prescription bottles on the floor or a counter, two tipped over with their caps off and tablets scattered. |
+| `gameplay/pill_spots/medicine_cabinet_closed.glb` | 252 (1000) | 0.51 x 0.62 x 0.17 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door shut. 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/medicine_cabinet_stocked.glb` | 816 (1000) | 0.73 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills). 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/medicine_cabinet_ransacked.glb` | 480 (1000) | 0.73 x 0.62 x 0.59 | 0.35x | box 0.50 x 0.62 x 0.14 | A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): the mirror cracked, door open, one bottle tipped over and a few tablets left. 'Door' hinges at x = -0.25. |
+| `gameplay/pill_spots/pill_organizer_full.glb` | 648 (840) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.03 x 0.05 | A seven-day pill organizer, every day still full: a find for the healing pills. |
+| `gameplay/pill_spots/pill_organizer_part.glb` | 552 (840) | 0.21 x 0.07 x 0.05 | 0.04x | box 0.21 x 0.05 x 0.06 | The pill organizer half used: four days open and empty, three still full. |
+| `gameplay/pill_spots/pharmacy_bag.glb` | 312 (440) | 0.21 x 0.24 x 0.08 | 0.13x | box 0.20 x 0.25 x 0.10 | A paper pharmacy bag folded shut, a receipt stapled on (blank), a new amber prescription bottle standing beside it. |
+| `gameplay/pill_spots/rx_bottles_spilled.glb` | 552 (880) | 0.29 x 0.09 x 0.26 | 0.05x | none | Three amber prescription bottles on the floor or a counter, two tipped over with their caps off and tablets scattered. |
 
 ## Textures and materials
 

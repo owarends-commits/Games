@@ -21,7 +21,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pillbox_art
 import pillbottle_art
-from propkit import (Mat, extrude, lathe, sweep, box, card, merge, mirror_z, arc, centre, write_glb, render_preview, rot)
+from propkit import (Mat, extrude, lathe, sweep, box, card, merge, mirror_z, arc, centre, write_glb, render_preview, rot, eff_segs)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESH_DIR = os.path.join(ROOT, "assets", "meshes", "items_v2")
@@ -132,7 +132,7 @@ def revolver(T):
     P.append(sweep("Trigger guard", [(0.034, -0.009, 0)] + [(0.018 + 0.016 * math.cos(math.radians(t)), -0.011 + 0.014 * math.sin(math.radians(t)), 0) for t in range(0, -181, -20)] + [(0.0015, -0.009, 0)], 0.0022, steel, 6))
     P.append(box("Cylinder latch", 0.009, 0.0045, 0.003, wear, 0.0006).at((0.026, 0.016, -0.0108)))
     grip = [(0.036, 0.001), (0.061, 0.001), (0.072, -0.020), (0.086, -0.061), (0.082, -0.071), (0.062, -0.074), (0.053, -0.066), (0.047, -0.031), (0.037, -0.010)]
-    P.append(extrude("Grip", grip, 0.032, wood, 0.0032))
+    P.append(extrude("Grip", _chaikin(grip), 0.032, wood, 0.0032))
     P.append(sweep("Backstrap", [(0.0615, 0.0, 0), (0.067, -0.010, 0), (0.0735, -0.025, 0), (0.080, -0.043, 0), (0.0865, -0.062, 0)], 0.0034, steel, 6))
     P.append(box("Butt", 0.026, 0.004, 0.026, steel, 0.0012).at((0.071, -0.0735, 0), r=(0, 0, 8)))
     for sgn, nm in ((1, "Grip screw R"), (-1, "Grip screw L")):
@@ -158,7 +158,7 @@ def kitchen_knife(T):
     hp = [(0.012, 0.012), (0.06, 0.011), (0.10, 0.012), (0.122, 0.010), (0.128, 0.002), (0.127, -0.016), (0.118, -0.024), (0.08, -0.021), (0.04, -0.024), (0.012, -0.024)]
     P.append(extrude("Tang", hp, 0.003, blade, 0.0).at((0, 0, 0), s=(1.0, 1.04, 1)))
     P[-1].at((0, -0.0004, 0))
-    P.append(extrude("Handle", hp, 0.0175, handle, 0.0045))
+    P.append(extrude("Handle", _chaikin(hp), 0.0175, handle, 0.0045))
     for k, x in enumerate((0.035, 0.07, 0.105)):
         for sgn in (1, -1):
             P.append(lathe("Rivet %d%s" % (k + 1, "R" if sgn > 0 else "L"), [(0.0034, 0), (0.0032, 0.0006), (0.0, 0.001)], 8, rivet, 'z').at((x, -0.006, 0.0086 * sgn), s=(1, 1, sgn)))
@@ -197,6 +197,7 @@ def tire_iron(T):
     P = []
     path = [(0.20, 0, 0), (0.05, 0, 0), (-0.10, 0, 0), (-0.135, 0, 0)] + [(-0.135 - 0.03 * math.sin(math.radians(t)), 0.03 - 0.03 * math.cos(math.radians(t)), 0) for t in range(15, 91, 15)] + [(-0.165, 0.07, 0), (-0.165, 0.10, 0)]
     P.append(sweep("Bar", path, 0.0085, iron, 8))
+    P.append(lathe("Grip ridges", [(0.0086, 0), (0.0094, 0.004), (0.0086, 0.008), (0.0094, 0.012), (0.0086, 0.016), (0.0094, 0.020), (0.0086, 0.024)], 6, iron, 'x', cap=False).at((0.10, 0, 0)))   # detail pass
     P.append(lathe("Socket", [(0.0095, 0), (0.0135, 0.008), (0.0135, 0.040), (0.0125, 0.043)], 6, iron, 'y', smooth=False, phase=math.pi / 6).at((-0.165, 0.095, 0)))
     P.append(lathe("Socket bore", [(0.0095, 0), (0.0095, 0.0008)], 6, dark, 'y', smooth=False, phase=math.pi / 6).at((-0.165, 0.1376, 0)))
     P.append(extrude("Pry end", [(0, -0.0085), (0.034, -0.012), (0.041, -0.0115), (0.041, 0.0115), (0.034, 0.012), (0, 0.0085)], 0.006, iron, 0.0012).at((0.195, 0, 0), r=(90, 0, 0)))
@@ -369,6 +370,16 @@ def medicine(T):
                "pose": {"yaw": -20, "pitch": 18, "zoom": 1},
                "pins": [("Label", (0.0, 0.030, 0.0176), (0, 0, 1), "examine", "TAKE ONE AS NEEDED FOR PAIN. REFILLS: 0.")]}
 
+def _chaikin(pts, it=1, closed=True):
+    """Detail pass: round off an outline by corner cutting (each corner becomes two points)."""
+    for _ in range(it):
+        out = []; n = len(pts)
+        for i in range(n if closed else n - 1):
+            a, b = pts[i], pts[(i + 1) % n]
+            out += [(a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75)]
+        pts = out if closed else [pts[0]] + out + [pts[-1]]
+    return pts
+
 def _key(name, mat, head="round", length=0.042, head_mat=None, bits=(2, 1, 3, 1, 2)):
     """A flat key along -X from a head at the origin. head: round / square / rubber."""
     hw = 0.012
@@ -386,21 +397,21 @@ def _key(name, mat, head="round", length=0.042, head_mat=None, bits=(2, 1, 3, 1,
     P.append(groove)
     hm = head_mat or mat
     if head == "square":
-        P.append(extrude(name, [(0.0, -0.007), (0.016, -0.009), (0.022, -0.006), (0.022, 0.006), (0.016, 0.009), (0.0, 0.007)], 0.0024, hm, 0.0006))
+        P.append(extrude(name, _chaikin([(0.0, -0.007), (0.016, -0.009), (0.022, -0.006), (0.022, 0.006), (0.016, 0.009), (0.0, 0.007)]), 0.0024, hm, 0.0006))
     elif head == "rubber":
         P.append(extrude(name, arc(0.012, 0, 0.012, 90, 270, 6) + [(0.008, -0.010), (0.026, -0.008), (0.028, 0.0), (0.026, 0.008), (0.008, 0.010)][::-1][::-1], 0.0068, hm, 0.0018))
     else:
-        P.append(extrude(name, arc(0.011, 0, 0.0105, 0, 360, 10)[:-1], 0.0024, hm, 0.0006))
+        P.append(extrude(name, arc(0.011, 0, 0.0105, 0, 360, 16)[:-1], 0.0024, hm, 0.0006))
     hole = Mat("Hole", "#0c0c0e", None, "matte")
     hx = 0.017 if head == "round" else 0.019 if head == "square" else 0.021
     th = 0.0069 if head == "rubber" else 0.0025
-    P.append(lathe(name + " hole", [(0.0026, 0), (0.0026, th)], 6, hole, 'z').at((hx, 0, -th / 2)))
+    P.append(lathe(name + " hole", [(0.0026, 0), (0.0026, th)], 8, hole, 'z').at((hx, 0, -th / 2)))
     return P, hx
 
 def _ring(name, r, T, pos):
     steel = Mat("Split ring", "#a8acb2", None, "metal")
     pts = [(r * math.cos(math.radians(t)), 0.0002 * t / 360 * 3, r * math.sin(math.radians(t))) for t in range(0, 711, 30)]
-    return sweep(name, pts, 0.0009, steel, 5, cap=True).at(pos, (90, 0, 0))
+    return sweep(name, pts, 0.0009, steel, 8, cap=True).at(pos, (90, 0, 0))
 
 def house_keys(T):
     brass = Mat("Brass key", "#c09a48", B % "brass", "metal")
@@ -431,7 +442,7 @@ def truck_keys(T):
     P += k1 + k2
     P.append(_ring("Ring", 0.0135, T, (0, 0, 0.002)))
     fp = [(0.0, -0.004), (0.010, -0.0125), (0.052, -0.0125), (0.058, -0.008), (0.058, 0.008), (0.052, 0.0125), (0.010, 0.0125), (0.0, 0.004)]
-    f = extrude("Fob", fp, 0.0045, fob, 0.0012, uvs=1.0)
+    f = extrude("Fob", _chaikin(fp), 0.0045, fob, 0.0012, uvs=1.0)
     f.UV = np.stack([(f.V[:, 0]) / 0.058, 0.5 - f.V[:, 1] / 0.025], 1)
     P.append(f.at((0.004, 0, -0.001), (0, 0, 35)))
     strap = Mat("Fob strap", "#7a1614", None, "matte")
@@ -521,7 +532,8 @@ def picture_frame(T, broken=False):
     prof = [(0, 0), (bw, 0), (bw, d * 0.55), (bw * 0.55, d), (0.002, d), (0, d * 0.8)]   # moulding cross-section
     def bar(name, L, pos, rz):
         q = extrude(name, [(-L / 2 + 0, 0)] + [(L / 2, 0)] + [(L / 2 - bw, bw)] + [(-L / 2 + bw, bw)], d, wood, 0.0025)
-        return q.at(pos, (0, 0, rz))
+        bead = sweep(name + " bead", [(-L / 2 + bw * .6, bw * .62, d / 2), (L / 2 - bw * .6, bw * .62, d / 2)], 0.0022, wood, 4, cap=True)   # detail pass: a raised bead on the moulding
+        return merge(name, [q, bead], wood).at(pos, (0, 0, rz))
     P.append(bar("Frame bottom", W, (0, -H / 2, 0), 0))
     P.append(bar("Frame top", W, (0, H / 2, 0), 180))
     P.append(bar("Frame left", H, (-W / 2, 0, 0), -90))
@@ -544,11 +556,11 @@ def picture_frame(T, broken=False):
         ring = []
         for k in range(4):
             a, b = corners[k], corners[(k + 1) % 4]
-            for t in (0, .35, .7):
+            for t in (0, .25, .5, .75):
                 ring.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
         n = 0
         for k in range(len(ring)):
-            if k in (3, 8): continue                 # two shards fell out
+            if k in (3, 10): continue                # two shards fell out
             a, b = ring[k], ring[(k + 1) % len(ring)]
             jx, jy = cx + r.normal(0, 0.004), cy + r.normal(0, 0.004)
             n += 1
@@ -594,8 +606,8 @@ def notebook(T):
     P = []
     W, L = 0.105, 0.150                               # a pocket spiral notebook lying open, the spiral along Z at x=0
     curl = lambda x, y: 0.003 * (1 - (abs(x) / (W)) ** 0.5)
-    P.append(_sheet("Page", W, L, lp, 6, 8, bend=lambda x, y: 0.0025 * ((x + W / 2) / W) ** 0.5).at((-W / 2 - 0.003, 0.0045, 0)))
-    P.append(_sheet("Page right", W, L, rp, 6, 8, bend=lambda x, y: 0.0025 * ((W / 2 - x) / W) ** 0.5).at((W / 2 + 0.003, 0.0045, 0)))
+    P.append(_sheet("Page", W, L, lp, 8, 11, bend=lambda x, y: 0.0025 * ((x + W / 2) / W) ** 0.5).at((-W / 2 - 0.003, 0.0045, 0)))
+    P.append(_sheet("Page right", W, L, rp, 8, 11, bend=lambda x, y: 0.0025 * ((W / 2 - x) / W) ** 0.5).at((W / 2 + 0.003, 0.0045, 0)))
     P.append(box("Page block left", W, 0.003, L, Mat("Page edges", "#ffffff", T["page_edges"], "matte")).at((-W / 2 - 0.003, 0.0026, 0)))
     P.append(box("Page block right", W, 0.002, L, Mat("Page edges", "#ffffff", T["page_edges"], "matte")).at((W / 2 + 0.003, 0.0021, 0)))
     P.append(box("Cover", 2 * W + 0.010, 0.0012, L + 0.003, card_m).at((0, 0.0006, 0)))
@@ -610,7 +622,7 @@ def notebook(T):
 
 def note_torn(T):
     m = Mat("Note", "#ffffff", T["note_torn"], "matte")
-    sh = _sheet("Note", 0.105, 0.085, m, 8, 7, torn={"top": 0.006, "right": 0.004},
+    sh = _sheet("Note", 0.105, 0.085, m, 11, 9, torn={"top": 0.006, "right": 0.004},
                 bend=lambda x, y: 0.004 * (x / 0.1) ** 2 + 0.002 * math.sin(y * 40))
     return [sh], {"name": "Torn Note", "cat": "story", "desc": "A scrap torn from a lined pad.", "pose": {"yaw": -10, "pitch": 60, "zoom": 1},
                   "pins": [("Note", (0.0, 0.004, 0.0), (0, 1, 0), "examine", "Hurried handwriting. (Placeholder: override 'Note'.)")],
@@ -621,7 +633,7 @@ def note_crumpled(T):
     r = _rng(5); bumps = [(r.uniform(-.06, .06), r.uniform(-.07, .07), r.uniform(-.004, .005), r.uniform(.01, .03)) for _ in range(14)]
     def crumple(x, y):
         return sum(h * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)) for bx, by, h, s in bumps) + 0.0015 * abs(math.sin(x * 70 + y * 30))
-    sh = _sheet("Note", 0.135, 0.17, m, 12, 14, torn={"left": 0.003}, bend=crumple)
+    sh = _sheet("Note", 0.135, 0.17, m, 15, 18, torn={"left": 0.003}, bend=crumple)
     return [sh], {"name": "Crumpled Note", "cat": "story", "desc": "A page that was balled up and smoothed out again.", "pose": {"yaw": -10, "pitch": 55, "zoom": 1},
                   "pins": [("Note", (0.0, 0.006, 0.0), (0, 1, 0), "examine", "Creases run through the words. (Placeholder: override 'Note'.)")],
                   "note": "Story prop. Writing is placeholder scribble: override 'Note'."}
@@ -630,7 +642,7 @@ def note_folded(T):
     m = Mat("Note", "#ffffff", T["note_folded"], "matte")
     def fold(x, y):
         return 0.012 * max(0, -x / 0.06) ** 1.0 * 0 + (0.010 * abs(x) / 0.06 if x < 0 else 0) + 0.003 * (1 - abs(y) / 0.07)
-    sh = _sheet("Note", 0.110, 0.140, m, 10, 10, torn={"bottom": 0.004}, bend=lambda x, y: (0.016 * (-x / 0.055) if x < 0 else 0.0) + 0.0025 * (abs(y) / 0.07) ** 2)
+    sh = _sheet("Note", 0.110, 0.140, m, 13, 13, torn={"bottom": 0.004}, bend=lambda x, y: (0.016 * (-x / 0.055) if x < 0 else 0.0) + 0.0025 * (abs(y) / 0.07) ** 2)
     return [sh], {"name": "Folded Note", "cat": "story", "desc": "A note folded in half, half open.", "pose": {"yaw": -15, "pitch": 45, "zoom": 1},
                   "pins": [("Note", (0.02, 0.004, 0.0), (0, 1, 0), "examine", "Written in pencil. (Placeholder: override 'Note'.)")],
                   "note": "Story prop. Writing is placeholder scribble: override 'Note'."}
@@ -639,8 +651,8 @@ def photo(T):
     printm = Mat("Print", "#ffffff", B % "photo", "matte")
     backm = Mat("Print back", "#2a2a2c", None, "matte")
     curl = lambda x, y: 0.0035 * (y / 0.053) ** 2
-    front = card("Print", 0.088, 0.107, printm, 4, 5, bend=curl).at((0, 0, 0), (-90, 0, 0))
-    backc = card("Print back", 0.088, 0.107, backm, 4, 5, bend=lambda x, y: curl(x, y) - 0.0006).at((0, 0, 0), (-90, 0, 0))
+    front = card("Print", 0.088, 0.107, printm, 6, 7, bend=curl).at((0, 0, 0), (-90, 0, 0))
+    backc = card("Print back", 0.088, 0.107, backm, 6, 7, bend=lambda x, y: curl(x, y) - 0.0006).at((0, 0, 0), (-90, 0, 0))
     backc.F = backc.F[:, ::-1]
     return [front.at((0, 0.0006, 0)), backc], {"name": "Photo", "replaces": "photo", "cat": "story", "desc": "An instant photo, a little curled.",
                "pose": {"yaw": -10, "pitch": 60, "zoom": 1}, "pins": []}
@@ -731,7 +743,9 @@ def rifle_22(T):
     P.append(extrude("Rear sight", [(0, 0), (0.016, 0), (0.016, 0.004), (0.010, 0.008), (0.006, 0.008), (0, 0.004)], 0.008, steel, 0.0008).at((-0.24, by + 0.006, 0)))
     stock = [(-0.40, 0.024), (-0.40, 0.012), (-0.36, 0.006), (-0.10, 0.002), (0.02, -0.004), (0.05, -0.040), (0.08, -0.050), (0.11, -0.030),
              (0.24, -0.050), (0.40, -0.090), (0.40, 0.030), (0.30, 0.032), (0.12, 0.024)]
-    P.append(extrude("Stock", stock, 0.036, wood, 0.006))
+    P.append(extrude("Stock", _chaikin(stock), 0.036, wood, 0.006))
+    P += [lathe("Butt screw", [(0, 0), (0.002, 0), (0.002, 0.0008), (0, 0.001)], 6, steel, 'x').at((0.4075, yy, 0)) for yy in (0.012, -0.07)]
+    P += [sweep("Sling swivel", [(xx + 0.006 * math.cos(math.radians(t)), yy - 0.006 - 0.006 * math.sin(math.radians(t)), 0) for t in range(0, 361, 45)], 0.0011, steel, 4, cap=False) for xx, yy in ((-0.33, 0.004), (0.30, -0.076))]
     P.append(extrude("Butt plate", [(0, 0.030), (0.008, 0.031), (0.008, -0.091), (0, -0.090)], 0.038, pad, 0.003).at((0.399, 0, 0)))
     P.append(extrude("Magazine", [(0, 0), (0.024, 0), (0.026, -0.030), (0.002, -0.030)], 0.012, steel, 0.0015).at((-0.020, 0.012, 0)))
     P.append(sweep("Trigger guard", [(0.090, 0.004, 0)] + [(0.068 + 0.022 * math.cos(math.radians(t)), 0.0 + 0.016 * math.sin(math.radians(t)), 0) for t in range(0, -181, -20)] + [(0.046, 0.004, 0)], 0.0026, steel, 6))
@@ -745,11 +759,11 @@ def rifle_22(T):
 def crowbar(T):
     paint = Mat("Painted steel", "#ffffff", T["red_chipped"], "matte")
     P = []
-    path = [(0.30, 0.0, 0)] + [(-0.20 + 0.0, 0.0, 0)] + [(-0.22 - 0.04 * math.sin(math.radians(t)), 0.04 - 0.04 * math.cos(math.radians(t)), 0) for t in range(20, 181, 20)]
+    path = [(0.30, 0.0, 0)] + [(-0.20 + 0.0, 0.0, 0)] + [(-0.22 - 0.04 * math.sin(math.radians(t)), 0.04 - 0.04 * math.cos(math.radians(t)), 0) for t in range(12, 181, 12)]
     P.append(sweep("Bar", path, 0.0095, paint, 6, smooth=False))
-    P.append(extrude("Claw", [(0, -0.009), (0.030, -0.006), (0.034, -0.002), (0.034, 0.002), (0.030, 0.006), (0, 0.009)], 0.007, paint, 0.0015).at((0, 0, 0), (90, 0, 0)).at((-0.22, 0.08, 0), (0, 0, 180)))
+    P.append(extrude("Claw", _chaikin([(0, -0.009), (0.030, -0.006), (0.034, -0.002), (0.034, 0.002), (0.030, 0.006), (0, 0.009)]), 0.007, paint, 0.0015).at((0, 0, 0), (90, 0, 0)).at((-0.22, 0.08, 0), (0, 0, 180)))
     P.append(box("Claw slot", 0.022, 0.0075, 0.003, Mat("Slot", "#0c0c0e", None, "matte")).at((-0.20, 0.08, 0)))
-    P.append(extrude("Chisel end", [(0, -0.009), (0.030, -0.011), (0.036, -0.009), (0.036, 0.009), (0.030, 0.011), (0, 0.009)], 0.006, paint, 0.0012).at((0, 0, 0), (90, 0, 0)).at((0.295, 0.0, 0), (0, 0, 8)))
+    P.append(extrude("Chisel end", _chaikin([(0, -0.009), (0.030, -0.011), (0.036, -0.009), (0.036, 0.009), (0.030, 0.011), (0, 0.009)]), 0.006, paint, 0.0012).at((0, 0, 0), (90, 0, 0)).at((0.295, 0.0, 0), (0, 0, 8)))
     return P, {"name": "Crowbar", "cat": "weapon", "desc": "A two-foot wrecking bar. The red paint is mostly gone.",
                "pose": {"yaw": -30, "pitch": 24, "zoom": 1},
                "pins": [("Claw", (-0.23, 0.08, 0.004), (0, 0, 1), "examine", "A split claw for nails, curled into a hook."),
@@ -764,7 +778,7 @@ def hatchet(T):
     P.append(lathe("Handle", [(0.0, 0), (0.0150, 0.003), (0.0160, 0.015), (0.0130, 0.06), (0.0120, 0.20), (0.0130, 0.30), (0.0135, 0.33)], 8, wood, 'x').at((0.03, 0, 0), s=(1, 1, 0.7)))
     hx = -0.282
     head = [(-0.016, 0.022), (0.016, 0.022), (0.018, -0.006), (0.030, -0.040), (0.046, -0.070), (0.010, -0.074), (-0.022, -0.068), (-0.016, -0.040), (-0.018, -0.006)]
-    P.append(extrude("Head", head, 0.016, steel, 0.0025).at((hx, 0, 0)))
+    P.append(extrude("Head", _chaikin(head), 0.016, steel, 0.0025).at((hx, 0, 0)))
     P.append(extrude("Poll", [(-0.016, 0.020), (0.016, 0.020), (0.015, 0.032), (-0.015, 0.032)], 0.022, steel, 0.003).at((hx, 0, 0)))
     P.append(extrude("Edge", [(0.046, -0.070), (0.010, -0.074), (-0.022, -0.068), (-0.020, -0.062), (0.010, -0.067), (0.042, -0.064)], 0.006, edge, 0.0015).at((hx, 0, 0)))
     P.append(box("Wedge", 0.004, 0.002, 0.012, steel).at((hx, 0.0325, 0)))
@@ -784,8 +798,8 @@ def flare_gun(T):
     by = 0.028
     P.append(lathe("Barrel", [(0.0150, 0), (0.0150, 0.008), (0.0135, 0.012), (0.0135, 0.11), (0.0150, 0.114), (0.0150, 0.12)], 10, orange, 'x').at((0.010, by, 0)))
     P.append(lathe("Bore", [(0.0108, 0), (0.0108, 0.001)], 10, dark, 'x').at((-0.1105, by, 0)))
-    P.append(extrude("Frame", [(0.0, 0.044), (0.045, 0.044), (0.052, 0.030), (0.050, 0.012), (0.010, 0.012), (0.0, 0.020)], 0.026, orange, 0.003))
-    P.append(extrude("Grip", [(0.020, 0.014), (0.050, 0.014), (0.068, -0.050), (0.064, -0.060), (0.040, -0.060), (0.030, -0.020)], 0.028, orange, 0.004))
+    P.append(extrude("Frame", _chaikin([(0.0, 0.044), (0.045, 0.044), (0.052, 0.030), (0.050, 0.012), (0.010, 0.012), (0.0, 0.020)]), 0.026, orange, 0.003))
+    P.append(extrude("Grip", _chaikin([(0.020, 0.014), (0.050, 0.014), (0.068, -0.050), (0.064, -0.060), (0.040, -0.060), (0.030, -0.020)]), 0.028, orange, 0.004))
     P.append(box("Grip panel R", 0.024, 0.040, 0.001, black).at((0.045, -0.025, 0.0142), r=(0, 0, -18)))
     P.append(box("Grip panel L", 0.024, 0.040, 0.001, black).at((0.045, -0.025, -0.0142), r=(0, 0, -18)))
     P.append(lathe("Hinge pin", [(0.0035, 0), (0.0035, 0.030)], 6, black, 'z').at((0.006, 0.014, -0.015)))
@@ -898,7 +912,7 @@ def dish_rag(T):
     # folded in thirds: three layers, the middle one a little short, so the side shows the folds
     for k, (ww, hh, dx, y0, ph) in enumerate([(0.220, 0.096, 0.0, 0.0020, 0.0), (0.212, 0.094, 0.004, 0.0056, 1.7), (0.220, 0.096, -0.002, 0.0092, 3.1)]):
         nm = "Rag top" if k == 2 else "Rag layer %d" % (k + 1)
-        P.append(card(nm, ww, hh, cloth, 9, 4, thick=0.0036, bend=wrinkle(ww, hh, 0.0012 + 0.0006 * k, ph)).at((0, 0, 0), (-90, 0, 0)).at((dx, y0, 0)))
+        P.append(card(nm, ww, hh, cloth, 12, 5, thick=0.0036, bend=wrinkle(ww, hh, 0.0012 + 0.0006 * k, ph)).at((0, 0, 0), (-90, 0, 0)).at((dx, y0, 0)))
     # one corner lifted off the pile
     flap = card("Lifted corner", 0.070, 0.058, cloth, 4, 3, thick=0.0024,
                 bend=lambda x, y: 0.020 * max(0.0, (x + 0.035) / 0.07) ** 2 * max(0.0, (y + 0.029) / 0.058) ** 1.5)
@@ -961,9 +975,9 @@ def roses_ring(T):
     P = []
     loop = [(Rin, -hw), (Rin, hw), (Rin + 0.0006, hw + 0.0004), (Rout - 0.0004, hw + 0.0003), (Rout, 0.0010), (Rout, -0.0010),
             (Rout - 0.0004, -hw - 0.0003), (Rin + 0.0006, -hw - 0.0004), (Rin, -hw)]
-    band = lathe("Band", loop, 16, gold, 'y', cap=False, uvs=0.02).fix_winding()
-    collar = lathe("Setting", [(0.0, 0.0100), (0.0042, 0.0100), (0.0044, 0.0114), (0.0038, 0.0120), (0.0, 0.0120)], 8, gold, 'x')
-    gem = lathe("Garnet", [(0.0, 0.0114), (0.0031, 0.0117), (0.0037, 0.0124), (0.0029, 0.0138), (0.0, 0.0141)], 7, garnet, 'x', smooth=False)
+    band = lathe("Band", loop, 20, gold, 'y', cap=False, uvs=0.02).fix_winding()
+    collar = lathe("Setting", [(0.0, 0.0100), (0.0042, 0.0100), (0.0044, 0.0114), (0.0038, 0.0120), (0.0, 0.0120)], 12, gold, 'x')
+    gem = lathe("Garnet", [(0.0, 0.0114), (0.0031, 0.0117), (0.0037, 0.0124), (0.0033, 0.0131), (0.0029, 0.0138), (0.0, 0.0141)], 10, garnet, 'x', smooth=False)
     ring = [band, collar, gem]
     for q in ring:
         q.at((0, 0, 0), (90, 0, 0)).at((0, 0, 0), (0, 0, -90))            # axis along Z, the stone on top
@@ -1013,10 +1027,10 @@ def beatemups(T):
         return lambda x, y: -amp * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / rad ** 2)
     front_b = lambda x, y: puff(0.0009)(x, y) + crush(-W / 2, -H / 2, 0.0016, 0.012)(x, y)
     P.append(box("Inside", W - 0.0016, H - 0.0016, D - 0.0016, inner, 0.0, 0.05))
-    P.append(card("Front", W, H, face("Front", "bu_front"), 8, 10, bend=front_b).at((0, 0, D / 2)))
-    P.append(card("Back", W, H, face("Back", "bu_back"), 8, 10, bend=puff(0.0007)).at((0, 0, 0), (0, 180, 0)).at((0, 0, -D / 2)))
-    P.append(card("Side L", D, H, face("Side L", "bu_side_l"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, -90, 0)).at((-W / 2, 0, 0)))
-    P.append(card("Side R", D, H, face("Side R", "bu_side_r"), 2, 10, bend=puff(0.0005)).at((0, 0, 0), (0, 90, 0)).at((W / 2, 0, 0)))
+    P.append(card("Front", W, H, face("Front", "bu_front"), 10, 13, bend=front_b).at((0, 0, D / 2)))
+    P.append(card("Back", W, H, face("Back", "bu_back"), 10, 13, bend=puff(0.0007)).at((0, 0, 0), (0, 180, 0)).at((0, 0, -D / 2)))
+    P.append(card("Side L", D, H, face("Side L", "bu_side_l"), 3, 13, bend=puff(0.0005)).at((0, 0, 0), (0, -90, 0)).at((-W / 2, 0, 0)))
+    P.append(card("Side R", D, H, face("Side R", "bu_side_r"), 3, 13, bend=puff(0.0005)).at((0, 0, 0), (0, 90, 0)).at((W / 2, 0, 0)))
     P.append(card("Bottom", W, D, face("Bottom", "bu_bottom"), 4, 2).at((0, 0, 0), (90, 0, 0)).at((0, -H / 2, 0)))
     # the tuck flap, pushed up a little at the front edge
     top = card("Top", W, D, face("Top", "bu_top"), 4, 2).at((0, 0, 0), (-90, 0, 0)).at((0, 0, D / 2)).at((0, 0, 0), (-9, 0, 0)).at((0, H / 2, -D / 2))
@@ -1071,8 +1085,8 @@ def pill_pill(T):
     def wrap(part, pts):
         n = len(pts)
         for idx in range(len(part.V)):
-            if idx < (segs + 1) * n:
-                i = idx // n; u = i / segs + 0.25
+            if idx < (eff_segs(segs) + 1) * n:
+                i = idx // n; u = i / eff_segs(segs) + 0.25
             else:
                 u = 0.5
             part.UV[idx] = (u, 1.0 - part.V[idx][1] / L)
@@ -1123,7 +1137,7 @@ def _tablet(name, mat, R, t, up=True):
     n = len(pts)
     for idx in range(len(p.V)):
         x, y, z = p.V[idx]
-        if (idx < 17 * n and idx % n >= n - 2) or (idx >= 17 * n and y > t * 0.9):     # the top face: the stamp, planar
+        if (idx < (eff_segs(16) + 1) * n and idx % n >= n - 2) or (idx >= (eff_segs(16) + 1) * n and y > t * 0.9):     # the top face: the stamp, planar
             p.UV[idx] = (0.5 + x / (2 * R), 0.5 + z / (2 * R))
         else:
             p.UV[idx] = (0.03, 0.03)                                                # the edge and the underside: plain
@@ -1254,10 +1268,10 @@ def lamp_oil(T):
 def matches(T):
     lab = Mat("Box", "#ffffff", T["matches_label"], "matte"); tray = Mat("Tray", "#d8c8a0", None, "matte"); strike = Mat("Striker", "#5a3a28", None, "matte")
     stick = Mat("Match", "#e0c890", None, "matte"); head = Mat("Match head", "#b02018", None, "matte")
-    P = [box("Sleeve", 0.055, 0.016, 0.036, tray).at((0, 0.008, 0)), card("Label", 0.054, 0.035, lab).at((0, 0, 0), (-90, 0, 0)).at((0, 0.0162, 0))]
+    P = [box("Sleeve", 0.055, 0.016, 0.036, tray, 0.0008).at((0, 0.008, 0)), card("Label", 0.054, 0.035, lab).at((0, 0, 0), (-90, 0, 0)).at((0, 0.0162, 0))]
     P += [card("Striker", 0.054, 0.014, strike).at((0, 0.008, 0.0182)), card("Striker", 0.054, 0.014, strike).at((0, 0, 0), (0, 180, 0)).at((0, 0.008, -0.0182))]
-    P += [box("Tray", 0.05, 0.014, 0.034, tray).at((-0.025, 0.008, 0))]
-    for k in range(5): P += [box("Match", 0.045, 0.002, 0.002, stick).at((-0.03, 0.013, -0.012 + k * 0.006)), box("Match head", 0.004, 0.0035, 0.0035, head).at((-0.054, 0.013, -0.012 + k * 0.006))]
+    P += [box("Tray", 0.05, 0.014, 0.034, tray, 0.0008).at((-0.025, 0.008, 0))]
+    for k in range(5): P += [box("Match", 0.045, 0.002, 0.002, stick).at((-0.03, 0.013, -0.012 + k * 0.006)), lathe("Match head", [(0, 0), (0.0017, 0.0008), (0.0019, 0.0025), (0, 0.0042)], 4, head, 'x').at((-0.0505, 0.013, -0.012 + k * 0.006))]
     return P, {"name": "Matches", "cat": "item", "desc": "A box of safety matches, a few left. Lights a lantern, a candle or kerosene.",
                "pose": {"yaw": -30, "pitch": 45, "zoom": 1},
                "pins": [("Label", (0.01, 0.017, 0), (0, 1, 0), "examine", "SAFETY MATCHES. Five left."), ("Striker", (0, 0.008, 0.0183), (0, 0, 1), "examine", "The striker is worn smooth in the middle.")]}
@@ -1282,7 +1296,7 @@ def radio(T):
 
 def penlight(T):
     alu = Mat("Aluminium", "#4a5a7a", None, "metal"); lens = Mat("Lens", "#e8e8d8", None, "glass"); clip = Mat("Clip", "#c8ccd0", None, "metal")
-    body = lathe("Penlight", [(0, 0), (0.007, 0), (0.007, 0.11), (0.0085, 0.115), (0.0085, 0.13), (0, 0.13)], 10, alu, 'x')
+    body = lathe("Penlight", [(0, 0), (0.007, 0), (0.007, 0.03), (0.0072, 0.032), (0.007, 0.034), (0.007, 0.11), (0.0085, 0.115), (0.0085, 0.13), (0, 0.13)], 10, alu, 'x')   # detail pass: a knurl band
     body.at((-(body.V[:, 0].min() + body.V[:, 0].max()) / 2, 0.0085, 0))
     hx = body.V[:, 0].max() if abs(body.V[:, 0].max()) > abs(body.V[:, 0].min()) else body.V[:, 0].min()
     P = [body, box("Lens", 0.002, 0.013, 0.013, lens).at((hx + np.sign(hx) * 0.001, 0.0085, 0)), box("Clip", 0.05, 0.002, 0.004, clip).at((-np.sign(hx) * 0.03, 0.017, 0))]

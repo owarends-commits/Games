@@ -200,6 +200,7 @@ def _jit(rng, a): return 1 + a * (rng.random() * 2 - 1)
 
 def blob(name, rx, ry, rz, mat, seed=0, segs=7, lat=(-55, 0, 55), jitter=0.2, uv=(2.0, 1.4)):
     """A faceted ellipsoid centred on the origin: rings of jittered points between two poles. Flat-shaded."""
+    segs = max(segs, int(round(segs * 1.4)))                                           # detail pass: lumpier, rounder masses
     rng = np.random.default_rng(seed)
     V = [(0, -ry * _jit(rng, jitter * .5), 0)]; UV = [(0.5 * uv[0], 0.0)]
     for j, la in enumerate(lat):
@@ -237,6 +238,7 @@ def branch(name, p0, p1, r0, r1, mat, sides=5, bend=0.05):
 
 def cone(name, r, h, mat, segs=7, y0=0.0, droop=0.0, seed=0, uv=(2.0, 1.5)):
     """A rough spruce tier: a jittered cone with a slightly sagging skirt."""
+    segs = int(round(segs * 1.5))                                                       # detail pass: a raggeder skirt
     rng = np.random.default_rng(seed)
     V = [(0, y0 + h, 0)]; UV = [(0.5 * uv[0], 0)]
     for i in range(segs):
@@ -248,6 +250,7 @@ def cone(name, r, h, mat, segs=7, y0=0.0, droop=0.0, seed=0, uv=(2.0, 1.5)):
 
 def rock(name, kind, w, h, d, mat, seed=0, segs=8, rings=4, uvs=0.6):
     """A rock sitting flat on y = 0, centred on x = z = 0. kind: 'boulder', 'slab' (layered) or 'spire' (tapering)."""
+    segs = int(round(segs * 1.25)); rings += 1                                          # detail pass: more facets and ledges
     rng = np.random.default_rng(seed)
     lat = np.linspace(-62, 62, rings)
     V = [(0, 0.0, 0)]

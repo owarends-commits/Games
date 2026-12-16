@@ -97,6 +97,13 @@ class Part:
 def _uv_planar(V, axes, scale):
     return np.stack([V[:, axes[0]] / scale, V[:, axes[1]] / scale], 1)
 
+# detail pass (Dec 2026): round parts and tubes get half again as many segments, and bevelled boxes
+# chamfer their four long edges too, so silhouettes read rounder and edges catch the light.
+LATHE_MUL = 1.5
+SWEEP_MUL = 1.5
+def eff_segs(segs):
+    return max(segs, int(round(segs * LATHE_MUL)))
+
 def extrude(name, profile, depth, mat, bevel=0.0, uvs=0.05, smooth=False):
     """profile (x, y) outline, extruded symmetrically along Z. bevel chamfers both faces."""
     P = _ccw(profile); n = len(P); h = depth / 2
@@ -123,10 +130,17 @@ def extrude(name, profile, depth, mat, bevel=0.0, uvs=0.05, smooth=False):
     return Part(name, V, F, UV, mat, smooth).fix_winding()
 
 def box(name, w, h, d, mat, bevel=0.0, uvs=0.05):
-    return extrude(name, [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], d, mat, bevel, uvs)
+    c = min(bevel, w * 0.2, h * 0.2)
+    if c > 1e-5:                                        # chamfer the four edges along Z as well
+        x, y = w / 2, h / 2
+        prof = [(-x + c, -y), (x - c, -y), (x, -y + c), (x, y - c), (x - c, y), (-x + c, y), (-x, y - c), (-x, -y + c)]
+    else:
+        prof = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+    return extrude(name, prof, d, mat, bevel, uvs)
 
 def lathe(name, pts, segs, mat, axis='y', uvs=0.05, smooth=True, cap=True, phase=0.0):
     """pts: [(radius, height)] bottom to top. Closed at radius-0 ends automatically; open ends get a flat cap."""
+    segs = eff_segs(segs)
     V = []; UV = []; F = []; n = len(pts)
     run = [0.0]
     for j in range(1, n): run.append(run[-1] + math.dist(pts[j], pts[j - 1]))
@@ -152,6 +166,7 @@ def lathe(name, pts, segs, mat, axis='y', uvs=0.05, smooth=True, cap=True, phase
     return p.fix_winding()
 
 def sweep(name, path, radius, mat, sides=6, uvs=0.05, smooth=True, cap=True):
+    if np.max(radius) >= 0.015: sides = max(sides, int(round(sides * SWEEP_MUL)))   # thin wire stays as it was: extra sides would not show
     path = np.asarray(path, float); n = len(path)
     t = np.gradient(path, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
     up = np.array([0, 1, 0]) if abs(t[0][1]) < 0.9 else np.array([1, 0, 0])

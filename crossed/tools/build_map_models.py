@@ -47,7 +47,9 @@ def mat(name, tex=None, color="#ffffff", kind="matte", alpha=False):
 
 # ------------------------------------------------------------------ the registry
 ASSETS = []
+BUDGET_MUL = {"buildings": 3.0, "vehicles": 2.0}      # detail pass (Dec 2026): budgets raised with the extra detail; big models get the most
 def asset(sub, key, budget, collider, note="", scale="uniform", ground=True):
+    budget = int(math.ceil(budget * BUDGET_MUL.get(sub.split("/")[0], 2.0) / 10.0) * 10)
     def deco(fn):
         ASSETS.append(dict(sub=sub, key=key, budget=budget, collider=collider, note=note, scale=scale, fn=fn, ground=ground)); return fn
     return deco
@@ -94,7 +96,7 @@ ROCKS = {"boulder": {"s": (.55, .38, .50), "m": (1.30, .90, 1.15), "l": (2.80, 1
          "slab":    {"s": (.90, .24, .70), "m": (2.00, .55, 1.50), "l": (4.20, 1.15, 3.20)},
          "spire":   {"s": (.40, .65, .40), "m": (.90, 1.45, .90), "l": (1.90, 3.10, 1.90)}}
 SEGS = {"s": (8, 4), "m": (9, 4), "l": (10, 5)}
-BUDG = {"s": 70, "m": 90, "l": 120}
+BUDG = {"s": 120, "m": 150, "l": 200}
 def _reg_rock(kind, size):
     w, h, d = ROCKS[kind][size]; segs, rings = SEGS[size]
     names = {"s": "small", "m": "medium", "l": "large"}
@@ -159,7 +161,9 @@ for _sp in TREES:
 # ================================================================== fences (a run: repeat `segment` along +X, finish with `post`)
 def _wood_post(wood, h=1.30, lean=2.0, split=True):
     prof = [(-.065, 0), (.065, 0), (.06, h - .08), (.02, h), (-.05, h - .12)]
-    return _p(extrude("Post", prof, .12, wood, 0.0, 0.5), (0, 0, 0), (0, 0, lean))
+    post = _p(extrude("Post", prof, .12, wood, 0.01, 0.5), (0, 0, 0), (0, 0, lean))
+    nails = Mat("Nail heads", "#3a3634", None, "metal")                     # detail pass: rusty nail heads where the rails meet the post
+    return [post] + [lathe("Nail", [(0, 0), (.007, 0), (.007, .004), (0, .005)], 4, nails, 'z').at((0, 0, 0), (0, 0, lean)).at((math.sin(math.radians(-lean)) * y, y, .062)) for y in (.42, .92)]
 
 def _loop(name, c, r, mat_, rr=.004, n=8):
     pts = [(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + 0.012 * i / n, c[2] + r * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
@@ -168,9 +172,9 @@ def _loop(name, c, r, mat_, rr=.004, n=8):
 @asset("fences", "fence_wood_segment", 620, ("box", 2.0, 1.3, 0.2), "Rotting wood fence, 2.0 m per segment, 1.3 m high. Repeat along +X; end the run with fence_wood_post.", "length")
 def fence_wood_segment():
     wood = mat("Wood", "wood_rotten"); wire_m = Mat("Wire", "#4a4a50", None, "metal"); barb = Mat("Barbs", "#6c6c72", None, "metal")
-    P = [_wood_post(wood)]
-    P.append(_p(box("Rail low", 1.92, .09, .035, wood, 0, .5), (1.0, .42, .085), (0, 0, 1.5)))
-    P.append(_p(box("Rail high", 1.55, .09, .035, wood, 0, .5), (.82, .92, .085), (0, 0, -2.2)))
+    P = _wood_post(wood)
+    P.append(_p(box("Rail low", 1.92, .09, .035, wood, .006, .5), (1.0, .42, .085), (0, 0, 1.5)))
+    P.append(_p(box("Rail high", 1.55, .09, .035, wood, .006, .5), (.82, .92, .085), (0, 0, -2.2)))
     for k, (x, h, lean) in enumerate([(.38, .92, 0), (.82, 1.05, 7), (1.30, .78, -4), (1.74, 1.0, 0)]):
         P.append(_p(box("Picket %d" % (k + 1), .09, h, .025, wood, 0, .5), (x, h / 2 + .1, .115), (0, 0, lean)))
     for k, (y, sag) in enumerate([(.62, .07), (.92, .09), (1.22, .06)]):
@@ -181,7 +185,7 @@ def fence_wood_segment():
 @asset("fences", "fence_wood_post", 300, ("box", .15, 1.3, .15), "The end or corner post of a rotting wood fence, with wire wrapped on and stubs hanging. Turn it 90 degrees for a corner.", "none")
 def fence_wood_post():
     wood = mat("Wood", "wood_rotten"); wire_m = Mat("Wire", "#4a4a50", None, "metal"); barb = Mat("Barbs", "#6c6c72", None, "metal")
-    P = [_wood_post(wood, 1.34, -2.5)]
+    P = _wood_post(wood, 1.34, -2.5)
     for k, y in enumerate((.62, .92, 1.22)):
         P.append(_loop("Wrap %d" % (k + 1), (0, y, 0.0), .085, wire_m))
         P += mk.wire("Stub %d" % (k + 1), (0, y, .08), (-.35, y - .20, .12), .03, wire_m, .008, 5, 3, barb, 50 + k)
@@ -190,16 +194,16 @@ def fence_wood_post():
 @asset("fences", "fence_wood_broken", 520, ("box", 2.0, .6, 0.4), "A collapsed wood fence segment: leaning post, a fallen rail, the wire sagging to the ground.", "length")
 def fence_wood_broken():
     wood = mat("Wood", "wood_rotten"); wire_m = Mat("Wire", "#4a4a50", None, "metal"); barb = Mat("Barbs", "#6c6c72", None, "metal")
-    P = [_wood_post(wood, 1.05, 17.0)]
-    P.append(_p(box("Rail fallen", 1.70, .09, .035, wood, 0, .5), (1.05, .18, .20), (0, 12, -16)))
-    P.append(_p(box("Rail low", 1.0, .09, .035, wood, 0, .5), (.55, .40, .08), (0, 0, -7)))
-    P.append(_p(box("Picket down", .09, .85, .025, wood, 0, .5), (1.2, .05, .38), (0, 40, 90)))
+    P = _wood_post(wood, 1.05, 17.0)
+    P.append(_p(box("Rail fallen", 1.70, .09, .035, wood, .006, .5), (1.05, .18, .20), (0, 12, -16)))
+    P.append(_p(box("Rail low", 1.0, .09, .035, wood, .006, .5), (.55, .40, .08), (0, 0, -7)))
+    P.append(_p(box("Picket down", .09, .85, .025, wood, .006, .5), (1.2, .05, .38), (0, 40, 90)))
     for k, (y, sag) in enumerate([(.55, .40), (.85, .55)]):
         P += mk.wire("Wire %d" % (k + 1), (.05, y, .08), (2.0, .08 + k * .04, .26), sag, wire_m, .008, 9, 9, barb, 60 + k)
     return P
 
 def _rust_post(rust, h=1.55, lean=1.5):
-    return _p(lathe("Post", [(0.0, 0.0), (.042, 0.0), (.036, .1), (.034, h - .05), (.038, h), (0.0, h)], 6, rust, 'y', uvs=.4, smooth=False), (0, 0, 0), (0, 0, lean))
+    return _p(lathe("Post", [(0.0, 0.0), (.042, 0.0), (.036, .1), (.034, h - .05), (.038, h), (0.0, h)], 8, rust, 'y', uvs=.4, smooth=False), (0, 0, 0), (0, 0, lean))
 
 @asset("fences", "fence_rust_segment", 640, ("box", 2.0, 1.5, 0.15), "Rusted sheet-metal fence, 2.0 m per segment, 1.5 m high, wired to pipe posts. Repeat along +X; end with fence_rust_post.", "length")
 def fence_rust_segment():
@@ -207,9 +211,9 @@ def fence_rust_segment():
     def corr(x, y):
         return .03 * math.sin(x * 2 * math.pi / .2)
     P = [_rust_post(rust)]
-    s1 = card("Sheet 1", .96, 1.15, rust, 10, 2, thick=.005, bend=lambda x, y: corr(x, y) + .02 * (y / 1.15))
+    s1 = card("Sheet 1", .96, 1.15, rust, 14, 2, thick=.005, bend=lambda x, y: corr(x, y) + .02 * (y / 1.15))
     P.append(_p(s1, (.55, .72, .06), (0, 0, 1.2)))
-    s2 = card("Sheet 2", .96, 1.0, rust, 10, 2, thick=.005, bend=lambda x, y: corr(x, y) + .02 * (y / 1.0) + .14 * max(0, (x - .15) / .33) ** 2 * max(0, y / 1.0) ** 2 * (1 if y > 0 else 0))
+    s2 = card("Sheet 2", .96, 1.0, rust, 14, 2, thick=.005, bend=lambda x, y: corr(x, y) + .02 * (y / 1.0) + .14 * max(0, (x - .15) / .33) ** 2 * max(0, y / 1.0) ** 2 * (1 if y > 0 else 0))
     P.append(_p(s2, (1.50, .66, .04), (0, 0, -2.5)))
     for k, y in enumerate((.30, .78, 1.24)):
         P.append(_loop("Tie %d" % (k + 1), (0, y, 0.0), .052, wire_m, .004, 8))
@@ -231,14 +235,16 @@ def fence_rust_broken():
     rust = mat("Rust", "rust"); wire_m = Mat("Wire", "#6a6a6e", None, "metal")
     corr = lambda x, y: .03 * math.sin(x * 2 * math.pi / .2)
     P = [_rust_post(rust, 1.35, 12.0)]
-    P.append(_p(card("Sheet down", .96, 1.15, rust, 10, 2, thick=.005, bend=lambda x, y: corr(x, y)), (1.0, .06, .35), (-86, 8, 0)))
-    P.append(_p(card("Sheet hanging", .96, 1.0, rust, 10, 2, thick=.005, bend=lambda x, y: corr(x, y) + .1 * max(0, (y + .5)) ** 2), (.62, .62, .10), (0, 0, -31)))
+    P.append(_p(card("Sheet down", .96, 1.15, rust, 14, 2, thick=.005, bend=lambda x, y: corr(x, y)), (1.0, .06, .35), (-86, 8, 0)))
+    P.append(_p(card("Sheet hanging", .96, 1.0, rust, 14, 2, thick=.005, bend=lambda x, y: corr(x, y) + .1 * max(0, (y + .5)) ** 2), (.62, .62, .10), (0, 0, -31)))
     P += mk.wire("Wire", (0, .90, .08), (1.4, .10, .30), .15, wire_m, .004, 8)
     P.append(_loop("Tie", (0, .90, 0.0), .052, wire_m, .004, 8))
     return P
 
 def _steel_post(steel, h=3.1):
-    P = [_p(box("Post", .10, h, .10, steel, 0, .4), (0, h / 2, 0)), _p(box("Base plate", .30, .03, .30, steel, 0, .4), (0, .015, 0))]
+    P = [_p(box("Post", .10, h, .10, steel, .006, .4), (0, h / 2, 0)), _p(box("Base plate", .30, .03, .30, steel, .006, .4), (0, .015, 0))]
+    P += [_p(lathe("Post cap", [(0, 0), (.062, 0), (.062, .03), (.03, .06), (0, .065)], 6, steel, 'y'), (0, h, 0))]
+    P += [_p(lathe("Anchor bolt", [(0, 0), (.014, 0), (.014, .02), (0, .024)], 4, steel, 'y'), (x, .03, z)) for x, z in ((-.1, -.1), (.1, .1))]
     for sgn in (-1, 1):
         P.append(_p(box("Bracket %s" % ("out" if sgn > 0 else "in"), .05, .05, .50, steel, 0, .4), (0, h - .08, sgn * .20), (-sgn * 28, 0, 0)))
     return P
@@ -718,7 +724,9 @@ asset("roads", "curb_broken", 220, ("box", 2.0, .18, .22), "A broken 2 m curb: a
 
 # ------------------------------------------------------------------ signs, mailboxes, utility poles
 def _post(name, h, m, w=.06):
-    return _bm(box(name, w, h, w, m, 0, .3), .3, True).at((0, h / 2, 0))
+    if w <= .07:                                                      # detail pass: a round galvanised tube with a cap
+        return lathe(name, [(0, 0), (w / 2, 0), (w / 2, h), (w * .3, h + .012), (0, h + .015)], 4, m, 'y', .3, False)
+    return _bm(box(name, w, h, w, m, .008, .3), .3, True).at((0, h / 2, 0))
 
 def _octagon(R):
     return [(R * math.cos(math.radians(22.5 + 45 * k)), R * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
@@ -726,7 +734,8 @@ def _octagon(R):
 def _plate(name, pts, w, h, face, back):
     f = _img_planar(extrude(name, pts, .003, face, 0, .3), w, h).at((0, 0, .002))
     b = extrude(name + " back", pts, .003, back, 0, .3).at((0, 0, -.0015))
-    return [f, b]
+    bolts = [B(name + " bolt", .018, .018, .008, back, (0, y, .0055), bev=0) for y in (-.18, .18)]   # detail pass
+    return [f, b] + bolts
 
 def _stop_sign(state):
     steel = mat("Post", "steel" if state == "clean" else "steel_rusty"); face = mat("Sign", "stop_clean" if state == "clean" else "stop_rusty"); back = Mat("Sign back", "#8a8c90", None, "metal")
@@ -779,7 +788,7 @@ asset("outdoor/signs", "mailbox_knocked", 200, ("box", 1.3, .3, .5), "A mailbox 
 
 POLE_GAP = 12.0
 def _pole_top(wood, metal, glass, transformer=True, H=9.0):
-    P = [lathe("Pole", [(0, 0), (.16, 0), (.13, H), (0, H)], 6, wood, 'y', .5, False)]
+    P = [lathe("Pole", [(0, 0), (.16, 0), (.15, 1.5), (.13, H), (0, H)], 8, wood, 'y', .5, False)]
     P[0].UV = P[0].UV[:, ::-1].copy()
     P.append(_bm(box("Crossarm", .12, .1, 2.4, wood, 0, .5)).at((0, H - .6, 0)))
     for z in (-1.0, 0.0, 1.0):
@@ -827,7 +836,8 @@ def _guardrail(state):
         return .035 * math.sin((y / .31 + .5) * 2 * math.pi) - dent * math.exp(-((x - .4) / .55) ** 2)
     P = []
     for k, x in enumerate((0.0, 2.0)):
-        post = _bm(box("Post", .1, .75, .08, steel, 0, .4)).at((x, .375, 0)); blk = _bm(box("Block", .08, .14, .12, steel, 0, .4)).at((x, .56, .09))
+        post = _bm(box("Post", .1, .75, .08, steel, .008, .4)).at((x, .375, 0)); blk = _bm(box("Block", .08, .14, .12, steel, 0, .4)).at((x, .56, .09))
+        blk = merge("Block", [blk] + [B("Rail bolt", .022, .022, .012, steel, (x, .58 + dy, .185), bev=0) for dy in (-.04, .04)], steel)
         if state == "dented" and k == 1: _rot_about([post, blk], (x, 0, 0), (-18, 0, 0))
         if state == "broken" and k == 1: _rot_about([post, blk], (x, 0, 0), (-68, 0, 0))
         P += [post, blk]
@@ -917,10 +927,10 @@ asset("outdoor/wrecks", "tyre_flat", 180, ("cylinder", .36, .15), "A flat, squas
 def _gate(kind, state):
     wire_m = Mat("Wire", "#4a4a50", None, "metal"); barb = Mat("Barbs", "#6c6c72", None, "metal"); hinge_m = Mat("Hinge", "#3c3a38", None, "metal")
     if kind == "wood":
-        wood = mat("Wood", "wood_rotten"); L = 2.0; post = [_wood_post(wood)]
-        leaf = [_bm(box("Rail", 1.86, .09, .035, wood, 0, .5)).at((1.0, y, .09)) for y in (.30, .98)]
+        wood = mat("Wood", "wood_rotten"); L = 2.0; post = _wood_post(wood)
+        leaf = [_bm(box("Rail", 1.86, .09, .035, wood, .006, .5)).at((1.0, y, .09)) for y in (.30, .98)]
         ang = math.degrees(math.atan2(.68, 1.8))
-        leaf.append(_bm(box("Brace", 1.9, .08, .03, wood, 0, .5)).at((0, 0, 0), (0, 0, ang)).at((1.0, .64, .11)))
+        leaf.append(_bm(box("Brace", 1.9, .08, .03, wood, .006, .5)).at((0, 0, 0), (0, 0, ang)).at((1.0, .64, .11)))
         for k in range(6): leaf.append(_bm(box("Picket %d" % (k + 1), .085, 1.05, .025, wood, 0, .5), .5, True).at((.18 + k * .32, .62, .125)))
         leaf += mk.wire("Barbed wire", (.08, 1.16, .11), (1.94, 1.14, .11), .02, wire_m, .008, 8, 8, barb, 91)
         top = 1.0
@@ -928,7 +938,7 @@ def _gate(kind, state):
         rust = mat("Rust", "rust"); L = 2.0; post = [_rust_post(rust)]
         frame = [(.08, .1, .05), (1.94, .1, .05), (1.94, 1.38, .05), (.08, 1.38, .05), (.08, .1, .05)]
         leaf = [sweep("Frame", frame, .022, rust, 5, .4, False, False)]
-        leaf.append(card("Sheet", 1.8, 1.22, rust, 10, 2, thick=.005, bend=lambda x, y: .03 * math.sin(x * 2 * math.pi / .2)).at((1.0, .74, .07)))
+        leaf.append(card("Sheet", 1.8, 1.22, rust, 14, 2, thick=.005, bend=lambda x, y: .03 * math.sin(x * 2 * math.pi / .2)).at((1.0, .74, .07)))
         for y in (.25, 1.2): leaf.append(_loop("Tie", (.08, y, .05), .04, wire_m, .004, 8))
         top = 1.3
     else:
@@ -942,6 +952,9 @@ def _gate(kind, state):
             leaf.append(_bm(box("Padlock", .06, .07, .03, Mat("Padlock", "#8a7a40", None, "metal"), .005, .2)).at((2.45, 1.02, .05)))
         top = 2.6
     hinges = [_bm(box("Hinge", .1, .05, .05, hinge_m, 0, .2)).at((.05, y, .06)) for y in (.3, top)]
+    hinges += [lathe("Hinge pin", [(0, -.04), (.012, -.04), (.012, .04), (0, .04)], 4, hinge_m, 'y').at((.0, y, .06)) for y in (.3, top)]   # detail pass
+    latch = [_bm(box("Latch", .12, .04, .03, hinge_m, 0, .2)).at((L - .1, top * .55 + .1, .1)), lathe("Latch knob", [(0, 0), (.018, 0), (.018, .03), (0, .04)], 4, hinge_m, 'z').at((L - .16, top * .55 + .1, .115))]
+    leaf += latch
     if state == "open":
         _rot_about(leaf, (0, 0, 0), (0, -75, 0))
     elif state == "broken":                                               # torn off its top hinge: hanging by the bottom one, the far end down in the dirt
@@ -953,7 +966,7 @@ def _gate(kind, state):
 
 for _kind, _L, _desc in (("wood", 2.0, "rotting wood gate, barbed wire along the top"), ("rust", 2.0, "pipe-framed gate of rusted sheet metal, wired together"), ("steel", 2.5, "tall steel gate with bars and barbed wire")):
     for _gs in ("closed", "open", "broken"):
-        asset("fences", "fence_%s_gate_%s" % (_kind, _gs), {"wood": 300, "rust": 420, "steel": 700}[_kind], ("box", _L, 1.3 if _kind != "steel" else 3.0, .2),
+        asset("fences", "fence_%s_gate_%s" % (_kind, _gs), {"wood": 460, "rust": 640, "steel": 1000}[_kind], ("box", _L, 1.3 if _kind != "steel" else 3.0, .2),
               "A %s, %.1f m: use it in place of a fence_%s_segment (hinge post at x = 0). %s" % (_desc, _L, _kind, {"closed": "Shut" + (", chained and padlocked." if _kind == "steel" else "."), "open": "Swung open 75 degrees.", "broken": "Torn off its top hinge, hanging, the far end down in the dirt."}[_gs]), "length")(lambda k=_kind, st=_gs: _gate(k, st))
 
 # ================================================================== building kit: walls, doors, windows, floors, ceilings, stairs, railings, trim
@@ -1089,7 +1102,8 @@ def _door(col, state):
         _rot_about([lo], (.05, .3, 0), (0, -62, 0)); _rot_about([lo], (.05, .3, 0), (0, 0, -6))
         _all([hi], r=(-90, 0, 0)); _all([hi], r=(0, 70, 0)); hi.at((.6, .03, 1.4))
         knob = leaf[1]; _all([knob], pos=(0, 0, 0)); knob.at((-.83, -1.0, 0)); knob.at((0, 0, 0), (90, 0, 0)); knob.at((.4, .02, .9))
-        P += [lo, hi, knob, hinges[0]]
+        P += [lo, hi, knob, hinges[0], _bm(box("Hinge torn", .03, .1, .012, hinge_m, 0, .2)).at((.06, 1.9, .02))]
+        P += [_bm(box("Strike plate", .025, .12, .004, brass, 0, .2)).at((.95, 1.0, .087)), _bm(box("Lock split", .02, .25, .03, mat("Break", "raw_wood"), 0, .2)).at((.94, 1.02, .07))]
         rng = np.random.default_rng(9)
         for k in range(4): P.append(_bm(box("Splinter %d" % (k + 1), rng.uniform(.08, .2), .01, .03, mat("Break", "raw_wood"), 0, .2)).at((0, 0, 0), (0, rng.uniform(0, 180), 0)).at((rng.uniform(.1, .9), .005, rng.uniform(.2, 1.0))))
         return P
@@ -1108,6 +1122,8 @@ def _window(col, state):
     P += [_bm(box("Frame side", .06, H, .14, trim, 0, .5), .5, True).at((x, H / 2, 0)) for x in (.03, W - .03)]
     P += [_bm(box("Frame top", W, .06, .14, trim, 0, .5)).at((W / 2, H - .03, 0)), _bm(box("Sill", W + .12, .045, .24, trim, .004, .5)).at((W / 2, .0, .05))]
     P += [_bm(box("Bar", .035, H - .1, .05, trim, 0, .5), .5, True).at((W / 2, H / 2, 0)), _bm(box("Bar", W - .1, .035, .05, trim, 0, .5)).at((W / 2, H / 2, 0))]
+    P += [_bm(box("Sash lift", .08, .015, .02, Mat("Brass", "#a8883e", None, "metal"), 0, .2)).at((W / 2, .62, .035)), _bm(box("Sash lock", .05, .02, .03, Mat("Brass", "#a8883e", None, "metal"), 0, .2)).at((W / 2, .6, .03))]   # detail pass
+    P += [_bm(box("Glazing bead", x1 - x0, .012, .012, trim, 0, .5)).at(((x0 + x1) / 2, yy, .012)) for x0, x1 in ((.06, .5), (.5, .94)) for yy in (.04, .59, .61, 1.16)]
     panes = [(.06, .5, .03, .6), (.5, .94, .03, .6), (.06, .5, .6, 1.17), (.5, .94, .6, 1.17)]
     rng = np.random.default_rng(len(col) + len(state))
     for k, (x0, x1, y0, y1) in enumerate(panes):
@@ -1127,7 +1143,9 @@ def _window(col, state):
     if state == "boarded":
         wood = mat("Boards", "wood_rotten"); nail = Mat("Nail", "#4a4644", None, "metal")
         for k, (y, rz) in enumerate(((.25, 4), (.62, -7), (.98, 3))):
-            P.append(_bm(box("Board %d" % (k + 1), W + .3, .16, .025, wood, 0, .5)).at((0, 0, 0), (0, 0, rz)).at((W / 2, y, -.09)))
+            P.append(_bm(box("Board %d" % (k + 1), W + .3, .16, .025, wood, .004, .5)).at((0, 0, 0), (0, 0, rz)).at((W / 2, y, -.09)))
+            for sx in (-1, 1):                                           # detail pass: two nails at each end
+                P += [B("Nail", .012, .012, .006, nail, (W / 2 + sx * (W / 2 + .07) * math.cos(math.radians(rz)), y + sx * (W / 2 + .07) * math.sin(math.radians(rz)) + dy, -.106), bev=0) for dy in (-.04, .04)]
         P.append(_bm(box("Board diagonal", 1.35, .14, .025, wood, 0, .5)).at((0, 0, 0), (0, 0, 42)).at((W / 2, .6, -.115)))
     if state == "shattered":
         for k in range(6):
@@ -1251,8 +1269,9 @@ asset("building/stairs", "railing_white_broken", 280, ("box", 2.0, 1.0, .5), "A 
 # ------------------------------------------------------------------ trim: skirting along the floor, crown moulding at the ceiling (both 2 m, along +X, on the wall's inside face z = 0.075)
 def _trim(kind, col, state):
     m = mat("Trim", "trim_" + col)
-    if kind == "skirting": prof = [(0, 0), (.02, 0), (.02, .1), (.012, .125), (0, .13)]; y0 = 0.0
-    else: prof = [(0, 0), (.01, 0), (.012, .02), (.05, .07), (.07, .085), (.07, .1), (0, .1)]; y0 = WALL_H - .1
+    # detail pass: proper moulding profiles (a bead and an ogee on the skirting, a cove and fillets on the crown)
+    if kind == "skirting": prof = [(0, 0), (.02, 0), (.02, .095), (.017, .1), (.019, .106), (.016, .114), (.012, .122), (.006, .128), (0, .13)]; y0 = 0.0
+    else: prof = [(0, 0), (.01, 0), (.012, .012), (.016, .022), (.026, .036), (.04, .052), (.054, .066), (.062, .076), (.07, .083), (.07, .09), (.074, .094), (.074, .1), (0, .1)]; y0 = WALL_H - .1
     def piece(name, L):
         p_ = extrude(name, prof, L, m, 0, .5)
         return _bm(p_).at((0, 0, 0), (0, 90, 0)).at((L / 2, 0, 0))
@@ -1358,8 +1377,8 @@ def _stool(state):
     return P if state == "upright" else _tip(P, (0, 0, 72), 30)
 
 for _f in ("light", "dark"):
-    furniture("chair_%s" % _f, "seating", 320, ("box", .45, 1.0, .45), "A ladder-back dining chair, %s wood, 1.0 m high, seat at 0.45 m." % _f)(lambda f=_f: _chair(f))
-    furniture("chair_%s_tipped" % _f, "seating", 320, ("box", 1.0, .45, .45), "A dining chair knocked over onto its side.")(lambda f=_f: _tip(_chair(f)))
+    furniture("chair_%s" % _f, "seating", 400, ("box", .45, 1.0, .45), "A ladder-back dining chair, %s wood, 1.0 m high, seat at 0.45 m." % _f)(lambda f=_f: _chair(f))
+    furniture("chair_%s_tipped" % _f, "seating", 400, ("box", 1.0, .45, .45), "A dining chair knocked over onto its side.")(lambda f=_f: _tip(_chair(f)))
     furniture("chair_%s_destroyed" % _f, "seating", 380, ("none",), "A dining chair smashed: legs and slats on the floor, splinters.")(lambda f=_f: _wreck(_chair(f), 11))
 for _c in ("green", "red"):
     for _st in ("clean", "torn", "tipped"):
@@ -1649,11 +1668,13 @@ def _curtains(col, state):
     P = [sweep("Rod", [(-.8, 0, .08), (.8, 0, .08)], .012, rod, 5, .2, False, True)]
     for s in (-1, 1):
         drop = 2.2 if state != "torn" else (2.2 if s < 0 else 1.3)
-        c = card("Curtain", .55, drop, m, 6, 6, bend=lambda x, y: .035 * math.sin(x * 2 * math.pi / .11)).at((s * .5, -drop / 2, .1))
+        c = card("Curtain", .55, drop, m, 8, 4, bend=lambda x, y: .035 * math.sin(x * 2 * math.pi / .11)).at((s * .5, -drop / 2, .1))
+        P += [B("Curtain ring", .012, .04, .04, rod, (s * .5 + (k - 2) * .11, -.005, .08), bev=0) for k in range(5)]
+        P.append(lathe("Finial", [(0, 0), (.02, .01), (.025, .03), (0, .05)], 4, rod, 'x').at((s * .82, 0, .08)))
         if state == "torn" and s > 0: _rot_about([c], (s * .5, 0, .1), (0, 0, -12))
         P.append(c)
     if state == "torn":
-        P.append(card("Curtain fallen", .55, .9, m, 4, 3, bend=lambda x, y: .03 * math.sin(x * 50) + .04 * math.sin(y * 9)).at((0, 0, 0), (-90, 0, 0)).at((.4, -2.2, .4)))
+        P.append(card("Curtain fallen", .55, .9, m, 6, 4, bend=lambda x, y: .03 * math.sin(x * 50) + .04 * math.sin(y * 9)).at((0, 0, 0), (-90, 0, 0)).at((.4, -2.2, .4)))
     return P
 
 for _k in ("landscape", "botanical"):
@@ -1671,8 +1692,11 @@ def _rug(tex, shape, state):
     if shape == "round":
         r = _planar(lathe("Rug", [(0, 0), (.8, 0), (.8, .012), (0, .012)], 16, m, 'y', .3, False), 1.6, axes=(0, 2)); P = [r]
     else:
-        rb = card("Rug", 2.4, 1.6, m, 6, 4, thick=.01, bend=(lambda x, y: .03 * max(0, (x - .7) / .5) ** 2 * (1 if y > 0 else .3)) if state != "clean" else None).at((0, 0, 0), (-90, 0, 0))
+        rb = card("Rug", 2.4, 1.6, m, 7, 4, thick=.01, bend=(lambda x, y: .03 * max(0, (x - .7) / .5) ** 2 * (1 if y > 0 else .3)) if state != "clean" else None).at((0, 0, 0), (-90, 0, 0))
         P = [rb]
+        fr = Mat("Fringe", "#d8ccb0", None, "matte")                   # detail pass: tasselled fringe on the short ends
+        for sx in (-1, 1):
+            P.append(card("Fringe", 1.5, .07, fr, 1, 1).at((0, 0, 0), (-90, 90, 0)).at((sx * 1.235, .003, 0)))
     return _all(P, pos=(0, .006, 0))
 asset("clutter/rugs", "rug_red", 150, ("none",), "A 2.4 x 1.6 m patterned rug, red and gold.")(lambda: _rug("rug_red", "rect", "clean"))
 asset("clutter/rugs", "rug_red_worn", 150, ("none",), "The red rug, stained and worn bare, one corner kicked up.")(lambda: _rug("rug_red_worn", "rect", "worn"))
@@ -1694,6 +1718,9 @@ def _crate(state):
     if state == "closed":
         for y in (.06, .2, .34): P += [B0("Slat", .6, .1, .02, w, (0, y, s * .19)) for s in (-1, 1)] + [B0("Slat", .02, .1, .36, w, (s * .29, y, 0)) for s in (-1, 1)]
         P += [B0("Lid slat", .6, .02, .12, w, (0, .41, z)) for z in (-.13, 0, .13)] + [B0("Corner", .04, .4, .04, w, (x, .2, z), vert=True) for x in (-.27, .27) for z in (-.17, .17)]
+        nail = Mat("Nail heads", "#3a3634", None, "metal")                # detail pass
+        P += [B("Nail", .01, .004, .01, nail, (x, .422, z), bev=0) for x in (-.26, .26) for z in (-.13, .13)]
+        P += [B("Nail", .01, .01, .004, nail, (x, y, .202), bev=0) for x in (-.27, .27) for y in (.06, .34)]
         return P
     return _wreck(_crate("closed"), 41, .35, 1.4)
 def _bottles(state):
@@ -1884,6 +1911,9 @@ def _billboard(kind, torn):
     W, H = 6.0, 3.0; y0 = 3.0
     P = [_bm(box("Post", .25, y0 + H, .25, steel, 0, .5), .5, True).at((x, (y0 + H) / 2, 0)) for x in (-2, 2)]
     P += [_bm(box("Board back", W + .2, H + .2, .1, steel, 0, .5)).at((0, y0 + H / 2, 0)), _quad3("Advert", (-W / 2, y0, .055), (W / 2, y0, .055), (W / 2, y0 + H, .055), (-W / 2, y0 + H, .055), face, [(0, 1), (1, 1), (1, 0), (0, 0)])]
+    P += [_bm(box("Ladder rail", .03, y0 - .5, .03, steel, 0, .3), .3, True).at((-2.0 + s_ * .22, .4 + (y0 - .5) / 2, .3)) for s_ in (-1, 1)]       # detail pass: service ladder
+    P += [_bm(box("Ladder rung", .44, .025, .025, steel, 0, .3)).at((-2.0, y, .3)) for y in np.arange(.6, y0 - .2, .45)]
+    P += [_bm(box("Lamp hood", .3, .08, .2, steel, 0, .3)).at((x, y0 - .08, 1.25)) for x in (-1.5, 1.5)]
     P += [_bm(box("Catwalk", W, .05, .6, steel, 0, .5)).at((0, y0 - .1, .35))] + [sweep("Lamp arm", [(x, y0 - .1, .3), (x, y0 - .3, 1.0), (x, y0 - .1, 1.2)], .02, steel, 4, .3, False, True) for x in (-1.5, 1.5)]
     return P
 for _k in ("drink", "motel", "diner"):
@@ -2001,7 +2031,20 @@ def fbox(name, x0, x1, y0, y1, z0, z1, m, us=6.0, vs=6.4, top=None, sides="nsew"
     if "w" in sides: P.append(_q(name, [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], uv(0, z1 - z0), m, (-1, 0, 0)))
     if top is not None:
         P.append(_q(name + " roof", [(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], [(x0 / 4, z1 / 4), (x1 / 4, z1 / 4), (x1 / 4, z0 / 4), (x0 / 4, z0 / 4)], top, (0, 1, 0)))
+    H = y1 - y0
+    if H >= 2.4 and DETAIL_TRIM:                                    # detail pass: cornice, plinth, string courses, downpipes
+        w, d, cx, cz = x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2
+        P.append(B(name + " cornice", w + .24, .2, d + .24, TRIM, (cx, y1 - .06, cz), bev=0))
+        if y0 < .05: P.append(B(name + " plinth", w + .08, .45, d + .08, PLINTH, (cx, y0 + .225, cz), bev=0))
+        y = y0 + 6.4
+        while y < y1 - 1.5:
+            P.append(B(name + " string course", w + .08, .12, d + .08, TRIM, (cx, y, cz), bev=0)); y += 6.4
+        if y1 < 14 and "s" in sides and w > 3:
+            for x in (x0 + .14, x1 - .14):
+                P.append(sweep(name + " downpipe", [(x, y0 + .05, z1 + .1), (x, y1 - .25, z1 + .1), (x, y1 - .1, z1 + .02)], .045, PIPE, 4, .3, False, True))
     return P
+DETAIL_TRIM = True
+TRIM = Mat("Trim", "#a8a296", None, "matte"); PLINTH = Mat("Plinth", "#55524c", None, "matte"); PIPE = Mat("Downpipe", "#6a6c6e", None, "metal")
 
 def _gable(name, x0, x1, z0, z1, y, rise, roof, wall, over=.4, axis="x", us=6.0, vs=6.4):
     """A pitched roof (ridge along x or z) with its gable-end triangles; both roof faces two-sided."""
@@ -2277,8 +2320,19 @@ def _parking(name, decks, col):
     P += [B("Column", .6, decks * FH, .6, conc, (x, decks * FH / 2, z), bev=0) for x in (-12, -4, 4, 12) for z in (-8, 0, 8)]
     P.append(B("Ramp", 6, .3, 12, conc, (W / 2 + 3, FH / 2, 0), (atan_deg := -math.degrees(math.atan(FH / 12)), 0, 0) if False else (math.degrees(math.atan(FH / 12)), 0, 0), 0))
     P.append(B("Stair tower", 4, decks * FH + 2, 4, Mat("Stair tower", "#8a8478", None, "matte"), (-W / 2 - 2, (decks * FH + 2) / 2, -D / 2 + 2), bev=0))
+    # detail pass: lamp posts on the roof deck, deck-edge drip lips, a ticket booth and barrier arm, a height bar, stair-tower windows
+    steel = Mat("Lamp post", "#5a5e62", None, "metal"); lamp = Mat("Lamp", "#e8e0c0", None, "glow"); yel = Mat("Barrier arm", "#e0b020", None, "matte")
+    top = decks * FH + .18
+    for x in (-12, 0, 12):
+        for z in (-8, 8):
+            P += [sweep("Lamp post", [(x, top, z), (x, top + 4.5, z), (x + .6, top + 4.7, z)], .06, steel, 4, .3, False, True), B("Lamp head", .5, .12, .25, lamp, (x + .7, top + 4.62, z), bev=0)]
+    P += [B("Drip lip", W + .1, .12, .1, conc, (0, k * FH - .2, z), bev=0) for k in range(1, decks + 1) for z in (-D / 2 - .1, D / 2 + .1)]
+    P += [B("Ticket booth", 1.6, 2.4, 1.6, Mat("Booth", "#c8c0a8", None, "matte"), (W / 2 + 7.5, 1.2, -4), bev=.04), B("Booth window", 1.62, .8, 1.3, Mat("Glass", "#3a4a50", None, "glossy"), (W / 2 + 7.5, 1.6, -4), bev=0)]
+    P += [B("Barrier post", .3, 1.0, .3, yel, (W / 2 + 6.4, .5, -2.6), bev=.02), B("Barrier arm", .08, .08, 5.0, yel, (W / 2 + 6.4, .95, .0), bev=0)]
+    P += [B("Height bar", 6.4, .25, .2, yel, (W / 2 + 3, 2.4, -6.2), bev=0)] + [B("Height bar post", .2, 2.5, .2, steel, (W / 2 + 3 + s * 3.2, 1.25, -6.2), bev=0) for s in (-1, 1)]
+    P += [B("Stair window", .9, 1.2, .05, Mat("Glass", "#3a4a50", None, "glossy"), (-W / 2 - 2, 1.8 + k * FH, -D / 2 + 4.03), bev=0) for k in range(decks)]
     return P
-asset("buildings/company", "parking_garage", 900, ("box",), "A four-deck open concrete parking garage with a ramp and stair tower.")(lambda: _parking("parking_garage", 4, (150, 148, 140)))
+asset("buildings/company", "parking_garage", 1400, ("box",), "A four-deck open concrete parking garage with a ramp and stair tower.")(lambda: _parking("parking_garage", 4, (150, 148, 140)))
 
 # ------------------------------------------------------------------ construction vehicles
 def _tracks(L, wd, gap, tm, h=.8):
@@ -2448,7 +2502,32 @@ def _site(kind):
         P += place(_tower_crane("lattice_rusty"), (14, 0, -10), 220)
         P += _all(_cards("Weeds", "grass_dry", 1.2, .9, 6, 8, 5), pos=(-10, 0, 8)) + _all(_cards("Weeds", "grass_dry", 1.4, 1.0, 6, 8, 6), pos=(4, 0, 10))
         P += [B("Fallen scaffold", 6, .06, .06, rust, (rng.uniform(-14, 0), .1, rng.uniform(4, 12)), (0, rng.uniform(0, 180), 0), 0) for _ in range(8)]
+    P += _site_clutter(rng, kind == "site_abandoned")
     return P
+
+def _site_clutter(rng, old):
+    """Detail pass: the small things on any site: traffic cones, oil drums, pallets, a wheelbarrow, a spool of cable."""
+    cone = Mat("Cone", "#d8561c" if not old else "#8a4a2a", None, "matte"); band = Mat("Reflective band", "#e8e8e0", None, "glossy")
+    drum = Mat("Drum", "#2a5aa0" if not old else "#5a4a3a", None, "metal"); wood = Mat("Pallet", "#a88a5a" if not old else "#6a5a44", None, "matte")
+    P = []
+    for k in range(6):                                                       # a line of cones along the front
+        x, z = -16 + k * 2.2, 13.2
+        c = [lathe("Traffic cone", [(.2, 0), (.2, .04), (.13, .06), (.03, .7), (0, .7)], 8, cone, 'y'), lathe("Cone band", [(.095, .32), (.07, .44)], 8, band, 'y', .3, True, False),
+             B("Cone base", .42, .04, .42, cone, (0, .02, 0), bev=0)]
+        P += _all(c, pos=(x, .02, z)) if not (old and k % 2) else _all(c, r=(0, 0, 90), pos=(x, .22, z))
+    for k in range(3):                                                       # oil drums
+        P.append(lathe("Oil drum", [(0, 0), (.29, 0), (.29, .88), (0, .88)], 8, drum, 'y').at((17 - k * .65, .02, -13.5 + (k % 2) * .3)))
+    for k in range(2):                                                       # pallets
+        pal = [B("Pallet board", 1.2, .025, .14, wood, (0, .13, z), bev=0) for z in (-.48, -.24, 0, .24, .48)] + [B("Pallet runner", 1.2, .1, .1, wood, (0, .06, z), bev=0) for z in (-.45, 0, .45)]
+        P += _all(pal, r=(0, k * 30, 0), pos=(-17 + k * 1.5, .02, -12))
+    wb = [extrude("Wheelbarrow tray", [(-.4, 0), (.4, 0), (.55, .3), (-.6, .3)], .6, Mat("Barrow", "#3a6a3a" if not old else "#5a4a3a", None, "metal"), .02, .3).at((0, .35, 0)),
+          lathe("Barrow wheel", [(.0, -.04), (.18, -.04), (.18, .04), (0, .04)], 8, Mat("Tyre", "#1a1a1a", None, "matte"), 'z').at((.55, .18, 0))]
+    wb += [sweep("Barrow handle", [(.5, .3, s * .22), (-.4, .4, s * .25), (-1.0, .45, s * .28)], .02, Mat("Handle", "#6a6c6e", None, "metal"), 4, .3, False, True) for s in (-1, 1)]
+    P += _all(wb, r=(0, 35 + (60 if old else 0), 0), pos=(-9, .02, 11))
+    spool = [lathe("Cable spool", [(0, -.4), (.6, -.4), (.6, -.34), (.25, -.34), (.25, .34), (.6, .34), (.6, .4), (0, .4)], 10, wood, 'z')]
+    P += _all(spool, r=(0, 0 if not old else 0, 90 if old else 0), pos=(10, .62 if not old else .42, 13))
+    return P
+
 SITES = {"site_foundation": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding.",
          "site_steel_frame": "A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding.",
          "site_concrete_frame": "A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks.",
@@ -2812,7 +2891,8 @@ def _closet(state, fin):
     w = mat("Wood", "furn_wood_" + fin); dark = Mat("Inside", "#141210", None, "matte"); knob = Mat("Knob", "#8a7444", None, "metal")
     W, H, D = 1.2, 2.3, .9
     P = _hollow("Closet", W, H, D, w, dark)
-    P += [B("Face frame", .08, H, .04, w, (s * (W / 2 - .04), H / 2, D / 2), bev=0) for s in (-1, 1)] + [B("Face frame top", W, .12, .04, w, (0, H - .06, D / 2), bev=0)]
+    P += [B("Face frame", .08, H, .04, w, (s * (W / 2 - .04), H / 2, D / 2), bev=.008) for s in (-1, 1)] + [B("Face frame top", W, .12, .04, w, (0, H - .06, D / 2), bev=.008)]
+    P += [B("Hinge", .02, .08, .03, knob, (-W / 2 + .07, y, D / 2 + .03), bev=0) for y in (.3, 1.15, 2.0)] + [B("Kick plate", W - .16, .1, .02, w, (0, .05, D / 2 + .01), bev=.006)]
     P += [sweep("Rail", [(-.5, 1.95, 0), (.5, 1.95, 0)], .012, knob, 5, .2, False, True)]
     cloth = [mat("Coat", "fabric_brown"), mat("Coat", "fabric_blue"), mat("Coat", "fabric_red")]
     P += [mk.blob("Hanging coat", .2, .5, .09, cloth[k], 60 + k, 7, (-50, 0, 50), .15).at((-.35 + k * .3, 1.42, -.05)) for k in range(3)]
@@ -2833,7 +2913,10 @@ def _locker(state, paint, n=1):
     for i in range(n):
         x = (i - (n - 1) / 2) * W
         body = _hollow("Locker", W, H, D, m, dark)
-        dr = [B("Door", W - .04, H - .1, .02, m, (0, 0, 0), bev=.003)] + [B("Vent", .3, .015, .01, BLACK, (0, y, .012), bev=0) for y in (.7, .74, .78, .82)] + [B("Handle", .03, .12, .03, CHROME, (.22, 0, .02), bev=0)]
+        dr = [B("Door", W - .04, H - .1, .02, m, (0, 0, 0), bev=.003)] + [B("Vent", .3, .015, .01, BLACK, (0, y, .012), bev=0) for y in (.7, .74, .78, .82)] + [B("Handle", .03, .12, .03, CHROME, (.22, 0, .02), bev=.004)]
+        dr += [B("Number plate", .08, .04, .004, CHROME, (0, .55, .012), bev=0), B("Hasp", .03, .05, .012, CHROME, (.22, .12, .016), bev=0),
+               lathe("Hasp loop", [(0, 0), (.008, 0), (.008, .02), (0, .022)], 4, CHROME, 'z').at((.22, .15, .02))]
+        dr += [B("Hinge", .015, .1, .02, CHROME, (-W / 2 + .03, y, .0), bev=0) for y in (-.6, .6)]
         for p in dr: p.name = "Door %d" % (i + 1) if p.name == "Door" else ("Door %d %s" % (i + 1, p.name.lower())); p.at((x, H / 2, D / 2 + .01))
         hide = state == "open" and i == (n // 2)
         if hide or (state == "dented" and i == 0): _rot_about(dr, (x - W / 2 + .02, 0, D / 2 + .01), (0, -100 if hide else -25, 0))
@@ -2928,6 +3011,11 @@ def _door_breakable(stage, col):
     trim = mat("Frame", "trim_white" if col == "white" else "trim_dark"); leaf_m = mat("Door", "door_" + col + ("" if stage == "intact" else "_worn"))
     brass = Mat("Brass", "#a8883e", None, "metal"); dark = Mat("Crack", "#0e0c0a", None, "matte"); raw = mat("Break", "raw_wood")
     P = _door_frame(trim); W, H, T, x0 = .9, 2.12, .045, .05
+    P += [B("Hinge", .025, .1, .05, brass, (x0 - .004, y, 0), bev=0) for y in (.3, 1.06, 1.85)]          # detail pass: hinges and pins
+    P += [B("Hinge pin", .012, .12, .012, brass, (x0 - .014, y, 0), bev=0) for y in (.3, 1.06, 1.85)]
+    if stage in ("intact", "cracked"):
+        P += [B("Lock plate", .035, .16, .004, brass, (x0 + W - .07, 1.0, s * (T / 2 + .002)), bev=0) for s in (-1, 1)]
+        P += [lathe("Knob", [(0, 0), (.012, 0), (.012, .03), (.028, .045), (.026, .065), (0, .07)], 4, brass, 'z').at((0, 0, 0), (0, 0 if s > 0 else 180, 0)).at((x0 + W - .07, 1.03, s * T / 2)) for s in (-1, 1)]
     def slab(name, pts):
         q = extrude(name, pts, T, leaf_m, .003, .5); q.at((x0, .02, 0)); q.UV = np.stack([(q.V[:, 0] - x0) / W, 1 - (q.V[:, 1] - .02) / H], 1); return q
     rng = np.random.default_rng(zlib.crc32((stage + col).encode()) % 1000)
@@ -3130,7 +3218,9 @@ def _med_cabinet(state):
          B("Top", .5, .02, .12, frame, (0, .61, .06), bev=0), B("Bottom", .5, .02, .12, frame, (0, .01, .06), bev=0)]
     P += [B("Shelf", .46, .008, .1, frame, (0, y, .07), bev=0) for y in (.2, .4)]
     door = [B("Door", .5, .62, .02, frame, (0, .31, .13), bev=.004), B("Mirror", .46, .58, .004, mirror if state != "ransacked" else Mat("Mirror cracked", "#8a9aa0", None, "glossy"), (0, .31, .142), bev=0)]
-    for q in door: q.name = "Door" if q.name == "Door" else "Door mirror"
+    door.append(lathe("Door knob", [(0, 0), (.008, 0), (.008, .012), (.014, .02), (0, .026)], 6, Mat("Knob", "#b0b4b8", None, "metal"), 'z').at((.21, .31, .142)))
+    door += [B("Hinge", .012, .06, .02, Mat("Hinge", "#b0b4b8", None, "metal"), (-.25, y, .13), bev=0) for y in (.08, .54)]
+    for q in door: q.name = "Door" if q.name == "Door" else ("Door knob" if q.name == "Door knob" else ("Door hinge" if q.name == "Hinge" else "Door mirror"))
     if state == "closed": return P + door
     _rot_about(door, (-.25, 0, .13), (0, -115, 0)); P += door
     if state == "stocked":

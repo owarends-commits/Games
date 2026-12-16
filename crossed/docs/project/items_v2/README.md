@@ -14,17 +14,17 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 
 | Key | Name | Replaces | Tris | Parts | Size (cm) | Status |
 |---|---|---|---|---|---|---|
-| `revolver` | Old Revolver | `revolver` | 1168 | 28 | 20.8 x 12 x 3.7 | in the game |
-| `kitchen_knife` | Kitchen Knife | (new) | 512 | 11 | 33.3 x 4.8 x 1.9 | not placed yet |
-| `claw_hammer` | Claw Hammer | (new) | 880 | 8 | 32.6 x 12.8 x 2.8 | not placed yet |
-| `tire_iron` | Tire Iron | (new) | 308 | 4 | 41.3 x 14.7 x 2.7 | not placed yet |
-| `baseball_bat` | Baseball Bat | (new) | 300 | 2 | 83.8 x 6.6 x 6.3 | not placed yet |
-| `pump_shotgun` | Pump Shotgun | (new) | 1014 | 15 | 102.9 x 14.4 x 4.3 | not placed yet |
-| `rifle_22` | .22 Rifle | (new) | 682 | 13 | 100.3 x 13.4 x 5.9 | not placed yet |
-| `crowbar` | Crowbar | (new) | 232 | 4 | 59.8 x 9.6 x 2.2 | not placed yet |
-| `hatchet` | Hatchet | (new) | 256 | 5 | 33.4 x 10.8 x 2.2 | not placed yet |
-| `flare_gun` | Flare Gun | (new) | 596 | 12 | 19.6 x 11.7 x 6.6 | not placed yet |
-| `lead_pipe` | Lead Pipe | (new) | 352 | 6 | 41.4 x 2.8 x 2.8 | not placed yet |
+| `revolver` | Old Revolver | `revolver` | 1560 | 28 | 20.8 x 12 x 3.7 | in the game |
+| `kitchen_knife` | Kitchen Knife | (new) | 712 | 11 | 33.3 x 4.8 x 1.9 | not placed yet |
+| `claw_hammer` | Claw Hammer | (new) | 1224 | 8 | 32.6 x 12.8 x 2.9 | not placed yet |
+| `tire_iron` | Tire Iron | (new) | 452 | 5 | 41.4 x 14.7 x 2.6 | not placed yet |
+| `baseball_bat` | Baseball Bat | (new) | 450 | 2 | 83.8 x 6.5 x 6.6 | not placed yet |
+| `pump_shotgun` | Pump Shotgun | (new) | 1347 | 15 | 102.9 x 14.4 x 4.3 | not placed yet |
+| `rifle_22` | .22 Rifle | (new) | 1134 | 17 | 100.4 x 13.4 x 6 | not placed yet |
+| `crowbar` | Crowbar | (new) | 400 | 4 | 59.9 x 9.6 x 2.1 | not placed yet |
+| `hatchet` | Hatchet | (new) | 380 | 5 | 33.4 x 10.8 x 2.2 | not placed yet |
+| `flare_gun` | Flare Gun | (new) | 844 | 12 | 19.6 x 11.7 x 6.6 | not placed yet |
+| `lead_pipe` | Lead Pipe | (new) | 528 | 6 | 41.4 x 2.8 x 2.8 | not placed yet |
 
 ### Old Revolver (`revolver`)
 
@@ -164,26 +164,26 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 
 | Key | Name | Replaces | Tris | Parts | Size (cm) | Status |
 |---|---|---|---|---|---|---|
-| `flashlight` | Flashlight | `flashlight` | 590 | 10 | 26.6 x 4.7 x 4.7 | in the game |
-| `flashlight_dead` | Flashlight (no batteries) | `flashlight_dead` | 590 | 10 | 26.6 x 4.7 x 4.7 | in the game |
-| `batteries` | D Batteries | `batteries` | 372 | 6 | 6.7 x 9.2 x 6.2 | in the game |
-| `battery_half` | Battery (half charge) | `battery_half` | 186 | 3 | 4.1 x 6.5 x 3.2 | in the game |
-| `ammo` | .38 Rounds | `ammo` | 1934 | 50 | 8.2 x 7.9 x 8.2 | in the game |
-| `medicine` | Pills | `medicine` | 648 | 6 | 3.8 x 7.7 x 3.8 | in the game |
-| `house_keys` | House keys | `house_keys` | 768 | 9 | 8.7 x 6.5 x 0.6 | in the game |
-| `truck_keys` | Truck keys | `truck_keys` | 914 | 11 | 7.2 x 7.3 x 0.9 | in the game |
-| `shells` | 12-Gauge Shells | (new) | 512 | 8 | 8 x 2.2 x 6.7 | not placed yet |
-| `rounds_22` | .22 Rounds | (new) | 208 | 7 | 5.7 x 2.2 x 5.3 | not placed yet |
-| `flares` | Flares | (new) | 240 | 4 | 9.1 x 2.4 x 5 | not placed yet |
-| `dish_rag` | Dish Rag | (new) | 772 | 13 | 23.2 x 3.5 x 10.5 | not placed yet |
-| `alcohol` | Rubbing Alcohol | (new) | 550 | 4 | 6.3 x 18.1 x 6.4 | not placed yet |
-| `bandage` | Bandage | (new) | 892 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
-| `beatemups` | Beat-em'-ups | (new) | 444 | 7 | 6.5 x 9.8 x 2.6 | not placed yet |
-| `beatemups_pill` | Beat-em'-up Pill | (new) | 420 | 2 | 2.3 x 5.8 x 2.2 | not placed yet |
-| `quetiapine` | Quetiapine | (new) | 578 | 3 | 4.1 x 9 x 4 | not placed yet |
-| `quetiapine_tab` | Quetiapine Tablets | (new) | 320 | 2 | 2.1 x 0.3 x 1.5 | not placed yet |
-| `uncle_elis` | Uncle Eli's Feel-Goods | (new) | 578 | 3 | 5.4 x 9.8 x 5.2 | not placed yet |
-| `uncle_elis_capsule` | Uncle Eli's Capsules | (new) | 432 | 6 | 2.8 x 0.7 x 2.4 | not placed yet |
+| `flashlight` | Flashlight | `flashlight` | 829 | 10 | 26.6 x 4.7 x 4.6 | in the game |
+| `flashlight_dead` | Flashlight (no batteries) | `flashlight_dead` | 829 | 10 | 26.6 x 4.7 x 4.6 | in the game |
+| `batteries` | D Batteries | `batteries` | 558 | 6 | 6.7 x 9.3 x 6.2 | in the game |
+| `battery_half` | Battery (half charge) | `battery_half` | 279 | 3 | 4.1 x 6.5 x 3.3 | in the game |
+| `ammo` | .38 Rounds | `ammo` | 2858 | 50 | 8.1 x 7.9 x 8.2 | in the game |
+| `medicine` | Pills | `medicine` | 972 | 6 | 3.8 x 7.7 x 3.7 | in the game |
+| `house_keys` | House keys | `house_keys` | 1056 | 9 | 8.7 x 6.5 x 0.6 | in the game |
+| `truck_keys` | Truck keys | `truck_keys` | 1218 | 11 | 7.2 x 7.3 x 0.9 | in the game |
+| `shells` | 12-Gauge Shells | (new) | 768 | 8 | 8 x 2.2 x 6.7 | not placed yet |
+| `rounds_22` | .22 Rounds | (new) | 330 | 7 | 5.7 x 2.2 x 5.3 | not placed yet |
+| `flares` | Flares | (new) | 360 | 4 | 9.1 x 2.4 x 5 | not placed yet |
+| `dish_rag` | Dish Rag | (new) | 1108 | 13 | 23.2 x 3.5 x 10.5 | not placed yet |
+| `alcohol` | Rubbing Alcohol | (new) | 825 | 4 | 6.4 x 18.1 x 6.4 | not placed yet |
+| `bandage` | Bandage | (new) | 1224 | 6 | 6.2 x 5.2 x 13.5 | not placed yet |
+| `beatemups` | Beat-em'-ups | (new) | 720 | 7 | 6.5 x 9.8 x 2.6 | not placed yet |
+| `beatemups_pill` | Beat-em'-up Pill | (new) | 630 | 2 | 2.3 x 5.8 x 2.3 | not placed yet |
+| `quetiapine` | Quetiapine | (new) | 867 | 3 | 4 x 9 x 4 | not placed yet |
+| `quetiapine_tab` | Quetiapine Tablets | (new) | 480 | 2 | 2.1 x 0.3 x 1.5 | not placed yet |
+| `uncle_elis` | Uncle Eli's Feel-Goods | (new) | 867 | 3 | 5.3 x 9.8 x 5.4 | not placed yet |
+| `uncle_elis_capsule` | Uncle Eli's Capsules | (new) | 648 | 6 | 2.8 x 0.7 x 2.4 | not placed yet |
 
 ### Flashlight (`flashlight`)
 
@@ -406,16 +406,16 @@ Rebuild with `python3 tools/build_items_v2.py [weapons|essentials|story]`, then 
 
 | Key | Name | Replaces | Tris | Parts | Size (cm) | Status |
 |---|---|---|---|---|---|---|
-| `picture_frame` | Picture Frame | (new) | 142 | 9 | 15 x 20 x 14.2 | not placed yet |
-| `picture_frame_broken` | Picture Frame (broken) | (new) | 244 | 21 | 15 x 20.7 x 18.8 | not placed yet |
-| `journal` | Norah's journal | `journal` | 136 | 4 | 13.3 x 1.8 x 23 | in the game |
-| `notebook` | Notebook | (new) | 1042 | 22 | 22 x 0.8 x 15.3 | not placed yet |
-| `note_torn` | Torn Note | (new) | 284 | 1 | 10.4 x 0.5 x 8.4 | not placed yet |
-| `note_crumpled` | Crumpled Note | (new) | 776 | 1 | 13.5 x 0.6 x 17 | not placed yet |
-| `note_folded` | Folded Note | (new) | 480 | 1 | 11 x 1.9 x 14 | not placed yet |
-| `photo` | Photo | `photo` | 80 | 2 | 8.8 x 0.5 x 10.7 | in the game |
-| `rosary` | Louis's Rosary | `rosary` | 2214 | 64 | 10.2 x 1.1 x 11.7 | in the game |
-| `roses_ring` | Rose's Wedding Band | `roses_ring` | 1570 | 4 | 6.6 x 2.4 x 6.8 | in the game |
+| `picture_frame` | Picture Frame | (new) | 206 | 9 | 15 x 20 x 14.4 | not placed yet |
+| `picture_frame_broken` | Picture Frame (broken) | (new) | 340 | 25 | 15 x 20.7 x 17.9 | not placed yet |
+| `journal` | Norah's journal | `journal` | 272 | 4 | 13.3 x 1.8 x 23 | in the game |
+| `notebook` | Notebook | (new) | 1402 | 22 | 22 x 0.8 x 15.3 | not placed yet |
+| `note_torn` | Torn Note | (new) | 476 | 1 | 10.4 x 0.5 x 8.4 | not placed yet |
+| `note_crumpled` | Crumpled Note | (new) | 1212 | 1 | 13.5 x 0.6 x 17 | not placed yet |
+| `note_folded` | Folded Note | (new) | 780 | 1 | 11 x 1.9 x 14 | not placed yet |
+| `photo` | Photo | `photo` | 168 | 2 | 8.8 x 0.5 x 10.7 | in the game |
+| `rosary` | Louis's Rosary | `rosary` | 3322 | 64 | 10.3 x 1.1 x 11.7 | in the game |
+| `roses_ring` | Rose's Wedding Band | `roses_ring` | 1968 | 4 | 6.6 x 2.4 x 6.8 | in the game |
 
 ### Picture Frame (`picture_frame`)
 

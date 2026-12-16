@@ -339,15 +339,15 @@
    "key": "bush_round",
    "sub": "foliage/bushes",
    "path": "assets/map models/foliage/bushes/bush_round.glb",
-   "tris": 282,
-   "budget": 340,
+   "tris": 408,
+   "budget": 680,
    "ok": true,
    "size_m": [
-    1.49,
-    0.77,
-    1.4
+    1.37,
+    0.82,
+    1.27
    ],
-   "height_vs_player": 0.43,
+   "height_vs_player": 0.46,
    "collider": [
     "sphere",
     0.6,
@@ -365,13 +365,13 @@
    "key": "bush_tall",
    "sub": "foliage/bushes",
    "path": "assets/map models/foliage/bushes/bush_tall.glb",
-   "tris": 390,
-   "budget": 420,
+   "tris": 564,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.01,
+    1.09,
     1.4,
-    0.9
+    0.94
    ],
    "height_vs_player": 0.79,
    "collider": [
@@ -391,13 +391,13 @@
    "key": "bush_berry",
    "sub": "foliage/bushes",
    "path": "assets/map models/foliage/bushes/bush_berry.glb",
-   "tris": 490,
-   "budget": 520,
+   "tris": 720,
+   "budget": 1040,
    "ok": true,
    "size_m": [
-    1.35,
+    1.33,
     0.77,
-    1.2
+    1.29
    ],
    "height_vs_player": 0.43,
    "collider": [
@@ -418,15 +418,15 @@
    "key": "rock_boulder_s",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_boulder_s.glb",
-   "tris": 64,
-   "budget": 70,
+   "tris": 100,
+   "budget": 240,
    "ok": true,
    "size_m": [
-    0.58,
-    0.4,
-    0.46
+    0.6,
+    0.41,
+    0.57
    ],
-   "height_vs_player": 0.22,
+   "height_vs_player": 0.23,
    "collider": [
     "box",
     0.49500000000000005,
@@ -444,15 +444,15 @@
    "key": "rock_boulder_m",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_boulder_m.glb",
-   "tris": 72,
-   "budget": 90,
+   "tris": 110,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    1.21,
-    0.98,
-    1.18
+    1.33,
+    0.94,
+    1.27
    ],
-   "height_vs_player": 0.55,
+   "height_vs_player": 0.53,
    "collider": [
     "box",
     1.1700000000000002,
@@ -470,15 +470,15 @@
    "key": "rock_boulder_l",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_boulder_l.glb",
-   "tris": 100,
-   "budget": 120,
+   "tris": 144,
+   "budget": 400,
    "ok": true,
    "size_m": [
-    2.72,
+    3.15,
     2.07,
-    2.49
+    2.68
    ],
-   "height_vs_player": 1.17,
+   "height_vs_player": 1.16,
    "collider": [
     "box",
     2.52,
@@ -496,15 +496,15 @@
    "key": "rock_slab_s",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_slab_s.glb",
-   "tris": 64,
-   "budget": 70,
+   "tris": 100,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.86,
     0.26,
-    0.66
+    0.72
    ],
-   "height_vs_player": 0.14,
+   "height_vs_player": 0.15,
    "collider": [
     "box",
     0.81,
@@ -522,15 +522,15 @@
    "key": "rock_slab_m",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_slab_m.glb",
-   "tris": 72,
-   "budget": 90,
+   "tris": 110,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    1.88,
-    0.59,
-    1.52
+    1.84,
+    0.6,
+    1.45
    ],
-   "height_vs_player": 0.33,
+   "height_vs_player": 0.34,
    "collider": [
     "box",
     1.8,
@@ -548,13 +548,13 @@
    "key": "rock_slab_l",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_slab_l.glb",
-   "tris": 100,
-   "budget": 120,
+   "tris": 144,
+   "budget": 400,
    "ok": true,
    "size_m": [
-    3.98,
-    1.23,
-    3.44
+    4.38,
+    1.22,
+    3.46
    ],
    "height_vs_player": 0.69,
    "collider": [
@@ -574,13 +574,13 @@
    "key": "rock_spire_s",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_spire_s.glb",
-   "tris": 64,
-   "budget": 70,
+   "tris": 100,
+   "budget": 240,
    "ok": true,
    "size_m": [
-    0.28,
+    0.33,
     0.71,
-    0.32
+    0.29
    ],
    "height_vs_player": 0.4,
    "collider": [
@@ -599,15 +599,15 @@
    "key": "rock_spire_m",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_spire_m.glb",
-   "tris": 72,
-   "budget": 90,
+   "tris": 110,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    0.61,
-    1.57,
-    0.75
+    0.73,
+    1.58,
+    0.69
    ],
-   "height_vs_player": 0.88,
+   "height_vs_player": 0.89,
    "collider": [
     "cylinder",
     0.405,
@@ -624,13 +624,13 @@
    "key": "rock_spire_l",
    "sub": "rocks",
    "path": "assets/map models/rocks/rock_spire_l.glb",
-   "tris": 100,
-   "budget": 120,
+   "tris": 144,
+   "budget": 400,
    "ok": true,
    "size_m": [
-    1.45,
+    1.42,
     3.4,
-    1.43
+    1.48
    ],
    "height_vs_player": 1.91,
    "collider": [
@@ -649,13 +649,13 @@
    "key": "tree_oak_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_sapling.glb",
-   "tris": 158,
-   "budget": 190,
+   "tris": 228,
+   "budget": 380,
    "ok": true,
    "size_m": [
-    1.1,
+    1.11,
     1.21,
-    0.72
+    0.74
    ],
    "height_vs_player": 0.68,
    "collider": [
@@ -675,15 +675,15 @@
    "key": "tree_oak_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_grown.glb",
-   "tris": 444,
-   "budget": 480,
+   "tris": 654,
+   "budget": 960,
    "ok": true,
    "size_m": [
-    4.69,
-    5.65,
-    4.62
+    4.74,
+    5.83,
+    4.81
    ],
-   "height_vs_player": 3.17,
+   "height_vs_player": 3.28,
    "collider": [
     "cylinder",
     0.40559999999999996,
@@ -701,13 +701,13 @@
    "key": "tree_oak_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_tall.glb",
-   "tris": 528,
-   "budget": 600,
+   "tris": 774,
+   "budget": 1200,
    "ok": true,
    "size_m": [
-    8.33,
-    9.57,
-    7.65
+    8.36,
+    9.58,
+    8.18
    ],
    "height_vs_player": 5.38,
    "collider": [
@@ -727,13 +727,13 @@
    "key": "tree_maple_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_sapling.glb",
-   "tris": 158,
-   "budget": 190,
+   "tris": 228,
+   "budget": 380,
    "ok": true,
    "size_m": [
     0.76,
-    1.16,
-    0.47
+    1.17,
+    0.49
    ],
    "height_vs_player": 0.65,
    "collider": [
@@ -753,15 +753,15 @@
    "key": "tree_maple_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_grown.glb",
-   "tris": 402,
-   "budget": 480,
+   "tris": 594,
+   "budget": 960,
    "ok": true,
    "size_m": [
-    3.38,
-    5.43,
-    3.4
+    3.46,
+    5.6,
+    3.56
    ],
-   "height_vs_player": 3.05,
+   "height_vs_player": 3.15,
    "collider": [
     "cylinder",
     0.288,
@@ -779,15 +779,15 @@
    "key": "tree_maple_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_tall.glb",
-   "tris": 486,
-   "budget": 600,
+   "tris": 714,
+   "budget": 1200,
    "ok": true,
    "size_m": [
-    5.89,
-    9.02,
-    5.56
+    5.86,
+    9.03,
+    6.12
    ],
-   "height_vs_player": 5.07,
+   "height_vs_player": 5.08,
    "collider": [
     "cylinder",
     0.48,
@@ -805,13 +805,13 @@
    "key": "tree_birch_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_sapling.glb",
-   "tris": 158,
-   "budget": 190,
+   "tris": 228,
+   "budget": 380,
    "ok": true,
    "size_m": [
     0.4,
     1.33,
-    0.27
+    0.28
    ],
    "height_vs_player": 0.75,
    "collider": [
@@ -831,15 +831,15 @@
    "key": "tree_birch_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_grown.glb",
-   "tris": 360,
-   "budget": 480,
+   "tris": 534,
+   "budget": 960,
    "ok": true,
    "size_m": [
-    1.85,
-    6.12,
-    1.69
+    1.9,
+    6.26,
+    1.79
    ],
-   "height_vs_player": 3.44,
+   "height_vs_player": 3.52,
    "collider": [
     "cylinder",
     0.21839999999999998,
@@ -857,13 +857,13 @@
    "key": "tree_birch_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_tall.glb",
-   "tris": 444,
-   "budget": 600,
+   "tris": 654,
+   "budget": 1200,
    "ok": true,
    "size_m": [
-    2.96,
-    10.4,
-    2.71
+    3.08,
+    10.41,
+    2.99
    ],
    "height_vs_player": 5.85,
    "collider": [
@@ -883,13 +883,13 @@
    "key": "tree_sycamore_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_sapling.glb",
-   "tris": 158,
-   "budget": 190,
+   "tris": 228,
+   "budget": 380,
    "ok": true,
    "size_m": [
-    1.1,
+    1.12,
     1.01,
-    0.9
+    0.92
    ],
    "height_vs_player": 0.57,
    "collider": [
@@ -909,15 +909,15 @@
    "key": "tree_sycamore_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_grown.glb",
-   "tris": 444,
-   "budget": 480,
+   "tris": 654,
+   "budget": 960,
    "ok": true,
    "size_m": [
-    5.85,
-    5.12,
-    5.4
+    5.91,
+    5.27,
+    5.64
    ],
-   "height_vs_player": 2.88,
+   "height_vs_player": 2.96,
    "collider": [
     "cylinder",
     0.4032,
@@ -935,15 +935,15 @@
    "key": "tree_sycamore_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_tall.glb",
-   "tris": 528,
-   "budget": 600,
+   "tris": 774,
+   "budget": 1200,
    "ok": true,
    "size_m": [
-    9.11,
-    9.17,
-    8.5
+    8.91,
+    9.18,
+    9.39
    ],
-   "height_vs_player": 5.15,
+   "height_vs_player": 5.16,
    "collider": [
     "cylinder",
     0.6912,
@@ -961,13 +961,13 @@
    "key": "tree_evergreen_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_sapling.glb",
-   "tris": 68,
-   "budget": 190,
+   "tris": 102,
+   "budget": 380,
    "ok": true,
    "size_m": [
-    0.78,
+    0.87,
     1.51,
-    0.73
+    0.78
    ],
    "height_vs_player": 0.85,
    "collider": [
@@ -987,13 +987,13 @@
    "key": "tree_evergreen_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_grown.glb",
-   "tris": 140,
-   "budget": 480,
+   "tris": 210,
+   "budget": 960,
    "ok": true,
    "size_m": [
-    3.14,
-    9.23,
-    3.16
+    3.22,
+    9.24,
+    3.07
    ],
    "height_vs_player": 5.19,
    "collider": [
@@ -1013,13 +1013,13 @@
    "key": "tree_evergreen_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_tall.glb",
-   "tris": 172,
-   "budget": 600,
+   "tris": 258,
+   "budget": 1200,
    "ok": true,
    "size_m": [
-    4.77,
+    4.85,
     15.54,
-    4.48
+    4.94
    ],
    "height_vs_player": 8.73,
    "collider": [
@@ -1039,8 +1039,8 @@
    "key": "fence_wood_segment",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_segment.glb",
-   "tris": 502,
-   "budget": 620,
+   "tris": 690,
+   "budget": 1240,
    "ok": true,
    "size_m": [
     2.09,
@@ -1057,18 +1057,19 @@
    "scale": "length",
    "textures": [
     "Barbs",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "Rotting wood fence, 2.0 m per segment, 1.3 m high. Repeat along +X; end the run with fence_wood_post.",
-   "parts": 16
+   "parts": 18
   },
   {
    "key": "fence_wood_post",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_post.glb",
-   "tris": 286,
-   "budget": 300,
+   "tris": 378,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.47,
@@ -1085,18 +1086,19 @@
    "scale": "none",
    "textures": [
     "Barbs",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "The end or corner post of a rotting wood fence, with wire wrapped on and stubs hanging. Turn it 90 degrees for a corner.",
-   "parts": 10
+   "parts": 12
   },
   {
    "key": "fence_wood_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_broken.glb",
-   "tris": 232,
-   "budget": 520,
+   "tris": 468,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.32,
@@ -1113,18 +1115,19 @@
    "scale": "length",
    "textures": [
     "Barbs",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "A collapsed wood fence segment: leaning post, a fallen rail, the wire sagging to the ground.",
-   "parts": 8
+   "parts": 10
   },
   {
    "key": "fence_rust_segment",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_segment.glb",
-   "tris": 556,
-   "budget": 640,
+   "tris": 712,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     2.08,
@@ -1150,8 +1153,8 @@
    "key": "fence_rust_post",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_post.glb",
-   "tris": 240,
-   "budget": 240,
+   "tris": 300,
+   "budget": 480,
    "ok": true,
    "size_m": [
     0.51,
@@ -1177,12 +1180,12 @@
    "key": "fence_rust_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_broken.glb",
-   "tris": 412,
-   "budget": 520,
+   "tris": 568,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.8,
-    1.38,
+    1.39,
     1.16
    ],
    "height_vs_player": 0.78,
@@ -1204,8 +1207,8 @@
    "key": "fence_steel_segment",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_segment.glb",
-   "tris": 656,
-   "budget": 800,
+   "tris": 944,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     2.65,
@@ -1227,14 +1230,14 @@
     "Wire"
    ],
    "note": "Tall steel fence, 2.5 m per segment and about 3.1 m high (1.7x the player): bars, barbed wire on top, thick cables between the posts. Repeat along +X; end with fence_steel_post.",
-   "parts": 27
+   "parts": 30
   },
   {
    "key": "fence_steel_post",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_post.glb",
-   "tris": 224,
-   "budget": 260,
+   "tris": 476,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.65,
@@ -1256,14 +1259,14 @@
     "Wire"
    ],
    "note": "The end or corner post of the tall steel fence, with its barbed wire and cables left hanging.",
-   "parts": 11
+   "parts": 14
   },
   {
    "key": "fence_steel_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_broken.glb",
-   "tris": 492,
-   "budget": 640,
+   "tris": 750,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     2.6,
@@ -1285,14 +1288,14 @@
     "Wire"
    ],
    "note": "A cut and bent section of the tall steel fence: bars pulled apart, cables and wire hanging.",
-   "parts": 22
+   "parts": 25
   },
   {
    "key": "vine_panel_1x2",
    "sub": "wall_decor",
    "path": "assets/map models/wall_decor/vine_panel_1x2.glb",
    "tris": 128,
-   "budget": 180,
+   "budget": 360,
    "ok": true,
    "size_m": [
     1.02,
@@ -1314,8 +1317,8 @@
    "key": "endtable_shaker_light",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_light.glb",
-   "tris": 356,
-   "budget": 360,
+   "tris": 498,
+   "budget": 720,
    "ok": true,
    "size_m": [
     0.6,
@@ -1341,13 +1344,13 @@
    "key": "endtable_shaker_light_tipped",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_light_tipped.glb",
-   "tris": 404,
-   "budget": 420,
+   "tris": 546,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.73,
     0.6,
-    0.7
+    0.71
    ],
    "height_vs_player": 0.34,
    "collider": [
@@ -1368,8 +1371,8 @@
    "key": "endtable_shaker_light_destroyed",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_light_destroyed.glb",
-   "tris": 464,
-   "budget": 480,
+   "tris": 614,
+   "budget": 960,
    "ok": true,
    "size_m": [
     0.9,
@@ -1393,8 +1396,8 @@
    "key": "endtable_shaker_dark",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_dark.glb",
-   "tris": 356,
-   "budget": 360,
+   "tris": 498,
+   "budget": 720,
    "ok": true,
    "size_m": [
     0.6,
@@ -1420,13 +1423,13 @@
    "key": "endtable_shaker_dark_tipped",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_dark_tipped.glb",
-   "tris": 404,
-   "budget": 420,
+   "tris": 546,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.73,
     0.6,
-    0.7
+    0.71
    ],
    "height_vs_player": 0.34,
    "collider": [
@@ -1447,8 +1450,8 @@
    "key": "endtable_shaker_dark_destroyed",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_shaker_dark_destroyed.glb",
-   "tris": 464,
-   "budget": 480,
+   "tris": 614,
+   "budget": 960,
    "ok": true,
    "size_m": [
     0.9,
@@ -1472,13 +1475,13 @@
    "key": "endtable_turned_light",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_light.glb",
-   "tris": 768,
-   "budget": 800,
+   "tris": 1140,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.56,
     0.62,
-    0.56
+    0.55
    ],
    "height_vs_player": 0.35,
    "collider": [
@@ -1498,8 +1501,8 @@
    "key": "endtable_turned_light_tipped",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_light_tipped.glb",
-   "tris": 768,
-   "budget": 800,
+   "tris": 1140,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.75,
@@ -1525,8 +1528,8 @@
    "key": "endtable_turned_light_destroyed",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_light_destroyed.glb",
-   "tris": 776,
-   "budget": 800,
+   "tris": 1052,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.98,
@@ -1549,13 +1552,13 @@
    "key": "endtable_turned_dark",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_dark.glb",
-   "tris": 768,
-   "budget": 800,
+   "tris": 1140,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.56,
     0.62,
-    0.56
+    0.55
    ],
    "height_vs_player": 0.35,
    "collider": [
@@ -1575,8 +1578,8 @@
    "key": "endtable_turned_dark_tipped",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_dark_tipped.glb",
-   "tris": 768,
-   "budget": 800,
+   "tris": 1140,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.75,
@@ -1602,8 +1605,8 @@
    "key": "endtable_turned_dark_destroyed",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_turned_dark_destroyed.glb",
-   "tris": 776,
-   "budget": 800,
+   "tris": 1052,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     0.98,
@@ -1626,8 +1629,8 @@
    "key": "endtable_stone_dark",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_stone_dark.glb",
-   "tris": 320,
-   "budget": 340,
+   "tris": 480,
+   "budget": 680,
    "ok": true,
    "size_m": [
     0.52,
@@ -1651,8 +1654,8 @@
    "key": "endtable_stone_dark_tipped",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_stone_dark_tipped.glb",
-   "tris": 320,
-   "budget": 340,
+   "tris": 480,
+   "budget": 680,
    "ok": true,
    "size_m": [
     0.74,
@@ -1677,8 +1680,8 @@
    "key": "endtable_stone_dark_destroyed",
    "sub": "furniture/end_tables",
    "path": "assets/map models/furniture/end_tables/endtable_stone_dark_destroyed.glb",
-   "tris": 616,
-   "budget": 620,
+   "tris": 858,
+   "budget": 1240,
    "ok": true,
    "size_m": [
     0.86,
@@ -1702,7 +1705,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/grass_clump_green.glb",
    "tris": 12,
-   "budget": 24,
+   "budget": 50,
    "ok": true,
    "size_m": [
     0.6,
@@ -1725,7 +1728,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/grass_clump_dry.glb",
    "tris": 12,
-   "budget": 24,
+   "budget": 50,
    "ok": true,
    "size_m": [
     0.48,
@@ -1748,7 +1751,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/grass_clump_dead.glb",
    "tris": 12,
-   "budget": 24,
+   "budget": 50,
    "ok": true,
    "size_m": [
     0.62,
@@ -1771,7 +1774,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/grass_tall_green.glb",
    "tris": 16,
-   "budget": 32,
+   "budget": 70,
    "ok": true,
    "size_m": [
     0.71,
@@ -1794,7 +1797,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/grass_tall_dry.glb",
    "tris": 16,
-   "budget": 32,
+   "budget": 70,
    "ok": true,
    "size_m": [
     0.76,
@@ -1817,7 +1820,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/weeds_yellow.glb",
    "tris": 12,
-   "budget": 24,
+   "budget": 50,
    "ok": true,
    "size_m": [
     0.45,
@@ -1840,7 +1843,7 @@
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/weeds_white.glb",
    "tris": 12,
-   "budget": 24,
+   "budget": 50,
    "ok": true,
    "size_m": [
     0.57,
@@ -1862,8 +1865,8 @@
    "key": "reeds_cattail",
    "sub": "ground/grass",
    "path": "assets/map models/ground/grass/reeds_cattail.glb",
-   "tris": 296,
-   "budget": 300,
+   "tris": 416,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.78,
@@ -1888,7 +1891,7 @@
    "sub": "ground/litter",
    "path": "assets/map models/ground/litter/leaf_litter_autumn.glb",
    "tris": 26,
-   "budget": 40,
+   "budget": 80,
    "ok": true,
    "size_m": [
     1.98,
@@ -1911,7 +1914,7 @@
    "sub": "ground/litter",
    "path": "assets/map models/ground/litter/leaf_litter_green.glb",
    "tris": 26,
-   "budget": 40,
+   "budget": 80,
    "ok": true,
    "size_m": [
     1.99,
@@ -1934,7 +1937,7 @@
    "sub": "ground/litter",
    "path": "assets/map models/ground/litter/leaf_litter_brown.glb",
    "tris": 26,
-   "budget": 40,
+   "budget": 80,
    "ok": true,
    "size_m": [
     1.99,
@@ -1956,8 +1959,8 @@
    "key": "twig_scatter",
    "sub": "ground/litter",
    "path": "assets/map models/ground/litter/twig_scatter.glb",
-   "tris": 162,
-   "budget": 200,
+   "tris": 174,
+   "budget": 400,
    "ok": true,
    "size_m": [
     1.29,
@@ -1979,8 +1982,8 @@
    "key": "log_fresh",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/log_fresh.glb",
-   "tris": 96,
-   "budget": 120,
+   "tris": 144,
+   "budget": 240,
    "ok": true,
    "size_m": [
     2.2,
@@ -2005,8 +2008,8 @@
    "key": "log_mossy",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/log_mossy.glb",
-   "tris": 96,
-   "budget": 120,
+   "tris": 144,
+   "budget": 240,
    "ok": true,
    "size_m": [
     2.2,
@@ -2031,8 +2034,8 @@
    "key": "log_rotten_hollow",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/log_rotten_hollow.glb",
-   "tris": 128,
-   "budget": 160,
+   "tris": 192,
+   "budget": 320,
    "ok": true,
    "size_m": [
     2.2,
@@ -2058,12 +2061,12 @@
    "key": "stump_fresh",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/stump_fresh.glb",
-   "tris": 200,
-   "budget": 210,
+   "tris": 300,
+   "budget": 420,
    "ok": true,
    "size_m": [
     0.99,
-    0.41,
+    0.4,
     0.99
    ],
    "height_vs_player": 0.23,
@@ -2084,12 +2087,12 @@
    "key": "stump_mossy",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/stump_mossy.glb",
-   "tris": 200,
-   "budget": 210,
+   "tris": 300,
+   "budget": 420,
    "ok": true,
    "size_m": [
     0.99,
-    0.41,
+    0.4,
     0.99
    ],
    "height_vs_player": 0.23,
@@ -2110,15 +2113,15 @@
    "key": "stump_broken",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/stump_broken.glb",
-   "tris": 176,
-   "budget": 210,
+   "tris": 264,
+   "budget": 420,
    "ok": true,
    "size_m": [
     0.99,
-    0.93,
+    0.96,
     0.99
    ],
-   "height_vs_player": 0.52,
+   "height_vs_player": 0.54,
    "collider": [
     "cylinder",
     0.3,
@@ -2135,13 +2138,13 @@
    "key": "branch_fallen_dead",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/branch_fallen_dead.glb",
-   "tris": 136,
-   "budget": 220,
+   "tris": 208,
+   "budget": 440,
    "ok": true,
    "size_m": [
     2.11,
     0.32,
-    0.68
+    0.69
    ],
    "height_vs_player": 0.18,
    "collider": [
@@ -2158,15 +2161,15 @@
    "key": "branch_fallen_mossy",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/branch_fallen_mossy.glb",
-   "tris": 136,
-   "budget": 220,
+   "tris": 208,
+   "budget": 440,
    "ok": true,
    "size_m": [
     2.11,
     0.35,
     0.62
    ],
-   "height_vs_player": 0.19,
+   "height_vs_player": 0.2,
    "collider": [
     "none"
    ],
@@ -2181,8 +2184,8 @@
    "key": "tree_dead_bare",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/tree_dead_bare.glb",
-   "tris": 528,
-   "budget": 560,
+   "tris": 810,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     4.19,
@@ -2206,13 +2209,13 @@
    "key": "tree_dead_dark",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/tree_dead_dark.glb",
-   "tris": 528,
-   "budget": 560,
+   "tris": 810,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     5.11,
     5.04,
-    3.91
+    3.92
    ],
    "height_vs_player": 2.83,
    "collider": [
@@ -2231,8 +2234,8 @@
    "key": "tree_dead_burnt",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/tree_dead_burnt.glb",
-   "tris": 222,
-   "budget": 260,
+   "tris": 342,
+   "budget": 520,
    "ok": true,
    "size_m": [
     3.11,
@@ -2256,8 +2259,8 @@
    "key": "tree_dead_snapped",
    "sub": "ground/deadwood",
    "path": "assets/map models/ground/deadwood/tree_dead_snapped.glb",
-   "tris": 704,
-   "budget": 760,
+   "tris": 1074,
+   "budget": 1520,
    "ok": true,
    "size_m": [
     3.85,
@@ -2282,7 +2285,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_straight_clean.glb",
    "tris": 272,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     8.0,
@@ -2309,7 +2312,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_curve90_clean.glb",
    "tris": 304,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     14.6,
@@ -2333,7 +2336,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_tjunction_clean.glb",
    "tris": 380,
-   "budget": 460,
+   "budget": 920,
    "ok": true,
    "size_m": [
     9.2,
@@ -2359,7 +2362,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_straight_cracked.glb",
    "tris": 288,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     8.0,
@@ -2387,7 +2390,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_curve90_cracked.glb",
    "tris": 320,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     14.6,
@@ -2412,7 +2415,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_tjunction_cracked.glb",
    "tris": 396,
-   "budget": 460,
+   "budget": 920,
    "ok": true,
    "size_m": [
     9.2,
@@ -2439,7 +2442,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_straight_ruined.glb",
    "tris": 312,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     8.0,
@@ -2467,7 +2470,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_curve90_ruined.glb",
    "tris": 336,
-   "budget": 380,
+   "budget": 760,
    "ok": true,
    "size_m": [
     14.6,
@@ -2492,7 +2495,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/road_tjunction_ruined.glb",
    "tris": 412,
-   "budget": 460,
+   "budget": 920,
    "ok": true,
    "size_m": [
     9.2,
@@ -2518,8 +2521,8 @@
    "key": "curb_intact",
    "sub": "roads",
    "path": "assets/map models/roads/curb_intact.glb",
-   "tris": 40,
-   "budget": 60,
+   "tris": 72,
+   "budget": 120,
    "ok": true,
    "size_m": [
     2.0,
@@ -2544,12 +2547,12 @@
    "key": "curb_broken",
    "sub": "roads",
    "path": "assets/map models/roads/curb_broken.glb",
-   "tris": 186,
-   "budget": 220,
+   "tris": 336,
+   "budget": 440,
    "ok": true,
    "size_m": [
-    2.15,
-    0.4,
+    2.14,
+    0.39,
     0.59
    ],
    "height_vs_player": 0.22,
@@ -2571,13 +2574,13 @@
    "key": "stop_sign_clean",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/stop_sign_clean.glb",
-   "tris": 68,
-   "budget": 120,
+   "tris": 128,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.74,
     2.42,
-    0.07
+    0.08
    ],
    "height_vs_player": 1.36,
    "collider": [
@@ -2593,21 +2596,21 @@
     "Sign back"
    ],
    "note": "A stop sign on a galvanised post, 2.4 m: clean.",
-   "parts": 3
+   "parts": 5
   },
   {
    "key": "stop_sign_rusty",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/stop_sign_rusty.glb",
-   "tris": 68,
-   "budget": 120,
+   "tris": 128,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.77,
     2.41,
     0.28
    ],
-   "height_vs_player": 1.36,
+   "height_vs_player": 1.35,
    "collider": [
     "box",
     0.1,
@@ -2621,19 +2624,19 @@
     "Sign back"
    ],
    "note": "A stop sign gone rusty and faded, bullet holes in it, leaning.",
-   "parts": 3
+   "parts": 5
   },
   {
    "key": "stop_sign_knocked",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/stop_sign_knocked.glb",
-   "tris": 80,
-   "budget": 140,
+   "tris": 176,
+   "budget": 280,
    "ok": true,
    "size_m": [
     1.86,
     1.41,
-    0.07
+    0.08
    ],
    "height_vs_player": 0.79,
    "collider": [
@@ -2649,21 +2652,21 @@
     "Sign back"
    ],
    "note": "A stop sign hit by something: the post bent over, the sign near the ground.",
-   "parts": 4
+   "parts": 6
   },
   {
    "key": "road_sign_blank_clean",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/road_sign_blank_clean.glb",
-   "tris": 48,
-   "budget": 140,
+   "tris": 144,
+   "budget": 280,
    "ok": true,
    "size_m": [
     1.2,
-    2.4,
-    0.07
+    2.42,
+    0.08
    ],
-   "height_vs_player": 1.35,
+   "height_vs_player": 1.36,
    "collider": [
     "box",
     1.2,
@@ -2677,19 +2680,19 @@
     "Sign back"
    ],
    "note": "A blank green road sign (1.2 x 0.8 m) on two posts: put your own name on the 'Sign' texture.",
-   "parts": 4
+   "parts": 6
   },
   {
    "key": "road_sign_blank_rusty",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/road_sign_blank_rusty.glb",
-   "tris": 48,
-   "budget": 140,
+   "tris": 144,
+   "budget": 280,
    "ok": true,
    "size_m": [
     1.24,
     2.45,
-    0.23
+    0.22
    ],
    "height_vs_player": 1.38,
    "collider": [
@@ -2705,19 +2708,19 @@
     "Sign back"
    ],
    "note": "A blank road sign gone rusty, faded and shot up, leaning.",
-   "parts": 4
+   "parts": 6
   },
   {
    "key": "road_sign_blank_fallen",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/road_sign_blank_fallen.glb",
-   "tris": 60,
-   "budget": 180,
+   "tris": 192,
+   "budget": 360,
    "ok": true,
    "size_m": [
     2.61,
     1.76,
-    0.07
+    0.08
    ],
    "height_vs_player": 0.99,
    "collider": [
@@ -2733,14 +2736,14 @@
     "Sign back"
    ],
    "note": "A road sign that came down: one post snapped, the sign on the ground.",
-   "parts": 5
+   "parts": 7
   },
   {
    "key": "mailbox_black",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/mailbox_black.glb",
-   "tris": 160,
-   "budget": 180,
+   "tris": 208,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.2,
@@ -2767,8 +2770,8 @@
    "key": "mailbox_blue_faded",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/mailbox_blue_faded.glb",
-   "tris": 160,
-   "budget": 180,
+   "tris": 208,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.32,
@@ -2795,8 +2798,8 @@
    "key": "mailbox_knocked",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/mailbox_knocked.glb",
-   "tris": 172,
-   "budget": 200,
+   "tris": 268,
+   "budget": 400,
    "ok": true,
    "size_m": [
     1.13,
@@ -2823,8 +2826,8 @@
    "key": "utility_pole_intact",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/utility_pole_intact.glb",
-   "tris": 484,
-   "budget": 500,
+   "tris": 648,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     12.16,
@@ -2851,8 +2854,8 @@
    "key": "utility_pole_leaning",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/utility_pole_leaning.glb",
-   "tris": 408,
-   "budget": 460,
+   "tris": 540,
+   "budget": 920,
    "ok": true,
    "size_m": [
     12.16,
@@ -2878,15 +2881,15 @@
    "key": "utility_pole_snapped",
    "sub": "outdoor/signs",
    "path": "assets/map models/outdoor/signs/utility_pole_snapped.glb",
-   "tris": 336,
-   "budget": 360,
+   "tris": 486,
+   "budget": 720,
    "ok": true,
    "size_m": [
-    12.16,
-    2.59,
+    12.15,
+    2.68,
     3.01
    ],
-   "height_vs_player": 1.46,
+   "height_vs_player": 1.5,
    "collider": [
     "cylinder",
     0.16,
@@ -2905,8 +2908,8 @@
    "key": "guardrail_intact",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/guardrail_intact.glb",
-   "tris": 188,
-   "budget": 220,
+   "tris": 332,
+   "budget": 440,
    "ok": true,
    "size_m": [
     4.05,
@@ -2931,8 +2934,8 @@
    "key": "guardrail_dented",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/guardrail_dented.glb",
-   "tris": 188,
-   "budget": 220,
+   "tris": 332,
+   "budget": 440,
    "ok": true,
    "size_m": [
     4.05,
@@ -2957,8 +2960,8 @@
    "key": "guardrail_broken",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/guardrail_broken.glb",
-   "tris": 216,
-   "budget": 240,
+   "tris": 360,
+   "budget": 480,
    "ok": true,
    "size_m": [
     3.75,
@@ -2983,8 +2986,8 @@
    "key": "traffic_cone_new",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/traffic_cone_new.glb",
-   "tris": 128,
-   "budget": 140,
+   "tris": 210,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.36,
@@ -3009,8 +3012,8 @@
    "key": "traffic_cone_faded",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/traffic_cone_faded.glb",
-   "tris": 128,
-   "budget": 140,
+   "tris": 210,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.36,
@@ -3035,8 +3038,8 @@
    "key": "traffic_cone_crushed",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/traffic_cone_crushed.glb",
-   "tris": 128,
-   "budget": 140,
+   "tris": 210,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.78,
@@ -3062,8 +3065,8 @@
    "key": "sawhorse_barricade_new",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/sawhorse_barricade_new.glb",
-   "tris": 104,
-   "budget": 160,
+   "tris": 168,
+   "budget": 320,
    "ok": true,
    "size_m": [
     1.3,
@@ -3089,8 +3092,8 @@
    "key": "sawhorse_barricade_broken",
    "sub": "outdoor/barriers",
    "path": "assets/map models/outdoor/barriers/sawhorse_barricade_broken.glb",
-   "tris": 132,
-   "budget": 200,
+   "tris": 228,
+   "budget": 400,
    "ok": true,
    "size_m": [
     1.61,
@@ -3116,8 +3119,8 @@
    "key": "car_shell_burnt",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/car_shell_burnt.glb",
-   "tris": 300,
-   "budget": 460,
+   "tris": 396,
+   "budget": 920,
    "ok": true,
    "size_m": [
     5.12,
@@ -3144,8 +3147,8 @@
    "key": "car_shell_rusted_red",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/car_shell_rusted_red.glb",
-   "tris": 420,
-   "budget": 560,
+   "tris": 612,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     4.48,
@@ -3174,8 +3177,8 @@
    "key": "car_shell_rusted_blue",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/car_shell_rusted_blue.glb",
-   "tris": 420,
-   "budget": 560,
+   "tris": 612,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     4.48,
@@ -3204,12 +3207,12 @@
    "key": "tyre_single",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/tyre_single.glb",
-   "tris": 168,
-   "budget": 180,
+   "tris": 252,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.64,
-    0.64,
+    0.63,
     0.3
    ],
    "height_vs_player": 0.36,
@@ -3229,13 +3232,13 @@
    "key": "tyre_stack",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/tyre_stack.glb",
-   "tris": 504,
-   "budget": 520,
+   "tris": 756,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     0.7,
     0.61,
-    0.68
+    0.67
    ],
    "height_vs_player": 0.34,
    "collider": [
@@ -3254,13 +3257,13 @@
    "key": "tyre_flat",
    "sub": "outdoor/wrecks",
    "path": "assets/map models/outdoor/wrecks/tyre_flat.glb",
-   "tris": 168,
-   "budget": 180,
+   "tris": 252,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.8,
     0.14,
-    0.68
+    0.67
    ],
    "height_vs_player": 0.08,
    "collider": [
@@ -3279,13 +3282,13 @@
    "key": "fence_wood_gate_closed",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_gate_closed.glb",
-   "tris": 228,
-   "budget": 300,
+   "tris": 584,
+   "budget": 920,
    "ok": true,
    "size_m": [
-    2.03,
+    2.05,
     1.3,
-    0.2
+    0.21
    ],
    "height_vs_player": 0.73,
    "collider": [
@@ -3298,23 +3301,24 @@
    "textures": [
     "Barbs",
     "Hinge",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Shut.",
-   "parts": 14
+   "parts": 20
   },
   {
    "key": "fence_wood_gate_open",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_gate_open.glb",
-   "tris": 228,
-   "budget": 300,
+   "tris": 584,
+   "budget": 920,
    "ok": true,
    "size_m": [
     0.53,
     1.3,
-    1.96
+    1.98
    ],
    "height_vs_player": 0.73,
    "collider": [
@@ -3327,23 +3331,24 @@
    "textures": [
     "Barbs",
     "Hinge",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Swung open 75 degrees.",
-   "parts": 14
+   "parts": 20
   },
   {
    "key": "fence_wood_gate_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_wood_gate_broken.glb",
-   "tris": 216,
-   "budget": 300,
+   "tris": 500,
+   "budget": 920,
    "ok": true,
    "size_m": [
     1.89,
     1.36,
-    1.05
+    1.06
    ],
    "height_vs_player": 0.76,
    "collider": [
@@ -3356,23 +3361,24 @@
    "textures": [
     "Barbs",
     "Hinge",
+    "Nail heads",
     "Wire",
     "Wood"
    ],
    "note": "A rotting wood gate, barbed wire along the top, 2.0 m: use it in place of a fence_wood_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
-   "parts": 13
+   "parts": 17
   },
   {
    "key": "fence_rust_gate_closed",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_gate_closed.glb",
-   "tris": 348,
-   "budget": 420,
+   "tris": 600,
+   "budget": 1280,
    "ok": true,
    "size_m": [
-    2.03,
+    2.04,
     1.55,
-    0.14
+    0.2
    ],
    "height_vs_player": 0.87,
    "collider": [
@@ -3388,19 +3394,19 @@
     "Wire"
    ],
    "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Shut.",
-   "parts": 7
+   "parts": 11
   },
   {
    "key": "fence_rust_gate_open",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_gate_open.glb",
-   "tris": 348,
-   "budget": 420,
+   "tris": 600,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     0.55,
     1.55,
-    1.94
+    1.96
    ],
    "height_vs_player": 0.87,
    "collider": [
@@ -3416,19 +3422,19 @@
     "Wire"
    ],
    "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Swung open 75 degrees.",
-   "parts": 7
+   "parts": 11
   },
   {
    "key": "fence_rust_gate_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_rust_gate_broken.glb",
-   "tris": 336,
-   "budget": 420,
+   "tris": 516,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     1.97,
     1.61,
-    0.99
+    1.04
    ],
    "height_vs_player": 0.9,
    "collider": [
@@ -3444,21 +3450,21 @@
     "Wire"
    ],
    "note": "A pipe-framed gate of rusted sheet metal, wired together, 2.0 m: use it in place of a fence_rust_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
-   "parts": 6
+   "parts": 8
   },
   {
    "key": "fence_steel_gate_closed",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_gate_closed.glb",
-   "tris": 612,
-   "budget": 700,
+   "tris": 1004,
+   "budget": 2000,
    "ok": true,
    "size_m": [
     2.63,
-    3.16,
+    3.17,
     0.86
    ],
-   "height_vs_player": 1.77,
+   "height_vs_player": 1.78,
    "collider": [
     "box",
     2.5,
@@ -3475,21 +3481,21 @@
     "Wire"
    ],
    "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Shut, chained and padlocked.",
-   "parts": 30
+   "parts": 37
   },
   {
    "key": "fence_steel_gate_open",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_gate_open.glb",
-   "tris": 440,
-   "budget": 700,
+   "tris": 800,
+   "budget": 2000,
    "ok": true,
    "size_m": [
     0.87,
-    3.16,
-    2.79
+    3.17,
+    2.84
    ],
-   "height_vs_player": 1.77,
+   "height_vs_player": 1.78,
    "collider": [
     "box",
     2.5,
@@ -3504,19 +3510,19 @@
     "Wire"
    ],
    "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Swung open 75 degrees.",
-   "parts": 25
+   "parts": 32
   },
   {
    "key": "fence_steel_gate_broken",
    "sub": "fences",
    "path": "assets/map models/fences/fence_steel_gate_broken.glb",
-   "tris": 428,
-   "budget": 700,
+   "tris": 716,
+   "budget": 2000,
    "ok": true,
    "size_m": [
     2.77,
     3.2,
-    1.63
+    1.67
    ],
    "height_vs_player": 1.8,
    "collider": [
@@ -3533,14 +3539,14 @@
     "Wire"
    ],
    "note": "A tall steel gate with bars and barbed wire, 2.5 m: use it in place of a fence_steel_segment (hinge post at x = 0). Torn off its top hinge, hanging, the far end down in the dirt.",
-   "parts": 24
+   "parts": 29
   },
   {
    "key": "wall_plain_cream_clean",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_cream_clean.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3568,7 +3574,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_cream_peeling.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3595,8 +3601,8 @@
    "key": "wall_plain_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_cream_holed.glb",
-   "tris": 414,
-   "budget": 500,
+   "tris": 504,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3626,7 +3632,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_green_clean.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3654,7 +3660,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_green_peeling.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3681,8 +3687,8 @@
    "key": "wall_plain_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_green_holed.glb",
-   "tris": 414,
-   "budget": 500,
+   "tris": 504,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3712,7 +3718,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_blue_clean.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3740,7 +3746,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_blue_peeling.glb",
    "tris": 64,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3767,8 +3773,8 @@
    "key": "wall_plain_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_plain_blue_holed.glb",
-   "tris": 418,
-   "budget": 500,
+   "tris": 508,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3798,7 +3804,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_cream_clean.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3824,7 +3830,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_cream_peeling.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3849,8 +3855,8 @@
    "key": "wall_doorway_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_cream_holed.glb",
-   "tris": 332,
-   "budget": 500,
+   "tris": 422,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3878,7 +3884,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_green_clean.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3904,7 +3910,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_green_peeling.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3929,8 +3935,8 @@
    "key": "wall_doorway_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_green_holed.glb",
-   "tris": 332,
-   "budget": 500,
+   "tris": 422,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3958,7 +3964,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_blue_clean.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -3984,7 +3990,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_blue_peeling.glb",
    "tris": 116,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4009,8 +4015,8 @@
    "key": "wall_doorway_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_doorway_blue_holed.glb",
-   "tris": 330,
-   "budget": 500,
+   "tris": 420,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4038,7 +4044,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_cream_clean.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4064,7 +4070,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_cream_peeling.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4089,8 +4095,8 @@
    "key": "wall_window_cream_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_cream_holed.glb",
-   "tris": 326,
-   "budget": 500,
+   "tris": 416,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4118,7 +4124,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_green_clean.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4144,7 +4150,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_green_peeling.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4169,8 +4175,8 @@
    "key": "wall_window_green_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_green_holed.glb",
-   "tris": 314,
-   "budget": 500,
+   "tris": 404,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4198,7 +4204,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_blue_clean.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4224,7 +4230,7 @@
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_blue_peeling.glb",
    "tris": 100,
-   "budget": 500,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4249,8 +4255,8 @@
    "key": "wall_window_blue_holed",
    "sub": "building/walls",
    "path": "assets/map models/building/walls/wall_window_blue_holed.glb",
-   "tris": 330,
-   "budget": 500,
+   "tris": 420,
+   "budget": 1000,
    "ok": true,
    "size_m": [
     2.0,
@@ -4277,8 +4283,8 @@
    "key": "door_white_closed",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_white_closed.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4306,8 +4312,8 @@
    "key": "door_white_ajar",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_white_ajar.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4332,8 +4338,8 @@
    "key": "door_white_broken",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_white_broken.glb",
-   "tris": 332,
-   "budget": 360,
+   "tris": 398,
+   "budget": 720,
    "ok": true,
    "size_m": [
     2.49,
@@ -4353,14 +4359,14 @@
     "Hinge"
    ],
    "note": "A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): white paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters.",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "door_dark_closed",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_dark_closed.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4388,8 +4394,8 @@
    "key": "door_dark_ajar",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_dark_ajar.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4414,8 +4420,8 @@
    "key": "door_dark_broken",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_dark_broken.glb",
-   "tris": 332,
-   "budget": 360,
+   "tris": 398,
+   "budget": 720,
    "ok": true,
    "size_m": [
     2.49,
@@ -4435,14 +4441,14 @@
     "Hinge"
    ],
    "note": "A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): dark stained wood; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters.",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "door_green_closed",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_green_closed.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4470,8 +4476,8 @@
    "key": "door_green_ajar",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_green_ajar.glb",
-   "tris": 280,
-   "budget": 360,
+   "tris": 372,
+   "budget": 720,
    "ok": true,
    "size_m": [
     1.2,
@@ -4496,8 +4502,8 @@
    "key": "door_green_broken",
    "sub": "building/doors",
    "path": "assets/map models/building/doors/door_green_broken.glb",
-   "tris": 332,
-   "budget": 360,
+   "tris": 398,
+   "budget": 720,
    "ok": true,
    "size_m": [
     2.49,
@@ -4517,14 +4523,14 @@
     "Hinge"
    ],
    "note": "A panel door in its frame, for the doorway walls (place at the wall's x = 0.5): worn green paint; kicked in: the lock side split off, the lower half hanging from one hinge, the top on the floor, splinters.",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "window_white_intact",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_white_intact.glb",
-   "tris": 96,
-   "budget": 320,
+   "tris": 248,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4537,18 +4543,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; clean glass.",
-   "parts": 10
+   "parts": 20
   },
   {
    "key": "window_white_cracked",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_white_cracked.glb",
-   "tris": 96,
-   "budget": 320,
+   "tris": 248,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4561,18 +4568,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; glass with a spider-web crack.",
-   "parts": 10
+   "parts": 20
   },
   {
    "key": "window_white_boarded",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_white_boarded.glb",
-   "tris": 144,
-   "budget": 320,
+   "tris": 584,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.31,
@@ -4586,18 +4594,20 @@
    "scale": "none",
    "textures": [
     "Boards",
+    "Brass",
     "Frame",
-    "Glass"
+    "Glass",
+    "Nail"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; dirty glass, boarded up from outside with nailed planks.",
-   "parts": 14
+   "parts": 36
   },
   {
    "key": "window_white_shattered",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_white_shattered.glb",
-   "tris": 264,
-   "budget": 320,
+   "tris": 416,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4610,18 +4620,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): white painted frame; the glass smashed out, teeth left in the frame, pieces on the sill.",
-   "parts": 20
+   "parts": 30
   },
   {
    "key": "window_dark_intact",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_dark_intact.glb",
-   "tris": 96,
-   "budget": 320,
+   "tris": 248,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4634,18 +4645,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; clean glass.",
-   "parts": 10
+   "parts": 20
   },
   {
    "key": "window_dark_cracked",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_dark_cracked.glb",
-   "tris": 96,
-   "budget": 320,
+   "tris": 248,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4658,18 +4670,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; glass with a spider-web crack.",
-   "parts": 10
+   "parts": 20
   },
   {
    "key": "window_dark_boarded",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_dark_boarded.glb",
-   "tris": 144,
-   "budget": 320,
+   "tris": 584,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.31,
@@ -4683,18 +4696,20 @@
    "scale": "none",
    "textures": [
     "Boards",
+    "Brass",
     "Frame",
-    "Glass"
+    "Glass",
+    "Nail"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; dirty glass, boarded up from outside with nailed planks.",
-   "parts": 14
+   "parts": 36
   },
   {
    "key": "window_dark_shattered",
    "sub": "building/windows",
    "path": "assets/map models/building/windows/window_dark_shattered.glb",
-   "tris": 264,
-   "budget": 320,
+   "tris": 416,
+   "budget": 640,
    "ok": true,
    "size_m": [
     1.12,
@@ -4707,18 +4722,19 @@
    ],
    "scale": "none",
    "textures": [
+    "Brass",
     "Frame",
     "Glass"
    ],
    "note": "A window frame with cross bars and four panes for the window walls (place at the wall's x = 0.5, y = 0.9): dark wood frame; the glass smashed out, teeth left in the frame, pieces on the sill.",
-   "parts": 20
+   "parts": 30
   },
   {
    "key": "floor_planks_light_clean",
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_light_clean.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4746,7 +4762,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_light_worn.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4774,7 +4790,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_light_broken.glb",
    "tris": 170,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4805,7 +4821,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_dark_clean.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4833,7 +4849,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_dark_worn.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4861,7 +4877,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_planks_dark_broken.glb",
    "tris": 206,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4892,7 +4908,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_lino_clean.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4920,7 +4936,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_lino_worn.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4948,7 +4964,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_lino_broken.glb",
    "tris": 206,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -4979,7 +4995,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_carpet_clean.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5007,7 +5023,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_carpet_worn.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5035,7 +5051,7 @@
    "sub": "building/floors",
    "path": "assets/map models/building/floors/floor_carpet_broken.glb",
    "tris": 174,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5066,7 +5082,7 @@
    "sub": "building/ceilings",
    "path": "assets/map models/building/ceilings/ceiling_plaster_clean.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5091,7 +5107,7 @@
    "sub": "building/ceilings",
    "path": "assets/map models/building/ceilings/ceiling_plaster_stained.glb",
    "tris": 48,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5116,7 +5132,7 @@
    "sub": "building/ceilings",
    "path": "assets/map models/building/ceilings/ceiling_plaster_collapsed.glb",
    "tris": 236,
-   "budget": 520,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.0,
@@ -5140,8 +5156,8 @@
    "key": "stairs_flight_intact",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/stairs_flight_intact.glb",
-   "tris": 592,
-   "budget": 640,
+   "tris": 1040,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     3.53,
@@ -5164,8 +5180,8 @@
    "key": "stairs_flight_worn",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/stairs_flight_worn.glb",
-   "tris": 592,
-   "budget": 640,
+   "tris": 1040,
+   "budget": 1280,
    "ok": true,
    "size_m": [
     3.53,
@@ -5188,11 +5204,11 @@
    "key": "stairs_flight_broken",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/stairs_flight_broken.glb",
-   "tris": 568,
-   "budget": 640,
+   "tris": 1016,
+   "budget": 1280,
    "ok": true,
    "size_m": [
-    4.53,
+    4.52,
     3.01,
     1.09
    ],
@@ -5212,11 +5228,11 @@
    "key": "stair_railing_intact",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/stair_railing_intact.glb",
-   "tris": 252,
-   "budget": 300,
+   "tris": 348,
+   "budget": 600,
    "ok": true,
    "size_m": [
-    3.54,
+    3.53,
     3.8,
     0.1
    ],
@@ -5235,8 +5251,8 @@
    "key": "stair_railing_broken",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/stair_railing_broken.glb",
-   "tris": 232,
-   "budget": 300,
+   "tris": 360,
+   "budget": 600,
    "ok": true,
    "size_m": [
     3.5,
@@ -5258,13 +5274,13 @@
    "key": "railing_white_intact",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/railing_white_intact.glb",
-   "tris": 224,
-   "budget": 260,
+   "tris": 306,
+   "budget": 520,
    "ok": true,
    "size_m": [
     2.06,
     1.08,
-    0.1
+    0.12
    ],
    "height_vs_player": 0.61,
    "collider": [
@@ -5284,13 +5300,13 @@
    "key": "railing_dark_intact",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/railing_dark_intact.glb",
-   "tris": 224,
-   "budget": 260,
+   "tris": 306,
+   "budget": 520,
    "ok": true,
    "size_m": [
     2.06,
     1.08,
-    0.1
+    0.12
    ],
    "height_vs_player": 0.61,
    "collider": [
@@ -5310,8 +5326,8 @@
    "key": "railing_white_broken",
    "sub": "building/stairs",
    "path": "assets/map models/building/stairs/railing_white_broken.glb",
-   "tris": 240,
-   "budget": 280,
+   "tris": 354,
+   "budget": 560,
    "ok": true,
    "size_m": [
     2.06,
@@ -5336,8 +5352,8 @@
    "key": "skirting_white",
    "sub": "building/trim",
    "path": "assets/map models/building/trim/skirting_white.glb",
-   "tris": 16,
-   "budget": 40,
+   "tris": 32,
+   "budget": 80,
    "ok": true,
    "size_m": [
     2.0,
@@ -5359,8 +5375,8 @@
    "key": "skirting_dark",
    "sub": "building/trim",
    "path": "assets/map models/building/trim/skirting_dark.glb",
-   "tris": 16,
-   "budget": 40,
+   "tris": 32,
+   "budget": 80,
    "ok": true,
    "size_m": [
     2.0,
@@ -5382,8 +5398,8 @@
    "key": "skirting_white_broken",
    "sub": "building/trim",
    "path": "assets/map models/building/trim/skirting_white_broken.glb",
-   "tris": 32,
-   "budget": 80,
+   "tris": 64,
+   "budget": 160,
    "ok": true,
    "size_m": [
     1.95,
@@ -5405,8 +5421,8 @@
    "key": "crown_white",
    "sub": "building/trim",
    "path": "assets/map models/building/trim/crown_white.glb",
-   "tris": 24,
-   "budget": 50,
+   "tris": 48,
+   "budget": 100,
    "ok": true,
    "size_m": [
     2.0,
@@ -5428,8 +5444,8 @@
    "key": "crown_white_broken",
    "sub": "building/trim",
    "path": "assets/map models/building/trim/crown_white_broken.glb",
-   "tris": 48,
-   "budget": 100,
+   "tris": 96,
+   "budget": 200,
    "ok": true,
    "size_m": [
     1.9,
@@ -5451,8 +5467,8 @@
    "key": "chair_light",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_light.glb",
-   "tris": 308,
-   "budget": 320,
+   "tris": 660,
+   "budget": 800,
    "ok": true,
    "size_m": [
     0.44,
@@ -5477,8 +5493,8 @@
    "key": "chair_light_tipped",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_light_tipped.glb",
-   "tris": 308,
-   "budget": 320,
+   "tris": 660,
+   "budget": 800,
    "ok": true,
    "size_m": [
     1.08,
@@ -5503,8 +5519,8 @@
    "key": "chair_light_destroyed",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_light_destroyed.glb",
-   "tris": 356,
-   "budget": 380,
+   "tris": 708,
+   "budget": 760,
    "ok": true,
    "size_m": [
     0.92,
@@ -5527,8 +5543,8 @@
    "key": "chair_dark",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_dark.glb",
-   "tris": 308,
-   "budget": 320,
+   "tris": 660,
+   "budget": 800,
    "ok": true,
    "size_m": [
     0.44,
@@ -5553,8 +5569,8 @@
    "key": "chair_dark_tipped",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_dark_tipped.glb",
-   "tris": 308,
-   "budget": 320,
+   "tris": 660,
+   "budget": 800,
    "ok": true,
    "size_m": [
     1.08,
@@ -5579,8 +5595,8 @@
    "key": "chair_dark_destroyed",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/chair_dark_destroyed.glb",
-   "tris": 356,
-   "budget": 380,
+   "tris": 708,
+   "budget": 760,
    "ok": true,
    "size_m": [
     0.92,
@@ -5603,8 +5619,8 @@
    "key": "armchair_green_clean",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_green_clean.glb",
-   "tris": 252,
-   "budget": 420,
+   "tris": 540,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.8,
@@ -5630,11 +5646,11 @@
    "key": "armchair_green_torn",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_green_torn.glb",
-   "tris": 302,
-   "budget": 420,
+   "tris": 610,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    0.87,
+    0.86,
     0.96,
     1.08
    ],
@@ -5658,13 +5674,13 @@
    "key": "armchair_green_tipped",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_green_tipped.glb",
-   "tris": 252,
-   "budget": 420,
+   "tris": 540,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.1,
+    1.08,
     0.82,
-    1.19
+    1.17
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -5685,8 +5701,8 @@
    "key": "armchair_red_clean",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_red_clean.glb",
-   "tris": 252,
-   "budget": 420,
+   "tris": 540,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.8,
@@ -5712,11 +5728,11 @@
    "key": "armchair_red_torn",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_red_torn.glb",
-   "tris": 302,
-   "budget": 420,
+   "tris": 610,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    0.87,
+    0.86,
     0.96,
     1.08
    ],
@@ -5740,13 +5756,13 @@
    "key": "armchair_red_tipped",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/armchair_red_tipped.glb",
-   "tris": 252,
-   "budget": 420,
+   "tris": 540,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.1,
+    1.08,
     0.82,
-    1.19
+    1.17
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -5767,8 +5783,8 @@
    "key": "sofa_brown_clean",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_brown_clean.glb",
-   "tris": 308,
-   "budget": 560,
+   "tris": 660,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.0,
@@ -5794,8 +5810,8 @@
    "key": "sofa_brown_torn",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_brown_torn.glb",
-   "tris": 358,
-   "budget": 560,
+   "tris": 730,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.0,
@@ -5822,13 +5838,13 @@
    "key": "sofa_brown_destroyed",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_brown_destroyed.glb",
-   "tris": 388,
-   "budget": 560,
+   "tris": 772,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.24,
-    1.0,
-    2.07
+    0.99,
+    2.06
    ],
    "height_vs_player": 0.56,
    "collider": [
@@ -5850,8 +5866,8 @@
    "key": "sofa_blue_clean",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_blue_clean.glb",
-   "tris": 308,
-   "budget": 560,
+   "tris": 660,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.0,
@@ -5877,8 +5893,8 @@
    "key": "sofa_blue_torn",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_blue_torn.glb",
-   "tris": 358,
-   "budget": 560,
+   "tris": 730,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.0,
@@ -5905,13 +5921,13 @@
    "key": "sofa_blue_destroyed",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/sofa_blue_destroyed.glb",
-   "tris": 388,
-   "budget": 560,
+   "tris": 772,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     2.24,
-    1.0,
-    2.07
+    0.99,
+    2.06
    ],
    "height_vs_player": 0.56,
    "collider": [
@@ -5933,11 +5949,11 @@
    "key": "stool_upright",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/stool_upright.glb",
-   "tris": 150,
-   "budget": 160,
+   "tris": 234,
+   "budget": 320,
    "ok": true,
    "size_m": [
-    0.39,
+    0.38,
     0.64,
     0.38
    ],
@@ -5958,13 +5974,13 @@
    "key": "stool_tipped",
    "sub": "furniture/seating",
    "path": "assets/map models/furniture/seating/stool_tipped.glb",
-   "tris": 150,
-   "budget": 160,
+   "tris": 234,
+   "budget": 320,
    "ok": true,
    "size_m": [
     0.68,
     0.47,
-    0.59
+    0.6
    ],
    "height_vs_player": 0.26,
    "collider": [
@@ -5981,8 +5997,8 @@
    "key": "dining_table_light",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_light.glb",
-   "tris": 252,
-   "budget": 280,
+   "tris": 540,
+   "budget": 560,
    "ok": true,
    "size_m": [
     1.6,
@@ -6007,8 +6023,8 @@
    "key": "dining_table_light_tipped",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_light_tipped.glb",
-   "tris": 252,
-   "budget": 280,
+   "tris": 540,
+   "budget": 560,
    "ok": true,
    "size_m": [
     1.7,
@@ -6033,8 +6049,8 @@
    "key": "dining_table_light_destroyed",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_light_destroyed.glb",
-   "tris": 300,
-   "budget": 320,
+   "tris": 588,
+   "budget": 640,
    "ok": true,
    "size_m": [
     2.52,
@@ -6057,8 +6073,8 @@
    "key": "dining_table_dark",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_dark.glb",
-   "tris": 252,
-   "budget": 280,
+   "tris": 540,
+   "budget": 560,
    "ok": true,
    "size_m": [
     1.6,
@@ -6083,8 +6099,8 @@
    "key": "dining_table_dark_tipped",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_dark_tipped.glb",
-   "tris": 252,
-   "budget": 280,
+   "tris": 540,
+   "budget": 560,
    "ok": true,
    "size_m": [
     1.7,
@@ -6109,8 +6125,8 @@
    "key": "dining_table_dark_destroyed",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/dining_table_dark_destroyed.glb",
-   "tris": 300,
-   "budget": 320,
+   "tris": 588,
+   "budget": 640,
    "ok": true,
    "size_m": [
     2.52,
@@ -6133,8 +6149,8 @@
    "key": "coffee_table",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/coffee_table.glb",
-   "tris": 168,
-   "budget": 180,
+   "tris": 360,
+   "budget": 360,
    "ok": true,
    "size_m": [
     1.1,
@@ -6159,8 +6175,8 @@
    "key": "coffee_table_destroyed",
    "sub": "furniture/tables",
    "path": "assets/map models/furniture/tables/coffee_table_destroyed.glb",
-   "tris": 216,
-   "budget": 240,
+   "tris": 408,
+   "budget": 480,
    "ok": true,
    "size_m": [
     2.0,
@@ -6183,8 +6199,8 @@
    "key": "bed_double_made",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/bed_double_made.glb",
-   "tris": 364,
-   "budget": 420,
+   "tris": 720,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.63,
@@ -6212,8 +6228,8 @@
    "key": "bed_double_stripped",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/bed_double_stripped.glb",
-   "tris": 294,
-   "budget": 420,
+   "tris": 600,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.63,
@@ -6240,8 +6256,8 @@
    "key": "bed_double_collapsed",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/bed_double_collapsed.glb",
-   "tris": 302,
-   "budget": 420,
+   "tris": 610,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.79,
@@ -6268,8 +6284,8 @@
    "key": "dresser_light_upright",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_light_upright.glb",
-   "tris": 264,
-   "budget": 420,
+   "tris": 456,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.94,
@@ -6296,11 +6312,11 @@
    "key": "dresser_light_ransacked",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_light_ransacked.glb",
-   "tris": 388,
-   "budget": 420,
+   "tris": 632,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.8,
+    1.83,
     0.88,
     1.51
    ],
@@ -6326,8 +6342,8 @@
    "key": "dresser_light_tipped",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_light_tipped.glb",
-   "tris": 264,
-   "budget": 420,
+   "tris": 456,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.05,
@@ -6354,8 +6370,8 @@
    "key": "dresser_dark_upright",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_dark_upright.glb",
-   "tris": 264,
-   "budget": 420,
+   "tris": 456,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.94,
@@ -6382,11 +6398,11 @@
    "key": "dresser_dark_ransacked",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_dark_ransacked.glb",
-   "tris": 388,
-   "budget": 420,
+   "tris": 632,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.8,
+    1.83,
     0.88,
     1.51
    ],
@@ -6412,8 +6428,8 @@
    "key": "dresser_dark_tipped",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/dresser_dark_tipped.glb",
-   "tris": 264,
-   "budget": 420,
+   "tris": 456,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.05,
@@ -6440,8 +6456,8 @@
    "key": "wardrobe_closed",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/wardrobe_closed.glb",
-   "tris": 164,
-   "budget": 300,
+   "tris": 324,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.06,
@@ -6467,8 +6483,8 @@
    "key": "wardrobe_open",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/wardrobe_open.glb",
-   "tris": 242,
-   "budget": 300,
+   "tris": 402,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.21,
@@ -6495,8 +6511,8 @@
    "key": "wardrobe_tipped",
    "sub": "furniture/bedroom",
    "path": "assets/map models/furniture/bedroom/wardrobe_tipped.glb",
-   "tris": 164,
-   "budget": 300,
+   "tris": 324,
+   "budget": 600,
    "ok": true,
    "size_m": [
     2.07,
@@ -6522,8 +6538,8 @@
    "key": "bookshelf_full",
    "sub": "furniture/storage",
    "path": "assets/map models/furniture/storage/bookshelf_full.glb",
-   "tris": 272,
-   "budget": 440,
+   "tris": 528,
+   "budget": 880,
    "ok": true,
    "size_m": [
     0.91,
@@ -6549,8 +6565,8 @@
    "key": "bookshelf_ransacked",
    "sub": "furniture/storage",
    "path": "assets/map models/furniture/storage/bookshelf_ransacked.glb",
-   "tris": 392,
-   "budget": 440,
+   "tris": 648,
+   "budget": 880,
    "ok": true,
    "size_m": [
     1.5,
@@ -6576,8 +6592,8 @@
    "key": "bookshelf_tipped",
    "sub": "furniture/storage",
    "path": "assets/map models/furniture/storage/bookshelf_tipped.glb",
-   "tris": 416,
-   "budget": 440,
+   "tris": 672,
+   "budget": 880,
    "ok": true,
    "size_m": [
     1.5,
@@ -6603,8 +6619,8 @@
    "key": "cabinet_closed",
    "sub": "furniture/storage",
    "path": "assets/map models/furniture/storage/cabinet_closed.glb",
-   "tris": 136,
-   "budget": 140,
+   "tris": 264,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.84,
@@ -6631,8 +6647,8 @@
    "key": "cabinet_broken",
    "sub": "furniture/storage",
    "path": "assets/map models/furniture/storage/cabinet_broken.glb",
-   "tris": 136,
-   "budget": 200,
+   "tris": 264,
+   "budget": 400,
    "ok": true,
    "size_m": [
     1.15,
@@ -6659,8 +6675,8 @@
    "key": "kitchen_counter_sink_clean",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/kitchen_counter_sink_clean.glb",
-   "tris": 234,
-   "budget": 260,
+   "tris": 450,
+   "budget": 520,
    "ok": true,
    "size_m": [
     1.22,
@@ -6691,8 +6707,8 @@
    "key": "kitchen_counter_clean",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/kitchen_counter_clean.glb",
-   "tris": 124,
-   "budget": 140,
+   "tris": 252,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.62,
@@ -6720,8 +6736,8 @@
    "key": "kitchen_counter_sink_dirty",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/kitchen_counter_sink_dirty.glb",
-   "tris": 234,
-   "budget": 260,
+   "tris": 450,
+   "budget": 520,
    "ok": true,
    "size_m": [
     1.22,
@@ -6752,8 +6768,8 @@
    "key": "kitchen_counter_dirty",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/kitchen_counter_dirty.glb",
-   "tris": 124,
-   "budget": 140,
+   "tris": 252,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.62,
@@ -6781,8 +6797,8 @@
    "key": "fridge_clean",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/fridge_clean.glb",
-   "tris": 152,
-   "budget": 240,
+   "tris": 312,
+   "budget": 480,
    "ok": true,
    "size_m": [
     0.7,
@@ -6809,8 +6825,8 @@
    "key": "fridge_rusty",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/fridge_rusty.glb",
-   "tris": 154,
-   "budget": 240,
+   "tris": 314,
+   "budget": 480,
    "ok": true,
    "size_m": [
     0.7,
@@ -6838,13 +6854,13 @@
    "key": "fridge_tipped",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/fridge_tipped.glb",
-   "tris": 154,
-   "budget": 240,
+   "tris": 314,
+   "budget": 480,
    "ok": true,
    "size_m": [
-    1.19,
+    1.17,
     1.34,
-    1.73
+    1.71
    ],
    "height_vs_player": 0.75,
    "collider": [
@@ -6867,8 +6883,8 @@
    "key": "stove_clean",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/stove_clean.glb",
-   "tris": 450,
-   "budget": 480,
+   "tris": 746,
+   "budget": 960,
    "ok": true,
    "size_m": [
     0.76,
@@ -6896,8 +6912,8 @@
    "key": "stove_grimy",
    "sub": "furniture/kitchen",
    "path": "assets/map models/furniture/kitchen/stove_grimy.glb",
-   "tris": 452,
-   "budget": 480,
+   "tris": 748,
+   "budget": 960,
    "ok": true,
    "size_m": [
     0.76,
@@ -6925,13 +6941,13 @@
    "key": "toilet_clean",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/toilet_clean.glb",
-   "tris": 268,
-   "budget": 420,
+   "tris": 437,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.48,
     0.81,
-    0.61
+    0.63
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -6953,13 +6969,13 @@
    "key": "toilet_filthy",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/toilet_filthy.glb",
-   "tris": 268,
-   "budget": 420,
+   "tris": 437,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.48,
     0.81,
-    0.61
+    0.63
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -6981,12 +6997,12 @@
    "key": "toilet_broken",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/toilet_broken.glb",
-   "tris": 388,
-   "budget": 420,
+   "tris": 629,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.0,
-    0.85,
+    0.86,
     0.85
    ],
    "height_vs_player": 0.48,
@@ -7009,13 +7025,13 @@
    "key": "bathtub_clean",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/bathtub_clean.glb",
-   "tris": 474,
-   "budget": 500,
+   "tris": 714,
+   "budget": 1000,
    "ok": true,
    "size_m": [
-    1.64,
+    1.63,
     0.81,
-    0.8
+    0.82
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -7036,13 +7052,13 @@
    "key": "bathtub_grimy",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/bathtub_grimy.glb",
-   "tris": 476,
-   "budget": 500,
+   "tris": 716,
+   "budget": 1000,
    "ok": true,
    "size_m": [
-    1.64,
+    1.63,
     0.81,
-    0.8
+    0.82
    ],
    "height_vs_player": 0.46,
    "collider": [
@@ -7064,8 +7080,8 @@
    "key": "washbasin_mirror_clean",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/washbasin_mirror_clean.glb",
-   "tris": 260,
-   "budget": 320,
+   "tris": 392,
+   "budget": 640,
    "ok": true,
    "size_m": [
     0.56,
@@ -7093,8 +7109,8 @@
    "key": "washbasin_mirror_cracked",
    "sub": "furniture/bathroom",
    "path": "assets/map models/furniture/bathroom/washbasin_mirror_cracked.glb",
-   "tris": 260,
-   "budget": 320,
+   "tris": 392,
+   "budget": 640,
    "ok": true,
    "size_m": [
     0.56,
@@ -7122,13 +7138,13 @@
    "key": "table_lamp_cream_on",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/table_lamp_cream_on.glb",
-   "tris": 136,
-   "budget": 200,
+   "tris": 198,
+   "budget": 400,
    "ok": true,
    "size_m": [
     0.32,
     0.53,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.3,
    "collider": [
@@ -7149,13 +7165,13 @@
    "key": "table_lamp_cream_off",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/table_lamp_cream_off.glb",
-   "tris": 136,
-   "budget": 200,
+   "tris": 198,
+   "budget": 400,
    "ok": true,
    "size_m": [
     0.32,
     0.53,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.3,
    "collider": [
@@ -7176,13 +7192,13 @@
    "key": "table_lamp_green_on",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/table_lamp_green_on.glb",
-   "tris": 136,
-   "budget": 200,
+   "tris": 198,
+   "budget": 400,
    "ok": true,
    "size_m": [
     0.32,
     0.53,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.3,
    "collider": [
@@ -7203,13 +7219,13 @@
    "key": "table_lamp_green_off",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/table_lamp_green_off.glb",
-   "tris": 136,
-   "budget": 200,
+   "tris": 198,
+   "budget": 400,
    "ok": true,
    "size_m": [
     0.32,
     0.53,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.3,
    "collider": [
@@ -7230,12 +7246,12 @@
    "key": "table_lamp_broken",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/table_lamp_broken.glb",
-   "tris": 118,
-   "budget": 220,
+   "tris": 172,
+   "budget": 440,
    "ok": true,
    "size_m": [
     0.82,
-    0.32,
+    0.31,
     0.66
    ],
    "height_vs_player": 0.18,
@@ -7256,13 +7272,13 @@
    "key": "floor_lamp_on",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/floor_lamp_on.glb",
-   "tris": 124,
-   "budget": 200,
+   "tris": 170,
+   "budget": 400,
    "ok": true,
    "size_m": [
-    0.48,
+    0.47,
     1.71,
-    0.46
+    0.48
    ],
    "height_vs_player": 0.96,
    "collider": [
@@ -7283,13 +7299,13 @@
    "key": "floor_lamp_off",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/floor_lamp_off.glb",
-   "tris": 124,
-   "budget": 200,
+   "tris": 170,
+   "budget": 400,
    "ok": true,
    "size_m": [
-    0.48,
+    0.47,
     1.71,
-    0.46
+    0.48
    ],
    "height_vs_player": 0.96,
    "collider": [
@@ -7310,8 +7326,8 @@
    "key": "floor_lamp_knocked",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/floor_lamp_knocked.glb",
-   "tris": 124,
-   "budget": 200,
+   "tris": 170,
+   "budget": 400,
    "ok": true,
    "size_m": [
     1.67,
@@ -7337,11 +7353,11 @@
    "key": "bare_bulb_on",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/bare_bulb_on.glb",
-   "tris": 78,
-   "budget": 120,
+   "tris": 108,
+   "budget": 240,
    "ok": true,
    "size_m": [
-    0.05,
+    0.06,
     1.03,
     0.06
    ],
@@ -7362,11 +7378,11 @@
    "key": "bare_bulb_off",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/bare_bulb_off.glb",
-   "tris": 78,
-   "budget": 120,
+   "tris": 108,
+   "budget": 240,
    "ok": true,
    "size_m": [
-    0.05,
+    0.06,
     1.03,
     0.06
    ],
@@ -7387,13 +7403,13 @@
    "key": "bare_bulb_broken",
    "sub": "clutter/lights",
    "path": "assets/map models/clutter/lights/bare_bulb_broken.glb",
-   "tris": 90,
-   "budget": 120,
+   "tris": 132,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.06,
     0.98,
-    0.05
+    0.06
    ],
    "height_vs_player": 0.55,
    "collider": [
@@ -7412,8 +7428,8 @@
    "key": "picture_landscape_hung",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_landscape_hung.glb",
-   "tris": 114,
-   "budget": 140,
+   "tris": 242,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.68,
@@ -7436,12 +7452,12 @@
    "key": "picture_landscape_crooked",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_landscape_crooked.glb",
-   "tris": 122,
-   "budget": 140,
+   "tris": 250,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.75,
-    0.65,
+    0.64,
     0.04
    ],
    "height_vs_player": 0.36,
@@ -7461,8 +7477,8 @@
    "key": "picture_landscape_fallen",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_landscape_fallen.glb",
-   "tris": 122,
-   "budget": 140,
+   "tris": 250,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.96,
@@ -7486,8 +7502,8 @@
    "key": "picture_botanical_hung",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_botanical_hung.glb",
-   "tris": 114,
-   "budget": 140,
+   "tris": 242,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.68,
@@ -7510,12 +7526,12 @@
    "key": "picture_botanical_crooked",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_botanical_crooked.glb",
-   "tris": 122,
-   "budget": 140,
+   "tris": 250,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.75,
-    0.65,
+    0.64,
     0.04
    ],
    "height_vs_player": 0.36,
@@ -7535,8 +7551,8 @@
    "key": "picture_botanical_fallen",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/picture_botanical_fallen.glb",
-   "tris": 122,
-   "budget": 140,
+   "tris": 250,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.96,
@@ -7560,12 +7576,12 @@
    "key": "wall_clock_ok",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/wall_clock_ok.glb",
-   "tris": 154,
-   "budget": 170,
+   "tris": 231,
+   "budget": 340,
    "ok": true,
    "size_m": [
     0.36,
-    0.35,
+    0.36,
     0.05
    ],
    "height_vs_player": 0.2,
@@ -7584,8 +7600,8 @@
    "key": "wall_clock_broken",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/wall_clock_broken.glb",
-   "tris": 154,
-   "budget": 170,
+   "tris": 231,
+   "budget": 340,
    "ok": true,
    "size_m": [
     0.36,
@@ -7608,15 +7624,15 @@
    "key": "curtains_red_closed",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/curtains_red_closed.glb",
-   "tris": 164,
-   "budget": 260,
+   "tris": 340,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    1.6,
-    2.21,
-    0.06
+    1.69,
+    2.23,
+    0.08
    ],
-   "height_vs_player": 1.24,
+   "height_vs_player": 1.25,
    "collider": [
     "none"
    ],
@@ -7626,21 +7642,21 @@
     "Rod"
    ],
    "note": "A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn.",
-   "parts": 3
+   "parts": 15
   },
   {
    "key": "curtains_red_torn",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/curtains_red_torn.glb",
-   "tris": 188,
-   "budget": 260,
+   "tris": 388,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    1.6,
+    1.69,
     2.32,
     0.9
    ],
-   "height_vs_player": 1.31,
+   "height_vs_player": 1.3,
    "collider": [
     "none"
    ],
@@ -7650,21 +7666,21 @@
     "Rod"
    ],
    "note": "A pair of red curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor.",
-   "parts": 4
+   "parts": 16
   },
   {
    "key": "curtains_green_closed",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/curtains_green_closed.glb",
-   "tris": 164,
-   "budget": 260,
+   "tris": 340,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    1.6,
-    2.21,
-    0.06
+    1.69,
+    2.23,
+    0.08
    ],
-   "height_vs_player": 1.24,
+   "height_vs_player": 1.25,
    "collider": [
     "none"
    ],
@@ -7674,21 +7690,21 @@
     "Rod"
    ],
    "note": "A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): drawn.",
-   "parts": 3
+   "parts": 15
   },
   {
    "key": "curtains_green_torn",
    "sub": "clutter/wall",
    "path": "assets/map models/clutter/wall/curtains_green_torn.glb",
-   "tris": 188,
-   "budget": 260,
+   "tris": 388,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    1.6,
+    1.69,
     2.32,
     0.9
    ],
-   "height_vs_player": 1.31,
+   "height_vs_player": 1.3,
    "collider": [
     "none"
    ],
@@ -7698,83 +7714,86 @@
     "Rod"
    ],
    "note": "A pair of green curtains on a 1.6 m rod, 2.2 m drop, to hang over a window (pivot at the rod, 2.5 m up): torn, one side ripped short and the rag of it on the floor.",
-   "parts": 4
+   "parts": 16
   },
   {
    "key": "rug_red",
    "sub": "clutter/rugs",
    "path": "assets/map models/clutter/rugs/rug_red.glb",
-   "tris": 136,
-   "budget": 150,
+   "tris": 160,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    2.4,
-    0.01,
+    2.47,
+    1.5,
     1.6
    ],
-   "height_vs_player": 0.01,
+   "height_vs_player": 0.84,
    "collider": [
     "none"
    ],
    "scale": "uniform",
    "textures": [
+    "Fringe",
     "Rug"
    ],
    "note": "A 2.4 x 1.6 m patterned rug, red and gold.",
-   "parts": 1
+   "parts": 3
   },
   {
    "key": "rug_red_worn",
    "sub": "clutter/rugs",
    "path": "assets/map models/clutter/rugs/rug_red_worn.glb",
-   "tris": 136,
-   "budget": 150,
+   "tris": 160,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    2.4,
-    0.04,
+    2.47,
+    1.5,
     1.6
    ],
-   "height_vs_player": 0.02,
+   "height_vs_player": 0.84,
    "collider": [
     "none"
    ],
    "scale": "uniform",
    "textures": [
+    "Fringe",
     "Rug"
    ],
    "note": "The red rug, stained and worn bare, one corner kicked up.",
-   "parts": 1
+   "parts": 3
   },
   {
    "key": "rug_blue",
    "sub": "clutter/rugs",
    "path": "assets/map models/clutter/rugs/rug_blue.glb",
-   "tris": 136,
-   "budget": 150,
+   "tris": 160,
+   "budget": 300,
    "ok": true,
    "size_m": [
-    2.4,
-    0.01,
+    2.47,
+    1.5,
     1.6
    ],
-   "height_vs_player": 0.01,
+   "height_vs_player": 0.84,
    "collider": [
     "none"
    ],
    "scale": "uniform",
    "textures": [
+    "Fringe",
     "Rug"
    ],
    "note": "A 2.4 x 1.6 m patterned rug, blue and cream.",
-   "parts": 1
+   "parts": 3
   },
   {
    "key": "rug_braided_round",
    "sub": "clutter/rugs",
    "path": "assets/map models/clutter/rugs/rug_braided_round.glb",
-   "tris": 96,
-   "budget": 110,
+   "tris": 144,
+   "budget": 220,
    "ok": true,
    "size_m": [
     1.6,
@@ -7796,8 +7815,8 @@
    "key": "cardboard_box_closed",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/cardboard_box_closed.glb",
-   "tris": 28,
-   "budget": 60,
+   "tris": 60,
+   "budget": 120,
    "ok": true,
    "size_m": [
     0.5,
@@ -7822,8 +7841,8 @@
    "key": "cardboard_box_open",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/cardboard_box_open.glb",
-   "tris": 54,
-   "budget": 60,
+   "tris": 86,
+   "budget": 120,
    "ok": true,
    "size_m": [
     0.5,
@@ -7849,8 +7868,8 @@
    "key": "cardboard_box_crushed",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/cardboard_box_crushed.glb",
-   "tris": 28,
-   "budget": 60,
+   "tris": 60,
+   "budget": 120,
    "ok": true,
    "size_m": [
     0.5,
@@ -7875,8 +7894,8 @@
    "key": "crate_wood",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/crate_wood.glb",
-   "tris": 228,
-   "budget": 360,
+   "tris": 324,
+   "budget": 720,
    "ok": true,
    "size_m": [
     0.6,
@@ -7892,46 +7911,48 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Nail heads",
     "Wood"
    ],
    "note": "A nailed slat crate of grey, rotting wood, 0.6 m.",
-   "parts": 19
+   "parts": 27
   },
   {
    "key": "crate_wood_broken",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/crate_wood_broken.glb",
-   "tris": 276,
-   "budget": 420,
+   "tris": 372,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.06,
-    0.41,
-    0.73
+    1.02,
+    0.43,
+    0.74
    ],
-   "height_vs_player": 0.23,
+   "height_vs_player": 0.24,
    "collider": [
     "none"
    ],
    "scale": "uniform",
    "textures": [
     "Break",
+    "Nail heads",
     "Wood"
    ],
    "note": "A slat crate smashed open, slats all over the floor.",
-   "parts": 23
+   "parts": 31
   },
   {
    "key": "bottles_cluster",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/bottles_cluster.glb",
-   "tris": 420,
-   "budget": 440,
+   "tris": 630,
+   "budget": 880,
    "ok": true,
    "size_m": [
     0.45,
     0.27,
-    0.46
+    0.47
    ],
    "height_vs_player": 0.15,
    "collider": [
@@ -7948,8 +7969,8 @@
    "key": "bottles_broken",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/bottles_broken.glb",
-   "tris": 428,
-   "budget": 450,
+   "tris": 638,
+   "budget": 900,
    "ok": true,
    "size_m": [
     0.91,
@@ -7972,8 +7993,8 @@
    "key": "cans_food",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/cans_food.glb",
-   "tris": 252,
-   "budget": 270,
+   "tris": 360,
+   "budget": 540,
    "ok": true,
    "size_m": [
     0.55,
@@ -7995,8 +8016,8 @@
    "key": "cans_crushed",
    "sub": "clutter/containers",
    "path": "assets/map models/clutter/containers/cans_crushed.glb",
-   "tris": 252,
-   "budget": 270,
+   "tris": 360,
+   "budget": 540,
    "ok": true,
    "size_m": [
     0.52,
@@ -8018,11 +8039,11 @@
    "key": "trash_bag",
    "sub": "clutter/trash",
    "path": "assets/map models/clutter/trash/trash_bag.glb",
-   "tris": 94,
-   "budget": 140,
+   "tris": 136,
+   "budget": 280,
    "ok": true,
    "size_m": [
-    0.53,
+    0.57,
     0.57,
     0.49
    ],
@@ -8043,13 +8064,13 @@
    "key": "trash_bag_torn",
    "sub": "clutter/trash",
    "path": "assets/map models/clutter/trash/trash_bag_torn.glb",
-   "tris": 298,
-   "budget": 360,
+   "tris": 448,
+   "budget": 720,
    "ok": true,
    "size_m": [
     0.61,
     0.61,
-    0.68
+    0.69
    ],
    "height_vs_player": 0.34,
    "collider": [
@@ -8070,13 +8091,13 @@
    "key": "trash_bag_pile",
    "sub": "clutter/trash",
    "path": "assets/map models/clutter/trash/trash_bag_pile.glb",
-   "tris": 282,
-   "budget": 420,
+   "tris": 408,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.09,
     0.99,
-    0.61
+    0.69
    ],
    "height_vs_player": 0.55,
    "collider": [
@@ -8096,8 +8117,8 @@
    "key": "newspaper_stack",
    "sub": "clutter/trash",
    "path": "assets/map models/clutter/trash/newspaper_stack.glb",
-   "tris": 34,
-   "budget": 60,
+   "tris": 66,
+   "budget": 120,
    "ok": true,
    "size_m": [
     0.4,
@@ -8124,7 +8145,7 @@
    "sub": "clutter/trash",
    "path": "assets/map models/clutter/trash/papers_scattered.glb",
    "tris": 8,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     1.86,
@@ -8146,13 +8167,13 @@
    "key": "rubble_pile_plaster",
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/rubble_pile_plaster.glb",
-   "tris": 468,
-   "budget": 560,
+   "tris": 752,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     1.32,
     0.38,
-    1.1
+    1.08
    ],
    "height_vs_player": 0.21,
    "collider": [
@@ -8172,15 +8193,15 @@
    "key": "rubble_pile_brick",
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/rubble_pile_brick.glb",
-   "tris": 468,
-   "budget": 560,
+   "tris": 752,
+   "budget": 1120,
    "ok": true,
    "size_m": [
-    1.26,
+    1.28,
     0.38,
-    1.05
+    1.06
    ],
-   "height_vs_player": 0.21,
+   "height_vs_player": 0.22,
    "collider": [
     "box",
     1.2,
@@ -8198,13 +8219,13 @@
    "key": "plaster_chunks",
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/plaster_chunks.glb",
-   "tris": 270,
-   "budget": 300,
+   "tris": 432,
+   "budget": 600,
    "ok": true,
    "size_m": [
-    0.93,
+    0.95,
     0.07,
-    1.14
+    1.16
    ],
    "height_vs_player": 0.04,
    "collider": [
@@ -8222,7 +8243,7 @@
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/broken_glass.glb",
    "tris": 8,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     1.41,
@@ -8245,7 +8266,7 @@
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/blood_pool.glb",
    "tris": 8,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     1.96,
@@ -8268,7 +8289,7 @@
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/blood_smear.glb",
    "tris": 8,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     2.32,
@@ -8291,7 +8312,7 @@
    "sub": "clutter/decals",
    "path": "assets/map models/clutter/decals/blood_splatter.glb",
    "tris": 8,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     1.96,
@@ -8313,8 +8334,8 @@
    "key": "wall_shelf_light_stocked",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_shelf_light_stocked.glb",
-   "tris": 148,
-   "budget": 220,
+   "tris": 222,
+   "budget": 440,
    "ok": true,
    "size_m": [
     0.9,
@@ -8340,8 +8361,8 @@
    "key": "wall_shelf_light_empty",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_shelf_light_empty.glb",
-   "tris": 52,
-   "budget": 120,
+   "tris": 84,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.9,
@@ -8364,8 +8385,8 @@
    "key": "wall_shelf_dark_stocked",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_shelf_dark_stocked.glb",
-   "tris": 148,
-   "budget": 220,
+   "tris": 222,
+   "budget": 440,
    "ok": true,
    "size_m": [
     0.9,
@@ -8391,8 +8412,8 @@
    "key": "wall_shelf_dark_empty",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_shelf_dark_empty.glb",
-   "tris": 52,
-   "budget": 120,
+   "tris": 84,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.9,
@@ -8415,12 +8436,12 @@
    "key": "wall_shelf_broken",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_shelf_broken.glb",
-   "tris": 136,
-   "budget": 220,
+   "tris": 210,
+   "budget": 440,
    "ok": true,
    "size_m": [
     1.14,
-    0.5,
+    0.49,
     0.61
    ],
    "height_vs_player": 0.28,
@@ -8442,8 +8463,8 @@
    "key": "kitchen_wall_cabinet_closed",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/kitchen_wall_cabinet_closed.glb",
-   "tris": 108,
-   "budget": 260,
+   "tris": 204,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.8,
@@ -8469,8 +8490,8 @@
    "key": "kitchen_wall_cabinet_open",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/kitchen_wall_cabinet_open.glb",
-   "tris": 110,
-   "budget": 260,
+   "tris": 206,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.92,
@@ -8497,13 +8518,13 @@
    "key": "kitchen_wall_cabinet_fallen",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/kitchen_wall_cabinet_fallen.glb",
-   "tris": 260,
-   "budget": 260,
+   "tris": 446,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.97,
     0.85,
-    1.21
+    1.2
    ],
    "height_vs_player": 0.48,
    "collider": [
@@ -8526,13 +8547,13 @@
    "key": "coat_rack",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/coat_rack.glb",
-   "tris": 208,
-   "budget": 260,
+   "tris": 276,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    0.89,
+    0.87,
     0.96,
-    0.18
+    0.19
    ],
    "height_vs_player": 0.54,
    "collider": [
@@ -8551,13 +8572,13 @@
    "key": "coat_rack_broken",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/coat_rack_broken.glb",
-   "tris": 180,
-   "budget": 260,
+   "tris": 236,
+   "budget": 520,
    "ok": true,
    "size_m": [
-    1.14,
+    1.13,
     1.66,
-    0.64
+    0.67
    ],
    "height_vs_player": 0.93,
    "collider": [
@@ -8576,8 +8597,8 @@
    "key": "wall_phone",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_phone.glb",
-   "tris": 148,
-   "budget": 180,
+   "tris": 242,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.22,
@@ -8601,8 +8622,8 @@
    "key": "wall_phone_off_hook",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_phone_off_hook.glb",
-   "tris": 148,
-   "budget": 180,
+   "tris": 242,
+   "budget": 360,
    "ok": true,
    "size_m": [
     0.24,
@@ -8626,8 +8647,8 @@
    "key": "wall_sconce_on",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_sconce_on.glb",
-   "tris": 126,
-   "budget": 140,
+   "tris": 186,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.16,
@@ -8651,8 +8672,8 @@
    "key": "wall_sconce_off",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_sconce_off.glb",
-   "tris": 126,
-   "budget": 140,
+   "tris": 186,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.16,
@@ -8676,8 +8697,8 @@
    "key": "wall_sconce_broken",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/wall_sconce_broken.glb",
-   "tris": 114,
-   "budget": 140,
+   "tris": 170,
+   "budget": 280,
    "ok": true,
    "size_m": [
     0.47,
@@ -8700,8 +8721,8 @@
    "key": "notice_board",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/notice_board.glb",
-   "tris": 114,
-   "budget": 140,
+   "tris": 242,
+   "budget": 280,
    "ok": true,
    "size_m": [
     1.0,
@@ -8724,8 +8745,8 @@
    "key": "notice_board_torn",
    "sub": "furniture/wall_mounted",
    "path": "assets/map models/furniture/wall_mounted/notice_board_torn.glb",
-   "tris": 122,
-   "budget": 160,
+   "tris": 250,
+   "budget": 320,
    "ok": true,
    "size_m": [
     1.08,
@@ -8749,8 +8770,8 @@
    "key": "street_lamp_on",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_lamp_on.glb",
-   "tris": 148,
-   "budget": 300,
+   "tris": 242,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.4,
@@ -8775,8 +8796,8 @@
    "key": "street_lamp_off",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_lamp_off.glb",
-   "tris": 148,
-   "budget": 300,
+   "tris": 242,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.4,
@@ -8801,8 +8822,8 @@
    "key": "street_lamp_bent",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_lamp_bent.glb",
-   "tris": 148,
-   "budget": 300,
+   "tris": 242,
+   "budget": 600,
    "ok": true,
    "size_m": [
     3.28,
@@ -8827,15 +8848,15 @@
    "key": "street_lamp_knocked",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_lamp_knocked.glb",
-   "tris": 156,
-   "budget": 300,
+   "tris": 250,
+   "budget": 600,
    "ok": true,
    "size_m": [
     6.23,
     1.24,
     1.07
    ],
-   "height_vs_player": 0.69,
+   "height_vs_player": 0.7,
    "collider": [
     "cylinder",
     0.2,
@@ -8854,8 +8875,8 @@
    "key": "bench_green",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/bench_green.glb",
-   "tris": 264,
-   "budget": 340,
+   "tris": 504,
+   "budget": 680,
    "ok": true,
    "size_m": [
     1.7,
@@ -8881,8 +8902,8 @@
    "key": "bench_black",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/bench_black.glb",
-   "tris": 264,
-   "budget": 340,
+   "tris": 504,
+   "budget": 680,
    "ok": true,
    "size_m": [
     1.7,
@@ -8908,11 +8929,11 @@
    "key": "bench_broken",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/bench_broken.glb",
-   "tris": 264,
-   "budget": 340,
+   "tris": 504,
+   "budget": 680,
    "ok": true,
    "size_m": [
-    1.73,
+    1.72,
     1.03,
     1.1
    ],
@@ -8935,13 +8956,13 @@
    "key": "billboard_drink",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/billboard_drink.glb",
-   "tris": 98,
-   "budget": 360,
+   "tris": 230,
+   "budget": 720,
    "ok": true,
    "size_m": [
     6.2,
     6.1,
-    1.34
+    1.48
    ],
    "height_vs_player": 3.43,
    "collider": [
@@ -8956,19 +8977,19 @@
     "Steel"
    ],
    "note": "A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'ICE COLD SODA' advert (placeholder copy, no real brand).",
-   "parts": 7
+   "parts": 16
   },
   {
    "key": "billboard_motel",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/billboard_motel.glb",
-   "tris": 98,
-   "budget": 360,
+   "tris": 230,
+   "budget": 720,
    "ok": true,
    "size_m": [
     6.2,
     6.1,
-    1.34
+    1.48
    ],
    "height_vs_player": 3.43,
    "collider": [
@@ -8983,19 +9004,19 @@
     "Steel"
    ],
    "note": "A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'MOTEL VACANCY' advert (placeholder copy, no real brand).",
-   "parts": 7
+   "parts": 16
   },
   {
    "key": "billboard_diner",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/billboard_diner.glb",
-   "tris": 98,
-   "budget": 360,
+   "tris": 230,
+   "budget": 720,
    "ok": true,
    "size_m": [
     6.2,
     6.1,
-    1.34
+    1.48
    ],
    "height_vs_player": 3.43,
    "collider": [
@@ -9010,19 +9031,19 @@
     "Steel"
    ],
    "note": "A 6 x 3 m roadside billboard on two posts, 3 m up, made-up 'EAT, OPEN 24 HRS' advert (placeholder copy, no real brand).",
-   "parts": 7
+   "parts": 16
   },
   {
    "key": "billboard_torn",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/billboard_torn.glb",
-   "tris": 98,
-   "budget": 360,
+   "tris": 230,
+   "budget": 720,
    "ok": true,
    "size_m": [
     6.2,
     6.1,
-    1.34
+    1.48
    ],
    "height_vs_player": 3.43,
    "collider": [
@@ -9037,19 +9058,19 @@
     "Steel"
    ],
    "note": "A billboard left for years: the advert peeling off in strips, the frame rusting.",
-   "parts": 7
+   "parts": 16
   },
   {
    "key": "poster_pillar",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/poster_pillar.glb",
-   "tris": 240,
-   "budget": 260,
+   "tris": 360,
+   "budget": 520,
    "ok": true,
    "size_m": [
     1.04,
     2.8,
-    1.04
+    1.02
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -9069,13 +9090,13 @@
    "key": "poster_pillar_torn",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/poster_pillar_torn.glb",
-   "tris": 240,
-   "budget": 260,
+   "tris": 360,
+   "budget": 520,
    "ok": true,
    "size_m": [
     1.04,
     2.8,
-    1.04
+    1.02
    ],
    "height_vs_player": 1.57,
    "collider": [
@@ -9095,8 +9116,8 @@
    "key": "bus_shelter",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/bus_shelter.glb",
-   "tris": 150,
-   "budget": 380,
+   "tris": 246,
+   "budget": 760,
    "ok": true,
    "size_m": [
     3.2,
@@ -9124,8 +9145,8 @@
    "key": "bus_shelter_smashed",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/bus_shelter_smashed.glb",
-   "tris": 160,
-   "budget": 420,
+   "tris": 256,
+   "budget": 840,
    "ok": true,
    "size_m": [
     3.2,
@@ -9154,7 +9175,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/crosswalk.glb",
    "tris": 4,
-   "budget": 10,
+   "budget": 20,
    "ok": true,
    "size_m": [
     3.5,
@@ -9178,7 +9199,7 @@
    "sub": "roads",
    "path": "assets/map models/roads/crosswalk_faded.glb",
    "tris": 4,
-   "budget": 10,
+   "budget": 20,
    "ok": true,
    "size_m": [
     3.5,
@@ -9201,8 +9222,8 @@
    "key": "sidewalk_2m",
    "sub": "roads",
    "path": "assets/map models/roads/sidewalk_2m.glb",
-   "tris": 56,
-   "budget": 120,
+   "tris": 120,
+   "budget": 240,
    "ok": true,
    "size_m": [
     2.0,
@@ -9228,8 +9249,8 @@
    "key": "sidewalk_2m_cracked",
    "sub": "roads",
    "path": "assets/map models/roads/sidewalk_2m_cracked.glb",
-   "tris": 56,
-   "budget": 120,
+   "tris": 120,
+   "budget": 240,
    "ok": true,
    "size_m": [
     2.0,
@@ -9255,8 +9276,8 @@
    "key": "sidewalk_2m_broken",
    "sub": "roads",
    "path": "assets/map models/roads/sidewalk_2m_broken.glb",
-   "tris": 92,
-   "budget": 220,
+   "tris": 188,
+   "budget": 440,
    "ok": true,
    "size_m": [
     2.0,
@@ -9283,8 +9304,8 @@
    "key": "sidewalk_corner",
    "sub": "roads",
    "path": "assets/map models/roads/sidewalk_corner.glb",
-   "tris": 84,
-   "budget": 160,
+   "tris": 180,
+   "budget": 320,
    "ok": true,
    "size_m": [
     2.2,
@@ -9310,8 +9331,8 @@
    "key": "traffic_light_red",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/traffic_light_red.glb",
-   "tris": 316,
-   "budget": 340,
+   "tris": 474,
+   "budget": 680,
    "ok": true,
    "size_m": [
     0.34,
@@ -9339,8 +9360,8 @@
    "key": "traffic_light_green",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/traffic_light_green.glb",
-   "tris": 316,
-   "budget": 340,
+   "tris": 474,
+   "budget": 680,
    "ok": true,
    "size_m": [
     0.34,
@@ -9368,8 +9389,8 @@
    "key": "traffic_light_dead",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/traffic_light_dead.glb",
-   "tris": 316,
-   "budget": 340,
+   "tris": 474,
+   "budget": 680,
    "ok": true,
    "size_m": [
     0.34,
@@ -9397,8 +9418,8 @@
    "key": "traffic_light_knocked",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/traffic_light_knocked.glb",
-   "tris": 316,
-   "budget": 340,
+   "tris": 474,
+   "budget": 680,
    "ok": true,
    "size_m": [
     3.95,
@@ -9426,8 +9447,8 @@
    "key": "fire_hydrant",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/fire_hydrant.glb",
-   "tris": 200,
-   "budget": 220,
+   "tris": 300,
+   "budget": 440,
    "ok": true,
    "size_m": [
     0.32,
@@ -9451,8 +9472,8 @@
    "key": "fire_hydrant_broken",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/fire_hydrant_broken.glb",
-   "tris": 208,
-   "budget": 220,
+   "tris": 308,
+   "budget": 440,
    "ok": true,
    "size_m": [
     1.49,
@@ -9475,13 +9496,13 @@
    "key": "street_bin",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_bin.glb",
-   "tris": 160,
-   "budget": 180,
+   "tris": 240,
+   "budget": 360,
    "ok": true,
    "size_m": [
-    0.56,
+    0.55,
     1.03,
-    0.53
+    0.56
    ],
    "height_vs_player": 0.58,
    "collider": [
@@ -9500,13 +9521,13 @@
    "key": "street_bin_knocked",
    "sub": "outdoor/street",
    "path": "assets/map models/outdoor/street/street_bin_knocked.glb",
-   "tris": 364,
-   "budget": 380,
+   "tris": 552,
+   "budget": 760,
    "ok": true,
    "size_m": [
-    1.2,
+    1.21,
     0.66,
-    1.08
+    1.1
    ],
    "height_vs_player": 0.37,
    "collider": [
@@ -9525,8 +9546,8 @@
    "key": "downtown_brick_shops",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_brick_shops.glb",
-   "tris": 82,
-   "budget": 1400,
+   "tris": 286,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     12.6,
@@ -9541,20 +9562,23 @@
    "textures": [
     "Awning",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "A three-storey red-brick block with two shops under an awning. Cosmetic: a shell with no interior.",
-   "parts": 16
+   "parts": 25
   },
   {
    "key": "downtown_stucco_tower",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_stucco_tower.glb",
-   "tris": 234,
-   "budget": 1400,
+   "tris": 472,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     12.6,
@@ -9569,21 +9593,24 @@
    "textures": [
     "Awning",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Tank"
+    "Tank",
+    "Trim"
    ],
    "note": "A six-storey cream stucco building, tall windows, a wooden water tank on the roof. Cosmetic: a shell with no interior.",
-   "parts": 20
+   "parts": 29
   },
   {
    "key": "downtown_narrow_shop",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_narrow_shop.glb",
-   "tris": 70,
-   "budget": 1400,
+   "tris": 274,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     6.6,
@@ -9598,20 +9625,23 @@
    "textures": [
     "Awning",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "A narrow two-storey brown-brick shop with a big blank sign. Cosmetic: a shell with no interior.",
-   "parts": 15
+   "parts": 24
   },
   {
    "key": "downtown_office_block",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_office_block.glb",
-   "tris": 106,
-   "budget": 1400,
+   "tris": 274,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     18.6,
@@ -9626,20 +9656,23 @@
    "textures": [
     "Awning",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "A nine-storey grey concrete office block with ribbon windows. Cosmetic: a shell with no interior.",
-   "parts": 18
+   "parts": 28
   },
   {
    "key": "downtown_corner_hotel",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_corner_hotel.glb",
-   "tris": 330,
-   "budget": 1400,
+   "tris": 568,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     14.6,
@@ -9654,29 +9687,32 @@
    "textures": [
     "Awning",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Fire escape",
     "Hut",
     "Letters",
+    "Plinth",
     "Roof",
     "Rooftop units",
     "Sign",
-    "Tank"
+    "Tank",
+    "Trim"
    ],
    "note": "A seven-storey green corner hotel with shutters and a tall blank vertical sign. Cosmetic: a shell with no interior.",
-   "parts": 28
+   "parts": 37
   },
   {
    "key": "downtown_abandoned",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_abandoned.glb",
-   "tris": 358,
-   "budget": 1400,
+   "tris": 754,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     10.6,
     16.35,
-    15.53
+    15.52
    ],
    "height_vs_player": 9.19,
    "collider": [
@@ -9687,19 +9723,22 @@
     "Awning",
     "Brick",
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A four-storey dark-brick block, boarded up, its shopfronts smashed and boarded. Cosmetic: a shell with no interior.",
-   "parts": 24
+   "parts": 34
   },
   {
    "key": "downtown_stone_bank",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_stone_bank.glb",
-   "tris": 606,
-   "budget": 1400,
+   "tris": 1038,
+   "budget": 4200,
    "ok": true,
    "size_m": [
     16.6,
@@ -9713,20 +9752,23 @@
    "scale": "uniform",
    "textures": [
     "Cornice",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "A four-storey pale stone building with a columned front and steps (no shops). Cosmetic: a shell with no interior.",
-   "parts": 24
+   "parts": 32
   },
   {
    "key": "suburb_ranch_white",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_ranch_white.glb",
-   "tris": 64,
-   "budget": 900,
+   "tris": 244,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     17.75,
@@ -9740,21 +9782,24 @@
    "scale": "uniform",
    "textures": [
     "Door",
+    "Downpipe",
     "Driveway",
     "Facade",
     "Foundation",
     "Garage door",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A long single-storey white ranch house with an attached garage and driveway. Cosmetic shell.",
-   "parts": 26
+   "parts": 33
   },
   {
    "key": "suburb_colonial_blue",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_colonial_blue.glb",
-   "tris": 138,
-   "budget": 900,
+   "tris": 222,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     11.0,
@@ -9769,20 +9814,22 @@
    "textures": [
     "Brick",
     "Door",
+    "Downpipe",
     "Facade",
     "Foundation",
     "Porch",
-    "Roof"
+    "Roof",
+    "Trim"
    ],
    "note": "A two-storey blue colonial with shutters, a front porch and a chimney. Cosmetic shell.",
-   "parts": 25
+   "parts": 28
   },
   {
    "key": "suburb_bungalow_brick",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_bungalow_brick.glb",
-   "tris": 138,
-   "budget": 900,
+   "tris": 222,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     10.0,
@@ -9797,20 +9844,22 @@
    "textures": [
     "Brick",
     "Door",
+    "Downpipe",
     "Facade",
     "Foundation",
     "Porch",
-    "Roof"
+    "Roof",
+    "Trim"
    ],
    "note": "A brick bungalow with a deep porch and chimney. Cosmetic shell.",
-   "parts": 25
+   "parts": 28
   },
   {
    "key": "suburb_split_yellow",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_split_yellow.glb",
-   "tris": 64,
-   "budget": 900,
+   "tris": 244,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     16.75,
@@ -9824,21 +9873,24 @@
    "scale": "uniform",
    "textures": [
     "Door",
+    "Downpipe",
     "Driveway",
     "Facade",
     "Foundation",
     "Garage door",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A two-storey pale yellow house with a garage. Cosmetic shell.",
-   "parts": 26
+   "parts": 33
   },
   {
    "key": "suburb_stucco_pink",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_stucco_pink.glb",
-   "tris": 64,
-   "budget": 900,
+   "tris": 244,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     15.75,
@@ -9852,21 +9904,24 @@
    "scale": "uniform",
    "textures": [
     "Door",
+    "Downpipe",
     "Driveway",
     "Facade",
     "Foundation",
     "Garage door",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A faded pink stucco house with a worn red roof and garage. Cosmetic shell.",
-   "parts": 26
+   "parts": 33
   },
   {
    "key": "suburb_abandoned_grey",
    "sub": "buildings/suburban",
    "path": "assets/map models/buildings/suburban/suburb_abandoned_grey.glb",
-   "tris": 126,
-   "budget": 900,
+   "tris": 210,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     11.0,
@@ -9880,20 +9935,22 @@
    "scale": "uniform",
    "textures": [
     "Door",
+    "Downpipe",
     "Facade",
     "Foundation",
     "Porch",
-    "Roof"
+    "Roof",
+    "Trim"
    ],
    "note": "A two-storey grey house left to rot: windows boarded, siding peeling, roof losing shingles. Cosmetic shell.",
-   "parts": 24
+   "parts": 27
   },
   {
    "key": "barn_red",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/barn_red.glb",
-   "tris": 128,
-   "budget": 400,
+   "tris": 224,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     10.6,
@@ -9908,19 +9965,21 @@
    "textures": [
     "Beam",
     "Door",
+    "Downpipe",
     "Facade",
+    "Plinth",
     "Roof",
     "Trim"
    ],
    "note": "A big red barn, 10 x 16 m, gambrel roof, white trim, a hayloft door.",
-   "parts": 34
+   "parts": 38
   },
   {
    "key": "barn_weathered",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/barn_weathered.glb",
-   "tris": 128,
-   "budget": 400,
+   "tris": 224,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     10.6,
@@ -9935,19 +9994,21 @@
    "textures": [
     "Beam",
     "Door",
+    "Downpipe",
     "Facade",
+    "Plinth",
     "Roof",
     "Trim"
    ],
    "note": "An old grey weathered barn, rusting tin roof, a door hanging open.",
-   "parts": 34
+   "parts": 38
   },
   {
    "key": "shack_wood",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/shack_wood.glb",
-   "tris": 98,
-   "budget": 260,
+   "tris": 182,
+   "budget": 780,
    "ok": true,
    "size_m": [
     6.8,
@@ -9961,19 +10022,21 @@
    "scale": "uniform",
    "textures": [
     "Door",
+    "Downpipe",
     "Facade",
     "Roof",
+    "Trim",
     "Wood"
    ],
    "note": "A small wooden shack on stilts, rusting tin lean-to roof, two windows.",
-   "parts": 14
+   "parts": 17
   },
   {
    "key": "shack_leaning",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/shack_leaning.glb",
-   "tris": 174,
-   "budget": 320,
+   "tris": 290,
+   "budget": 960,
    "ok": true,
    "size_m": [
     7.93,
@@ -9988,20 +10051,22 @@
    "textures": [
     "Barrel",
     "Door",
+    "Downpipe",
     "Facade",
     "Logs",
     "Roof",
+    "Trim",
     "Wood"
    ],
    "note": "A grey shack leaning off true, with a woodpile and an old barrel.",
-   "parts": 16
+   "parts": 19
   },
   {
    "key": "farmhouse_white",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/farmhouse_white.glb",
-   "tris": 138,
-   "budget": 900,
+   "tris": 222,
+   "budget": 2700,
    "ok": true,
    "size_m": [
     12.0,
@@ -10016,20 +10081,22 @@
    "textures": [
     "Brick",
     "Door",
+    "Downpipe",
     "Facade",
     "Foundation",
     "Porch",
-    "Roof"
+    "Roof",
+    "Trim"
    ],
    "note": "A two-storey white farmhouse with a deep porch, chimney and green roof.",
-   "parts": 25
+   "parts": 28
   },
   {
    "key": "cottage_stone",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/cottage_stone.glb",
-   "tris": 50,
-   "budget": 700,
+   "tris": 134,
+   "budget": 2100,
    "ok": true,
    "size_m": [
     9.0,
@@ -10044,26 +10111,28 @@
    "textures": [
     "Brick",
     "Door",
+    "Downpipe",
     "Facade",
     "Foundation",
-    "Roof"
+    "Roof",
+    "Trim"
    ],
    "note": "A small stone cottage with a steep worn roof and chimney.",
-   "parts": 16
+   "parts": 19
   },
   {
    "key": "trailer_home",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/trailer_home.glb",
-   "tris": 154,
-   "budget": 360,
+   "tris": 238,
+   "budget": 1080,
    "ok": true,
    "size_m": [
-    14.0,
-    3.4,
-    5.97
+    14.24,
+    3.44,
+    6.09
    ],
-   "height_vs_player": 1.91,
+   "height_vs_player": 1.93,
    "collider": [
     "box"
    ],
@@ -10071,27 +10140,29 @@
    "textures": [
     "Blocks",
     "Door",
+    "Downpipe",
     "Facade",
     "Roof",
     "Skirt",
+    "Trim",
     "Wood"
    ],
    "note": "A single-wide mobile home on blocks, 14 m, with a wooden deck.",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "trailer_home_rusted",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/trailer_home_rusted.glb",
-   "tris": 218,
-   "budget": 380,
+   "tris": 334,
+   "budget": 1140,
    "ok": true,
    "size_m": [
-    14.0,
-    3.4,
-    5.97
+    14.24,
+    3.44,
+    6.09
    ],
-   "height_vs_player": 1.91,
+   "height_vs_player": 1.93,
    "collider": [
     "box"
    ],
@@ -10099,26 +10170,28 @@
    "textures": [
     "Blocks",
     "Door",
+    "Downpipe",
     "Facade",
     "Roof",
     "Skirt",
+    "Trim",
     "Tyre",
     "Wood"
    ],
    "note": "A rusting mobile home, a tyre in the yard.",
-   "parts": 18
+   "parts": 21
   },
   {
    "key": "grain_silos",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/grain_silos.glb",
-   "tris": 330,
-   "budget": 500,
+   "tris": 492,
+   "budget": 1500,
    "ok": true,
    "size_m": [
     13.8,
     13.61,
-    5.28
+    5.24
    ],
    "height_vs_player": 7.65,
    "collider": [
@@ -10137,13 +10210,13 @@
    "key": "grain_silos_rusted",
    "sub": "buildings/rural",
    "path": "assets/map models/buildings/rural/grain_silos_rusted.glb",
-   "tris": 330,
-   "budget": 500,
+   "tris": 492,
+   "budget": 1500,
    "ok": true,
    "size_m": [
     13.8,
     13.61,
-    5.28
+    5.24
    ],
    "height_vs_player": 7.65,
    "collider": [
@@ -10162,8 +10235,8 @@
    "key": "corp_glass_tower_blue",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_glass_tower_blue.glb",
-   "tris": 138,
-   "budget": 1200,
+   "tris": 396,
+   "budget": 3600,
    "ok": true,
    "size_m": [
     24.4,
@@ -10178,27 +10251,30 @@
    "textures": [
     "Canopy",
     "Crown",
+    "Downpipe",
     "Facade",
     "Hut",
     "Mast",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Sign"
+    "Sign",
+    "Trim"
    ],
    "note": "A 20-storey blue glass office tower, 24 x 24 m, with a mast on top.",
-   "parts": 17
+   "parts": 33
   },
   {
    "key": "corp_stepped_green",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_stepped_green.glb",
-   "tris": 110,
-   "budget": 1200,
+   "tris": 374,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    28.0,
+    28.24,
     86.2,
-    27.2
+    27.32
    ],
    "height_vs_player": 48.43,
    "collider": [
@@ -10207,26 +10283,29 @@
    "scale": "uniform",
    "textures": [
     "Canopy",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Sign"
+    "Sign",
+    "Trim"
    ],
    "note": "A 22-storey green-glass tower stepping back in three tiers.",
-   "parts": 25
+   "parts": 43
   },
   {
    "key": "corp_concrete_slab",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_concrete_slab.glb",
-   "tris": 90,
-   "budget": 1200,
+   "tris": 270,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    40.0,
+    40.24,
     50.2,
-    21.2
+    21.32
    ],
    "height_vs_player": 28.2,
    "collider": [
@@ -10235,21 +10314,24 @@
    "scale": "uniform",
    "textures": [
     "Canopy",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Sign"
+    "Sign",
+    "Trim"
    ],
    "note": "A 12-storey grey concrete office slab, 40 x 16 m, ribbon windows.",
-   "parts": 15
+   "parts": 26
   },
   {
    "key": "corp_brown_tower",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_brown_tower.glb",
-   "tris": 138,
-   "budget": 1200,
+   "tris": 360,
+   "budget": 3600,
    "ok": true,
    "size_m": [
     22.4,
@@ -10264,54 +10346,60 @@
    "textures": [
     "Canopy",
     "Crown",
+    "Downpipe",
     "Facade",
     "Hut",
     "Mast",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Sign"
+    "Sign",
+    "Trim"
    ],
    "note": "A 16-storey brown-brick and glass headquarters with a dark crown.",
-   "parts": 17
+   "parts": 30
   },
   {
    "key": "warehouse_grey",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/warehouse_grey.glb",
-   "tris": 42,
-   "budget": 600,
+   "tris": 150,
+   "budget": 1800,
    "ok": true,
    "size_m": [
-    50.0,
-    9.0,
-    27.0
+    50.12,
+    9.04,
+    27.12
    ],
-   "height_vs_player": 5.06,
+   "height_vs_player": 5.08,
    "collider": [
     "box"
    ],
    "scale": "uniform",
    "textures": [
     "Concrete",
+    "Downpipe",
     "Facade",
     "Loading door",
     "Office",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A 40 x 24 m grey metal warehouse with four loading doors, a dock and a side office.",
-   "parts": 11
+   "parts": 16
   },
   {
    "key": "factory_sawtooth",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/factory_sawtooth.glb",
-   "tris": 210,
-   "budget": 900,
+   "tris": 388,
+   "budget": 2700,
    "ok": true,
    "size_m": [
-    57.0,
+    56.93,
     26.6,
-    27.0
+    27.12
    ],
    "height_vs_player": 14.94,
    "collider": [
@@ -10321,53 +10409,61 @@
    "textures": [
     "Brick",
     "Concrete",
+    "Downpipe",
     "Facade",
     "Loading door",
     "Office",
+    "Plinth",
     "Roof",
     "Skylight",
-    "Tank"
+    "Tank",
+    "Trim"
    ],
    "note": "A rusting factory with a sawtooth skylit roof, a brick smokestack and a tank.",
-   "parts": 32
+   "parts": 37
   },
   {
    "key": "parking_garage",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/parking_garage.glb",
-   "tris": 420,
-   "budget": 900,
+   "tris": 1032,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    40.0,
-    14.18,
-    20.2
+    42.31,
+    17.1,
+    20.3
    ],
-   "height_vs_player": 7.96,
+   "height_vs_player": 9.61,
    "collider": [
     "box"
    ],
    "scale": "uniform",
    "textures": [
+    "Barrier arm",
+    "Booth",
     "Concrete",
+    "Glass",
+    "Lamp",
+    "Lamp post",
     "Stair tower"
    ],
    "note": "A four-deck open concrete parking garage with a ramp and stair tower.",
-   "parts": 35
+   "parts": 66
   },
   {
    "key": "excavator_yellow",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_yellow.glb",
-   "tris": 248,
-   "budget": 300,
+   "tris": 472,
+   "budget": 600,
    "ok": true,
    "size_m": [
     7.69,
-    4.45,
+    4.43,
     2.8
    ],
-   "height_vs_player": 2.5,
+   "height_vs_player": 2.49,
    "collider": [
     "box",
     6.0,
@@ -10388,8 +10484,8 @@
    "key": "excavator_orange_digging",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_orange_digging.glb",
-   "tris": 248,
-   "budget": 300,
+   "tris": 472,
+   "budget": 600,
    "ok": true,
    "size_m": [
     7.58,
@@ -10417,15 +10513,15 @@
    "key": "excavator_rusted",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_rusted.glb",
-   "tris": 248,
-   "budget": 300,
+   "tris": 472,
+   "budget": 600,
    "ok": true,
    "size_m": [
     7.47,
-    4.45,
+    4.43,
     5.08
    ],
-   "height_vs_player": 2.5,
+   "height_vs_player": 2.49,
    "collider": [
     "box",
     6.0,
@@ -10446,8 +10542,8 @@
    "key": "bulldozer_yellow",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/bulldozer_yellow.glb",
-   "tris": 196,
-   "budget": 260,
+   "tris": 324,
+   "budget": 520,
    "ok": true,
    "size_m": [
     4.35,
@@ -10475,15 +10571,15 @@
    "key": "dump_truck_orange",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/dump_truck_orange.glb",
-   "tris": 752,
-   "budget": 800,
+   "tris": 1164,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     7.2,
-    2.87,
+    2.91,
     2.4
    ],
-   "height_vs_player": 1.61,
+   "height_vs_player": 1.63,
    "collider": [
     "box",
     8.0,
@@ -10505,15 +10601,15 @@
    "key": "dump_truck_tipping",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/dump_truck_tipping.glb",
-   "tris": 752,
-   "budget": 800,
+   "tris": 1164,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     7.2,
     4.92,
     2.4
    ],
-   "height_vs_player": 2.77,
+   "height_vs_player": 2.76,
    "collider": [
     "box",
     8.0,
@@ -10535,15 +10631,15 @@
    "key": "cement_mixer",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/cement_mixer.glb",
-   "tris": 656,
-   "budget": 700,
+   "tris": 978,
+   "budget": 1400,
    "ok": true,
    "size_m": [
     7.47,
-    3.41,
+    3.44,
     2.4
    ],
-   "height_vs_player": 1.92,
+   "height_vs_player": 1.93,
    "collider": [
     "box",
     8.0,
@@ -10565,15 +10661,15 @@
    "key": "pickup_truck_white",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/pickup_truck_white.glb",
-   "tris": 512,
-   "budget": 560,
+   "tris": 744,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     5.2,
-    1.73,
+    1.75,
     1.82
    ],
-   "height_vs_player": 0.97,
+   "height_vs_player": 0.98,
    "collider": [
     "box",
     5.2,
@@ -10594,15 +10690,15 @@
    "key": "pickup_truck_blue",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/pickup_truck_blue.glb",
-   "tris": 512,
-   "budget": 560,
+   "tris": 744,
+   "budget": 1120,
    "ok": true,
    "size_m": [
     5.2,
-    1.73,
+    1.75,
     1.82
    ],
-   "height_vs_player": 0.97,
+   "height_vs_player": 0.98,
    "collider": [
     "box",
     5.2,
@@ -10623,8 +10719,8 @@
    "key": "tower_crane",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/tower_crane.glb",
-   "tris": 124,
-   "budget": 220,
+   "tris": 168,
+   "budget": 440,
    "ok": true,
    "size_m": [
     32.2,
@@ -10652,8 +10748,8 @@
    "key": "tower_crane_rusted",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/tower_crane_rusted.glb",
-   "tris": 124,
-   "budget": 220,
+   "tris": 168,
+   "budget": 440,
    "ok": true,
    "size_m": [
     25.76,
@@ -10681,8 +10777,8 @@
    "key": "portable_toilet_blue",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/portable_toilet_blue.glb",
-   "tris": 68,
-   "budget": 80,
+   "tris": 132,
+   "budget": 160,
    "ok": true,
    "size_m": [
     1.2,
@@ -10709,8 +10805,8 @@
    "key": "portable_toilet_green",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/portable_toilet_green.glb",
-   "tris": 68,
-   "budget": 80,
+   "tris": 132,
+   "budget": 160,
    "ok": true,
    "size_m": [
     1.2,
@@ -10737,8 +10833,8 @@
    "key": "site_foundation",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_foundation.glb",
-   "tris": 1344,
-   "budget": 3200,
+   "tris": 3652,
+   "budget": 9600,
    "ok": true,
    "size_m": [
     40.0,
@@ -10751,27 +10847,33 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Barrow",
     "Cab glass",
     "Concrete",
+    "Cone",
     "Dirt",
+    "Drum",
     "Glass",
     "Ground",
+    "Handle",
     "Hoarding",
     "Paint",
+    "Pallet",
+    "Reflective band",
     "Rust",
     "Steel",
     "Track",
     "Tyre"
    ],
    "note": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic.",
-   "parts": 69
+   "parts": 111
   },
   {
    "key": "site_steel_frame",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_steel_frame.glb",
-   "tris": 1538,
-   "budget": 3200,
+   "tris": 3596,
+   "budget": 9600,
    "ok": true,
    "size_m": [
     40.01,
@@ -10784,29 +10886,35 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Barrow",
     "Cable",
     "Concrete",
+    "Cone",
     "Door",
+    "Drum",
     "Glass",
     "Ground",
+    "Handle",
     "Hoarding",
     "Lattice",
     "Paint",
+    "Pallet",
     "Plastic",
+    "Reflective band",
     "Roof",
     "Steel",
     "Tyre",
     "Wood"
    ],
    "note": "A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic.",
-   "parts": 108
+   "parts": 150
   },
   {
    "key": "site_concrete_frame",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_concrete_frame.glb",
-   "tris": 1734,
-   "budget": 3200,
+   "tris": 3774,
+   "budget": 9600,
    "ok": true,
    "size_m": [
     40.0,
@@ -10819,29 +10927,34 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Barrow",
     "Blocks",
     "Concrete",
+    "Cone",
     "Door",
     "Drum",
     "Glass",
     "Ground",
+    "Handle",
     "Hoarding",
     "Netting",
     "Paint",
+    "Pallet",
     "Plastic",
+    "Reflective band",
     "Roof",
     "Steel",
     "Tyre"
    ],
    "note": "A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic.",
-   "parts": 110
+   "parts": 152
   },
   {
    "key": "site_house_frame",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_house_frame.glb",
-   "tris": 1808,
-   "budget": 3200,
+   "tris": 3758,
+   "budget": 9600,
    "ok": true,
    "size_m": [
     40.0,
@@ -10854,65 +10967,78 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Barrow",
     "Concrete",
+    "Cone",
     "Door",
+    "Drum",
     "Glass",
     "Ground",
+    "Handle",
     "Ladder",
     "Lumber",
     "Paint",
+    "Pallet",
     "Plastic",
+    "Reflective band",
     "Roof",
     "Tyre",
     "Wood"
    ],
    "note": "An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic.",
-   "parts": 117
+   "parts": 159
   },
   {
    "key": "site_abandoned",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_abandoned.glb",
-   "tris": 922,
-   "budget": 3200,
+   "tris": 2844,
+   "budget": 9600,
    "ok": true,
    "size_m": [
     40.86,
-    37.08,
+    37.17,
     30.96
    ],
-   "height_vs_player": 20.83,
+   "height_vs_player": 20.88,
    "collider": [
     "custom"
    ],
    "scale": "uniform",
    "textures": [
+    "Barrow",
     "Cab glass",
     "Cable",
     "Concrete",
+    "Cone",
+    "Drum",
     "Ground",
+    "Handle",
     "Hoarding",
     "Lattice",
     "Paint",
+    "Pallet",
+    "Reflective band",
     "Rust",
     "Steel",
     "Track",
+    "Tyre",
     "Weeds"
    ],
    "note": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic.",
-   "parts": 92
+   "parts": 134
   },
   {
    "key": "downtown_art_deco",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_art_deco.glb",
-   "tris": 140,
-   "budget": 1400,
+   "tris": 272,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    18.0,
+    18.24,
     51.2,
-    17.8
+    17.92
    ],
    "height_vs_player": 28.76,
    "collider": [
@@ -10923,23 +11049,25 @@
     "Canopy",
     "Facade",
     "Piers",
+    "Plinth",
     "Roof",
-    "Spire"
+    "Spire",
+    "Trim"
    ],
    "note": "A 42 m stepped stone tower in four setbacks with vertical piers and a spire, 1930s style.",
-   "parts": 27
+   "parts": 36
   },
   {
    "key": "downtown_l_block",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_l_block.glb",
-   "tris": 240,
-   "budget": 1400,
+   "tris": 622,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    20.0,
+    20.24,
     22.7,
-    20.0
+    20.27
    ],
    "height_vs_player": 12.75,
    "collider": [
@@ -10948,24 +11076,27 @@
    "scale": "uniform",
    "textures": [
     "Awning",
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
     "Rooftop units",
-    "Tank"
+    "Tank",
+    "Trim"
    ],
    "note": "An L-shaped tan-brick block: a five-storey wing and a three-storey wing, shops along both, a water tank.",
-   "parts": 28
+   "parts": 41
   },
   {
    "key": "downtown_row_shops",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_row_shops.glb",
-   "tris": 120,
-   "budget": 1400,
+   "tris": 852,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    19.2,
+    19.24,
     13.8,
     10.4
    ],
@@ -10976,23 +11107,26 @@
    "scale": "uniform",
    "textures": [
     "Cornice",
+    "Downpipe",
     "Facade",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A row of four attached shops, 19 m long, each a different height, material and colour.",
-   "parts": 40
+   "parts": 69
   },
   {
    "key": "downtown_glass_corner",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_glass_corner.glb",
-   "tris": 88,
-   "budget": 1400,
+   "tris": 136,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    18.94,
+    19.06,
     21.0,
-    16.0
+    16.24
    ],
    "height_vs_player": 11.8,
    "collider": [
@@ -11002,23 +11136,25 @@
    "textures": [
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "A 1960s-style concrete block with a round glass corner tower.",
-   "parts": 20
+   "parts": 24
   },
   {
    "key": "downtown_warehouse_loft",
    "sub": "buildings/downtown",
    "path": "assets/map models/buildings/downtown/downtown_warehouse_loft.glb",
-   "tris": 94,
-   "budget": 1400,
+   "tris": 166,
+   "budget": 4200,
    "ok": true,
    "size_m": [
-    28.0,
+    28.24,
     29.3,
-    18.1
+    18.24
    ],
    "height_vs_player": 16.46,
    "collider": [
@@ -11030,17 +11166,19 @@
     "Door",
     "Facade",
     "Faded sign",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A six-storey old brick warehouse, 28 m long, broken windows, a faded painted sign band, loading bays.",
-   "parts": 9
+   "parts": 13
   },
   {
    "key": "corp_cylinder_tower",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_cylinder_tower.glb",
-   "tris": 212,
-   "budget": 1200,
+   "tris": 278,
+   "budget": 3600,
    "ok": true,
    "size_m": [
     26.0,
@@ -11067,13 +11205,13 @@
    "key": "corp_twin_towers",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_twin_towers.glb",
-   "tris": 112,
-   "budget": 1200,
+   "tris": 460,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    36.0,
+    36.24,
     62.4,
-    18.0
+    18.27
    ],
    "height_vs_player": 35.06,
    "collider": [
@@ -11081,50 +11219,56 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Downpipe",
     "Facade",
     "Hut",
+    "Plinth",
     "Roof",
-    "Rooftop units"
+    "Rooftop units",
+    "Trim"
    ],
    "note": "Two pale concrete towers of different heights (60 and 52 m) on a glass podium, joined by a glass skybridge.",
-   "parts": 26
+   "parts": 51
   },
   {
    "key": "corp_brutalist",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_brutalist.glb",
-   "tris": 86,
-   "budget": 1200,
+   "tris": 254,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    34.0,
-    32.0,
-    26.0
+    34.24,
+    32.04,
+    26.24
    ],
-   "height_vs_player": 17.98,
+   "height_vs_player": 18.0,
    "collider": [
     "box"
    ],
    "scale": "uniform",
    "textures": [
     "Concrete",
+    "Downpipe",
     "Facade",
-    "Roof"
+    "Plinth",
+    "Roof",
+    "Trim"
    ],
    "note": "A grey concrete brutalist office, wider at each floor going up, standing on a core and pillars.",
-   "parts": 23
+   "parts": 33
   },
   {
    "key": "corp_campus",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_campus.glb",
-   "tris": 86,
-   "budget": 1200,
+   "tris": 410,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    60.0,
+    60.24,
     14.0,
-    46.56
+    46.71
    ],
    "height_vs_player": 7.87,
    "collider": [
@@ -11132,51 +11276,56 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Downpipe",
     "Facade",
     "Lawn",
+    "Plinth",
     "Roof",
-    "Sign"
+    "Sign",
+    "Trim"
    ],
    "note": "A low white three-storey office campus in a U around a lawn, with a round glass atrium.",
-   "parts": 30
+   "parts": 45
   },
   {
    "key": "corp_wedge_top",
    "sub": "buildings/company",
    "path": "assets/map models/buildings/company/corp_wedge_top.glb",
-   "tris": 26,
-   "budget": 1200,
+   "tris": 206,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    24.0,
-    82.0,
-    23.0
+    24.24,
+    82.04,
+    23.12
    ],
-   "height_vs_player": 46.07,
+   "height_vs_player": 46.09,
    "collider": [
     "box"
    ],
    "scale": "uniform",
    "textures": [
     "Canopy",
-    "Facade"
+    "Facade",
+    "Plinth",
+    "Trim"
    ],
    "note": "An 82 m dark-glass tower with a sharply slanted crown.",
-   "parts": 9
+   "parts": 24
   },
   {
    "key": "car_sedan_fullsize_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sedan_fullsize_a.glb",
-   "tris": 952,
-   "budget": 1200,
+   "tris": 1392,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    1.48,
+    1.5,
     2.22
    ],
-   "height_vs_player": 0.83,
+   "height_vs_player": 0.84,
    "collider": [
     "box"
    ],
@@ -11199,15 +11348,15 @@
    "key": "car_sedan_fullsize_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sedan_fullsize_b.glb",
-   "tris": 952,
-   "budget": 1200,
+   "tris": 1392,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    1.48,
+    1.5,
     2.22
    ],
-   "height_vs_player": 0.83,
+   "height_vs_player": 0.84,
    "collider": [
     "box"
    ],
@@ -11230,15 +11379,15 @@
    "key": "car_sedan_fullsize_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sedan_fullsize_c.glb",
-   "tris": 952,
-   "budget": 1200,
+   "tris": 1392,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    1.48,
+    1.5,
     2.22
    ],
-   "height_vs_player": 0.83,
+   "height_vs_player": 0.84,
    "collider": [
     "box"
    ],
@@ -11261,15 +11410,15 @@
    "key": "car_muscle_coupe_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_muscle_coupe_a.glb",
-   "tris": 1056,
-   "budget": 1200,
+   "tris": 1560,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.35,
+    1.37,
     2.11
    ],
-   "height_vs_player": 0.76,
+   "height_vs_player": 0.77,
    "collider": [
     "box"
    ],
@@ -11293,15 +11442,15 @@
    "key": "car_muscle_coupe_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_muscle_coupe_b.glb",
-   "tris": 1056,
-   "budget": 1200,
+   "tris": 1560,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.35,
+    1.37,
     2.11
    ],
-   "height_vs_player": 0.76,
+   "height_vs_player": 0.77,
    "collider": [
     "box"
    ],
@@ -11325,15 +11474,15 @@
    "key": "car_muscle_coupe_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_muscle_coupe_c.glb",
-   "tris": 1056,
-   "budget": 1200,
+   "tris": 1560,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.35,
+    1.37,
     2.11
    ],
-   "height_vs_player": 0.76,
+   "height_vs_player": 0.77,
    "collider": [
     "box"
    ],
@@ -11357,15 +11506,15 @@
    "key": "car_hatchback_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_hatchback_a.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.42,
+    1.44,
     1.94
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -11387,15 +11536,15 @@
    "key": "car_hatchback_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_hatchback_b.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.42,
+    1.44,
     1.94
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -11417,15 +11566,15 @@
    "key": "car_hatchback_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_hatchback_c.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.42,
+    1.44,
     1.94
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -11447,15 +11596,15 @@
    "key": "car_station_wagon_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_station_wagon_a.glb",
-   "tris": 988,
-   "budget": 1200,
+   "tris": 1444,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.53,
+    1.54,
     2.04
    ],
-   "height_vs_player": 0.86,
+   "height_vs_player": 0.87,
    "collider": [
     "box"
    ],
@@ -11477,15 +11626,15 @@
    "key": "car_station_wagon_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_station_wagon_b.glb",
-   "tris": 988,
-   "budget": 1200,
+   "tris": 1444,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.53,
+    1.54,
     2.04
    ],
-   "height_vs_player": 0.86,
+   "height_vs_player": 0.87,
    "collider": [
     "box"
    ],
@@ -11507,15 +11656,15 @@
    "key": "car_station_wagon_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_station_wagon_c.glb",
-   "tris": 988,
-   "budget": 1200,
+   "tris": 1444,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.0,
-    1.53,
+    1.54,
     2.04
    ],
-   "height_vs_player": 0.86,
+   "height_vs_player": 0.87,
    "collider": [
     "box"
    ],
@@ -11537,15 +11686,15 @@
    "key": "car_pickup_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_pickup_a.glb",
-   "tris": 1004,
-   "budget": 1200,
+   "tris": 1540,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.54,
-    1.77,
+    1.79,
     2.26
    ],
-   "height_vs_player": 1.0,
+   "height_vs_player": 1.01,
    "collider": [
     "box"
    ],
@@ -11567,15 +11716,15 @@
    "key": "car_pickup_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_pickup_b.glb",
-   "tris": 1004,
-   "budget": 1200,
+   "tris": 1540,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.54,
-    1.77,
+    1.79,
     2.26
    ],
-   "height_vs_player": 1.0,
+   "height_vs_player": 1.01,
    "collider": [
     "box"
    ],
@@ -11597,15 +11746,15 @@
    "key": "car_pickup_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_pickup_c.glb",
-   "tris": 1004,
-   "budget": 1200,
+   "tris": 1540,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.54,
-    1.77,
+    1.79,
     2.26
    ],
-   "height_vs_player": 1.0,
+   "height_vs_player": 1.01,
    "collider": [
     "box"
    ],
@@ -11627,15 +11776,15 @@
    "key": "car_suv_boxy_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_suv_boxy_a.glb",
-   "tris": 1084,
-   "budget": 1200,
+   "tris": 1632,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.9,
-    1.9,
+    1.92,
     2.22
    ],
-   "height_vs_player": 1.07,
+   "height_vs_player": 1.08,
    "collider": [
     "box"
    ],
@@ -11660,15 +11809,15 @@
    "key": "car_suv_boxy_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_suv_boxy_b.glb",
-   "tris": 1084,
-   "budget": 1200,
+   "tris": 1632,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.9,
-    1.9,
+    1.92,
     2.22
    ],
-   "height_vs_player": 1.07,
+   "height_vs_player": 1.08,
    "collider": [
     "box"
    ],
@@ -11693,15 +11842,15 @@
    "key": "car_suv_boxy_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_suv_boxy_c.glb",
-   "tris": 1084,
-   "budget": 1200,
+   "tris": 1632,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.9,
-    1.9,
+    1.92,
     2.22
    ],
-   "height_vs_player": 1.07,
+   "height_vs_player": 1.08,
    "collider": [
     "box"
    ],
@@ -11726,15 +11875,15 @@
    "key": "car_minivan_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_minivan_a.glb",
-   "tris": 920,
-   "budget": 1200,
+   "tris": 1360,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.1,
-    1.8,
+    1.81,
     2.14
    ],
-   "height_vs_player": 1.01,
+   "height_vs_player": 1.02,
    "collider": [
     "box"
    ],
@@ -11758,15 +11907,15 @@
    "key": "car_minivan_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_minivan_b.glb",
-   "tris": 920,
-   "budget": 1200,
+   "tris": 1360,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.1,
-    1.8,
+    1.81,
     2.14
    ],
-   "height_vs_player": 1.01,
+   "height_vs_player": 1.02,
    "collider": [
     "box"
    ],
@@ -11790,15 +11939,15 @@
    "key": "car_minivan_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_minivan_c.glb",
-   "tris": 944,
-   "budget": 1200,
+   "tris": 1384,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.1,
-    1.8,
+    1.81,
     2.14
    ],
-   "height_vs_player": 1.01,
+   "height_vs_player": 1.02,
    "collider": [
     "box"
    ],
@@ -11823,12 +11972,12 @@
    "key": "car_beetle_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_beetle_a.glb",
-   "tris": 1064,
-   "budget": 1200,
+   "tris": 1416,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.5,
+    1.52,
     1.7
    ],
    "height_vs_player": 0.85,
@@ -11853,12 +12002,12 @@
    "key": "car_beetle_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_beetle_b.glb",
-   "tris": 1064,
-   "budget": 1200,
+   "tris": 1416,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.5,
+    1.52,
     1.7
    ],
    "height_vs_player": 0.85,
@@ -11883,12 +12032,12 @@
    "key": "car_beetle_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_beetle_c.glb",
-   "tris": 1064,
-   "budget": 1200,
+   "tris": 1416,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.1,
-    1.5,
+    1.52,
     1.7
    ],
    "height_vs_player": 0.85,
@@ -11913,15 +12062,15 @@
    "key": "car_panel_van_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_panel_van_a.glb",
-   "tris": 1016,
-   "budget": 1200,
+   "tris": 1424,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    2.08,
+    2.1,
     2.28
    ],
-   "height_vs_player": 1.17,
+   "height_vs_player": 1.18,
    "collider": [
     "box"
    ],
@@ -11944,15 +12093,15 @@
    "key": "car_panel_van_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_panel_van_b.glb",
-   "tris": 1016,
-   "budget": 1200,
+   "tris": 1424,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    2.08,
+    2.1,
     2.28
    ],
-   "height_vs_player": 1.17,
+   "height_vs_player": 1.18,
    "collider": [
     "box"
    ],
@@ -11975,15 +12124,15 @@
    "key": "car_panel_van_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_panel_van_c.glb",
-   "tris": 1016,
-   "budget": 1200,
+   "tris": 1424,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     5.6,
-    2.08,
+    2.1,
     2.28
    ],
-   "height_vs_player": 1.17,
+   "height_vs_player": 1.18,
    "collider": [
     "box"
    ],
@@ -12006,15 +12155,15 @@
    "key": "car_sports_wedge_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sports_wedge_a.glb",
-   "tris": 940,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.23,
+    1.25,
     2.04
    ],
-   "height_vs_player": 0.69,
+   "height_vs_player": 0.7,
    "collider": [
     "box"
    ],
@@ -12037,15 +12186,15 @@
    "key": "car_sports_wedge_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sports_wedge_b.glb",
-   "tris": 940,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.23,
+    1.25,
     2.04
    ],
-   "height_vs_player": 0.69,
+   "height_vs_player": 0.7,
    "collider": [
     "box"
    ],
@@ -12068,15 +12217,15 @@
    "key": "car_sports_wedge_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_sports_wedge_c.glb",
-   "tris": 940,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.23,
+    1.25,
     2.04
    ],
-   "height_vs_player": 0.69,
+   "height_vs_player": 0.7,
    "collider": [
     "box"
    ],
@@ -12099,15 +12248,15 @@
    "key": "car_jeep_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_jeep_a.glb",
-   "tris": 1112,
-   "budget": 1200,
+   "tris": 1740,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.4,
-    1.87,
+    1.88,
     2.2
    ],
-   "height_vs_player": 1.05,
+   "height_vs_player": 1.06,
    "collider": [
     "box"
    ],
@@ -12128,15 +12277,15 @@
    "key": "car_jeep_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_jeep_b.glb",
-   "tris": 1112,
-   "budget": 1200,
+   "tris": 1740,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.4,
-    1.87,
+    1.88,
     2.2
    ],
-   "height_vs_player": 1.05,
+   "height_vs_player": 1.06,
    "collider": [
     "box"
    ],
@@ -12157,15 +12306,15 @@
    "key": "car_jeep_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_jeep_c.glb",
-   "tris": 1112,
-   "budget": 1200,
+   "tris": 1740,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.4,
-    1.87,
+    1.88,
     2.2
    ],
-   "height_vs_player": 1.05,
+   "height_vs_player": 1.06,
    "collider": [
     "box"
    ],
@@ -12186,15 +12335,15 @@
    "key": "car_compact_sedan_a",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_compact_sedan_a.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.42,
+    1.44,
     1.98
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -12217,15 +12366,15 @@
    "key": "car_compact_sedan_b",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_compact_sedan_b.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.42,
+    1.44,
     1.98
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -12248,15 +12397,15 @@
    "key": "car_compact_sedan_c",
    "sub": "vehicles/cars",
    "path": "assets/map models/vehicles/cars/car_compact_sedan_c.glb",
-   "tris": 924,
-   "budget": 1200,
+   "tris": 1364,
+   "budget": 2400,
    "ok": true,
    "size_m": [
     4.6,
-    1.42,
+    1.44,
     1.98
    ],
-   "height_vs_player": 0.8,
+   "height_vs_player": 0.81,
    "collider": [
     "box"
    ],
@@ -12279,8 +12428,8 @@
    "key": "hide_closet_light_closed",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_closet_light_closed.glb",
-   "tris": 392,
-   "budget": 600,
+   "tris": 718,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     1.2,
@@ -12300,14 +12449,14 @@
     "Wood"
    ],
    "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
-   "parts": 24
+   "parts": 28
   },
   {
    "key": "hide_closet_dark_closed",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_closet_dark_closed.glb",
-   "tris": 392,
-   "budget": 600,
+   "tris": 718,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     1.2,
@@ -12327,19 +12476,19 @@
     "Wood"
    ],
    "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door closed. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
-   "parts": 24
+   "parts": 28
   },
   {
    "key": "hide_closet_light_open",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_closet_light_open.glb",
-   "tris": 392,
-   "budget": 600,
+   "tris": 718,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     1.41,
     2.3,
-    1.01
+    1.03
    ],
    "height_vs_player": 1.29,
    "collider": [
@@ -12354,19 +12503,19 @@
     "Wood"
    ],
    "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Light wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
-   "parts": 24
+   "parts": 28
   },
   {
    "key": "hide_closet_dark_open",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_closet_dark_open.glb",
-   "tris": 392,
-   "budget": 600,
+   "tris": 718,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     1.41,
     2.3,
-    1.01
+    1.03
    ],
    "height_vs_player": 1.29,
    "collider": [
@@ -12381,14 +12530,14 @@
     "Wood"
    ],
    "note": "A walk-in closet the player can hide in (1.2 x 2.3 x 0.9 m, 1.0 m clear inside), louvred door to see out, coats hanging. Dark wood, door open. The 'Door' node hinges on the vertical line x = -0.52, z = 0.47.",
-   "parts": 24
+   "parts": 28
   },
   {
    "key": "hide_locker_single",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_locker_single.glb",
-   "tris": 162,
-   "budget": 300,
+   "tris": 326,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.6,
@@ -12410,14 +12559,14 @@
     "Locker"
    ],
    "note": "A tall grey metal locker a player fits in, door with vents to see out. 'Door 1' hinges at x = -0.28, z = 0.285.",
-   "parts": 13
+   "parts": 18
   },
   {
    "key": "hide_locker_row",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_locker_row.glb",
-   "tris": 462,
-   "budget": 800,
+   "tris": 954,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     1.8,
@@ -12439,14 +12588,14 @@
     "Locker"
    ],
    "note": "A row of three grey lockers; the middle one is the hiding spot. 'Door N' nodes hinge on their left edge.",
-   "parts": 37
+   "parts": 52
   },
   {
    "key": "hide_locker_row_open",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_locker_row_open.glb",
-   "tris": 462,
-   "budget": 800,
+   "tris": 954,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     1.8,
@@ -12468,14 +12617,14 @@
     "Locker"
    ],
    "note": "The locker row with the middle door open.",
-   "parts": 37
+   "parts": 52
   },
   {
    "key": "hide_locker_row_rusty",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_locker_row_rusty.glb",
-   "tris": 462,
-   "budget": 800,
+   "tris": 954,
+   "budget": 1600,
    "ok": true,
    "size_m": [
     1.84,
@@ -12497,14 +12646,14 @@
     "Locker"
    ],
    "note": "A rusting green locker row, one door sprung, one bent.",
-   "parts": 37
+   "parts": 52
   },
   {
    "key": "hide_bed_iron_quilt",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_bed_iron_quilt.glb",
-   "tris": 374,
-   "budget": 700,
+   "tris": 536,
+   "budget": 1400,
    "ok": true,
    "size_m": [
     1.58,
@@ -12532,8 +12681,8 @@
    "key": "hide_bed_iron_blanket",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_bed_iron_blanket.glb",
-   "tris": 374,
-   "budget": 700,
+   "tris": 536,
+   "budget": 1400,
    "ok": true,
    "size_m": [
     1.58,
@@ -12561,15 +12710,15 @@
    "key": "hide_dumpster_green",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_dumpster_green.glb",
-   "tris": 346,
-   "budget": 420,
+   "tris": 506,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    2.0,
-    1.5,
+    1.99,
+    1.53,
     1.28
    ],
-   "height_vs_player": 0.84,
+   "height_vs_player": 0.86,
    "collider": [
     "box",
     1.9,
@@ -12590,15 +12739,15 @@
    "key": "hide_dumpster_green_open",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_dumpster_green_open.glb",
-   "tris": 440,
-   "budget": 520,
+   "tris": 642,
+   "budget": 1040,
    "ok": true,
    "size_m": [
-    2.0,
-    2.67,
+    1.99,
+    2.69,
     1.73
    ],
-   "height_vs_player": 1.5,
+   "height_vs_player": 1.51,
    "collider": [
     "box",
     1.9,
@@ -12620,15 +12769,15 @@
    "key": "hide_dumpster_blue_ajar",
    "sub": "gameplay/hiding",
    "path": "assets/map models/gameplay/hiding/hide_dumpster_blue_ajar.glb",
-   "tris": 346,
-   "budget": 420,
+   "tris": 506,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    2.0,
-    1.89,
+    1.99,
+    1.91,
     1.28
    ],
-   "height_vs_player": 1.06,
+   "height_vs_player": 1.07,
    "collider": [
     "box",
     1.9,
@@ -12649,8 +12798,8 @@
    "key": "barricade_door_loose_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_loose_pale.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.6,
@@ -12674,8 +12823,8 @@
    "key": "barricade_door_loose_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_loose_grey.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.45,
@@ -12699,8 +12848,8 @@
    "key": "barricade_door_half_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_half_pale.glb",
-   "tris": 232,
-   "budget": 420,
+   "tris": 360,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -12724,8 +12873,8 @@
    "key": "barricade_door_half_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_half_grey.glb",
-   "tris": 232,
-   "budget": 420,
+   "tris": 360,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.41,
@@ -12749,8 +12898,8 @@
    "key": "barricade_door_full_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_full_pale.glb",
-   "tris": 260,
-   "budget": 420,
+   "tris": 420,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -12776,8 +12925,8 @@
    "key": "barricade_door_full_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_full_grey.glb",
-   "tris": 260,
-   "budget": 420,
+   "tris": 420,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -12803,8 +12952,8 @@
    "key": "barricade_door_broken_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_broken_pale.glb",
-   "tris": 340,
-   "budget": 420,
+   "tris": 564,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -12828,8 +12977,8 @@
    "key": "barricade_door_broken_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_door_broken_grey.glb",
-   "tris": 340,
-   "budget": 420,
+   "tris": 564,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -12853,8 +13002,8 @@
    "key": "barricade_window_loose_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_loose_pale.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.45,
@@ -12878,8 +13027,8 @@
    "key": "barricade_window_loose_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_loose_grey.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.36,
@@ -12903,8 +13052,8 @@
    "key": "barricade_window_half_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_half_pale.glb",
-   "tris": 232,
-   "budget": 420,
+   "tris": 360,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.53,
@@ -12928,8 +13077,8 @@
    "key": "barricade_window_half_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_half_grey.glb",
-   "tris": 232,
-   "budget": 420,
+   "tris": 360,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.65,
@@ -12953,12 +13102,12 @@
    "key": "barricade_window_full_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_full_pale.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
-    1.31,
-    1.19,
+    1.3,
+    1.18,
     0.04
    ],
    "height_vs_player": 0.67,
@@ -12980,15 +13129,15 @@
    "key": "barricade_window_full_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_full_grey.glb",
-   "tris": 156,
-   "budget": 420,
+   "tris": 252,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
-    1.1,
+    1.09,
     0.04
    ],
-   "height_vs_player": 0.62,
+   "height_vs_player": 0.61,
    "collider": [
     "box",
     1.3,
@@ -13007,12 +13156,12 @@
    "key": "barricade_window_broken_pale",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_broken_pale.glb",
-   "tris": 236,
-   "budget": 420,
+   "tris": 396,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.3,
-    1.16,
+    1.15,
     0.88
    ],
    "height_vs_player": 0.65,
@@ -13032,8 +13181,8 @@
    "key": "barricade_window_broken_grey",
    "sub": "gameplay/barricades",
    "path": "assets/map models/gameplay/barricades/barricade_window_broken_grey.glb",
-   "tris": 236,
-   "budget": 420,
+   "tris": 396,
+   "budget": 840,
    "ok": true,
    "size_m": [
     1.31,
@@ -13057,8 +13206,8 @@
    "key": "door_breakable_white_1_intact",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_white_1_intact.glb",
-   "tris": 280,
-   "budget": 520,
+   "tris": 556,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13080,14 +13229,14 @@
     "Hinge"
    ],
    "note": "Breakable white door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 14
+   "parts": 24
   },
   {
    "key": "door_breakable_white_2_cracked",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_white_2_cracked.glb",
-   "tris": 388,
-   "budget": 520,
+   "tris": 664,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13111,14 +13260,14 @@
     "Hinge"
    ],
    "note": "Breakable white door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 18
+   "parts": 28
   },
   {
    "key": "door_breakable_white_3_splintered",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_white_3_splintered.glb",
-   "tris": 496,
-   "budget": 520,
+   "tris": 628,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13141,14 +13290,14 @@
     "Hinge"
    ],
    "note": "Breakable white door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 22
+   "parts": 28
   },
   {
    "key": "door_breakable_white_4_smashed",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_white_4_smashed.glb",
-   "tris": 332,
-   "budget": 520,
+   "tris": 398,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.49,
@@ -13168,14 +13317,14 @@
     "Hinge"
    ],
    "note": "Breakable white door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "door_breakable_dark_1_intact",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_dark_1_intact.glb",
-   "tris": 280,
-   "budget": 520,
+   "tris": 556,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13197,14 +13346,14 @@
     "Hinge"
    ],
    "note": "Breakable dark door, stage 1 of 4 (whole). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 14
+   "parts": 24
   },
   {
    "key": "door_breakable_dark_2_cracked",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_dark_2_cracked.glb",
-   "tris": 388,
-   "budget": 520,
+   "tris": 664,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13228,14 +13377,14 @@
     "Hinge"
    ],
    "note": "Breakable dark door, stage 2 of 4 (cracked across beside the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 18
+   "parts": 28
   },
   {
    "key": "door_breakable_dark_3_splintered",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_dark_3_splintered.glb",
-   "tris": 496,
-   "budget": 520,
+   "tris": 628,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     1.2,
@@ -13258,14 +13407,14 @@
     "Hinge"
    ],
    "note": "Breakable dark door, stage 3 of 4 (a ragged hole punched through by the lock). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 22
+   "parts": 28
   },
   {
    "key": "door_breakable_dark_4_smashed",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_breakable_dark_4_smashed.glb",
-   "tris": 332,
-   "budget": 520,
+   "tris": 398,
+   "budget": 1040,
    "ok": true,
    "size_m": [
     2.49,
@@ -13285,14 +13434,14 @@
     "Hinge"
    ],
    "note": "Breakable dark door, stage 4 of 4 (kicked in, the leaf split and hanging). All four stages share one frame and pivot, so the game can swap them as the door takes hits. Place like the doors (x = 0.5 on a doorway wall).",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "door_chained_white",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_chained_white.glb",
-   "tris": 632,
-   "budget": 700,
+   "tris": 900,
+   "budget": 1400,
    "ok": true,
    "size_m": [
     1.33,
@@ -13322,8 +13471,8 @@
    "key": "door_chained_dark",
    "sub": "gameplay/doors",
    "path": "assets/map models/gameplay/doors/door_chained_dark.glb",
-   "tris": 632,
-   "budget": 700,
+   "tris": 900,
+   "budget": 1400,
    "ok": true,
    "size_m": [
     1.33,
@@ -13353,8 +13502,8 @@
    "key": "candle_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/candle_lit.glb",
-   "tris": 106,
-   "budget": 130,
+   "tris": 156,
+   "budget": 260,
    "ok": true,
    "size_m": [
     0.04,
@@ -13378,8 +13527,8 @@
    "key": "candle_out",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/candle_out.glb",
-   "tris": 118,
-   "budget": 130,
+   "tris": 174,
+   "budget": 260,
    "ok": true,
    "size_m": [
     0.07,
@@ -13402,8 +13551,8 @@
    "key": "candle_stub",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/candle_stub.glb",
-   "tris": 118,
-   "budget": 130,
+   "tris": 174,
+   "budget": 260,
    "ok": true,
    "size_m": [
     0.07,
@@ -13426,13 +13575,13 @@
    "key": "candles_plate_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/candles_plate_lit.glb",
-   "tris": 516,
-   "budget": 600,
+   "tris": 762,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     0.32,
     0.27,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.15,
    "collider": [
@@ -13452,13 +13601,13 @@
    "key": "candles_plate_out",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/candles_plate_out.glb",
-   "tris": 552,
-   "budget": 600,
+   "tris": 816,
+   "budget": 1200,
    "ok": true,
    "size_m": [
     0.32,
     0.23,
-    0.3
+    0.32
    ],
    "height_vs_player": 0.13,
    "collider": [
@@ -13477,13 +13626,13 @@
    "key": "lantern_oil_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_oil_lit.glb",
-   "tris": 274,
-   "budget": 300,
+   "tris": 390,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.17,
     0.38,
-    0.16
+    0.17
    ],
    "height_vs_player": 0.22,
    "collider": [
@@ -13502,13 +13651,13 @@
    "key": "lantern_oil_out",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_oil_out.glb",
-   "tris": 238,
-   "budget": 300,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.17,
     0.38,
-    0.16
+    0.17
    ],
    "height_vs_player": 0.22,
    "collider": [
@@ -13526,13 +13675,13 @@
    "key": "lantern_oil_rusty_out",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_oil_rusty_out.glb",
-   "tris": 238,
-   "budget": 300,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.17,
     0.38,
-    0.16
+    0.17
    ],
    "height_vs_player": 0.22,
    "collider": [
@@ -13550,13 +13699,13 @@
    "key": "lantern_camping_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_camping_lit.glb",
-   "tris": 196,
-   "budget": 260,
+   "tris": 276,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.15,
     0.27,
-    0.13
+    0.14
    ],
    "height_vs_player": 0.15,
    "collider": [
@@ -13575,13 +13724,13 @@
    "key": "lantern_camping_out",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_camping_out.glb",
-   "tris": 196,
-   "budget": 260,
+   "tris": 276,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.15,
     0.27,
-    0.13
+    0.14
    ],
    "height_vs_player": 0.15,
    "collider": [
@@ -13600,13 +13749,13 @@
    "key": "lantern_camping_orange_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/lantern_camping_orange_lit.glb",
-   "tris": 196,
-   "budget": 260,
+   "tris": 276,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.15,
     0.27,
-    0.13
+    0.14
    ],
    "height_vs_player": 0.15,
    "collider": [
@@ -13625,8 +13774,8 @@
    "key": "road_flare_lit",
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/road_flare_lit.glb",
-   "tris": 60,
-   "budget": 120,
+   "tris": 78,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.24,
@@ -13650,7 +13799,7 @@
    "sub": "gameplay/lights",
    "path": "assets/map models/gameplay/lights/road_flare_spent.glb",
    "tris": 24,
-   "budget": 60,
+   "budget": 120,
    "ok": true,
    "size_m": [
     0.24,
@@ -13673,8 +13822,8 @@
    "key": "pickup_crate_cloth",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/pickup_crate_cloth.glb",
-   "tris": 64,
-   "budget": 80,
+   "tris": 96,
+   "budget": 160,
    "ok": true,
    "size_m": [
     0.62,
@@ -13700,13 +13849,13 @@
    "key": "pickup_stool",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/pickup_stool.glb",
-   "tris": 108,
-   "budget": 120,
+   "tris": 162,
+   "budget": 240,
    "ok": true,
    "size_m": [
     0.36,
     0.58,
-    0.34
+    0.36
    ],
    "height_vs_player": 0.33,
    "collider": [
@@ -13726,7 +13875,7 @@
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/pickup_floor_marker.glb",
    "tris": 20,
-   "budget": 30,
+   "budget": 60,
    "ok": true,
    "size_m": [
     0.62,
@@ -13749,8 +13898,8 @@
    "key": "lockbox_closed",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/lockbox_closed.glb",
-   "tris": 80,
-   "budget": 80,
+   "tris": 144,
+   "budget": 160,
    "ok": true,
    "size_m": [
     0.37,
@@ -13777,8 +13926,8 @@
    "key": "lockbox_open",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/lockbox_open.glb",
-   "tris": 80,
-   "budget": 80,
+   "tris": 144,
+   "budget": 160,
    "ok": true,
    "size_m": [
     0.37,
@@ -13805,15 +13954,15 @@
    "key": "lockbox_forced",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/lockbox_forced.glb",
-   "tris": 80,
-   "budget": 80,
+   "tris": 144,
+   "budget": 160,
    "ok": true,
    "size_m": [
     0.37,
     0.36,
     0.5
    ],
-   "height_vs_player": 0.21,
+   "height_vs_player": 0.2,
    "collider": [
     "box",
     0.37,
@@ -13833,8 +13982,8 @@
    "key": "safe_black_closed",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/safe_black_closed.glb",
-   "tris": 198,
-   "budget": 260,
+   "tris": 266,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.62,
@@ -13862,8 +14011,8 @@
    "key": "safe_black_open",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/safe_black_open.glb",
-   "tris": 198,
-   "budget": 260,
+   "tris": 266,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.78,
@@ -13891,8 +14040,8 @@
    "key": "safe_green_closed",
    "sub": "gameplay/pickups",
    "path": "assets/map models/gameplay/pickups/safe_green_closed.glb",
-   "tris": 198,
-   "budget": 260,
+   "tris": 266,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.62,
@@ -13920,13 +14069,13 @@
    "key": "propane_tank_intact",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/propane_tank_intact.glb",
-   "tris": 364,
-   "budget": 620,
+   "tris": 546,
+   "budget": 1240,
    "ok": true,
    "size_m": [
     0.38,
     1.16,
-    0.38
+    0.37
    ],
    "height_vs_player": 0.65,
    "collider": [
@@ -13946,13 +14095,13 @@
    "key": "propane_tank_rusty",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/propane_tank_rusty.glb",
-   "tris": 364,
-   "budget": 620,
+   "tris": 546,
+   "budget": 1240,
    "ok": true,
    "size_m": [
     0.38,
     1.16,
-    0.38
+    0.37
    ],
    "height_vs_player": 0.65,
    "collider": [
@@ -13972,8 +14121,8 @@
    "key": "propane_tank_ruptured",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/propane_tank_ruptured.glb",
-   "tris": 600,
-   "budget": 620,
+   "tris": 914,
+   "budget": 1240,
    "ok": true,
    "size_m": [
     3.1,
@@ -14000,13 +14149,13 @@
    "key": "fuel_drum_red",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuel_drum_red.glb",
-   "tris": 252,
-   "budget": 260,
+   "tris": 378,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.6,
     0.9,
-    0.6
+    0.59
    ],
    "height_vs_player": 0.51,
    "collider": [
@@ -14026,8 +14175,8 @@
    "key": "fuel_drum_blue_leaking",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuel_drum_blue_leaking.glb",
-   "tris": 260,
-   "budget": 280,
+   "tris": 386,
+   "budget": 560,
    "ok": true,
    "size_m": [
     2.16,
@@ -14053,8 +14202,8 @@
    "key": "fuel_drum_burnt",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuel_drum_burnt.glb",
-   "tris": 260,
-   "budget": 280,
+   "tris": 386,
+   "budget": 560,
    "ok": true,
    "size_m": [
     2.17,
@@ -14080,8 +14229,8 @@
    "key": "generator_off",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/generator_off.glb",
-   "tris": 192,
-   "budget": 300,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.73,
@@ -14110,8 +14259,8 @@
    "key": "generator_running",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/generator_running.glb",
-   "tris": 220,
-   "budget": 300,
+   "tris": 364,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.77,
@@ -14142,8 +14291,8 @@
    "key": "generator_blown",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/generator_blown.glb",
-   "tris": 212,
-   "budget": 300,
+   "tris": 356,
+   "budget": 600,
    "ok": true,
    "size_m": [
     2.54,
@@ -14173,8 +14322,8 @@
    "key": "fuse_box_closed",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuse_box_closed.glb",
-   "tris": 88,
-   "budget": 260,
+   "tris": 164,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.4,
@@ -14198,8 +14347,8 @@
    "key": "fuse_box_open",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuse_box_open.glb",
-   "tris": 184,
-   "budget": 260,
+   "tris": 260,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.54,
@@ -14224,8 +14373,8 @@
    "key": "fuse_box_sparking",
    "sub": "gameplay/hazards",
    "path": "assets/map models/gameplay/hazards/fuse_box_sparking.glb",
-   "tris": 244,
-   "budget": 260,
+   "tris": 320,
+   "budget": 520,
    "ok": true,
    "size_m": [
     0.54,
@@ -14252,13 +14401,13 @@
    "key": "medicine_cabinet_closed",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_closed.glb",
-   "tris": 124,
-   "budget": 500,
+   "tris": 252,
+   "budget": 1000,
    "ok": true,
    "size_m": [
-    0.5,
+    0.51,
     0.62,
-    0.14
+    0.17
    ],
    "height_vs_player": 0.35,
    "collider": [
@@ -14270,21 +14419,23 @@
    "scale": "uniform",
    "textures": [
     "Cabinet",
+    "Hinge",
     "Inside",
+    "Knob",
     "Mirror"
    ],
    "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door shut. 'Door' hinges at x = -0.25.",
-   "parts": 9
+   "parts": 12
   },
   {
    "key": "medicine_cabinet_stocked",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_stocked.glb",
-   "tris": 488,
-   "budget": 500,
+   "tris": 816,
+   "budget": 1000,
    "ok": true,
    "size_m": [
-    0.72,
+    0.73,
     0.62,
     0.59
    ],
@@ -14300,23 +14451,25 @@
     "Bottle",
     "Cabinet",
     "Cap",
+    "Hinge",
     "Inside",
+    "Knob",
     "Label",
     "Mirror",
     "Tube"
    ],
    "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): mirror door open, amber prescription bottles on the shelves (a pickup spot for the healing pills). 'Door' hinges at x = -0.25.",
-   "parts": 19
+   "parts": 22
   },
   {
    "key": "medicine_cabinet_ransacked",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/medicine_cabinet_ransacked.glb",
-   "tris": 296,
-   "budget": 500,
+   "tris": 480,
+   "budget": 1000,
    "ok": true,
    "size_m": [
-    0.72,
+    0.73,
     0.62,
     0.59
    ],
@@ -14332,20 +14485,22 @@
     "Bottle",
     "Cabinet",
     "Cap",
+    "Hinge",
     "Inside",
+    "Knob",
     "Label",
     "Mirror cracked",
     "Tablets"
    ],
    "note": "A bathroom mirror cabinet (hang its pivot about 1.2 m up, back against the wall): the mirror cracked, door open, one bottle tipped over and a few tablets left. 'Door' hinges at x = -0.25.",
-   "parts": 17
+   "parts": 20
   },
   {
    "key": "pill_organizer_full",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/pill_organizer_full.glb",
-   "tris": 392,
-   "budget": 420,
+   "tris": 648,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.21,
@@ -14372,8 +14527,8 @@
    "key": "pill_organizer_part",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/pill_organizer_part.glb",
-   "tris": 296,
-   "budget": 420,
+   "tris": 552,
+   "budget": 840,
    "ok": true,
    "size_m": [
     0.21,
@@ -14400,8 +14555,8 @@
    "key": "pharmacy_bag",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/pharmacy_bag.glb",
-   "tris": 192,
-   "budget": 220,
+   "tris": 312,
+   "budget": 440,
    "ok": true,
    "size_m": [
     0.21,
@@ -14432,8 +14587,8 @@
    "key": "rx_bottles_spilled",
    "sub": "gameplay/pill_spots",
    "path": "assets/map models/gameplay/pill_spots/rx_bottles_spilled.glb",
-   "tris": 408,
-   "budget": 440,
+   "tris": 552,
+   "budget": 880,
    "ok": true,
    "size_m": [
     0.29,
