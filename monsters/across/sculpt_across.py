@@ -183,10 +183,10 @@ def _grin_head(H):
         # above each eye, curving down toward the nose
         skin_fold([H(s * 0.054, -0.086, 0.040), H(s * 0.036, -0.094, 0.050), H(s * 0.018, -0.097, 0.044),
                    H(s * 0.010, -0.099, 0.024), H(s * 0.009, -0.101, 0.004)], 0.0020, 0.0075)
-    for i, z in enumerate((0.054, 0.068, 0.083)):                                        # the forehead, bunched and pulled up
-        w = 0.040 - 0.006 * i                                                            # to a peak in the middle
-        skin_fold([H(-w, -0.078, z - 0.012), H(-w * 0.45, -0.087, z - 0.002), H(0, -0.090, z + 0.006),
-                   H(w * 0.45, -0.087, z - 0.002), H(w, -0.078, z - 0.012)], 0.0014, 0.0062)
+    for i, z in enumerate((0.054, 0.068)):                                               # the forehead, bunched and pulled up
+        w = 0.040 - 0.006 * i                                                            # (gently: no mound where they meet)
+        skin_fold([H(-w, -0.078, z - 0.010), H(-w * 0.45, -0.087, z - 0.002), H(0, -0.089, z + 0.002),
+                   H(w * 0.45, -0.087, z - 0.002), H(w, -0.078, z - 0.010)], 0.0011, 0.0058)
     for s in (-1, 1):
         ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)          # small ears
         ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
@@ -803,7 +803,7 @@ def noise3(P, freqs, amps, seed):
             out += a * np.sin(P @ d * f * 2 * math.pi + r.uniform(0, 6.3))
     return out / 6
 
-def vein_curves(v, tags, seed=5):
+def vein_curves(v, tags, seed=5, n_seeds=150):
     """branching veins grown from many seeds on the skin. returns points (1.5 mm apart) and a radius per point"""
     r = np.random.default_rng(seed)
     ax = np.abs(v[:, 0]); z = v[:, 2]
@@ -819,7 +819,7 @@ def vein_curves(v, tags, seed=5):
     w += 1.3 * ((ax < 0.16) & (z > 0.80) & (z <= 1.36))
     w += 1.2 * ((ax < 0.16) & (z > 0.10) & (z <= 0.80))
     w *= skin
-    idx = r.choice(len(v), size=150, replace=False, p=w / w.sum())
+    idx = r.choice(len(v), size=n_seeds, replace=False, p=w / w.sum())
     pts, rad = [], []
     step = 0.0015
     for i in idx:
@@ -850,6 +850,9 @@ def project_to_surface(Q, prims, iters=6):
         Q = Q - g * d[:, None]
     return Q
 
+# skin add-ons, for trying textures: none (the base skin), medium or heavy extra pores, moles and black veins
+SKIN_ADDONS = os.environ.get('ACROSS_SKIN_ADDONS', 'none')
+ADD = {'none': 0, 'medium': 1, 'heavy': 2}[SKIN_ADDONS]
 SKIN = np.array([0.376, 0.413, 0.376])    # soft grey, open skin bakes to about #9ea59e (sRGB)
 VEIN = np.array([0.40, 0.38, 0.58])
 
@@ -979,11 +982,12 @@ def body_detail(v, f, prims):
     # porous skin: a sparse scatter of tiny dark pores, and a barely-there web of fine capillaries
     M = _vertex_avg(f, len(v))
     rng = np.random.default_rng(97)
-    dens = 0.025 + 0.02 * (noise3(v, [8], [1], 101) > 0)                                # patchy pore density
+    dens = (0.025 + 0.02 * (noise3(v, [8], [1], 101) > 0)) * (1.0, 2.2, 3.8)[ADD]          # patchy pore density
     pore = (rng.random(len(v)) < dens).astype(float)
     pore = 0.6 * pore + 0.4 * (M @ pore)                                                 # a dot of one or two texels
     pore[np.isin(tags, ['eye', 'nail', 'lid', 'lip', 'tooth', 'gum'])] = 0
-    col = col * (1 - 0.42 * np.clip(pore, 0, 1))[:, None] + np.array([0.10, 0.09, 0.09]) * (0.42 * np.clip(pore, 0, 1))[:, None]
+    ps = (0.42, 0.52, 0.62)[ADD]
+    col = col * (1 - ps * np.clip(pore, 0, 1))[:, None] + np.array([0.10, 0.09, 0.09]) * (ps * np.clip(pore, 0, 1))[:, None]
     def ridged(seed, freqs, amps, width):
         x = noise3(v, freqs, amps, seed); x = x / (x.std() + 1e-9)
         return np.clip(1 - np.abs(x) / width, 0, 1)
@@ -992,6 +996,29 @@ def body_detail(v, f, prims):
     cap = cap * (1 - 0.7 * on_face)                                                       # only a trace on the face
     cap[np.isin(tags, ['eye', 'nail', 'lid', 'tooth', 'gum'])] = 0
     col = col * (1 - 0.11 * cap[:, None]) + VEIN[None, :] * (0.11 * cap[:, None])
+    plain = np.isin(tags, ['eye', 'pupil', 'nail', 'lid', 'lip', 'tooth', 'gum'])
+    if ADD:
+        # black veins: thin, flat, dark branching lines under the skin, kept off the face
+        bp, br = vein_curves(v, tags, seed=41, n_seeds=(0, 110, 260)[ADD])
+        bp = project_to_surface(bp, prims)
+        dist, j = cKDTree(bp).query(v2, distance_upper_bound=0.006)
+        ok = np.isfinite(dist)
+        rr = np.where(ok, 0.62 * br[np.minimum(j, len(br) - 1)], 1.0)
+        bl = np.where(ok, np.clip(1 - dist / rr, 0, 1), 0.0) ** 0.7
+        bl = bl * (1 - on_face) * ~plain * (0.75, 0.92)[ADD - 1]
+        col = col * (1 - bl[:, None]) + np.array([0.035, 0.035, 0.045]) * bl[:, None]
+        # moles: small dark brown spots, a few raised a touch in colour only
+        mr = np.random.default_rng(53)
+        cand = np.where(~plain & (np.isin(tags, ['skin', 'muscle', 'cord', 'fold'])))[0]
+        mi = mr.choice(cand, size=(0, 140, 400)[ADD], replace=False)
+        mrad = mr.uniform(0.0016, 0.0040, len(mi)) * np.where(mr.random(len(mi)) < 0.15, 1.7, 1.0)
+        tree = cKDTree(v2)
+        for c, rad in zip(v2[mi], mrad):
+            ids = tree.query_ball_point(c, rad * 1.4)
+            if not ids: continue
+            dd = np.linalg.norm(v2[ids] - c, axis=1)
+            a = np.clip((rad * 1.4 - dd) / (rad * 0.5), 0, 1) * 0.85
+            col[ids] = col[ids] * (1 - a[:, None]) + np.array([0.11, 0.075, 0.065]) * a[:, None]
     # the parting between the lips: a soft darker line painted in (the game mesh has no slit, see game_prims)
     if FACE == 'grin' and GRIN_DARK:
         inside = np.min([sd_prim(v2, pr) for pr in GRIN_DARK], axis=0)                  # the mouth and nose holes

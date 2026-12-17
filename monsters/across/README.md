@@ -46,6 +46,9 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
 
 ## Skin
 
+- Add-ons (experimental): `ACROSS_SKIN_ADDONS=none|medium|heavy` when building adds extra pores, dark moles and
+  thin black veins on top of the base skin without changing its colour. `none` is the default; black veins
+  stay off the face. Comparison: `skin_addons.png`.
 - Colour: a soft grey; open, unshaded skin bakes to about #9ea59e (`SKIN` in `sculpt_across.py` is the
   linear value). The Godot `undertone` setting tints it.
 - Baked shading in the colour texture, so the body's brutal shape reads even under flat game lighting:
