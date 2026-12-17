@@ -16,21 +16,21 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `foliage/trees/tree_oak_sapling.glb` | 228 (380) | 1.11 x 1.21 x 0.74 | 0.68x | cylinder 0.04 x 0.97 | oak, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_oak_grown.glb` | 654 (960) | 4.74 x 5.83 x 4.81 | 3.28x | cylinder 0.41 x 2.84 | oak, grown: 6.5 m tall (3.7x the player). Taller than the player. |
-| `foliage/trees/tree_oak_tall.glb` | 774 (1200) | 8.36 x 9.58 x 8.18 | 5.38x | cylinder 0.66 x 4.28 | oak, tall: 10.5 m tall (5.9x the player). Taller than the player. |
-| `foliage/trees/tree_maple_sapling.glb` | 228 (380) | 0.76 x 1.17 x 0.49 | 0.65x | cylinder 0.04 x 0.96 | maple, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_maple_grown.glb` | 594 (960) | 3.46 x 5.60 x 3.56 | 3.15x | cylinder 0.29 x 2.78 | maple, grown: 6.0 m tall (3.4x the player). Taller than the player. |
-| `foliage/trees/tree_maple_tall.glb` | 714 (1200) | 5.86 x 9.03 x 6.12 | 5.08x | cylinder 0.48 x 4.30 | maple, tall: 10.0 m tall (5.6x the player). Taller than the player. |
-| `foliage/trees/tree_birch_sapling.glb` | 228 (380) | 0.40 x 1.33 x 0.28 | 0.75x | cylinder 0.04 x 1.27 | birch, sapling: 1.4 m tall (0.8x the player). Below the player's head. |
-| `foliage/trees/tree_birch_grown.glb` | 534 (960) | 1.90 x 6.26 x 1.79 | 3.52x | cylinder 0.22 x 4.35 | birch, grown: 7.0 m tall (3.9x the player). Taller than the player. |
-| `foliage/trees/tree_birch_tall.glb` | 654 (1200) | 3.08 x 10.41 x 2.99 | 5.85x | cylinder 0.36 x 6.83 | birch, tall: 11.5 m tall (6.5x the player). Taller than the player. |
-| `foliage/trees/tree_sycamore_sapling.glb` | 228 (380) | 1.12 x 1.01 x 0.92 | 0.57x | cylinder 0.04 x 0.94 | sycamore, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_sycamore_grown.glb` | 654 (960) | 5.91 x 5.27 x 5.64 | 2.96x | cylinder 0.40 x 2.88 | sycamore, grown: 7.0 m tall (3.9x the player). Taller than the player. |
-| `foliage/trees/tree_sycamore_tall.glb` | 774 (1200) | 8.91 x 9.18 x 9.39 | 5.16x | cylinder 0.69 x 4.58 | sycamore, tall: 12.0 m tall (6.7x the player). Taller than the player. |
-| `foliage/trees/tree_evergreen_sapling.glb` | 102 (380) | 0.87 x 1.51 x 0.78 | 0.85x | cylinder 0.04 x 0.69 | evergreen, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
-| `foliage/trees/tree_evergreen_grown.glb` | 210 (960) | 3.22 x 9.24 x 3.07 | 5.19x | cylinder 0.29 x 1.78 | evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player. |
-| `foliage/trees/tree_evergreen_tall.glb` | 258 (1200) | 4.85 x 15.54 x 4.94 | 8.73x | cylinder 0.50 x 2.74 | evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player. |
+| `foliage/trees/tree_oak_sapling.glb` | 336 (600) | 1.11 x 1.18 x 0.74 | 0.66x | cylinder 0.04 x 0.97 | oak, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_oak_grown.glb` | 1638 (1800) | 4.93 x 5.94 x 5.05 | 3.34x | cylinder 0.41 x 2.84 | oak, grown: 6.5 m tall (3.7x the player). Taller than the player. |
+| `foliage/trees/tree_oak_tall.glb` | 1950 (2300) | 8.62 x 10.28 x 8.59 | 5.77x | cylinder 0.66 x 4.28 | oak, tall: 10.5 m tall (5.9x the player). Taller than the player. |
+| `foliage/trees/tree_maple_sapling.glb` | 336 (600) | 0.76 x 1.14 x 0.51 | 0.64x | cylinder 0.04 x 0.96 | maple, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_maple_grown.glb` | 1482 (1800) | 3.54 x 5.76 x 3.62 | 3.24x | cylinder 0.29 x 2.78 | maple, grown: 6.0 m tall (3.4x the player). Taller than the player. |
+| `foliage/trees/tree_maple_tall.glb` | 1794 (2300) | 5.87 x 9.66 x 6.29 | 5.43x | cylinder 0.48 x 4.30 | maple, tall: 10.0 m tall (5.6x the player). Taller than the player. |
+| `foliage/trees/tree_birch_sapling.glb` | 336 (600) | 0.40 x 1.31 x 0.29 | 0.73x | cylinder 0.04 x 1.27 | birch, sapling: 1.4 m tall (0.8x the player). Below the player's head. |
+| `foliage/trees/tree_birch_grown.glb` | 1326 (1800) | 2.05 x 6.46 x 1.80 | 3.63x | cylinder 0.22 x 4.35 | birch, grown: 7.0 m tall (3.9x the player). Taller than the player. |
+| `foliage/trees/tree_birch_tall.glb` | 1638 (2300) | 3.20 x 10.94 x 2.96 | 6.15x | cylinder 0.36 x 6.83 | birch, tall: 11.5 m tall (6.5x the player). Taller than the player. |
+| `foliage/trees/tree_sycamore_sapling.glb` | 336 (600) | 1.12 x 0.99 x 0.92 | 0.56x | cylinder 0.04 x 0.94 | sycamore, sapling: 1.3 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_sycamore_grown.glb` | 1638 (1800) | 6.19 x 5.36 x 5.83 | 3.01x | cylinder 0.40 x 2.88 | sycamore, grown: 7.0 m tall (3.9x the player). Taller than the player. |
+| `foliage/trees/tree_sycamore_tall.glb` | 1950 (2300) | 9.24 x 9.78 x 9.57 | 5.49x | cylinder 0.69 x 4.58 | sycamore, tall: 12.0 m tall (6.7x the player). Taller than the player. |
+| `foliage/trees/tree_evergreen_sapling.glb` | 102 (600) | 0.87 x 1.51 x 0.78 | 0.85x | cylinder 0.04 x 0.69 | evergreen, sapling: 1.2 m tall (0.7x the player). Below the player's head. |
+| `foliage/trees/tree_evergreen_grown.glb` | 1290 (1800) | 3.22 x 9.25 x 3.07 | 5.20x | cylinder 0.29 x 1.78 | evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player. |
+| `foliage/trees/tree_evergreen_tall.glb` | 1698 (2300) | 4.85 x 15.57 x 4.94 | 8.75x | cylinder 0.50 x 2.74 | evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player. |
 
 ## Grass, weeds and reeds
 
@@ -587,29 +587,29 @@ Low-poly, PS1 style: the detail is in the textures (painted light and shadow), n
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `buildings/construction/site_foundation.glb` | 3652 (9600) | 40.00 x 5.83 x 30.00 | 3.28x | custom | A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic. |
-| `buildings/construction/site_steel_frame.glb` | 3596 (9600) | 40.01 x 37.00 x 33.96 | 20.79x | custom | A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic. |
-| `buildings/construction/site_concrete_frame.glb` | 3774 (9600) | 40.00 x 19.35 x 30.00 | 10.87x | custom | A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic. |
-| `buildings/construction/site_house_frame.glb` | 3758 (9600) | 40.00 x 5.41 x 30.00 | 3.04x | custom | An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic. |
-| `buildings/construction/site_abandoned.glb` | 2844 (9600) | 40.86 x 37.17 x 30.96 | 20.88x | custom | A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic. |
+| `buildings/construction/site_foundation.glb` | 10238 (13200) | 40.00 x 6.11 x 30.00 | 3.43x | custom | A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic. |
+| `buildings/construction/site_steel_frame.glb` | 7220 (13200) | 40.06 x 37.20 x 34.02 | 20.90x | custom | A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic. |
+| `buildings/construction/site_concrete_frame.glb` | 7242 (13200) | 40.00 x 19.35 x 30.00 | 10.87x | custom | A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic. |
+| `buildings/construction/site_house_frame.glb` | 5366 (13200) | 40.00 x 5.41 x 30.00 | 3.04x | custom | An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic. |
+| `buildings/construction/site_abandoned.glb` | 8336 (13200) | 40.68 x 37.37 x 31.31 | 20.99x | custom | A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic. |
 
 ## Construction vehicles
 
 | Model | Triangles (budget) | Size W x H x D (m) | Height vs player | Suggested collider | Notes |
 |---|---|---|---|---|---|
-| `vehicles/construction/excavator_yellow.glb` | 472 (600) | 7.69 x 4.43 x 2.80 | 2.49x | box 6.00 x 3.80 x 2.80 | A tracked excavator, yellow, boom raised. |
-| `vehicles/construction/excavator_orange_digging.glb` | 472 (600) | 7.58 x 5.83 x 2.80 | 3.28x | box 6.00 x 3.80 x 2.80 | A tracked excavator, orange, bucket down digging. |
-| `vehicles/construction/excavator_rusted.glb` | 472 (600) | 7.47 x 4.43 x 5.08 | 2.49x | box 6.00 x 3.80 x 2.80 | A rusted, abandoned excavator, cab glass gone dark. |
-| `vehicles/construction/bulldozer_yellow.glb` | 324 (520) | 4.35 x 3.40 x 3.20 | 1.91x | box 5.00 x 3.50 x 3.40 | A yellow tracked bulldozer with a big front blade. |
-| `vehicles/construction/dump_truck_orange.glb` | 1164 (1600) | 7.20 x 2.91 x 2.40 | 1.63x | box 8.00 x 3.00 x 2.60 | An orange dump truck with a loaded bed. |
-| `vehicles/construction/dump_truck_tipping.glb` | 1164 (1600) | 7.20 x 4.92 x 2.40 | 2.76x | box 8.00 x 5.00 x 2.60 | A yellow dump truck with its bed tipped up. |
-| `vehicles/construction/cement_mixer.glb` | 978 (1400) | 7.47 x 3.44 x 2.40 | 1.93x | box 8.00 x 3.60 x 2.60 | A cement mixer truck: red cab, white drum with a stripe. |
-| `vehicles/construction/pickup_truck_white.glb` | 744 (1120) | 5.20 x 1.75 x 1.82 | 0.98x | box 5.20 x 1.80 x 1.90 | A white work pickup with lumber in the bed. |
-| `vehicles/construction/pickup_truck_blue.glb` | 744 (1120) | 5.20 x 1.75 x 1.82 | 0.98x | box 5.20 x 1.80 x 1.90 | A faded blue pickup truck. |
-| `vehicles/construction/tower_crane.glb` | 168 (440) | 32.20 x 37.00 x 5.30 | 20.79x | box 5.00 x 37.00 x 5.00 | A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture). |
-| `vehicles/construction/tower_crane_rusted.glb` | 168 (440) | 25.76 x 37.00 x 22.00 | 20.79x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
-| `vehicles/construction/portable_toilet_blue.glb` | 132 (160) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A blue portable site toilet. |
-| `vehicles/construction/portable_toilet_green.glb` | 132 (160) | 1.20 x 2.32 x 1.20 | 1.30x | box 1.10 x 2.30 x 1.10 | A green portable site toilet. |
+| `vehicles/construction/excavator_yellow.glb` | 4332 (5200) | 7.57 x 4.62 x 3.02 | 2.60x | box 6.00 x 3.80 x 2.80 | A tracked excavator, yellow, boom raised: track frames, rams and hoses, framed cab with beacon and work lights, handrails. |
+| `vehicles/construction/excavator_orange_digging.glb` | 4332 (5200) | 7.50 x 6.11 x 3.02 | 3.43x | box 6.00 x 3.80 x 2.80 | A tracked excavator, orange, bucket down digging. |
+| `vehicles/construction/excavator_rusted.glb` | 4260 (5200) | 7.38 x 4.62 x 5.07 | 2.60x | box 6.00 x 3.80 x 2.80 | A rusted, abandoned excavator, cab glass gone dark, the upper turned on its tracks. |
+| `vehicles/construction/bulldozer_yellow.glb` | 3816 (4800) | 5.21 x 3.56 x 3.30 | 2.00x | box 5.40 x 3.50 x 3.40 | A yellow tracked bulldozer: curved blade with push arms and lift rams, ripper at the back, framed cab, grille, exhaust and pre-cleaner. |
+| `vehicles/construction/dump_truck_orange.glb` | 3890 (6000) | 7.29 x 3.20 x 3.26 | 1.80x | box 8.00 x 3.00 x 2.60 | An orange dump truck: grilled cab with lamps, mirrors and exhaust stack, tanks, hubbed wheels, a ribbed dump body with a loaded bed. |
+| `vehicles/construction/dump_truck_tipping.glb` | 4010 (6000) | 7.29 x 5.85 x 3.26 | 3.28x | box 8.00 x 5.00 x 2.60 | A yellow dump truck with its body tipped up on the hoist ram. |
+| `vehicles/construction/cement_mixer.glb` | 4134 (6400) | 8.40 x 3.55 x 3.26 | 1.99x | box 8.00 x 3.60 x 2.60 | A cement mixer truck: red cab, white drum with banding and a roller track, water tank, hopper, chute and ladder. |
+| `vehicles/construction/pickup_truck_white.glb` | 2040 (2800) | 5.51 x 1.75 x 2.10 | 0.98x | box 5.40 x 1.80 x 2.00 | A white work pickup with lumber in the bed, a headache rack, chrome bumpers, hubbed wheels. |
+| `vehicles/construction/pickup_truck_blue.glb` | 2040 (2800) | 5.51 x 1.75 x 2.10 | 0.98x | box 5.40 x 1.80 x 2.00 | A faded blue pickup truck. |
+| `vehicles/construction/tower_crane.glb` | 1872 (3600) | 32.02 x 37.20 x 5.38 | 20.90x | box 5.00 x 37.00 x 5.00 | A 30 m yellow tower crane, 24 m jib: slewing ring, framed cab, stacked counterweights, walkway, tie bars, trolley with wheels, twin-fall hook with sheave, mast ladder, aviation light. |
+| `vehicles/construction/tower_crane_rusted.glb` | 1872 (3600) | 25.62 x 37.20 x 22.40 | 20.90x | box 5.00 x 37.00 x 5.00 | The tower crane rusting, abandoned. |
+| `vehicles/construction/portable_toilet_blue.glb` | 444 (800) | 1.24 x 2.72 x 1.24 | 1.53x | box 1.10 x 2.50 x 1.10 | A blue portable site toilet: domed roof, vent pipe, hinged door with latch and vacancy sign. |
+| `vehicles/construction/portable_toilet_green.glb` | 444 (800) | 1.24 x 2.72 x 1.24 | 1.53x | box 1.10 x 2.50 x 1.10 | A green portable site toilet. |
 
 ## Cars
 

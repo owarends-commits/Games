@@ -116,38 +116,80 @@ TREES = {
     "sycamore":  dict(H=(1.3, 7.0, 12.0),  trunk=.34, br=.048, rx=.21, ry=.115, ring=.21, n=(3, 7, 9),   lean=.02),
     "evergreen": dict(H=(1.2, 8.0, 14.0),  trunk=.16, br=.030, rx=.0, ry=.0, ring=.0, n=(3, 5, 7),       lean=.0),
 }
-TREE_BUDGET = {"sapling": 190, "grown": 480, "tall": 600}
+TREE_BUDGET = {"sapling": 300, "grown": 900, "tall": 1150}
 def _build_tree(sp, stage):
+    """Detail pass 2: every leaf clump sits on its own branch from the trunk (with twigs into it), roots flare at the base;
+    spruces carry a trunk to the tip and limbs under each tier."""
     S = TREES[sp]; si = STAGES.index(stage); H = S["H"][si]; n = S["n"][si]
     bark = mat("Bark", "bark_" + sp); leaf = mat("Leaves", "leaf_" + sp)
     rng = np.random.default_rng(len(sp) * 13 + si)
     th = H * S["trunk"] if sp != "evergreen" else H * .16
     base_r = max(0.034, S["br"] * H) if stage != "sapling" else 0.036
     lean = (S["lean"] * H, S["lean"] * H * .3)
-    P = [mk.trunk("Trunk", base_r, base_r * (.5 if sp != "birch" else .55), th * (1.0 if sp != "evergreen" else 1.1), bark, lean, 6 if stage != "sapling" else 4, 4 if stage != "sapling" else 3, 1.45 if stage != "sapling" else 1.1, si + 1)]
+    big = stage != "sapling"
+    def tpt(f):                                                         # a point on the trunk's centre line, f = 0..1 of its height
+        return np.array((lean[0] * f * f, th * f, lean[1] * f * f))
     if sp == "evergreen":
-        r0 = H * .17 if stage != "sapling" else H * .26
+        P = [mk.trunk("Trunk", base_r, base_r * .18, H * .97, bark, lean, 6 if big else 4, 6 if big else 3, 1.45 if big else 1.1, si + 1)]
+        r0 = H * .17 if big else H * .26
         top = th * .7
         for k in range(n):                                              # stacked tiers, widest at the bottom
             t = k / max(1, n - 1)
             r = r0 * (1.0 - .78 * t) + .1; hh = (H - top) / n * 1.9
             y0 = top + (H - top - hh * .55) * t
-            P.append(mk.cone("Tier %d" % (k + 1), r, hh, leaf, 8 if stage != "sapling" else 6, y0, r * .12, si * 10 + k))
+            P.append(mk.cone("Tier %d" % (k + 1), r, hh, leaf, 8 if big else 6, y0, r * .12, si * 10 + k))
+            if big:                                                     # limbs under the tier, from the trunk out to the skirt
+                for j in range(5):
+                    a = 2 * math.pi * (j + .5 * (k % 2)) / 5 + rng.uniform(-.2, .2)
+                    c = np.array((lean[0] * (y0 / H) ** 2, y0 + hh * .05, lean[1] * (y0 / H) ** 2))
+                    tip = c + np.array((r * .85 * math.cos(a), -r * .18, r * .85 * math.sin(a)))
+                    P.append(mk.branch("Limb %d.%d" % (k + 1, j + 1), c, tip, base_r * .16 * (1 - .6 * t), .008, bark, 4, -.02 * r))
+        if big:
+            P += _roots(base_r, bark, rng, 4)
         return P
-    top = (lean[0] + 0, th)
+    P = [mk.trunk("Trunk", base_r, base_r * (.5 if sp != "birch" else .55), th, bark, lean, 6 if big else 4, 4 if big else 3, 1.45 if big else 1.1, si + 1)]
     rx, ry, ring = S["rx"] * H, S["ry"] * H, S["ring"] * H
-    if stage == "sapling": rx, ry, ring = rx * 1.15, ry * 1.2, ring * 1.1
+    if not big: rx, ry, ring = rx * 1.15, ry * 1.2, ring * 1.1
     y_mid = th + ry * .55
+    clumps = []
     for k in range(n - 1):                                              # a ring of clumps round the crown, each a little higher than the last
-        a = 2 * math.pi * k / (n - 1) + rng.uniform(0, .6); r = ring * rng.uniform(.8, 1.1)
+        a = 2 * math.pi * k / (n - 1) + rng.uniform(0, .6); r = ring * rng.uniform(.8, 1.1) * (1.3 if big else 1.0)
         x, z = lean[0] * 1.2 + r * math.cos(a), lean[1] + r * math.sin(a)
-        y = y_mid + (k % 3) * ry * .45 + rng.uniform(-.05, .05) * H
-        P.append(mk.blob("Crown %d" % (k + 1), rx * rng.uniform(.85, 1.05), ry * rng.uniform(.9, 1.1), rx * rng.uniform(.85, 1.05), leaf, si * 20 + k, 7, (-55, 0, 55), .2).at((x, y, z)))
-    P.append(mk.blob("Crown top", rx * .95, ry * 1.05, rx * .95, leaf, si * 20 + 19, 7, (-55, 0, 55), .2).at((lean[0] * 1.3, y_mid + ry * 1.25 + (n // 3) * ry * .3, lean[1])))
-    if stage != "sapling":                                             # a few limbs from the trunk into the crown
-        for k in range(3):
-            a = 2 * math.pi * k / 3 + .5
-            P.append(mk.branch("Limb %d" % (k + 1), (lean[0] * .9, th * .82, lean[1] * .9), (lean[0] + ring * .55 * math.cos(a), th + ry * .5, lean[1] + ring * .55 * math.sin(a)), base_r * .42, base_r * .18, bark, 5, .06 * H))
+        y = y_mid + (k % 3) * ry * (.6 if big else .45) + rng.uniform(-.05, .05) * H + (ry * .25 if big else 0)
+        f = .8 if big else 1.0                                          # a little smaller and further out, so the limbs show between clumps
+        sc = (rx * rng.uniform(.85, 1.05) * f, ry * rng.uniform(.9, 1.1) * f, rx * rng.uniform(.85, 1.05) * f)
+        clumps.append(((x, y, z), sc))
+    clumps.append(((lean[0] * 1.3, y_mid + ry * (1.6 if big else 1.25) + (n // 3) * ry * .3, lean[1]), (rx * .9, ry, rx * .9)))
+    if big:                                                             # a few smaller clumps lower down, on their own limbs, to fill the crown
+        for k in range(2):
+            a = 2 * math.pi * rng.uniform(); r = ring * .9
+            clumps.append(((lean[0] + r * math.cos(a), th * .88, lean[1] + r * math.sin(a)), (rx * .6, ry * .6, rx * .6)))
+    for k, (c, sc) in enumerate(clumps):
+        name = "Crown top" if k == n - 1 else "Crown %d" % (k + 1)
+        P.append(mk.blob(name, sc[0], sc[1], sc[2], leaf, si * 20 + k, 7, (-55, 0, 55), .2).at(c))
+        c = np.array(c, float)
+        f0 = .62 + .3 * rng.uniform() if k != n - 1 else .97              # where the branch leaves the trunk
+        p0 = tpt(f0)
+        end = p0 + (c - p0) * .92                                       # into the middle of the clump, hidden in the leaves
+        r0 = max(base_r * (.38 if k != n - 1 else .45) * (.7 if big else .9), .016)
+        P.append(mk.branch("Branch %d" % (k + 1), p0, end, r0, max(.008, r0 * .25), bark, 5 if big else 4, .06 * H * (k != n - 1)))
+        if big:                                                         # two twigs off the branch, out to the clump's edge
+            for j in range(2):
+                q0 = p0 + (c - p0) * (.55 + .15 * j)
+                d = np.array((rng.uniform(-1, 1), rng.uniform(-.2, .6), rng.uniform(-1, 1))); d /= np.linalg.norm(d)
+                q1 = c + d * np.array(sc) * .75
+                P.append(mk.branch("Twig %d.%d" % (k + 1, j + 1), q0, q1, r0 * .35, .006, bark, 3, .02 * H))
+    if big:
+        P += _roots(base_r, bark, rng, 4)
+    return P
+
+def _roots(base_r, bark, rng, n):
+    """Root flares spreading from the base into the ground."""
+    P = []
+    for j in range(n):
+        a = 2 * math.pi * (j + rng.uniform(-.2, .2)) / n; L = base_r * rng.uniform(3.0, 4.5)
+        P.append(sweep("Root %d" % (j + 1), [(0, base_r * 1.4, 0), (math.cos(a) * L * .45, base_r * .5, math.sin(a) * L * .45), (math.cos(a) * L, -.02, math.sin(a) * L)],
+                       [base_r * .55, base_r * .3, base_r * .08], bark, 4, 1.0, False, True))
     return P
 
 for _sp in TREES:
@@ -2335,66 +2377,221 @@ def _parking(name, decks, col):
 asset("buildings/company", "parking_garage", 1400, ("box",), "A four-deck open concrete parking garage with a ramp and stair tower.")(lambda: _parking("parking_garage", 4, (150, 148, 140)))
 
 # ------------------------------------------------------------------ construction vehicles
+# detail pass 2 (Dec 2026): the construction machines rebuilt with their working parts: track frames with sprockets, idlers,
+# rollers and grousers; hydraulic rams with chrome rods and hoses; framed cabs with glazing, wipers, mirrors, lights and beacons;
+# handrails, steps, grilles, exhausts; truck cabs with grilles, lamps, fenders, tanks, hubs; a hollow dump body; a mixer drum with fins.
+STEEL_D = Mat("Steel", "#3a3a3a", None, "metal"); CHROME_R = Mat("Chrome rod", "#d8dcdf", None, "metal"); HOSE = Mat("Hose", "#151515", None, "matte")
+GLASS_C = Mat("Cab glass", "#2a3238", None, "glossy"); LAMP_W = Mat("Lamp", "#f0ead0", None, "glow"); LAMP_R = Mat("Tail lamp", "#a01810", None, "glow")
+BEACON = Mat("Beacon", "#f08a10", None, "glow"); RUBBER = Mat("Rubber", "#1a1a1a", None, "matte"); GRILLE = Mat("Grille", "#141414", None, "matte")
+
+def _rod(name, p0, p1, r, m, sides=6):
+    return sweep(name, [p0, p1], r, m, sides, .3, False, True)
+
+def _ram(name, p0, p1, r, m=STEEL_D):
+    """A hydraulic ram: painted barrel from p0, chrome rod out to p1, eyes at both ends."""
+    p0 = np.asarray(p0, float); p1 = np.asarray(p1, float); mid = p0 + (p1 - p0) * .58
+    return [_rod(name + " barrel", p0, mid, r, m), _rod(name + " rod", mid, p1, r * .55, CHROME_R),
+            lathe(name + " eye", [(0, -r * .9), (r * 1.1, -r * .9), (r * 1.1, r * .9), (0, r * .9)], 6, m, 'z').at(tuple(p0)),
+            lathe(name + " eye", [(0, -r * .7), (r * .9, -r * .7), (r * .9, r * .7), (0, r * .7)], 6, m, 'z').at(tuple(p1))]
+
+def _hose(name, pts, r=.025):
+    return sweep(name, pts, r, HOSE, 4, .3, False, False)
+
+def _rail(name, pts, m, r=.022):
+    P = [sweep(name, pts, r, m, 4, .3, False, True)]
+    P += [_rod(name + " stanchion", (x, y - .45, z), (x, y, z), r, m, 4) for x, y, z in pts[::max(1, len(pts) - 1)]]
+    return P
+
+def _frame_cab(name, w, h, d, pos, pm, glass=GLASS_C, beacon=True, post=.06):
+    """A cab as a frame of posts round glass panes, a roof with a lip, a wiper, a beacon and work lights."""
+    x, y, z = pos; P = []
+    P += [B(name + " floor", w, .12, d, pm, (x, y + .06, z), bev=.02), B(name + " roof", w + .1, .1, d + .1, pm, (x, y + h - .05, z), bev=.03)]
+    for sx in (-1, 1):
+        for sz in (-1, 1): P.append(B(name + " post", post, h - .2, post, pm, (x + sx * (w / 2 - post / 2), y + h / 2, z + sz * (d / 2 - post / 2)), bev=0))
+    P.append(B(name + " lower panel", w - .02, h * .32, d - .02, pm, (x, y + .12 + h * .16, z), bev=.01))
+    gy = y + .12 + h * .32 + (h - .3 - h * .32) / 2; gh = h - .3 - h * .32
+    P += [B(name + " glass front", .02, gh, d - post * 2, glass, (x + w / 2 - .02, gy, z), bev=0), B(name + " glass back", .02, gh, d - post * 2, glass, (x - w / 2 + .02, gy, z), bev=0),
+          B(name + " glass side", w - post * 2, gh, .02, glass, (x, gy, z + d / 2 - .02), bev=0), B(name + " glass side", w - post * 2, gh, .02, glass, (x, gy, z - d / 2 + .02), bev=0)]
+    P.append(B(name + " mid rail", .04, .04, d - post, pm, (x + w / 2 - .02, gy, z), bev=0))
+    P.append(B(name + " wiper", .015, gh * .55, .02, RUBBER, (x + w / 2 + .005, gy, z + d * .12), (25, 0, 0), 0))
+    P.append(B(name + " door handle", .03, .03, .12, CHROME_R, (x + w * .2, y + h * .45, z + d / 2 + .02), bev=0))
+    if beacon: P.append(lathe(name + " beacon", [(0, 0), (.07, 0), (.07, .1), (.05, .14), (0, .15)], 6, BEACON, 'y').at((x - w * .3, y + h, z)))
+    P += [B(name + " work light", .14, .1, .1, STEEL_D, (x + w / 2 - .05, y + h + .02, z + s * d * .35), bev=0) for s in (-1, 1)]
+    P += [B(name + " work lamp", .01, .07, .07, LAMP_W, (x + w / 2 + .021, y + h + .02, z + s * d * .35), bev=0) for s in (-1, 1)]
+    return P
+
 def _tracks(L, wd, gap, tm, h=.8):
-    return [B("Track", L, h, wd, tm, (0, h / 2, s * gap), bev=.08) for s in (-1, 1)]
+    """Crawler tracks: a rounded track loop, a roller frame, drive sprocket, idler, bottom rollers and grouser bars."""
+    P = []
+    r = h / 2
+    loop = [(-L / 2 + r + r * math.cos(math.radians(a)), r + r * math.sin(math.radians(a))) for a in range(90, 271, 30)] + \
+           [(L / 2 - r + r * math.cos(math.radians(a)), r + r * math.sin(math.radians(a))) for a in range(-90, 91, 30)]
+    tooth = [(r * .78 * (1 if k % 2 == 0 else .82) * math.cos(2 * math.pi * k / 18), r * .78 * (1 if k % 2 == 0 else .82) * math.sin(2 * math.pi * k / 18)) for k in range(18)]
+    for sgn in (-1, 1):
+        zc = sgn * gap
+        P.append(extrude("Track", loop, wd, tm, .03, .4).at((0, 0, zc)))
+        P.append(B("Track frame", L - h * 1.1, h * .5, .08, STEEL_D, (0, r, zc + sgn * (wd / 2 + .02)), bev=.02))
+        P.append(extrude("Sprocket", tooth, .1, STEEL_D, .01, .3).at((-L / 2 + r, r, zc + sgn * (wd / 2 + .06))))
+        P.append(lathe("Idler", [(0, -.05), (r * .7, -.05), (r * .72, 0), (r * .7, .05), (0, .05)], 10, STEEL_D, 'z').at((L / 2 - r, r, zc + sgn * (wd / 2 + .06))))
+        for k in range(4):
+            x = -L / 2 + h * 1.1 + k * (L - h * 2.2) / 3
+            P.append(lathe("Bottom roller", [(0, -.04), (.13, -.04), (.13, .04), (0, .04)], 8, STEEL_D, 'z').at((x, .16, zc + sgn * (wd / 2 + .04))))
+        for k in range(int((L - 2 * r) / .28)):
+            P.append(B("Grouser", .05, .04, wd + .01, STEEL_D, (-L / 2 + r + .14 + k * .28, h + .02, zc), bev=0))
+    P.append(B("Undercarriage", L * .55, h * .45, gap * 2 - wd, STEEL_D, (0, h * .62, 0), bev=.03))
+    return P
+
+def _bucket(pm, w=.9):
+    prof = [(0, 0), (.35, -.05), (.75, .05), (.95, .35), (1.0, .75), (.85, .95), (.25, .85), (.05, .4)]
+    P = [extrude("Bucket", prof, w, STEEL_D, .02, .3), B("Bucket wear strip", .06, .06, w + .04, pm, (.02, .02, 0), bev=0)]
+    P += [extrude("Tooth", [(0, -.04), (.18, -.01), (.18, .01), (0, .04)], .07, STEEL_D, .005, .2).at((0, 0, 0), (0, 0, -170)).at((.01, .0, -w / 2 + .1 + k * (w - .2) / 4)) for k in range(5)]
+    P += [B("Side cutter", .3, .5, .03, STEEL_D, (.5, .3, s * (w / 2 + .015)), bev=0) for s in (-1, 1)]
+    P += [B("Bucket ear", .25, .2, .05, STEEL_D, (.85, .95, s * .2), bev=0) for s in (-1, 1)]
+    return P
 
 def _excavator(col, rust=False, dig=False):
-    pm = mat("Paint", col); tm = mat("Track", "tread"); dark = Mat("Steel", "#3a3a3a", None, "metal"); gl = Mat("Cab glass", "#2a3238" if not rust else "#101214", None, "glossy")
-    P = _tracks(4.2, .6, 1.1, tm) + [B("Turntable", 1.6, .4, 1.6, dark, (0, 1.0, 0), bev=0)]
-    P += [B("House", 3.0, 1.2, 2.4, pm, (-.4, 1.8, 0), bev=.06), B("Cab", 1.0, 1.4, 1.0, pm, (.6, 3.1, .6), bev=.04), B("Cab glass", 1.02, .8, .9, gl, (.62, 3.3, .6), bev=0), B("Counterweight", .6, 1.0, 2.4, dark, (-2.0, 1.8, 0), bev=.05)]
-    ang = (-20 if dig else 35)
-    boom = B("Boom", 3.6, .45, .4, pm, (1.8, 0, 0), bev=.03); arm = B("Arm", 2.6, .35, .3, pm, (1.3, 0, 0), bev=.03)
-    _all([boom], pos=(0, 0, 0), r=(0, 0, ang)); _all([boom], pos=(.9, 2.2, -.2))
-    tip = np.array((.9, 2.2, -.2)) + 3.6 * np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0))
-    a2 = ang - (110 if not dig else 70)
-    _all([arm], r=(0, 0, a2)); _all([arm], pos=tuple(tip))
-    tip2 = tip + 2.6 * np.array((math.cos(math.radians(a2)), math.sin(math.radians(a2)), 0))
-    P += [boom, arm, extrude("Bucket", [(0, 0), (.9, 0), (1.0, .6), (.2, .9)], .9, dark, .02, .3).at((0, 0, 0), (0, 0, a2 + 90)).at(tuple(tip2 - (0, .4, .2)))]
-    if rust: _all(P[2:], r=(0, 25, 0))
-    return P
-asset("vehicles/construction", "excavator_yellow", 300, ("box", 6.0, 3.8, 2.8), "A tracked excavator, yellow, boom raised.")(lambda: _excavator("veh_yellow"))
-asset("vehicles/construction", "excavator_orange_digging", 300, ("box", 6.0, 3.8, 2.8), "A tracked excavator, orange, bucket down digging.")(lambda: _excavator("veh_orange", dig=True))
-asset("vehicles/construction", "excavator_rusted", 300, ("box", 6.0, 3.8, 2.8), "A rusted, abandoned excavator, cab glass gone dark.")(lambda: _excavator("veh_yellow_rusty", True))
+    pm = mat("Paint", col); tm = mat("Track", "tread"); gl = Mat("Cab glass", "#2a3238" if not rust else "#101214", None, "glossy")
+    lower = _tracks(4.2, .6, 1.1, tm)
+    up = [lathe("Turntable", [(0, 0), (.9, 0), (.95, .12), (.95, .3), (.8, .34), (0, .34)], 16, STEEL_D, 'y').at((0, .83, 0))]
+    house = [(-1.6, 0), (1.1, 0), (1.1, .9), (.4, 1.15), (-1.3, 1.15), (-1.6, .9)]
+    up.append(extrude("House", house, 2.4, pm, .05, .4).at((0, 1.18, 0)))
+    up.append(extrude("Counterweight", [(-.5, 0), (0, 0), (0, 1.0), (-.35, 1.0), (-.6, .7), (-.62, .3)], 2.5, pm, .06, .4).at((-1.6, 1.12, 0)))
+    up += [B("Engine grille", .9, .5, .02, GRILLE, (-.7, 1.7, s * 1.21), bev=0) for s in (-1, 1)]
+    up += [B("Grille slat", .9, .03, .02, pm, (-.7, 1.5 + k * .1, s * 1.225), bev=0) for s in (-1, 1) for k in range(5)]
+    up += [lathe("Exhaust", [(0, 0), (.07, 0), (.07, .55), (.09, .6), (0, .6)], 6, STEEL_D, 'y').at((-.9, 2.33, -.7)),
+           B("Rain cap", .2, .02, .14, STEEL_D, (-.88, 2.95, -.7), (0, 0, -20), 0),
+           B("Air intake", .3, .25, .3, STEEL_D, (-.3, 2.45, -.8), bev=.03), B("Toolbox", .7, .4, .5, pm, (.6, 1.6, -1.0), bev=.03),
+           B("Tank cap", .18, .06, .18, STEEL_D, (.6, 1.83, -1.0), bev=0)]
+    up += _rail("Handrail", [(-1.4, 2.8, -1.15), (.2, 2.8, -1.15)], pm) + _rail("Handrail", [(-1.4, 2.8, 1.15), (-.2, 2.8, 1.15)], pm)
+    up += [B("Step", .4, .05, .3, STEEL_D, (.9, 1.0 - k * .3, 1.35), bev=0) for k in range(2)]
+    up += _frame_cab("Cab", 1.0, 1.55, 1.0, (.6, 2.33, .6), pm, gl, beacon=not rust)
+    ang = (-20 if dig else 35); a2 = ang - (110 if not dig else 70)
+    root = np.array((.9, 2.2, -.2)); u1 = np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0)); n1 = np.array((-u1[1], u1[0], 0))
+    tip = root + 3.6 * u1
+    boom = extrude("Boom", [(0, -.2), (1.8, -.25), (3.6, -.15), (3.6, .15), (1.9, .32), (0, .2)], .4, pm, .03, .4).at((0, 0, 0), (0, 0, ang)).at(tuple(root))
+    u2 = np.array((math.cos(math.radians(a2)), math.sin(math.radians(a2)), 0)); n2 = np.array((-u2[1], u2[0], 0)); tip2 = tip + 2.6 * u2
+    arm = extrude("Arm", [(-.3, -.15), (2.6, -.12), (2.6, .12), (.2, .22), (-.3, .25)], .3, pm, .03, .4).at((0, 0, 0), (0, 0, a2)).at(tuple(tip))
+    up += [boom, arm, lathe("Boom pin", [(0, -.28), (.08, -.28), (.08, .28), (0, .28)], 6, STEEL_D, 'z').at(tuple(root)),
+           lathe("Arm pin", [(0, -.2), (.08, -.2), (.08, .2), (0, .2)], 6, STEEL_D, 'z').at(tuple(tip))]
+    for s in (-1, 1):                                                        # two boom rams from the house to under the boom
+        up += _ram("Boom ram", root + np.array((.3, -.5, s * .18)), root + u1 * 1.8 - n1 * .25 + np.array((0, 0, s * .18)), .09)
+    up += _ram("Arm ram", root + u1 * 2.0 + n1 * .3, tip + n2 * .32 - u2 * .2, .08)
+    up += _ram("Bucket ram", tip + u2 * .3 + n2 * .22, tip2 - u2 * .25 + n2 * .2, .065)
+    up += [_rod("Link", tip2 - u2 * .25 + n2 * .2, tip2 + n2 * .05, .04, STEEL_D, 4)]
+    up += [_hose("Hose", [tuple(root + np.array((.1, .1, z))), tuple(root + u1 * 1.9 + n1 * .36 + np.array((0, 0, z))), tuple(tip + n2 * .3 + np.array((0, 0, z)))]) for z in (-.08, .08)]
+    up += [B("Boom light", .14, .1, .1, STEEL_D, tuple(root + u1 * 1.2 + n1 * .3), bev=0), B("Boom lamp", .01, .07, .07, LAMP_W, tuple(root + u1 * 1.2 + n1 * .3 + np.array((.075, 0, 0))), bev=0)]
+    bk = _bucket(pm)
+    _all(bk, r=(0, 0, a2 + 90)); _all(bk, pos=tuple(tip2 - (0, .4, .2)))
+    up += bk
+    if rust: _all(up, r=(0, 25, 0))
+    return lower + up
+asset("vehicles/construction", "excavator_yellow", 2600, ("box", 6.0, 3.8, 2.8), "A tracked excavator, yellow, boom raised: track frames, rams and hoses, framed cab with beacon and work lights, handrails.")(lambda: _excavator("veh_yellow"))
+asset("vehicles/construction", "excavator_orange_digging", 2600, ("box", 6.0, 3.8, 2.8), "A tracked excavator, orange, bucket down digging.")(lambda: _excavator("veh_orange", dig=True))
+asset("vehicles/construction", "excavator_rusted", 2600, ("box", 6.0, 3.8, 2.8), "A rusted, abandoned excavator, cab glass gone dark, the upper turned on its tracks.")(lambda: _excavator("veh_yellow_rusty", True))
 
 def _bulldozer(col):
-    pm = mat("Paint", col); tm = mat("Track", "tread"); dark = Mat("Steel", "#3a3a3a", None, "metal")
-    P = _tracks(3.6, .55, .95, tm, .9) + [B("Body", 2.4, 1.2, 1.6, pm, (-.3, 1.5, 0), bev=.06), B("Cab", 1.2, 1.3, 1.4, pm, (-.9, 2.75, 0), bev=.04), B("Cab glass", 1.22, .7, 1.3, Mat("Glass", "#2a3238", None, "glossy"), (-.9, 2.9, 0), bev=0), B("Exhaust", .12, .9, .12, dark, (.6, 2.5, .5), bev=0)]
-    P += [extrude("Blade", [(0, 0), (.25, 0), (.35, 1.4), (.1, 1.5), (-.1, .8)], 3.2, pm, .02, .4).at((2.2, .05, 0))] + [B("Push arm", 1.6, .2, .2, dark, (1.4, .8, s * 1.1), (0, 0, 10), 0) for s in (-1, 1)]
+    pm = mat("Paint", col); tm = mat("Track", "tread")
+    P = _tracks(3.6, .55, .95, tm, .9)
+    P += [extrude("Engine hood", [(-1.0, 0), (1.3, 0), (1.3, .85), (1.15, 1.0), (-1.0, 1.0)], 1.5, pm, .05, .4).at((0, 1.0, 0)),
+          B("Body", 1.6, .9, 2.0, pm, (-1.3, 1.45, 0), bev=.05), B("Radiator grille", .04, .7, 1.1, GRILLE, (1.31, 1.45, 0), bev=0)]
+    P += [B("Grille bar", .03, .05, 1.1, pm, (1.33, 1.15 + k * .12, 0), bev=0) for k in range(6)]
+    P += [B("Hood vent", .8, .03, .5, GRILLE, (.3, 2.01, 0), bev=0), lathe("Exhaust", [(0, 0), (.07, 0), (.07, .65), (.09, .7), (0, .7)], 6, STEEL_D, 'y').at((.7, 2.0, -.35)),
+          lathe("Pre-cleaner", [(0, 0), (.1, 0), (.12, .15), (0, .2)], 6, STEEL_D, 'y').at((.7, 2.0, .35)), lathe("Fuel tank", [(0, -.5), (.32, -.5), (.32, .5), (0, .5)], 10, pm, 'z').at((-1.9, 1.6, 0))]
+    P += _frame_cab("Cab", 1.3, 1.5, 1.4, (-1.2, 1.9, 0), pm)
+    P += _rail("Handrail", [(-.3, 2.5, -.78), (1.1, 2.5, -.78)], pm) + [B("Step", .35, .05, .3, STEEL_D, (-.4, 1.05, s * 1.35), bev=0) for s in (-1, 1)]
+    blade = [(0, 0), (.25, 0), (.3, .4), (.25, .8), (.15, 1.15), (0, 1.4), (-.12, 1.5), (-.05, 1.0), (-.1, .5)]
+    P += [extrude("Blade", blade, 3.2, pm, .02, .4).at((2.25, .05, 0)), B("Cutting edge", .1, .12, 3.2, STEEL_D, (2.38, .08, 0), bev=0)]
+    P += [B("End bit", .12, .3, .1, STEEL_D, (2.38, .17, s * 1.6), bev=0) for s in (-1, 1)]
+    P += [B("Blade rib", .25, 1.2, .06, pm, (2.05, .75, z), bev=0) for z in (-1.0, -.35, .35, 1.0)]
+    for s in (-1, 1):
+        P += [extrude("Push arm", [(0, -.12), (1.7, -.1), (1.7, .1), (0, .14)], .18, STEEL_D, .02, .3).at((0, 0, 0), (0, 0, 9)).at((.4, .45, s * 1.15))]
+        P += _ram("Lift ram", (1.2, 1.95, s * .62), (2.0, 1.2, s * .9), .08)
+    P += _ram("Tilt ram", (1.6, .9, 1.05), (2.1, 1.35, 1.2), .06)
+    P += [B("Ripper beam", .2, .2, 1.5, STEEL_D, (-2.4, .95, 0), bev=.02)] + [B("Ripper shank", .12, 1.0, .1, STEEL_D, (-2.5, .55, z), (0, 0, -12), .01) for z in (-.5, .5)]
+    P += [extrude("Ripper tip", [(0, 0), (.15, -.05), (.12, .05)], .1, STEEL_D, .005, .2).at((-2.62, .04, z)) for z in (-.5, .5)]
+    P += _ram("Ripper ram", (-1.8, 1.4, 0), (-2.35, 1.0, 0), .07)
+    P += [B("Head lamp", .02, .12, .16, LAMP_W, (1.32, 1.95, s * .55), bev=0) for s in (-1, 1)]
     return P
-asset("vehicles/construction", "bulldozer_yellow", 260, ("box", 5.0, 3.5, 3.4), "A yellow tracked bulldozer with a big front blade.")(lambda: _bulldozer("veh_yellow"))
+asset("vehicles/construction", "bulldozer_yellow", 2400, ("box", 5.4, 3.5, 3.4), "A yellow tracked bulldozer: curved blade with push arms and lift rams, ripper at the back, framed cab, grille, exhaust and pre-cleaner.")(lambda: _bulldozer("veh_yellow"))
+
+def _hub_wheel(name, tm, r, w, pos, outer=1):
+    t = _tyre(name, tm, r, w, 1.0, 10, True).at((0, 0, 0), (90, 0, 0))
+    hub = lathe(name + " hub", [(0, 0), (r * .5, 0), (r * .55, .02), (r * .55, .05), (r * .3, .08), (0, .09)], 10, Mat("Wheel hub", "#8a8c90", None, "metal"), 'z')
+    if outer < 0: hub.at((0, 0, 0), (0, 180, 0))
+    nuts = [B(name + " nut", .03, .03, .03, STEEL_D, (r * .38 * math.cos(2 * math.pi * k / 6), r * .38 * math.sin(2 * math.pi * k / 6), outer * .1), bev=0) for k in range(6)]
+    return _all([t, hub.at((0, 0, outer * w * .35))] + nuts, pos=pos)
 
 def _truck_cab(pm, x=0.0, w=2.4):
-    gl = Mat("Glass", "#2a3238", None, "glossy"); dark = Mat("Steel", "#3a3a3a", None, "metal"); tm = mat("Tyre", "tread")
-    P = [B("Cab", 1.8, 1.8, w, pm, (x, 1.9, 0), bev=.08), B("Windscreen", .05, .8, w - .3, gl, (x + .92, 2.3, 0), bev=0), B("Bumper", .2, .35, w, dark, (x + 1.0, .7, 0), bev=0), B("Chassis", 7.0, .3, 1.2, dark, (x - 2.6, .9, 0), bev=0)]
+    tm = mat("Tyre", "tread"); chrome = Mat("Chrome", "#c8ccd0", None, "metal")
+    side = [(-.9, 0), (.95, 0), (.95, .9), (.88, 1.05), (.7, 1.75), (-.9, 1.75)]
+    P = [extrude("Cab", side, w, pm, .06, .5).at((x, 1.05, 0))]
+    P += [B("Windscreen", .04, .62, w - .35, GLASS_C, (x + .8, 2.42, 0), (0, 0, 15), 0), B("Side window", .9, .55, w + .02, GLASS_C, (x - .1, 2.45, 0), bev=0)]
+    P += [B("Grille", .05, .7, 1.3, GRILLE, (x + .97, 1.5, 0), bev=0)] + [B("Grille bar", .04, .04, 1.3, chrome, (x + .99, 1.22 + k * .12, 0), bev=0) for k in range(6)]
+    P += [B("Head lamp", .04, .18, .3, LAMP_W, (x + .97, 1.25, s * (w / 2 - .3)), bev=0) for s in (-1, 1)]
+    P += [B("Indicator", .04, .08, .12, BEACON, (x + .97, 1.48, s * (w / 2 - .12)), bev=0) for s in (-1, 1)]
+    P += [B("Bumper", .25, .35, w + .1, STEEL_D, (x + 1.05, .78, 0), bev=.03), B("Chassis rail", 7.0, .28, .12, STEEL_D, (x - 2.6, .9, -.45), bev=0), B("Chassis rail", 7.0, .28, .12, STEEL_D, (x - 2.6, .9, .45), bev=0)]
+    for s in (-1, 1):
+        P += [sweep("Mirror arm", [(x + .7, 2.2, s * (w / 2)), (x + .85, 2.3, s * (w / 2 + .3))], .02, chrome, 4, .3, False, True), B("Mirror", .06, .4, .22, STEEL_D, (x + .85, 2.3, s * (w / 2 + .32)), bev=.01)]
+        P += [B("Step", .4, .04, .25, STEEL_D, (x + .1, .55 + k * .35, s * (w / 2 + .05)), bev=0) for k in range(2)]
+        P += [B("Door handle", .12, .03, .03, chrome, (x - .2, 1.9, s * (w / 2 + .01)), bev=0), B("Roof marker", .1, .05, .06, BEACON, (x + .5, 2.82, s * (w / 2 - .25)), bev=0)]
+        P += [extrude("Fender", [(-.65, 0), (.65, 0), (.55, .25), (-.55, .25)], .45, STEEL_D, .02, .3).at((x + .3, 1.1, s * (w / 2 - .2)))]
+    P += [lathe("Fuel tank", [(0, -.5), (.3, -.5), (.3, .5), (0, .5)], 10, chrome, 'x').at((x - 1.3, .8, -w / 2 + .3)), lathe("Air tank", [(0, -.35), (.15, -.35), (.15, .35), (0, .35)], 8, STEEL_D, 'x').at((x - 1.3, .75, w / 2 - .3))]
+    P += [lathe("Exhaust stack", [(0, 0), (.08, 0), (.08, 2.0), (.1, 2.1), (0, 2.1)], 6, chrome, 'y').at((x - .98, 1.0, w / 2 - .25)), B("Air filter", .4, .6, .4, STEEL_D, (x - 1.0, 2.0, -w / 2 + .25), bev=.04)]
     for xx in (x + .3, x - 3.4, x - 4.6):
-        for s in (-1, 1): P.append(_tyre("Wheel", tm, .55, .4, 1.0, 10, True).at((0, 0, 0), (90, 0, 0)).at((xx, .55, s * (w / 2 - .2))))
+        for s in (-1, 1): P += _hub_wheel("Wheel", tm, .55, .4, (xx, .55, s * (w / 2 - .2)), s)
+    P += [B("Mudflap", .03, .5, .5, RUBBER, (x - 5.3, .55, s * (w / 2 - .2)), bev=0) for s in (-1, 1)] + [B("Tail lamp", .03, .1, .2, LAMP_R, (x - 6.1, .95, s * .7), bev=0) for s in (-1, 1)]
     return P
 
 def _dump_truck(col, tipped):
     pm = mat("Paint", col); P = _truck_cab(pm, 1.5)
-    bed = [B("Bed", 4.4, 1.4, 2.4, pm, (0, 0, 0), bev=.04)] + _all(_rubble("Load", mat("Dirt", "dirt_pad"), 6, (1.8, .9), 77, (.3, .6)), pos=(0, .6, 0))
+    L, W, Hh = 4.4, 2.4, 1.4
+    bed = [B("Bed floor", L, .12, W, pm, (0, -Hh / 2 + .06, 0), bev=.02)]
+    bed += [B("Bed side", L, Hh, .08, pm, (0, 0, s * (W / 2 - .04)), bev=.02) for s in (-1, 1)] + [B("Bed front", .1, Hh + .3, W, pm, (L / 2 - .05, .15, 0), bev=.02)]
+    bed += [B("Tailgate", .08, Hh, W, pm, (-L / 2 + .04, 0, 0), bev=.02), extrude("Cab guard", [(0, 0), (.9, 0), (.9, .12), (0, .3)], W, pm, .02, .4).at((L / 2 - .05, Hh / 2 + .3, 0))]
+    bed += [B("Side rib", .1, Hh, .06, pm, (x, 0, s * (W / 2 + .03)), bev=0) for x in np.linspace(-L / 2 + .5, L / 2 - .5, 4) for s in (-1, 1)]
+    bed += [B("Top rail", L, .1, .12, pm, (0, Hh / 2, s * (W / 2)), bev=.02) for s in (-1, 1)]
+    bed += _all(_rubble("Load", mat("Dirt", "dirt_pad"), 6, (1.8, .9), 77, (.3, .6)), pos=(0, .1 if not tipped else -.3, 0))
     _all(bed, r=(0, 0, 45 if tipped else 0)); _all(bed, pos=(-1.6, 1.9 if not tipped else 2.9, 0))
-    return P + bed
-asset("vehicles/construction", "dump_truck_orange", 800, ("box", 8.0, 3.0, 2.6), "An orange dump truck with a loaded bed.")(lambda: _dump_truck("veh_orange", False))
-asset("vehicles/construction", "dump_truck_tipping", 800, ("box", 8.0, 5.0, 2.6), "A yellow dump truck with its bed tipped up.")(lambda: _dump_truck("veh_yellow", True))
+    P += bed
+    if tipped: P += _ram("Hoist", (-.3, 1.0, 0), (-.9, 3.3, 0), .12)
+    else: P += [B("Hoist sleeve", .3, .5, .3, STEEL_D, (.5, 1.25, 0), bev=.02)]
+    return P
+asset("vehicles/construction", "dump_truck_orange", 3000, ("box", 8.0, 3.0, 2.6), "An orange dump truck: grilled cab with lamps, mirrors and exhaust stack, tanks, hubbed wheels, a ribbed dump body with a loaded bed.")(lambda: _dump_truck("veh_orange", False))
+asset("vehicles/construction", "dump_truck_tipping", 3000, ("box", 8.0, 5.0, 2.6), "A yellow dump truck with its body tipped up on the hoist ram.")(lambda: _dump_truck("veh_yellow", True))
 
 def _mixer(col):
-    pm = mat("Paint", col); P = _truck_cab(pm, 1.5)
-    drum = lathe("Drum", [(0, 0), (.6, 0), (1.15, 1.6), (1.1, 3.2), (.5, 4.2), (0, 4.3)], 10, mat("Drum", "veh_white"), 'y')
-    _all([drum], r=(0, 0, 76)); _all([drum], pos=(1.5, 1.6, 0)); P.append(drum)
-    P.append(B("Chute", 1.4, .15, .4, Mat("Steel", "#5a5a5a", None, "metal"), (-4.2, 1.8, 0), (0, 0, -25), 0))
+    pm = mat("Paint", col); P = _truck_cab(pm, 1.5); dm = mat("Drum", "veh_white")
+    prof = [(0, 0), (.6, 0), (.85, .5), (1.05, 1.1), (1.15, 1.6), (1.15, 2.4), (1.1, 3.2), (.85, 3.7), (.5, 4.2), (.3, 4.3), (0, 4.32)]
+    drum = [lathe("Drum", prof, 14, dm, 'y')]
+    drum += [lathe("Drum band", [(1.16, y), (1.2, y + .04), (1.2, y + .18), (1.16, y + .22)], 14, pm, 'y', .3, True, False) for y in (1.5, 2.6)]
+    drum += [lathe("Roller track", [(1.12, 3.3), (1.15, 3.32), (1.15, 3.45), (1.1, 3.47)], 14, STEEL_D, 'y', .3, True, False)]
+    _all(drum, r=(0, 0, 76)); _all(drum, pos=(1.5, 1.6, 0)); P += drum
+    P += [B("Drum stand", .3, 1.6, .25, STEEL_D, (-4.0, 1.8, s * .7), bev=0) for s in (-1, 1)] + [B("Drum pedestal", .5, 1.2, 1.4, STEEL_D, (.9, 1.6, 0), bev=.02)]
+    P += [lathe("Water tank", [(0, -.6), (.35, -.6), (.35, .6), (0, .6)], 10, pm, 'z').at((.4, 2.7, 0))]
+    P += [extrude("Hopper", [(-.5, 0), (.5, 0), (.25, -.6), (-.25, -.6)], .7, STEEL_D, .02, .3).at((0, 0, 0), (0, 0, 0)).at((-4.3, 3.0, 0))]
+    chute = extrude("Chute", [(-.25, .2), (-.2, 0), (.2, 0), (.25, .2), (.21, .2), (.17, .04), (-.17, .04), (-.21, .2)], 1.6, Mat("Steel", "#5a5a5a", None, "metal"), 0, .3)
+    P.append(chute.at((0, 0, 0), (0, 90, 0)).at((0, 0, 0), (0, 0, -25)).at((-5.0, 1.9, 0)))
+    P += [B("Ladder rail", .05, 2.4, .05, STEEL_D, (-4.5, 1.6, s * .25 + .9), bev=0) for s in (-1, 1)] + [B("Ladder rung", .05, .04, .5, STEEL_D, (-4.5, .6 + k * .32, .9), bev=0) for k in range(7)]
     return P
-asset("vehicles/construction", "cement_mixer", 700, ("box", 8.0, 3.6, 2.6), "A cement mixer truck: red cab, white drum with a stripe.")(lambda: _mixer("veh_red"))
+asset("vehicles/construction", "cement_mixer", 3200, ("box", 8.0, 3.6, 2.6), "A cement mixer truck: red cab, white drum with banding and a roller track, water tank, hopper, chute and ladder.")(lambda: _mixer("veh_red"))
 
 def _pickup(col):
-    pm = mat("Paint", col); gl = Mat("Glass", "#2a3238", None, "glossy"); tm = mat("Tyre", "tread")
+    pm = mat("Paint", col); tm = mat("Tyre", "tread"); chrome = Mat("Chrome", "#c8ccd0", None, "metal")
     side = [(-2.6, .45), (2.6, .45), (2.6, 1.05), (1.4, 1.1), (.9, 1.75), (-.6, 1.75), (-.7, 1.1), (-2.6, 1.1)]
-    P = [extrude("Body", side, 1.8, pm, .05, .6), extrude("Windows", [(-.55, 1.15), (.85, 1.15), (.75, 1.65), (-.5, 1.65)], 1.82, gl, 0, .6)]
-    P += [_tyre("Wheel", tm, .4, .28, 1.0, 10, True).at((0, 0, 0), (90, 0, 0)).at((x, .4, s * .78)) for x in (-1.7, 1.7) for s in (-1, 1)]
+    P = [extrude("Body", side, 1.8, pm, .05, .6), extrude("Windows", [(-.55, 1.15), (.85, 1.15), (.75, 1.65), (-.5, 1.65)], 1.82, GLASS_C, 0, .6)]
+    P += [B("Bed floor", 1.85, .04, 1.6, STEEL_D, (-1.65, 1.06, 0), bev=0), B("Tailgate handle", .02, .05, .25, chrome, (-2.61, .95, 0), bev=0)]
+    P += [B("Grille", .03, .3, 1.0, GRILLE, (2.61, .85, 0), bev=0), B("Bumper", .15, .2, 1.9, chrome, (2.68, .55, 0), bev=.03), B("Rear bumper", .15, .2, 1.9, chrome, (-2.68, .55, 0), bev=.03)]
+    P += [B("Head lamp", .02, .14, .25, LAMP_W, (2.62, .88, s * .7), bev=0) for s in (-1, 1)] + [B("Tail lamp", .02, .25, .12, LAMP_R, (-2.62, .9, s * .82), bev=0) for s in (-1, 1)]
+    for s in (-1, 1):
+        P += [B("Mirror", .05, .18, .14, STEEL_D, (.85, 1.35, s * .98), bev=.01), B("Door handle", .12, .03, .02, chrome, (-.1, 1.05, s * .91), bev=0)]
+        P += [B("Wheel arch", 1.0, .08, .12, RUBBER, (x, .95, s * .88), bev=0) for x in (-1.7, 1.7)]
+    for x in (-1.7, 1.7):
+        for s in (-1, 1): P += _hub_wheel("Wheel", tm, .4, .28, (x, .4, s * .78), s)
     P += [_rubble("Lumber", mat("Wood", "lumber"), 4, (.8, .5), 7, (.2, .3))[k].at((-1.6, 1.1, 0)) for k in range(4)]
+    P += [B("Headache rack", .05, .5, 1.6, STEEL_D, (-.7, 1.35, 0), bev=0)]
     return P
-asset("vehicles/construction", "pickup_truck_white", 560, ("box", 5.2, 1.8, 1.9), "A white work pickup with lumber in the bed.")(lambda: _pickup("veh_white"))
-asset("vehicles/construction", "pickup_truck_blue", 560, ("box", 5.2, 1.8, 1.9), "A faded blue pickup truck.")(lambda: _pickup("veh_blue"))
+asset("vehicles/construction", "pickup_truck_white", 1400, ("box", 5.4, 1.8, 2.0), "A white work pickup with lumber in the bed, a headache rack, chrome bumpers, hubbed wheels.")(lambda: _pickup("veh_white"))
+asset("vehicles/construction", "pickup_truck_blue", 1400, ("box", 5.4, 1.8, 2.0), "A faded blue pickup truck.")(lambda: _pickup("veh_blue"))
 
 def _tower_crane(lat, height=30, jib=24, rot_=0):
     lm = mat("Lattice", lat, alpha=True); pm = mat("Paint", "veh_yellow" if lat == "lattice_yellow" else "veh_yellow_rusty")
@@ -2407,20 +2604,36 @@ def _tower_crane(lat, height=30, jib=24, rot_=0):
         for z, out in ((.8, (0, 0, 1)), (-.8, (0, 0, -1))):
             q = _q("Jib", [(L0, y0, z), (L1, y0, z), (L1, y1, z), (L0, y1, z)], [(0, 1), ((L1 - L0) / 2, 1), ((L1 - L0) / 2, 0), (0, 0)], lm, out)
             P += [q, Part("Jib back", q.V.copy(), q.F[:, ::-1].copy(), q.UV.copy(), lm, False)]
-    P += [B("Cab", 2.0, 2.0, 1.8, pm, (1.8, height - 1.0, 1.9), bev=.04), B("Counterweight", 2.4, 2.0, 1.8, Mat("Concrete", "#8a8a86", None, "matte"), (-7, height - .8, 0), bev=0),
-          sweep("Peak", [(0, height + 2, 0), (0, height + 7, 0)], .25, pm, 4, .3, False, True), B("Trolley", 1.0, .5, 1.4, pm, (14, height - .3, 0), bev=0),
-          sweep("Hook cable", [(14, height - .5, 0), (14, height - 14, 0)], .03, Mat("Cable", "#202020", None, "metal"), 4, .3, False, False), B("Hook block", .5, .8, .4, pm, (14, height - 14.4, 0), bev=0),
-          B("Base", 5, 1.0, 5, Mat("Concrete", "#8a8a86", None, "matte"), (0, .5, 0), bev=0)]
-    for p in P[-3:]: pass
+    P += [B("Mast corner", .1, height, .1, pm, (x, height / 2, z), bev=0) for x in (-s, s) for z in (-s, s)]
+    P += [B("Jib chord", jib + 8, .12, .12, pm, ((jib - 8) / 2, height + yy, z), bev=0) for yy in (0, 2) for z in (-.8, .8)]
+    P += [B("Slewing ring", 2.6, .5, 2.6, STEEL_D, (0, height - .25, 0), bev=.04), lathe("Slew bearing", [(0, 0), (1.3, 0), (1.3, .3), (0, .3)], 12, STEEL_D, 'y').at((0, height - .8, 0))]
+    P += _frame_cab("Crane cab", 2.0, 2.0, 1.8, (1.8, height - 2.0, 1.9), pm, beacon=False)
+    for k in range(4):                                                    # stacked concrete counterweight slabs
+        P.append(B("Counterweight", .55, 2.0, 1.8, Mat("Concrete", "#8a8a86", None, "matte"), (-7.6 + k * .58, height - .8, 0), bev=.02))
+    P += [B("Counter-jib walkway", 8, .05, .6, STEEL_D, (-4, height + .05, 1.2), bev=0)] + _rail("Walkway rail", [(-8, height + 1.0, 1.5), (0, height + 1.0, 1.5)], pm, .025)
+    P += [sweep("Peak", [(0, height + 2, 0), (0, height + 7, 0)], .25, pm, 4, .3, False, True), lathe("Aviation light", [(0, 0), (.1, 0), (.1, .15), (0, .2)], 6, LAMP_R, 'y').at((0, height + 7, 0))]
+    P += [_rod("Jib tie", (0, height + 7, z), (jib * .55, height + 2, z), .035, STEEL_D, 4) for z in (-.3, .3)] + [_rod("Counter tie", (0, height + 7, z), (-7.5, height + 2, z), .035, STEEL_D, 4) for z in (-.3, .3)]
+    P += [B("Trolley", 1.0, .5, 1.4, pm, (14, height - .3, 0), bev=.03)] + [lathe("Trolley wheel", [(0, -.04), (.12, -.04), (.12, .04), (0, .04)], 8, STEEL_D, 'z').at((14 + dx, height + .02, dz)) for dx in (-.35, .35) for dz in (-.75, .75)]
+    P += [sweep("Hook cable", [(14 + dx, height - .5, 0), (14 + dx, height - 14, 0)], .03, Mat("Cable", "#202020", None, "metal"), 4, .3, False, False) for dx in (-.15, .15)]
+    P += [B("Hook block", .5, .8, .4, pm, (14, height - 14.4, 0), bev=.04), lathe("Sheave", [(0, -.06), (.22, -.06), (.22, .06), (0, .06)], 10, STEEL_D, 'z').at((14, height - 14.1, 0))]
+    P += [sweep("Hook", [(14, height - 14.8, 0), (14, height - 15.2, 0), (14.15, height - 15.4, 0), (14.3, height - 15.2, 0)], .05, STEEL_D, 6, .3, False, True)]
+    P += [B("Base", 5, 1.0, 5, Mat("Concrete", "#8a8a86", None, "matte"), (0, .5, 0), bev=.04)] + [B("Anchor plate", .5, .1, .5, STEEL_D, (x, 1.05, z), bev=0) for x in (-s, s) for z in (-s, s)]
+    P += [B("Ladder rail", .05, height, .05, STEEL_D, (s + .08, height / 2, z), bev=0) for z in (-.25, .25)]
     return _all(P, r=(0, rot_, 0))
-asset("vehicles/construction", "tower_crane", 220, ("box", 5, 37, 5), "A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture).")(lambda: _tower_crane("lattice_yellow"))
-asset("vehicles/construction", "tower_crane_rusted", 220, ("box", 5, 37, 5), "The tower crane rusting, abandoned.")(lambda: _tower_crane("lattice_rusty", rot_=40))
+asset("vehicles/construction", "tower_crane", 1800, ("box", 5, 37, 5), "A 30 m yellow tower crane, 24 m jib: slewing ring, framed cab, stacked counterweights, walkway, tie bars, trolley with wheels, twin-fall hook with sheave, mast ladder, aviation light.")(lambda: _tower_crane("lattice_yellow"))
+asset("vehicles/construction", "tower_crane_rusted", 1800, ("box", 5, 37, 5), "The tower crane rusting, abandoned.")(lambda: _tower_crane("lattice_rusty", rot_=40))
 
 def _porta_potty(col):
     m = Mat("Plastic", col, None, "matte")
-    return [B("Toilet cabin", 1.1, 2.2, 1.1, m, (0, 1.1, 0), bev=.04), B("Roof", 1.2, .12, 1.2, Mat("Roof", "#e0e0dc", None, "matte"), (0, 2.26, 0), bev=.03), B("Door", .8, 1.9, .04, Mat("Door", col, None, "matte"), (0, 1.05, .56), bev=0)]
-asset("vehicles/construction", "portable_toilet_blue", 80, ("box", 1.1, 2.3, 1.1), "A blue portable site toilet.")(lambda: _porta_potty("#2a5aa0"))
-asset("vehicles/construction", "portable_toilet_green", 80, ("box", 1.1, 2.3, 1.1), "A green portable site toilet.")(lambda: _porta_potty("#3a7a44"))
+    P = [B("Toilet cabin", 1.1, 2.2, 1.1, m, (0, 1.1, 0), bev=.04), lathe("Roof", [(0, 0), (.62, 0), (.6, .08), (.4, .16), (0, .2)], 8, Mat("Roof", "#e0e0dc", None, "matte"), 'y').at((0, 2.2, 0)),
+         B("Door", .8, 1.9, .04, Mat("Door", col, None, "matte"), (0, 1.05, .56), bev=.01)]
+    P += [B("Door frame", .06, 2.0, .05, m, (s * .43, 1.05, .56), bev=0) for s in (-1, 1)] + [B("Hinge", .03, .1, .03, STEEL_D, (-.4, y, .59), bev=0) for y in (.4, 1.7)]
+    P += [B("Latch", .1, .05, .04, STEEL_D, (.3, 1.1, .6), bev=0), B("Vacancy sign", .1, .04, .01, Mat("Sign", "#c03020", None, "matte"), (.3, 1.2, .59), bev=0), B("Door pull", .03, .15, .03, STEEL_D, (.3, .95, .6), bev=0)]
+    P += [lathe("Vent pipe", [(0, 0), (.05, 0), (.05, .45), (.07, .5), (0, .52)], 6, Mat("Vent", "#2a2a2a", None, "matte"), 'y').at((-.35, 2.2, -.35))]
+    P += [B("Skid", 1.1, .08, .12, m, (0, .04, z), bev=0) for z in (-.45, .45)] + [B("Wall rib", .04, 2.0, .04, m, (s * .56, 1.1, z), bev=0) for s in (-1, 1) for z in (-.2, .2)]
+    return P
+asset("vehicles/construction", "portable_toilet_blue", 400, ("box", 1.1, 2.5, 1.1), "A blue portable site toilet: domed roof, vent pipe, hinged door with latch and vacancy sign.")(lambda: _porta_potty("#2a5aa0"))
+asset("vehicles/construction", "portable_toilet_green", 400, ("box", 1.1, 2.5, 1.1), "A green portable site toilet.")(lambda: _porta_potty("#3a7a44"))
 
 # ------------------------------------------------------------------ construction sites (one model each: ground pad, structure, fencing, vehicles)
 def _site_fence(W, D, hm, gap=6.0):
@@ -2534,7 +2747,7 @@ SITES = {"site_foundation": "A 40 x 30 m site at the dig stage: a pit with rebar
          "site_house_frame": "An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder.",
          "site_abandoned": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold."}
 for _k, _n in SITES.items():
-    asset("buildings/construction", _k, 3200, ("custom",), _n + " Cosmetic.")(lambda k=_k: _site(k))
+    asset("buildings/construction", _k, 4400, ("custom",), _n + " Cosmetic.")(lambda k=_k: _site(k))
 
 # ------------------------------------------------------------------ more downtown and company variety
 def fcyl(name, r, y0, y1, segs, m, us=6.0, vs=7.2, a0=0.0, a1=2 * math.pi, top=None):

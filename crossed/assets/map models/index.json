@@ -649,15 +649,15 @@
    "key": "tree_oak_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_sapling.glb",
-   "tris": 228,
-   "budget": 380,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.11,
-    1.21,
+    1.18,
     0.74
    ],
-   "height_vs_player": 0.68,
+   "height_vs_player": 0.66,
    "collider": [
     "cylinder",
     0.043199999999999995,
@@ -669,21 +669,21 @@
     "Leaves"
    ],
    "note": "oak, sapling: 1.3 m tall (0.7x the player). Below the player's head.",
-   "parts": 4
+   "parts": 7
   },
   {
    "key": "tree_oak_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_grown.glb",
-   "tris": 654,
-   "budget": 960,
+   "tris": 1638,
+   "budget": 1800,
    "ok": true,
    "size_m": [
-    4.74,
-    5.83,
-    4.81
+    4.93,
+    5.94,
+    5.05
    ],
-   "height_vs_player": 3.28,
+   "height_vs_player": 3.34,
    "collider": [
     "cylinder",
     0.40559999999999996,
@@ -695,21 +695,21 @@
     "Leaves"
    ],
    "note": "oak, grown: 6.5 m tall (3.7x the player). Taller than the player.",
-   "parts": 11
+   "parts": 41
   },
   {
    "key": "tree_oak_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_oak_tall.glb",
-   "tris": 774,
-   "budget": 1200,
+   "tris": 1950,
+   "budget": 2300,
    "ok": true,
    "size_m": [
-    8.36,
-    9.58,
-    8.18
+    8.62,
+    10.28,
+    8.59
    ],
-   "height_vs_player": 5.38,
+   "height_vs_player": 5.77,
    "collider": [
     "cylinder",
     0.6551999999999999,
@@ -721,21 +721,21 @@
     "Leaves"
    ],
    "note": "oak, tall: 10.5 m tall (5.9x the player). Taller than the player.",
-   "parts": 13
+   "parts": 49
   },
   {
    "key": "tree_maple_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_sapling.glb",
-   "tris": 228,
-   "budget": 380,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.76,
-    1.17,
-    0.49
+    1.14,
+    0.51
    ],
-   "height_vs_player": 0.65,
+   "height_vs_player": 0.64,
    "collider": [
     "cylinder",
     0.043199999999999995,
@@ -747,21 +747,21 @@
     "Leaves"
    ],
    "note": "maple, sapling: 1.2 m tall (0.7x the player). Below the player's head.",
-   "parts": 4
+   "parts": 7
   },
   {
    "key": "tree_maple_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_grown.glb",
-   "tris": 594,
-   "budget": 960,
+   "tris": 1482,
+   "budget": 1800,
    "ok": true,
    "size_m": [
-    3.46,
-    5.6,
-    3.56
+    3.54,
+    5.76,
+    3.62
    ],
-   "height_vs_player": 3.15,
+   "height_vs_player": 3.24,
    "collider": [
     "cylinder",
     0.288,
@@ -773,21 +773,21 @@
     "Leaves"
    ],
    "note": "maple, grown: 6.0 m tall (3.4x the player). Taller than the player.",
-   "parts": 10
+   "parts": 37
   },
   {
    "key": "tree_maple_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_maple_tall.glb",
-   "tris": 714,
-   "budget": 1200,
+   "tris": 1794,
+   "budget": 2300,
    "ok": true,
    "size_m": [
-    5.86,
-    9.03,
-    6.12
+    5.87,
+    9.66,
+    6.29
    ],
-   "height_vs_player": 5.08,
+   "height_vs_player": 5.43,
    "collider": [
     "cylinder",
     0.48,
@@ -799,21 +799,21 @@
     "Leaves"
    ],
    "note": "maple, tall: 10.0 m tall (5.6x the player). Taller than the player.",
-   "parts": 12
+   "parts": 45
   },
   {
    "key": "tree_birch_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_sapling.glb",
-   "tris": 228,
-   "budget": 380,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.4,
-    1.33,
-    0.28
+    1.31,
+    0.29
    ],
-   "height_vs_player": 0.75,
+   "height_vs_player": 0.73,
    "collider": [
     "cylinder",
     0.043199999999999995,
@@ -825,21 +825,21 @@
     "Leaves"
    ],
    "note": "birch, sapling: 1.4 m tall (0.8x the player). Below the player's head.",
-   "parts": 4
+   "parts": 7
   },
   {
    "key": "tree_birch_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_grown.glb",
-   "tris": 534,
-   "budget": 960,
+   "tris": 1326,
+   "budget": 1800,
    "ok": true,
    "size_m": [
-    1.9,
-    6.26,
-    1.79
+    2.05,
+    6.46,
+    1.8
    ],
-   "height_vs_player": 3.52,
+   "height_vs_player": 3.63,
    "collider": [
     "cylinder",
     0.21839999999999998,
@@ -851,21 +851,21 @@
     "Leaves"
    ],
    "note": "birch, grown: 7.0 m tall (3.9x the player). Taller than the player.",
-   "parts": 9
+   "parts": 33
   },
   {
    "key": "tree_birch_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_birch_tall.glb",
-   "tris": 654,
-   "budget": 1200,
+   "tris": 1638,
+   "budget": 2300,
    "ok": true,
    "size_m": [
-    3.08,
-    10.41,
-    2.99
+    3.2,
+    10.94,
+    2.96
    ],
-   "height_vs_player": 5.85,
+   "height_vs_player": 6.15,
    "collider": [
     "cylinder",
     0.35879999999999995,
@@ -877,21 +877,21 @@
     "Leaves"
    ],
    "note": "birch, tall: 11.5 m tall (6.5x the player). Taller than the player.",
-   "parts": 11
+   "parts": 41
   },
   {
    "key": "tree_sycamore_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_sapling.glb",
-   "tris": 228,
-   "budget": 380,
+   "tris": 336,
+   "budget": 600,
    "ok": true,
    "size_m": [
     1.12,
-    1.01,
+    0.99,
     0.92
    ],
-   "height_vs_player": 0.57,
+   "height_vs_player": 0.56,
    "collider": [
     "cylinder",
     0.043199999999999995,
@@ -903,21 +903,21 @@
     "Leaves"
    ],
    "note": "sycamore, sapling: 1.3 m tall (0.7x the player). Below the player's head.",
-   "parts": 4
+   "parts": 7
   },
   {
    "key": "tree_sycamore_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_grown.glb",
-   "tris": 654,
-   "budget": 960,
+   "tris": 1638,
+   "budget": 1800,
    "ok": true,
    "size_m": [
-    5.91,
-    5.27,
-    5.64
+    6.19,
+    5.36,
+    5.83
    ],
-   "height_vs_player": 2.96,
+   "height_vs_player": 3.01,
    "collider": [
     "cylinder",
     0.4032,
@@ -929,21 +929,21 @@
     "Leaves"
    ],
    "note": "sycamore, grown: 7.0 m tall (3.9x the player). Taller than the player.",
-   "parts": 11
+   "parts": 41
   },
   {
    "key": "tree_sycamore_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_sycamore_tall.glb",
-   "tris": 774,
-   "budget": 1200,
+   "tris": 1950,
+   "budget": 2300,
    "ok": true,
    "size_m": [
-    8.91,
-    9.18,
-    9.39
+    9.24,
+    9.78,
+    9.57
    ],
-   "height_vs_player": 5.16,
+   "height_vs_player": 5.49,
    "collider": [
     "cylinder",
     0.6912,
@@ -955,14 +955,14 @@
     "Leaves"
    ],
    "note": "sycamore, tall: 12.0 m tall (6.7x the player). Taller than the player.",
-   "parts": 13
+   "parts": 49
   },
   {
    "key": "tree_evergreen_sapling",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_sapling.glb",
    "tris": 102,
-   "budget": 380,
+   "budget": 600,
    "ok": true,
    "size_m": [
     0.87,
@@ -987,15 +987,15 @@
    "key": "tree_evergreen_grown",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_grown.glb",
-   "tris": 210,
-   "budget": 960,
+   "tris": 1290,
+   "budget": 1800,
    "ok": true,
    "size_m": [
     3.22,
-    9.24,
+    9.25,
     3.07
    ],
-   "height_vs_player": 5.19,
+   "height_vs_player": 5.2,
    "collider": [
     "cylinder",
     0.288,
@@ -1007,21 +1007,21 @@
     "Leaves"
    ],
    "note": "evergreen, grown: 8.0 m tall (4.5x the player). Taller than the player.",
-   "parts": 6
+   "parts": 35
   },
   {
    "key": "tree_evergreen_tall",
    "sub": "foliage/trees",
    "path": "assets/map models/foliage/trees/tree_evergreen_tall.glb",
-   "tris": 258,
-   "budget": 1200,
+   "tris": 1698,
+   "budget": 2300,
    "ok": true,
    "size_m": [
     4.85,
-    15.54,
+    15.57,
     4.94
    ],
-   "height_vs_player": 8.73,
+   "height_vs_player": 8.75,
    "collider": [
     "cylinder",
     0.504,
@@ -1033,7 +1033,7 @@
     "Leaves"
    ],
    "note": "evergreen, tall: 14.0 m tall (7.9x the player). Taller than the player.",
-   "parts": 8
+   "parts": 47
   },
   {
    "key": "fence_wood_segment",
@@ -10455,15 +10455,15 @@
    "key": "excavator_yellow",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_yellow.glb",
-   "tris": 472,
-   "budget": 600,
+   "tris": 4332,
+   "budget": 5200,
    "ok": true,
    "size_m": [
-    7.69,
-    4.43,
-    2.8
+    7.57,
+    4.62,
+    3.02
    ],
-   "height_vs_player": 2.49,
+   "height_vs_player": 2.6,
    "collider": [
     "box",
     6.0,
@@ -10472,27 +10472,33 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beacon",
     "Cab glass",
+    "Chrome rod",
+    "Grille",
+    "Hose",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
     "Track"
    ],
-   "note": "A tracked excavator, yellow, boom raised.",
-   "parts": 10
+   "note": "A tracked excavator, yellow, boom raised: track frames, rams and hoses, framed cab with beacon and work lights, handrails.",
+   "parts": 124
   },
   {
    "key": "excavator_orange_digging",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_orange_digging.glb",
-   "tris": 472,
-   "budget": 600,
+   "tris": 4332,
+   "budget": 5200,
    "ok": true,
    "size_m": [
-    7.58,
-    5.83,
-    2.8
+    7.5,
+    6.11,
+    3.02
    ],
-   "height_vs_player": 3.28,
+   "height_vs_player": 3.43,
    "collider": [
     "box",
     6.0,
@@ -10501,27 +10507,33 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beacon",
     "Cab glass",
+    "Chrome rod",
+    "Grille",
+    "Hose",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
     "Track"
    ],
    "note": "A tracked excavator, orange, bucket down digging.",
-   "parts": 10
+   "parts": 124
   },
   {
    "key": "excavator_rusted",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/excavator_rusted.glb",
-   "tris": 472,
-   "budget": 600,
+   "tris": 4260,
+   "budget": 5200,
    "ok": true,
    "size_m": [
-    7.47,
-    4.43,
-    5.08
+    7.38,
+    4.62,
+    5.07
    ],
-   "height_vs_player": 2.49,
+   "height_vs_player": 2.6,
    "collider": [
     "box",
     6.0,
@@ -10531,55 +10543,65 @@
    "scale": "uniform",
    "textures": [
     "Cab glass",
+    "Chrome rod",
+    "Grille",
+    "Hose",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
     "Track"
    ],
-   "note": "A rusted, abandoned excavator, cab glass gone dark.",
-   "parts": 10
+   "note": "A rusted, abandoned excavator, cab glass gone dark, the upper turned on its tracks.",
+   "parts": 123
   },
   {
    "key": "bulldozer_yellow",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/bulldozer_yellow.glb",
-   "tris": 324,
-   "budget": 520,
+   "tris": 3816,
+   "budget": 4800,
    "ok": true,
    "size_m": [
-    4.35,
-    3.4,
-    3.2
+    5.21,
+    3.56,
+    3.3
    ],
-   "height_vs_player": 1.91,
+   "height_vs_player": 2.0,
    "collider": [
     "box",
-    5.0,
+    5.4,
     3.5,
     3.4
    ],
    "scale": "uniform",
    "textures": [
-    "Glass",
+    "Beacon",
+    "Cab glass",
+    "Chrome rod",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
     "Track"
    ],
-   "note": "A yellow tracked bulldozer with a big front blade.",
-   "parts": 9
+   "note": "A yellow tracked bulldozer: curved blade with push arms and lift rams, ripper at the back, framed cab, grille, exhaust and pre-cleaner.",
+   "parts": 105
   },
   {
    "key": "dump_truck_orange",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/dump_truck_orange.glb",
-   "tris": 1164,
-   "budget": 1600,
+   "tris": 3890,
+   "budget": 6000,
    "ok": true,
    "size_m": [
-    7.2,
-    2.91,
-    2.4
+    7.29,
+    3.2,
+    3.26
    ],
-   "height_vs_player": 1.63,
+   "height_vs_player": 1.8,
    "collider": [
     "box",
     8.0,
@@ -10588,28 +10610,35 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beacon",
+    "Cab glass",
+    "Chrome",
     "Dirt",
-    "Glass",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
-    "Tyre"
+    "Tail lamp",
+    "Tyre",
+    "Wheel hub"
    ],
-   "note": "An orange dump truck with a loaded bed.",
-   "parts": 17
+   "note": "An orange dump truck: grilled cab with lamps, mirrors and exhaust stack, tanks, hubbed wheels, a ribbed dump body with a loaded bed.",
+   "parts": 110
   },
   {
    "key": "dump_truck_tipping",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/dump_truck_tipping.glb",
-   "tris": 1164,
-   "budget": 1600,
+   "tris": 4010,
+   "budget": 6000,
    "ok": true,
    "size_m": [
-    7.2,
-    4.92,
-    2.4
+    7.29,
+    5.85,
+    3.26
    ],
-   "height_vs_player": 2.76,
+   "height_vs_player": 3.28,
    "collider": [
     "box",
     8.0,
@@ -10618,28 +10647,36 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beacon",
+    "Cab glass",
+    "Chrome",
+    "Chrome rod",
     "Dirt",
-    "Glass",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
-    "Tyre"
+    "Tail lamp",
+    "Tyre",
+    "Wheel hub"
    ],
-   "note": "A yellow dump truck with its bed tipped up.",
-   "parts": 17
+   "note": "A yellow dump truck with its body tipped up on the hoist ram.",
+   "parts": 113
   },
   {
    "key": "cement_mixer",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/cement_mixer.glb",
-   "tris": 978,
-   "budget": 1400,
+   "tris": 4134,
+   "budget": 6400,
    "ok": true,
    "size_m": [
-    7.47,
-    3.44,
-    2.4
+    8.4,
+    3.55,
+    3.26
    ],
-   "height_vs_player": 1.93,
+   "height_vs_player": 1.99,
    "collider": [
     "box",
     8.0,
@@ -10648,86 +10685,107 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Beacon",
+    "Cab glass",
+    "Chrome",
     "Drum",
-    "Glass",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
     "Steel",
-    "Tyre"
+    "Tail lamp",
+    "Tyre",
+    "Wheel hub"
    ],
-   "note": "A cement mixer truck: red cab, white drum with a stripe.",
-   "parts": 12
+   "note": "A cement mixer truck: red cab, white drum with banding and a roller track, water tank, hopper, chute and ladder.",
+   "parts": 106
   },
   {
    "key": "pickup_truck_white",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/pickup_truck_white.glb",
-   "tris": 744,
-   "budget": 1120,
+   "tris": 2040,
+   "budget": 2800,
    "ok": true,
    "size_m": [
-    5.2,
+    5.51,
     1.75,
-    1.82
+    2.1
    ],
    "height_vs_player": 0.98,
    "collider": [
     "box",
-    5.2,
+    5.4,
     1.8,
-    1.9
+    2.0
    ],
    "scale": "uniform",
    "textures": [
-    "Glass",
+    "Cab glass",
+    "Chrome",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
+    "Steel",
+    "Tail lamp",
     "Tyre",
+    "Wheel hub",
     "Wood"
    ],
-   "note": "A white work pickup with lumber in the bed.",
-   "parts": 10
+   "note": "A white work pickup with lumber in the bed, a headache rack, chrome bumpers, hubbed wheels.",
+   "parts": 56
   },
   {
    "key": "pickup_truck_blue",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/pickup_truck_blue.glb",
-   "tris": 744,
-   "budget": 1120,
+   "tris": 2040,
+   "budget": 2800,
    "ok": true,
    "size_m": [
-    5.2,
+    5.51,
     1.75,
-    1.82
+    2.1
    ],
    "height_vs_player": 0.98,
    "collider": [
     "box",
-    5.2,
+    5.4,
     1.8,
-    1.9
+    2.0
    ],
    "scale": "uniform",
    "textures": [
-    "Glass",
+    "Cab glass",
+    "Chrome",
+    "Grille",
+    "Lamp",
     "Paint",
+    "Rubber",
+    "Steel",
+    "Tail lamp",
     "Tyre",
+    "Wheel hub",
     "Wood"
    ],
    "note": "A faded blue pickup truck.",
-   "parts": 10
+   "parts": 56
   },
   {
    "key": "tower_crane",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/tower_crane.glb",
-   "tris": 168,
-   "budget": 440,
+   "tris": 1872,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    32.2,
-    37.0,
-    5.3
+    32.02,
+    37.2,
+    5.38
    ],
-   "height_vs_player": 20.79,
+   "height_vs_player": 20.9,
    "collider": [
     "box",
     5,
@@ -10736,27 +10794,33 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Cab glass",
     "Cable",
+    "Chrome rod",
     "Concrete",
+    "Lamp",
     "Lattice",
-    "Paint"
+    "Paint",
+    "Rubber",
+    "Steel",
+    "Tail lamp"
    ],
-   "note": "A 30 m yellow tower crane with a 24 m jib, hook hanging (lattice is a cut-out texture).",
-   "parts": 19
+   "note": "A 30 m yellow tower crane, 24 m jib: slewing ring, framed cab, stacked counterweights, walkway, tie bars, trolley with wheels, twin-fall hook with sheave, mast ladder, aviation light.",
+   "parts": 71
   },
   {
    "key": "tower_crane_rusted",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/tower_crane_rusted.glb",
-   "tris": 168,
-   "budget": 440,
+   "tris": 1872,
+   "budget": 3600,
    "ok": true,
    "size_m": [
-    25.76,
-    37.0,
-    22.0
+    25.62,
+    37.2,
+    22.4
    ],
-   "height_vs_player": 20.79,
+   "height_vs_player": 20.9,
    "collider": [
     "box",
     5,
@@ -10765,83 +10829,142 @@
    ],
    "scale": "uniform",
    "textures": [
+    "Cab glass",
     "Cable",
+    "Chrome rod",
     "Concrete",
+    "Lamp",
     "Lattice",
-    "Paint"
+    "Paint",
+    "Rubber",
+    "Steel",
+    "Tail lamp"
    ],
    "note": "The tower crane rusting, abandoned.",
-   "parts": 19
+   "parts": 71
   },
   {
    "key": "portable_toilet_blue",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/portable_toilet_blue.glb",
-   "tris": 132,
-   "budget": 160,
+   "tris": 444,
+   "budget": 800,
    "ok": true,
    "size_m": [
-    1.2,
-    2.32,
-    1.2
+    1.24,
+    2.72,
+    1.24
    ],
-   "height_vs_player": 1.3,
+   "height_vs_player": 1.53,
    "collider": [
     "box",
     1.1,
-    2.3,
+    2.5,
     1.1
    ],
    "scale": "uniform",
    "textures": [
     "Door",
     "Plastic",
-    "Roof"
+    "Roof",
+    "Sign",
+    "Steel",
+    "Vent"
    ],
-   "note": "A blue portable site toilet.",
-   "parts": 3
+   "note": "A blue portable site toilet: domed roof, vent pipe, hinged door with latch and vacancy sign.",
+   "parts": 17
   },
   {
    "key": "portable_toilet_green",
    "sub": "vehicles/construction",
    "path": "assets/map models/vehicles/construction/portable_toilet_green.glb",
-   "tris": 132,
-   "budget": 160,
+   "tris": 444,
+   "budget": 800,
    "ok": true,
    "size_m": [
-    1.2,
-    2.32,
-    1.2
+    1.24,
+    2.72,
+    1.24
    ],
-   "height_vs_player": 1.3,
+   "height_vs_player": 1.53,
    "collider": [
     "box",
     1.1,
-    2.3,
+    2.5,
     1.1
    ],
    "scale": "uniform",
    "textures": [
     "Door",
     "Plastic",
-    "Roof"
+    "Roof",
+    "Sign",
+    "Steel",
+    "Vent"
    ],
    "note": "A green portable site toilet.",
-   "parts": 3
+   "parts": 17
   },
   {
    "key": "site_foundation",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_foundation.glb",
-   "tris": 3652,
-   "budget": 9600,
+   "tris": 10238,
+   "budget": 13200,
    "ok": true,
    "size_m": [
     40.0,
-    5.83,
+    6.11,
     30.0
    ],
-   "height_vs_player": 3.28,
+   "height_vs_player": 3.43,
+   "collider": [
+    "custom"
+   ],
+   "scale": "uniform",
+   "textures": [
+    "Barrow",
+    "Beacon",
+    "Cab glass",
+    "Chrome",
+    "Chrome rod",
+    "Concrete",
+    "Cone",
+    "Dirt",
+    "Drum",
+    "Grille",
+    "Ground",
+    "Handle",
+    "Hoarding",
+    "Hose",
+    "Lamp",
+    "Paint",
+    "Pallet",
+    "Reflective band",
+    "Rubber",
+    "Rust",
+    "Steel",
+    "Tail lamp",
+    "Track",
+    "Tyre",
+    "Wheel hub"
+   ],
+   "note": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic.",
+   "parts": 318
+  },
+  {
+   "key": "site_steel_frame",
+   "sub": "buildings/construction",
+   "path": "assets/map models/buildings/construction/site_steel_frame.glb",
+   "tris": 7220,
+   "budget": 13200,
+   "ok": true,
+   "size_m": [
+    40.06,
+    37.2,
+    34.02
+   ],
+   "height_vs_player": 20.9,
    "collider": [
     "custom"
    ],
@@ -10849,72 +10972,42 @@
    "textures": [
     "Barrow",
     "Cab glass",
-    "Concrete",
-    "Cone",
-    "Dirt",
-    "Drum",
-    "Glass",
-    "Ground",
-    "Handle",
-    "Hoarding",
-    "Paint",
-    "Pallet",
-    "Reflective band",
-    "Rust",
-    "Steel",
-    "Track",
-    "Tyre"
-   ],
-   "note": "A 40 x 30 m site at the dig stage: a pit with rebar, an excavator digging, a dump truck, a dirt pile, blue hoarding. Cosmetic.",
-   "parts": 111
-  },
-  {
-   "key": "site_steel_frame",
-   "sub": "buildings/construction",
-   "path": "assets/map models/buildings/construction/site_steel_frame.glb",
-   "tris": 3596,
-   "budget": 9600,
-   "ok": true,
-   "size_m": [
-    40.01,
-    37.0,
-    33.96
-   ],
-   "height_vs_player": 20.79,
-   "collider": [
-    "custom"
-   ],
-   "scale": "uniform",
-   "textures": [
-    "Barrow",
     "Cable",
+    "Chrome",
+    "Chrome rod",
     "Concrete",
     "Cone",
     "Door",
     "Drum",
-    "Glass",
+    "Grille",
     "Ground",
     "Handle",
     "Hoarding",
+    "Lamp",
     "Lattice",
     "Paint",
     "Pallet",
     "Plastic",
     "Reflective band",
     "Roof",
+    "Rubber",
+    "Sign",
     "Steel",
+    "Tail lamp",
     "Tyre",
+    "Vent",
+    "Wheel hub",
     "Wood"
    ],
    "note": "A site with a four-storey steel frame (two floors slabbed), a tower crane, beams stacked, site toilets, a pickup, green hoarding. Cosmetic.",
-   "parts": 150
+   "parts": 276
   },
   {
    "key": "site_concrete_frame",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_concrete_frame.glb",
-   "tris": 3774,
-   "budget": 9600,
+   "tris": 7242,
+   "budget": 13200,
    "ok": true,
    "size_m": [
     40.0,
@@ -10928,33 +11021,42 @@
    "scale": "uniform",
    "textures": [
     "Barrow",
+    "Beacon",
     "Blocks",
+    "Cab glass",
+    "Chrome",
     "Concrete",
     "Cone",
     "Door",
     "Drum",
-    "Glass",
+    "Grille",
     "Ground",
     "Handle",
     "Hoarding",
+    "Lamp",
     "Netting",
     "Paint",
     "Pallet",
     "Plastic",
     "Reflective band",
     "Roof",
+    "Rubber",
+    "Sign",
     "Steel",
-    "Tyre"
+    "Tail lamp",
+    "Tyre",
+    "Vent",
+    "Wheel hub"
    ],
    "note": "A site with a six-storey concrete frame, scaffold and green netting on the front, a cement mixer, pallets of blocks. Cosmetic.",
-   "parts": 152
+   "parts": 260
   },
   {
    "key": "site_house_frame",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_house_frame.glb",
-   "tris": 3758,
-   "budget": 9600,
+   "tris": 5366,
+   "budget": 13200,
    "ok": true,
    "size_m": [
     40.0,
@@ -10968,39 +11070,48 @@
    "scale": "uniform",
    "textures": [
     "Barrow",
+    "Cab glass",
+    "Chrome",
     "Concrete",
     "Cone",
     "Door",
     "Drum",
-    "Glass",
+    "Grille",
     "Ground",
     "Handle",
     "Ladder",
+    "Lamp",
     "Lumber",
     "Paint",
     "Pallet",
     "Plastic",
     "Reflective band",
     "Roof",
+    "Rubber",
+    "Sign",
+    "Steel",
+    "Tail lamp",
     "Tyre",
+    "Vent",
+    "Wheel hub",
     "Wood"
    ],
    "note": "An open lot with a house in timber frame: studs, top plates and rafters on a slab, lumber stacked, a pickup and a ladder. Cosmetic.",
-   "parts": 159
+   "parts": 219
   },
   {
    "key": "site_abandoned",
    "sub": "buildings/construction",
    "path": "assets/map models/buildings/construction/site_abandoned.glb",
-   "tris": 2844,
-   "budget": 9600,
+   "tris": 8336,
+   "budget": 13200,
    "ok": true,
    "size_m": [
-    40.86,
-    37.17,
-    30.96
+    40.68,
+    37.37,
+    31.31
    ],
-   "height_vs_player": 20.88,
+   "height_vs_player": 20.99,
    "collider": [
     "custom"
    ],
@@ -11009,24 +11120,30 @@
     "Barrow",
     "Cab glass",
     "Cable",
+    "Chrome rod",
     "Concrete",
     "Cone",
     "Drum",
+    "Grille",
     "Ground",
     "Handle",
     "Hoarding",
+    "Hose",
+    "Lamp",
     "Lattice",
     "Paint",
     "Pallet",
     "Reflective band",
+    "Rubber",
     "Rust",
     "Steel",
+    "Tail lamp",
     "Track",
     "Tyre",
     "Weeds"
    ],
    "note": "A site left for years: a rusting frame with a sagging corner, a rusted excavator and crane, weeds and fallen scaffold. Cosmetic.",
-   "parts": 134
+   "parts": 299
   },
   {
    "key": "downtown_art_deco",
