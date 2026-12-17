@@ -172,18 +172,21 @@ def _grin_head(H):
     ell(H(0, -0.040, -0.012), (0.062, 0.062, 0.088), 'head', 0.050)                      # broad face
     ell(H(0, -0.072, -0.010), (0.058, 0.030, 0.080), 'head', 0.030)                      # flat front, like a mask
     ell(H(0, -0.080, -0.088), (0.044, 0.032, 0.036), 'jaw', 0.030)                       # lower face, pushed forward
-    ell(H(0, -0.098, -0.114), (0.024, 0.017, 0.019), 'jaw', 0.020)                       # jutting chin
+    box(H(0, -0.099, -0.113), (0.019, 0.011, 0.013), 0.007, 'jaw', 0.014)              # jutting chin: a firm, squarish pad
+    for s in (-1, 1):                                                                    # the grin pushes the cheeks up
+        ell(H(s * 0.045, -0.090, -0.014), (0.016, 0.013, 0.016), 'head', 0.012)
     # folds of stretched skin first, so the eye sockets and nose holes below cut cleanly through them
     for s in (-1, 1):
-        # under each eye
-        skin_fold([H(s * 0.010, -0.101, 0.004), H(s * 0.030, -0.102, -0.004), H(s * 0.052, -0.093, 0.004)], 0.0016, 0.0070)
-        skin_fold([H(s * 0.016, -0.100, -0.010), H(s * 0.036, -0.101, -0.018), H(s * 0.056, -0.090, -0.012)], 0.0012, 0.0060)
+        # under each eye: one fold, swept up and out toward the temple as if the skin is dragged upward
+        skin_fold([H(s * 0.012, -0.101, 0.002), H(s * 0.030, -0.102, 0.000), H(s * 0.048, -0.095, 0.010),
+                   H(s * 0.058, -0.086, 0.024)], 0.0016, 0.0068)
         # above each eye, curving down toward the nose
         skin_fold([H(s * 0.054, -0.086, 0.040), H(s * 0.036, -0.094, 0.050), H(s * 0.018, -0.097, 0.044),
                    H(s * 0.010, -0.099, 0.024), H(s * 0.009, -0.101, 0.004)], 0.0020, 0.0075)
-    for i, z in enumerate((0.052, 0.064, 0.077)):                                        # the forehead, bunched up
-        w = 0.040 - 0.006 * i
-        skin_fold([H(-w, -0.079, z - 0.004), H(0, -0.090, z + 0.002), H(w, -0.079, z - 0.004)], 0.0014, 0.0065)
+    for i, z in enumerate((0.054, 0.068, 0.083)):                                        # the forehead, bunched and pulled up
+        w = 0.040 - 0.006 * i                                                            # to a peak in the middle
+        skin_fold([H(-w, -0.078, z - 0.012), H(-w * 0.45, -0.087, z - 0.002), H(0, -0.090, z + 0.006),
+                   H(w * 0.45, -0.087, z - 0.002), H(w, -0.078, z - 0.012)], 0.0014, 0.0062)
     for s in (-1, 1):
         ell(H(s * 0.064, 0.000, -0.010), (0.008, 0.015, 0.022), 'head', 0.008)          # small ears
         ell(H(s * 0.071, -0.002, -0.010), (0.004, 0.010, 0.015), 'head', 0.005, 'sub')
@@ -914,7 +917,8 @@ def body_detail(v, f, prims):
     # back to the ears (veins remain on the crown, the back of the skull and the neck)
     on_face = np.clip((v[:, 2] - 2.30) / 0.02, 0, 1) * np.clip((-0.125 - v[:, 1]) / 0.02, 0, 1) \
         * np.clip((2.49 - v[:, 2]) / 0.02, 0, 1)
-    vein = vein * (1 - on_face)
+    on_head = np.clip((v[:, 2] - 2.33) / 0.02, 0, 1)                                     # no raised veins anywhere on the head
+    vein = vein * (1 - np.maximum(on_face, on_head))
     # leathery, fibrous skin: fine ridges stretched along the body, plus pores
     ridges = noise3(v * np.array([1.0, 1.0, 0.35]), [55, 110], [0.35, 0.18], 3)
     pores = noise3(v, [260], [0.12], 9)
@@ -933,7 +937,7 @@ def body_detail(v, f, prims):
     col = SKIN[None, :] + blot[:, None] * np.array([-0.020, -0.012, 0.020])
     col += noise3(v, [40], [1.0], 27)[:, None] * 0.012
     halo = np.where(ok, np.clip(1 - dist / (rr * 2.6), 0, 1), 0.0)                    # faint bruise-like spread around each vein
-    halo = halo * (1 - on_face)
+    halo = halo * (1 - np.maximum(on_face, on_head))
     col = col * (1 - 0.18 * halo[:, None]) + VEIN[None, :] * (0.18 * halo[:, None])
     col = col * (1 - 0.70 * vein[:, None]) + VEIN[None, :] * (0.70 * vein[:, None])
     col *= (1 + 0.05 * ridges)[:, None]                                                 # ridges catch a little tone
