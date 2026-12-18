@@ -74,9 +74,9 @@ def box(c, half, rr, bone='hips', k=0.010, op='add', tag='skin', rot=None):
 
 # the v0.3 torso: a wide, shallow, squared cage (centre, half width, half depth, half height; superellipse power)
 TC = (0.0, -0.016, 1.900)
-RIB_JAG = np.random.default_rng(12).uniform(-0.002, 0.004, size=(11, 2))   # some ribs stand further out than others
+RIB_JAG = np.random.default_rng(12).uniform(-0.0015, 0.0025, size=(11, 2))   # some ribs stand further out than others
 RIB_SLANT = np.random.default_rng(11).uniform(-0.045, 0.030, size=(11, 2)) + np.array([0.0, -0.012])   # metres of tilt at the front end
-TX, TY, TZ, TN = 0.165, 0.112, 0.235, 2.0     # v0.6: a deep, rounded barrel of a ribcage
+TX, TY, TZ, TN = 0.160, 0.122, 0.235, 2.0     # v0.7: a deep, round barrel of a ribcage
 
 def torso_w(z):
     zz = min(0.999, abs((z - TC[2]) / TZ))
@@ -300,10 +300,10 @@ def build_body():
                 f = j / 18
                 phi = math.pi - (math.pi - phi_e) * f                     # pi = spine, 0 = sternum
                 z = zs - drop * math.sin(f * math.pi / 2) + slant * f
-                x, y = torso_xy(phi, z, 0.001 + jag * math.sin(f * math.pi))
+                x, y = torso_xy(phi, z, -0.0045 + jag * math.sin(f * math.pi))   # mostly buried: skin pulled tight over them
                 pts.append((s * x, y, z))
-                rads.append((0.0080 - 0.0014 * f) * (0.8 if floating else 1.0))
-            tube(pts, rads, bone, 0.006, tag='bone')
+                rads.append((0.0095 - 0.0016 * f) * (0.8 if floating else 1.0))
+            tube(pts, rads, bone, 0.012, tag='bone')                # a wide blend: the skin spans the gaps like a sheet
             ends.append((i, s, pts[-1]))
     yf = torso_xy(0.0, 2.0, 0.010)[1]
     def front_y(x, z):
@@ -398,8 +398,6 @@ def build_body():
         chain([(s * 0.022, fy(0.022, 2.110, -0.003), 2.110), (s * 0.080, fy(0.080, 2.122, -0.003), 2.122),
                (s * 0.140, fy(0.140, 2.128, -0.002, -0.050), 2.128), (s * 0.185, -0.040, 2.115)],
               [0.010, 0.009, 0.009, 0.011], 'chest', 0.009, tag='bone')
-        ell((s * 0.082, -0.066, 2.152), (0.032, 0.016, 0.015), 'chest', 0.018, 'sub')               # soft hollow above the collarbone
-        ell((s * 0.095, fy(0.095, 2.078, 0.006), 2.078), (0.040, 0.008, 0.018), 'chest', 0.016, 'sub')   # shallow hollow below it
         ell((s * 0.085, 0.012, 2.145), (0.072, 0.034, 0.034), 'chest', 0.03, rot=rot_y(-s * 16))   # trapezius, hunched up the neck
         ell((s * 0.190, -0.035, 2.105), (0.020, 0.022, 0.018), 'shoulder.' + ('L' if s > 0 else 'R'), 0.010, tag='bone')  # acromion
         if s > 0:
