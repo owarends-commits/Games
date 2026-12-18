@@ -301,6 +301,8 @@ def main():
         cpath = os.path.join(TEXDIR, '%s%s_albedo.%s' % (name, SC.SUF, 'jpg' if tex >= 1024 else 'png'))
         npath = os.path.join(TEXDIR, '%s%s_normal.png' % (name, SC.SUF))
         save_image(alb, cpath)
+        if name == 'across_body':                                       # keep each skin level's albedo for variation
+            save_image(alb, os.path.join(TEXDIR, '%s%s_albedo_%s.jpg' % (name, SC.SUF, SC.SKIN_ADDONS)))
         save_image(nrm, npath)
         save_image(np.repeat(ao[..., None], 3, -1), os.path.join(TEXDIR, '%s_ao.png' % name))
 

@@ -44,11 +44,22 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
   is a soft painted line (a cut slit baked into the normal map as a black slot).
 - Eleven face blend shapes, so each ACROSS you meet has a slightly different face (below).
 
+## Torso (v0.5)
+
+Anatomical under thin skin, on the same wide, boxy, compact proportions: eleven rib pairs from the spine
+around the sides, sloping down to the front, with costal cartilage turning up to the sternum (upper seven),
+joining the cartilage above (next two, forming the costal arch) or floating (last two). Sternum with
+manubrium, notch and xiphoid; a wasted pectoral fan into the front armpit fold; serratus slips; rectus
+abdominis in segments, navel, inguinal grooves. The deformity blend shapes still apply. Comparison:
+`torso_anatomy.png`.
+
 ## Skin
 
-- Add-ons (experimental): `ACROSS_SKIN_ADDONS=none|medium|heavy` when building adds extra pores, dark moles and
-  thin black veins on top of the base skin without changing its colour. `none` is the default; black veins
-  stay off the face. Comparison: `skin_addons.png`.
+- Skin detail: built with the HEAVY add-ons (many pores, dark moles, thin black veins; black veins stay off
+  the face). `ACROSS_SKIN_ADDONS=none|medium|heavy` picks the level when building. Every build also saves
+  `textures/across_body[_grin]_albedo_<level>.jpg`; the medium and none albedos are kept as variations: drop
+  one into `skin_detail` on `across_variant.gd` (or list them in `skin_library` for random picks). All levels
+  share one UV layout. Comparison: `skin_addons.png`.
 - Colour: a soft grey; open, unshaded skin bakes to about #9ea59e (`SKIN` in `sculpt_across.py` is the
   linear value). The Godot `undertone` setting tints it.
 - Baked shading in the colour texture, so the body's brutal shape reads even under flat game lighting:

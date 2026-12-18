@@ -242,15 +242,10 @@ def build_body():
     box((0, TC[1] - 0.004, 2.065), (TX + 0.012, TY - 0.008, 0.060), 0.035, 'chest', 0.03)       # squared upper chest
     cone((0, 0.026, 1.50), (0, 0.022, 1.70), 0.056, 0.060, 'spine', 0.05)              # the column the belly hangs on
     box((0, -0.004, 1.590), (0.104, 0.054, 0.085), 0.040, 'spine', 0.05)              # lower torso: a fleshy block, no stalk
-    ell((0, -0.096, 1.625), (0.070, 0.032, 0.050), 'spine', 0.030, 'sub')               # a shallow hollow under the cage
     box((0, 0.000, 1.445), (0.128, 0.068, 0.075), 0.045, 'hips', 0.05)                 # squared pelvis, wide
     ell((0, -0.030, 1.345), (0.058, 0.055, 0.050), 'hips', 0.025)                       # smooth, featureless groin
     for s in (-1, 1):
         box((s * 0.098, -0.006, 1.560), (0.030, 0.046, 0.090), 0.025, 'spine', 0.035, tag='muscle', rot=rot_y(s * 6))   # flank flesh, squared
-        cone((s * 0.020, -0.052, 1.690), (s * 0.024, -0.064, 1.440), 0.010, 0.012, 'spine', 0.014, tag='cord')   # rectus strands
-        for k in range(4):
-            z = 1.95 - k * 0.050
-            cone((s * (TX - 0.020), -0.045, z + 0.02), (s * (TX + 0.004), 0.004, z - 0.01), 0.008, 0.006, 'spine_mid', 0.010, tag='muscle')  # serratus
     for s in (-1, 1):
         ell((s * 0.052, 0.050, 1.385), (0.050, 0.036, 0.062), 'hips', 0.025)            # wasted buttocks
         hz = 0.012 if s > 0 else 0.0                                                    # the left crest sits higher: uneven hips
@@ -258,39 +253,101 @@ def build_body():
               [0.008, 0.010, 0.010, 0.008], 'hips', 0.022, tag='bone')                  # iliac crest, wide hip bones
         ell((s * 0.112, -0.062, 1.462 + hz), (0.016, 0.014, 0.016), 'hips', 0.016, tag='bone')   # hip point
         ell((s * 0.132, 0.000, 1.420), (0.034, 0.050, 0.060), 'hips', 0.035)            # flesh over the hip
-    # ribs: eleven pairs following the boxy section; the lower ones stop short of the front (the costal arch)
+    # ribcage (v0.5, anatomical): twelve-rib layout on the boxy section. Each rib runs from the spine around the
+    # side, sloping down to the front; costal cartilage then turns up and in. Ribs 1-7 (i 0-6) reach the sternum,
+    # 8-9 join the cartilage above and so form the costal arch, the last two float. Thin skin: the ribs show as
+    # low ridges, the spaces between them sink in.
+    ends, carts = [], {}
+    BASE = list(PRIMS)                                                 # the body's mass before any surface anatomy
+    def surf_at(phi, z, inset):
+        """point on the body's surface at height z, direction phi around the torso (pi = spine, 0 = front)"""
+        d = np.array([math.sin(phi), -math.cos(phi)])
+        t = np.linspace(0.30, 0.0, 301)
+        P = np.stack([d[0] * t, TC[1] + d[1] * t, np.full_like(t, z)], 1)
+        hit = float(t[np.argmax(sdf(P, BASE) < 0)])
+        return abs(d[0] * (hit - inset)), TC[1] + d[1] * (hit - inset)
     for i in range(11):
         zs = TC[2] + TZ - 0.035 - i * 0.040
-        drop = 0.070 + 0.003 * i
-        end = 0.34 if i < 7 else 0.34 + (i - 6) * 0.24
+        drop = 0.050 + 0.004 * i
+        floating = i >= 9
+        phi_e = (1.35 + 0.25 * (i - 9)) if floating else (0.62 + 0.05 * max(0, i - 4))
         bone = 'chest' if zs > 1.98 else ('spine_mid' if zs > 1.76 else 'spine')
         for s in (-1, 1):
-            slant = RIB_SLANT[i, 0 if s > 0 else 1]                     # each rib tilts its own way
+            slant = 0.6 * RIB_SLANT[i, 0 if s > 0 else 1]              # each rib tilts its own way, a little
             pts, rads = [], []
-            for j in range(9):
-                f = j / 8
-                phi = math.pi - (math.pi - end) * f                       # pi = spine, 0 = sternum
-                z = zs - drop * f + slant * f
-                x, y = torso_xy(phi, z, 0.006)
+            for j in range(10):
+                f = j / 9
+                phi = math.pi - (math.pi - phi_e) * f                     # pi = spine, 0 = sternum
+                z = zs - drop * math.sin(f * math.pi / 2) + slant * f
+                x, y = torso_xy(phi, z, -0.0015)
                 pts.append((s * x, y, z))
-                rads.append(0.0085 - 0.0015 * f)
-            chain(pts, rads, bone, 0.016, tag='bone')
-    # sternum, splitting in two at the bottom
+                rads.append((0.0066 - 0.0012 * f) * (0.8 if floating else 1.0))
+            chain(pts, rads, bone, 0.011, tag='bone')
+            ends.append((i, s, pts[-1]))
     yf = torso_xy(0.0, 2.0, 0.010)[1]
-    cone((0, yf, 2.100), (0, yf - 0.002, 1.920), 0.013, 0.011, 'chest', 0.012, tag='bone')
-    for s in (-1, 1):
-        cone((0, yf - 0.002, 1.920), (s * 0.030, yf + 0.002, 1.810), 0.010, 0.006, 'spine_mid', 0.010, tag='bone')
-    # knots pressing out between the ribs
-    for (x, z, r) in [(-0.055, 1.875, 0.011), (0.062, 1.850, 0.009), (-0.030, 1.795, 0.008), (0.090, 1.785, 0.007), (-0.095, 1.830, 0.008)]:
-        ell((x, torso_front(x, z) - 0.004, z), (r, r * 0.8, r * 1.1), 'spine_mid', 0.008, tag='knot')
-    # tendon cords lashing the torso together
-    for s in (-1, 1):
+    def front_y(x, z):
+        ys = np.linspace(-0.26, 0.06, 321)
+        inside = sdf(np.stack([np.full_like(ys, x), ys, np.full_like(ys, z)], 1), BASE) < 0
+        return float(ys[np.argmax(inside)]) if inside.any() else None
+    def cart(i, s, a, b, n=6, r=0.0052):
+        """costal cartilage from a to b, hugging the front of the cage"""
         pts = []
-        for f in np.linspace(0, 1, 7):
-            x = s * (TX - 0.010 - 0.26 * f)
-            z = 2.02 - 0.30 * f
-            pts.append((x, torso_front(x, z) - 0.004, z))
-        chain(pts, [0.0038] * 7, 'spine_mid', 0.010, tag='cord')
+        for f in np.linspace(0, 1, n):
+            x = a[0] + (b[0] - a[0]) * f
+            z = a[2] + (b[2] - a[2]) * f + 0.010 * math.sin(f * math.pi)      # a slight upward bow
+            yi = a[1] + (b[1] - a[1]) * f
+            fy = front_y(x, z)
+            pts.append((x, yi if fy is None else max(min(yi, fy + 0.004), fy + 0.001), z))
+        chain(pts, [r] * n, 'spine_mid' if a[2] < 1.98 else 'chest', 0.009, tag='bone')
+        carts[(i, s)] = pts
+    for i, s, e in ends:                                               # true ribs: up and in to the sternum
+        if i <= 6:
+            cart(i, s, e, (s * 0.017, yf + 0.002, 2.085 - i * 0.031))
+    for i, s, e in ends:                                               # false ribs: onto the cartilage above
+        if i in (7, 8):
+            above = carts[(i - 1, s)]
+            cart(i, s, e, above[2], n=5, r=0.0050)
+    # sternum: manubrium, body, a small xiphoid tip; a notch at the top between the collarbones
+    box((0, yf + 0.006, 2.085), (0.024, 0.006, 0.028), 0.006, 'chest', 0.010, tag='bone')           # manubrium
+    cone((0, yf + 0.010, 2.055), (0, yf + 0.012, 1.885), 0.012, 0.011, 'chest', 0.010, tag='bone')  # body
+    cone((0, yf + 0.012, 1.885), (0, yf + 0.016, 1.860), 0.008, 0.004, 'spine_mid', 0.008, tag='bone')  # xiphoid
+    ell((0, yf - 0.006, 2.122), (0.016, 0.012, 0.010), 'chest', 0.008, 'sub')                     # jugular notch
+    ell((0, yf + 0.010, 1.835), (0.040, 0.016, 0.036), 'spine_mid', 0.020, 'sub')                 # the pit under the arch
+    # pectoralis major, wasted thin: a fan of strands from the sternum and inner collarbone converging on the
+    # armpit; its lower edge is the front fold of the armpit
+    for s in (-1, 1):
+        ins = (s * 0.168, -0.050, 2.040)
+        for (ox, oz, r) in ((0.060, 2.118, 0.0060), (0.026, 2.090, 0.0065), (0.024, 2.040, 0.0070),
+                            (0.024, 1.990, 0.0070), (0.030, 1.950, 0.0075)):
+            o = (s * ox, front_y(s * ox, oz) + 0.003, oz)
+            mx, mz = ox + 0.62 * (0.168 - ox), oz * 0.45 + 2.040 * 0.55
+            mid = (s * mx, front_y(s * mx, mz) + 0.002, mz)
+            chain([o, mid, ins], [r * 0.7, r, r * 1.15], 'chest', 0.022, tag='muscle')
+        # serratus anterior: small finger-like slips on the side of the cage under the armpit
+        for k in range(4):
+            z = 1.985 - k * 0.042
+            ax_, ay_ = surf_at(1.10, z + 0.010, 0.002)
+            bx_, by_ = surf_at(1.55, z - 0.012, 0.002)
+            cone((s * ax_, ay_, z + 0.010), (s * bx_, by_, z - 0.012), 0.0050, 0.0042, 'spine_mid', 0.010, tag='muscle')
+    # abdomen: placed on the belly's actual surface
+    def surf_y(x, z):
+        ys = np.linspace(-0.26, 0.06, 321)
+        d = sdf(np.stack([np.full_like(ys, x), ys, np.full_like(ys, z)], 1), PRIMS)
+        return float(ys[np.argmax(d < 0)])
+    segs = ((1.855, 1.800), (1.792, 1.732), (1.724, 1.664), (1.656, 1.560), (1.552, 1.410))   # tendinous intersections between
+    for s in (-1, 1):
+        for zt, zb in segs:                                            # rectus abdominis, wasted: low pads in two columns
+            zc = (zt + zb) / 2
+            x = s * (0.036 - 0.010 * max(0.0, (1.66 - zc) / 0.25))
+            yy = surf_y(x, zc)
+            bone = 'spine_mid' if zc > 1.76 else ('spine' if zc > 1.50 else 'hips')
+            ell((x, yy + 0.0040, zc), (0.025, 0.009, (zt - zb) / 2 + 0.001), bone, 0.010, tag='muscle')
+        # inguinal groove: from the hip point down and in to the pubis
+        a, b = (s * 0.110, None, 1.462), (s * 0.030, None, 1.372)
+        pts = [(a[0] + (b[0] - a[0]) * f, 0.0, a[2] + (b[2] - a[2]) * f) for f in np.linspace(0, 1, 6)]
+        pts = [(x, surf_y(x, z) + 0.001, z) for x, _, z in pts]
+        chain([(x, y - 0.0022, z) for x, y, z in pts], [0.0042] * 6, 'hips', 0.012, 'sub')
+    ell((0, surf_y(0, 1.612) + 0.001, 1.612), (0.0055, 0.008, 0.0075), 'spine', 0.003, 'sub')   # navel
     # spine: vertebrae pushed out down the back
     for i in range(22):
         z = 2.14 - i * 0.032
@@ -309,8 +366,7 @@ def build_body():
         chain([(s * 0.022, yf - 0.006, 2.110), (s * 0.080, yf - 0.012, 2.122), (s * 0.140, yf + 0.004, 2.128), (s * 0.185, -0.040, 2.115)],
               [0.010, 0.009, 0.009, 0.011], 'chest', 0.009, tag='bone')
         ell((s * 0.082, -0.070, 2.150), (0.040, 0.026, 0.022), 'chest', 0.012, 'sub')
-        ell((s * 0.095, yf + 0.004, 2.078), (0.048, 0.010, 0.020), 'chest', 0.012, 'sub')
-        box((s * 0.082, yf + 0.010, 2.015), (0.055, 0.012, 0.040), 0.012, 'chest', 0.03)          # wasted pectoral, a flat plate
+        ell((s * 0.095, yf + 0.010, 2.078), (0.044, 0.010, 0.020), 'chest', 0.016, 'sub')
         ell((s * 0.085, 0.012, 2.145), (0.072, 0.034, 0.034), 'chest', 0.03, rot=rot_y(-s * 16))   # trapezius, hunched up the neck
         ell((s * 0.190, -0.035, 2.105), (0.020, 0.022, 0.018), 'shoulder.' + ('L' if s > 0 else 'R'), 0.010, tag='bone')  # acromion
         if s > 0:
@@ -851,7 +907,7 @@ def project_to_surface(Q, prims, iters=6):
     return Q
 
 # skin add-ons, for trying textures: none (the base skin), medium or heavy extra pores, moles and black veins
-SKIN_ADDONS = os.environ.get('ACROSS_SKIN_ADDONS', 'none')
+SKIN_ADDONS = os.environ.get('ACROSS_SKIN_ADDONS', 'heavy')     # heavy is the look; none/medium are variations
 ADD = {'none': 0, 'medium': 1, 'heavy': 2}[SKIN_ADDONS]
 SKIN = np.array([0.376, 0.413, 0.376])    # soft grey, open skin bakes to about #9ea59e (sRGB)
 VEIN = np.array([0.40, 0.38, 0.58])

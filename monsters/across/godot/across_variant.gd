@@ -27,6 +27,15 @@ const SKIN_SHADER := preload("res://monsters/across/godot/across_skin.gdshader")
 	set(v): ring = v; _apply()
 @export var wristband: bool = false:
 	set(v): wristband = v; _apply()
+## SKIN DETAIL: the model is built with the heavy skin (many pores, moles and black veins). For a cleaner
+## ACROSS, drop in another skin level's albedo from monsters/across/textures: across_body*_albedo_medium.jpg
+## or across_body*_albedo_none.jpg (the *_grin_* files for the grin face). null = as built (heavy).
+@export var skin_detail: Texture2D:
+	set(v): skin_detail = v; _apply()
+## the skin albedos randomize_look() may pick instead of the built-in heavy skin
+@export var skin_library: Array[Texture2D] = []
+## chance that a randomized ACROSS uses one of skin_library rather than the heavy skin
+@export_range(0.0, 1.0, 0.05) var skin_variation_chance: float = 0.35
 ## 0 = neutral pale, then grey-blue, sickly yellow and bruised violet undertones
 @export_range(0, 3) var undertone: int = 0:
 	set(v): undertone = v; _apply()
@@ -87,6 +96,7 @@ const DEFORMS := ["sunken_flank", "rib_shift", "chest_mound", "hip_bulge", "back
 const FACE_EXTRAS := ["brow_heavy", "eyes_deep", "chin_receding", "face_asym", "jaw_round"]
 
 var _skin: ShaderMaterial
+var _built_albedo: Texture2D
 
 func _ready() -> void:
 	_apply()
@@ -103,6 +113,10 @@ func randomize_look(seed_value: int = -1) -> void:
 		pants_tint = Color(shade * rng.randf_range(0.95, 1.05), shade, shade * rng.randf_range(0.95, 1.05))
 	else:
 		pants = null
+	if not skin_library.is_empty() and rng.randf() < skin_variation_chance:
+		skin_detail = skin_library[rng.randi_range(0, skin_library.size() - 1)]
+	else:
+		skin_detail = null
 	shirt = rng.randf() < 0.2
 	ring = rng.randf() < 0.15
 	wristband = rng.randf() < 0.2
@@ -143,9 +157,10 @@ func _apply() -> void:
 			_skin.shader = SKIN_SHADER
 			var src := body.mesh.surface_get_material(0) as BaseMaterial3D
 			if src:
-				_skin.set_shader_parameter("skin_albedo", src.albedo_texture)
+				_built_albedo = src.albedo_texture
 				_skin.set_shader_parameter("skin_normal", src.normal_texture)
 			body.set_surface_override_material(0, _skin)
+		_skin.set_shader_parameter("skin_albedo", skin_detail if skin_detail else _built_albedo)
 		_skin.set_shader_parameter("skin_tint", TONES[undertone])
 		_skin.set_shader_parameter("pants_on", pants != null)
 		_skin.set_shader_parameter("pants_texture", pants)
