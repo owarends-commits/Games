@@ -44,16 +44,17 @@ the movement is slow, steady and calculated. Design brief and concept sheet: see
   is a soft painted line (a cut slit baked into the normal map as a black slot).
 - Eleven face blend shapes, so each ACROSS you meet has a slightly different face (below).
 
-## Torso (v0.6)
+## Torso (v0.7)
 
-A deep, rounded barrel of a ribcage under thin skin, filled out to the ribs, with a full belly beneath it
+A deep, round barrel of a ribcage with the skin pulled tight over it like a sheet: the ribs sit mostly
+below the skin and only their rounded outer faces show, the skin spanning the gaps in shallow, taut runs. Filled out, with a full belly beneath it
 (still packed with organs, not sunken). Eleven rib pairs run from the spine around the sides, sloping down
 to the front, each one smooth piece, a little jagged: each tilts its own way and some stand further out.
 Costal cartilage turns up to the sternum (upper seven), joins the cartilage above (next two, forming the
 costal arch) or the rib floats (last two). Sternum with manubrium, notch and xiphoid; collarbones and
 shoulder blades lie on the rounded surface; a wasted pectoral fan into the front armpit fold; serratus
 slips; segmented rectus abdominis, navel, inguinal grooves. The deformity blend shapes still apply.
-Comparison: `torso_barrel.png`.
+Comparisons: `torso_barrel.png`, `torso_taut.png`.
 
 ## Skin
 
