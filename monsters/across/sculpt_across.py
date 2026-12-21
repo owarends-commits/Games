@@ -82,24 +82,36 @@ def torso_w(z):
     zz = min(0.999, abs((z - TC[2]) / TZ))
     return (1 - zz ** 4) ** 0.25
 
+def back_round(z):
+    """how far the upper back bulges out at height z: the cage curves round through the back in profile
+    (the front stays where it is). Peaks a little above the middle of the cage."""
+    t = (z - 1.68) / (2.18 - 1.68)
+    return 0.012 * max(0.0, math.sin(math.pi * t)) ** 1.2 if 0 < t < 1 else 0.0
+
+def cage_cy(z):                      # centre (y) of the cage's section at height z
+    return TC[1] + back_round(z)
+
+def cage_ry(z):                      # half depth of the cage's section at height z
+    return TY * torso_w(z) + back_round(z)
+
 def torso_xy(phi, z, pad=0.0):
     """point on the cage's section at height z; phi = pi at the spine, 0 at the sternum"""
     w = torso_w(z)
     sn, cs = math.sin(phi), math.cos(phi)
     x = (TX * w + pad) * math.copysign(abs(sn) ** (2 / TN), sn)
-    y = TC[1] - (TY * w + pad) * math.copysign(abs(cs) ** (2 / TN), cs)
+    y = cage_cy(z) - (cage_ry(z) + pad) * math.copysign(abs(cs) ** (2 / TN), cs)
     return abs(x), y
 
 def torso_back(x, z):
     """y of the back of the cage at (x, z)"""
     w = torso_w(z)
     ax = min(0.999, abs(x) / (TX * w + 1e-6))
-    return TC[1] + TY * w * (1 - ax ** TN) ** (1 / TN)
+    return cage_cy(z) + cage_ry(z) * (1 - ax ** TN) ** (1 / TN)
 
 def torso_front(x, z):
     w = torso_w(z)
     ax = min(0.999, abs(x) / (TX * w + 1e-6))
-    return TC[1] - TY * w * (1 - ax ** TN) ** (1 / TN)
+    return cage_cy(z) - cage_ry(z) * (1 - ax ** TN) ** (1 / TN)
 
 def rot_z(deg):
     t = math.radians(deg); c, s = math.cos(t), math.sin(t)
@@ -258,10 +270,10 @@ def build_body():
     # to the pelvis so the figure reads compact. Squared from the front, thin from the side.
     for z in np.linspace(TC[2] - TZ + 0.030, TC[2] + TZ - 0.020, 16):                  # the cage: deep and round, full,
         w = torso_w(z)                                                                   # filled right out to the ribs
-        ell((0, TC[1], z), (TX * w - 0.003, TY * w - 0.003, 0.034), 'chest' if z > 1.98 else 'spine_mid', 0.022)
-    ell((0, TC[1] - 0.002, 2.060), (TX + 0.004, TY - 0.008, 0.078), 'chest', 0.03)            # upper chest
+        ell((0, cage_cy(z), z), (TX * w - 0.003, cage_ry(z) - 0.003, 0.034), 'chest' if z > 1.98 else 'spine_mid', 0.022)
+    ell((0, cage_cy(2.06) - 0.002, 2.060), (TX + 0.004, TY - 0.008 + back_round(2.06), 0.078), 'chest', 0.03)   # upper chest
     cone((0, 0.026, 1.50), (0, 0.022, 1.70), 0.056, 0.060, 'spine', 0.05)              # the column the belly hangs on
-    box((0, -0.014, 1.600), (0.116, 0.080, 0.090), 0.060, 'spine', 0.05)              # lower torso: full, still packed with organs
+    ell((0, -0.012, 1.605), (0.124, 0.088, 0.110), 'spine', 0.05)                     # lower torso: full and round, still packed with organs
     box((0, 0.000, 1.445), (0.128, 0.068, 0.075), 0.045, 'hips', 0.05)                 # squared pelvis, wide
     ell((0, -0.030, 1.345), (0.058, 0.055, 0.050), 'hips', 0.025)                       # smooth, featureless groin
     for s in (-1, 1):
@@ -388,8 +400,8 @@ def build_body():
         sx, sz = 0.090, 1.995 + bz
         e = 0.004
         ang = math.degrees(math.atan2(torso_back(sx + e, sz) - torso_back(sx - e, sz), 2 * e))
-        box((s * sx, torso_back(sx, sz) - 0.002, sz), (0.048, 0.007, 0.068), 0.008, 'chest', 0.015,
-            rot=rot_z(s * ang) @ rot_y(s * 12))
+        ell((s * sx, torso_back(sx, sz) - 0.004, sz), (0.050, 0.008, 0.070), 'chest', 0.022,
+            rot=rot_z(s * ang) @ rot_y(s * 12))                                         # a soft plate, no hard edges
         chain([(s * 0.045, torso_back(0.045, 2.035) + 0.008, 2.035), (s * 0.120, torso_back(0.120, 2.065) + 0.004, 2.065),
                (s * 0.178, 0.020, 2.090)], [0.007, 0.008, 0.010], 'chest', 0.010, tag='bone')          # spine of the blade
         cone((s * 0.125, torso_back(0.125, 1.935) + 0.004, 1.935), (s * 0.070, torso_back(0.070, 1.928) + 0.006, 1.928),
